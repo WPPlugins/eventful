@@ -1,10 +1,10 @@
 === Eventful - Events Showcase For The Events Calendar ===
 Contributors: ThemeAtelier
 Donate link: https://themeatelier.net/
-Tags: events, showcase, gallery, carousel
+Tags: Events, Showcase, Events Grid, Events Carousel, The Event Calendar, 
 Requires at least: 5.0
-Tested up to: 6.5
-Stable tag: 1.0.1
+Tested up to: 6.5.4
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,11 +36,39 @@ A few notes about the sections above:
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Access 'Eventful' menu from the menu option
 
+== Frequently Asked Questions ==
+
+= Can I use this inside Elementor or Gutenberg editor? =
+Yes, this addon is compatible with the Gutenberg and Elementor  editor. Currently you need to find shortcode block at gutenberg or code widget at elementor and insert your created shortcode to use it with Getenberg and Elementor.
+
+= Can I use it for commercial purposes? =
+Yes. The plugin is totally free to use for personal or commercial purposes.
+
+= How can I obtain support? =
+Submit your query in plugin [Support Forum](https://wordpress.org/support/plugin/eventful/)
+
+= I have some suggestions for improving this plugin. How can I communicate them to you? =
+You can create a topic in our [Support Forum](https://wordpress.org/support/plugin/eventful/) or send me a direct mail at [themeatelierbd@gmail.com](mailto:themeatelierbd@gmail.com)
 
 == Screenshots ==
+1. Event grid with category filter and ajax number pagination
+2. Event grid with advanced filtering option 
+3. Event grid with different theme
+4. Event default carousel
+5. Event carousel centered
 
 
 == Changelog ==
+
+= 1.0.2 - 13 June, 2024 =
+* Fixed codemirror issue for code editor field
+* Fixed check icon loading issue on admin panel
+* Fixed conflict issue with pro version
+* Added screenshots
+* Added FAQ on readme file
+* Added pro version link on the plugin list
+* Added shortcode and layout column for Eventful shortcode posts
+* Update language file
 
 = 1.0.1 =
 * Added language files

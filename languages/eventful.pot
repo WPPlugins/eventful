@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Eventful\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-18 06:31+0000\n"
+"POT-Creation-Date: 2024-06-13 06:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.9; wp-6.5.3\n"
+"X-Loco-Version: 2.6.10; wp-6.5.4\n"
 "X-Domain: eventful"
 
 #: public/helpers/class-post-functions.php:614
@@ -161,7 +161,7 @@ msgstr ""
 msgid "Add New Meta"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:53
+#: admin/views/configs/generator/class-eventful-detailsettings.php:52
 msgid "Add rel=\"nofollow\" to item links"
 msgstr ""
 
@@ -274,7 +274,7 @@ msgstr ""
 msgid "Are you sure you want to reset all settings to default values?"
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:613
+#: admin/views/ta-framework/classes/setup.class.php:614
 msgid "Are you sure?"
 msgstr ""
 
@@ -764,7 +764,7 @@ msgstr ""
 msgid "Current Post"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:42
+#: admin/views/configs/generator/class-eventful-detailsettings.php:41
 msgid "Current Tab"
 msgstr ""
 
@@ -808,7 +808,7 @@ msgstr ""
 msgid "Dashed"
 msgstr ""
 
-#: admin/class-eventful-admin.php:155
+#: admin/class-eventful-admin.php:156 admin/class-eventful-admin.php:210
 #: admin/views/configs/generator/class-eventful-display.php:383
 #: admin/views/configs/generator/class-eventful-display.php:559
 #: admin/views/configs/generator/class-eventful-filterpost.php:451
@@ -1190,8 +1190,8 @@ msgstr ""
 msgid "February"
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:785
-#: admin/views/ta-framework/classes/setup.class.php:789
+#: admin/views/ta-framework/classes/setup.class.php:786
+#: admin/views/ta-framework/classes/setup.class.php:790
 msgid "Field not found!"
 msgstr ""
 
@@ -1284,6 +1284,10 @@ msgstr ""
 #: includes/class-eventful-post-types.php:70
 #: includes/class-eventful-post-types.php:71
 msgid "Generate New Shortcode"
+msgstr ""
+
+#: admin/class-eventful-admin.php:65
+msgid "Get Pro!"
 msgstr ""
 
 #: admin/views/configs/settings/class-eventful-accessibility.php:66
@@ -1531,7 +1535,7 @@ msgstr ""
 msgid "Latitude"
 msgstr ""
 
-#: admin/class-eventful-admin.php:154
+#: admin/class-eventful-admin.php:155 admin/class-eventful-admin.php:209
 msgid "Layout"
 msgstr ""
 
@@ -1742,10 +1746,6 @@ msgstr ""
 msgid "More amazing Content Orientation and Layout"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:29
-msgid "More amazing Popup Settings"
-msgstr ""
-
 #: admin/views/configs/generator/class-eventful-filterpost.php:459
 #: admin/views/configs/generator/class-eventful-filterpost.php:545
 msgid "Most Liked"
@@ -1781,7 +1781,7 @@ msgstr ""
 msgid "Navigation Color"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:43
+#: admin/views/configs/generator/class-eventful-detailsettings.php:42
 msgid "New Tab"
 msgstr ""
 
@@ -1821,7 +1821,7 @@ msgstr ""
 msgid "No Repeat"
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:616
+#: admin/views/ta-framework/classes/setup.class.php:617
 msgid "No results found."
 msgstr ""
 
@@ -1852,7 +1852,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:32
+#: admin/views/configs/generator/class-eventful-detailsettings.php:31
 msgid "None (no link action)"
 msgstr ""
 
@@ -1918,7 +1918,7 @@ msgstr ""
 msgid "On"
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:717
+#: admin/views/ta-framework/classes/setup.class.php:718
 msgid "Oops! Not allowed."
 msgstr ""
 
@@ -2011,7 +2011,7 @@ msgstr ""
 msgid "Pagination Type for Mobile"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:44
+#: admin/views/configs/generator/class-eventful-detailsettings.php:43
 msgid "Parent"
 msgstr ""
 
@@ -2039,7 +2039,7 @@ msgstr ""
 msgid "Phone Icon"
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:614
+#: admin/views/ta-framework/classes/setup.class.php:615
 #, php-format
 msgid "Please enter %s or more characters"
 msgstr ""
@@ -2294,7 +2294,7 @@ msgstr ""
 msgid "Search..."
 msgstr ""
 
-#: admin/views/ta-framework/classes/setup.class.php:615
+#: admin/views/ta-framework/classes/setup.class.php:616
 msgid "Searching..."
 msgstr ""
 
@@ -2379,7 +2379,7 @@ msgstr ""
 msgid "Set a size for arrow icon."
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:40
+#: admin/views/configs/generator/class-eventful-detailsettings.php:39
 msgid "Set a target for the item link."
 msgstr ""
 
@@ -2534,7 +2534,8 @@ msgstr ""
 msgid "Settings successfully imported."
 msgstr ""
 
-#: includes/class-eventful-post-types.php:66 admin/class-eventful-admin.php:153
+#: includes/class-eventful-post-types.php:66 admin/class-eventful-admin.php:154
+#: admin/class-eventful-admin.php:208
 msgid "Shortcode"
 msgstr ""
 
@@ -2591,7 +2592,7 @@ msgstr ""
 msgid "Show/Hide item showcase section title."
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:31
+#: admin/views/configs/generator/class-eventful-detailsettings.php:30
 msgid "Single Page"
 msgstr ""
 
@@ -2705,7 +2706,7 @@ msgstr ""
 msgid "Tablet"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:39
+#: admin/views/configs/generator/class-eventful-detailsettings.php:38
 msgid "Target"
 msgstr ""
 
@@ -2839,7 +2840,7 @@ msgstr ""
 msgid "Time ago(human time)"
 msgstr ""
 
-#: admin/class-eventful-admin.php:152
+#: admin/class-eventful-admin.php:153 admin/class-eventful-admin.php:207
 #: admin/views/configs/generator/class-eventful-typography.php:77
 #: admin/views/configs/generator/class-eventful-display.php:462
 #: admin/views/configs/generator/class-eventful-display.php:467
@@ -2890,7 +2891,7 @@ msgstr ""
 msgid "Toolset"
 msgstr ""
 
-#: admin/views/configs/generator/class-eventful-detailsettings.php:45
+#: admin/views/configs/generator/class-eventful-detailsettings.php:44
 msgid "Top"
 msgstr ""
 
