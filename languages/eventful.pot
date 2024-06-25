@@ -1405,11 +1405,11 @@ msgid "HTML Tags"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://https://https://themeatelier.net/"
+msgid "https://themeatelier.net/"
 msgstr ""
 
 #. URI of the plugin
-msgid "https://https://wp-plugins.themeatelier.net/eventful"
+msgid "https://wp-plugins.themeatelier.net/eventful"
 msgstr ""
 
 #: admin/views/configs/generator/class-eventful-filterpost.php:449

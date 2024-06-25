@@ -8,17 +8,17 @@
  * registers the activation and deactivation functions, and defines a function
  * that starts the plugin.
  *
- * @link              https://https://https://themeatelier.net
+ * @link              https://themeatelier.net
  * @since             1.0.0
  * @package           Eventful
  *
  * @wordpress-plugin
  * Plugin Name:       Eventful
- * Plugin URI:        https://https://wp-plugins.themeatelier.net/eventful
+ * Plugin URI:        https://wp-plugins.themeatelier.net/eventful
  * Description:       Professional Event Post Layouts Addon For WordPress
- * Version:           1.0.2
+ * Version:           1.0.3
  * Author:            ThemeAtelier
- * Author URI:        https://https://https://themeatelier.net/
+ * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       eventful
