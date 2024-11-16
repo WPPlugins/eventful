@@ -4,19 +4,23 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit54ccaaadea2de690f82f317bf709cb35
+class ComposerStaticInit2cb7eabb9a9a74b718b642414806e6b3
 {
+    public static $files = array (
+        '4148187eb8bebfd4c4183cf6ff5e3c78' => __DIR__ . '/../..' . '/src/Helpers/helper-functions.php',
+    );
+
     public static $prefixLengthsPsr4 = array (
-        'A' => 
+        'T' => 
         array (
-            'Appsero\\' => 8,
+            'ThemeAtelier\\Eventful\\' => 22,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Appsero\\' => 
+        'ThemeAtelier\\Eventful\\' => 
         array (
-            0 => __DIR__ . '/..' . '/appsero/client/src',
+            0 => __DIR__ . '/../..' . '/src',
         ),
     );
 
@@ -27,9 +31,9 @@ class ComposerStaticInit54ccaaadea2de690f82f317bf709cb35
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit54ccaaadea2de690f82f317bf709cb35::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit54ccaaadea2de690f82f317bf709cb35::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit54ccaaadea2de690f82f317bf709cb35::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit2cb7eabb9a9a74b718b642414806e6b3::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit2cb7eabb9a9a74b718b642414806e6b3::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit2cb7eabb9a9a74b718b642414806e6b3::$classMap;
 
         }, null, ClassLoader::class);
     }

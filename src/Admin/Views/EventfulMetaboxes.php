@@ -1,0 +1,86 @@
+<?php
+
+namespace ThemeAtelier\Eventful\Admin\Views;
+
+use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulLayout;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulFilterPost;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDisplay;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulCarousel;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulTypography;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulShortcode;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDetailSettings;
+
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
+
+class EventfulMetaboxes
+{
+	/**
+	 * Layout Metabox function.
+	 *
+	 * @param string $prefix The meta-key for this metabox.
+	 * @return void
+	 */
+	public static function eventful_layout_metabox($prefix)
+	{
+		Eventful::createMetabox(
+			$prefix,
+			array(
+				'title'        => esc_html__('Eventful', 'eventful'),
+				'post_type'    => 'eventful',
+				'show_restore' => false,
+				'context'      => 'normal',
+			)
+		);
+
+		EventfulLayout::section($prefix);
+	}
+
+	/**
+	 * Option Metabox function
+	 *
+	 * @param string $prefix The metabox key.
+	 * @return void
+	 */
+	public static function eventful_option_metabox($prefix)
+	{
+		Eventful::createMetabox(
+			$prefix,
+			array(
+				'title'        => esc_html__('View Options', 'eventful'),
+				'post_type'    => 'eventful',
+				'show_restore' => false,
+				'nav'        => 'inline',
+				'theme'        => 'light',
+			)
+		);
+
+		EventfulFilterPost::section($prefix);
+		EventfulDisplay::section($prefix);
+		EventfulCarousel::section($prefix);
+		EventfulDetailSettings::section($prefix);
+		EventfulTypography::section($prefix);
+	}
+	/**
+	 * Shortcode Metabox function
+	 *
+	 * @param string $prefix The metabox key.
+	 * @return void
+	 */
+	public static function eventful_shortcode_metabox($prefix)
+	{
+		Eventful::createMetabox(
+			$prefix,
+			array(
+				'title'        => esc_html__('Eventful', 'eventful'),
+				'post_type'    => 'eventful',
+				'context'      => 'side',
+				'show_restore' => false,
+			)
+		);
+
+		EventfulShortcode::section($prefix);
+	}
+}
