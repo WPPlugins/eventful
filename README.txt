@@ -3,9 +3,9 @@ Contributors: ThemeAtelier
 Donate link: https://1.envato.market/eventful
 Tags: Calendar, Events, Layout, Shortcode, The Events Calendar
 Requires at least: 5.0
-Tested up to: 6.7
+Tested up to: 6.7.1
 Requires PHP: 7.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,8 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 5. Event carousel centered
 
 == Changelog ==
+= 2.0.1  – Des 15, 2024 =
+* Tested: WordPress 6.7.1 compatibility.
 
 = 2.0.0  – Nov 16, 2024 =
 * Added: IcoFont support in both admin and frontend.

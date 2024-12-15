@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-11-16 10:29+0000\n"
+"POT-Creation-Date: 2024-12-15 08:41+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -18,27 +18,27 @@ msgstr ""
 msgid "You should not access this file directly.!"
 msgstr ""
 
-#: src/Eventful.php:145
+#: src/Eventful.php:150
 msgid "Eventful plugin requires installing The Events Calendar plugin"
 msgstr ""
 
-#: src/Eventful.php:146
+#: src/Eventful.php:151
 msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Eventful.php:147
+#: src/Eventful.php:152
 msgid "Install Now"
 msgstr ""
 
-#: src/Eventful.php:135
+#: src/Eventful.php:140
 msgid "Eventful plugin requires activate The Events Calendar plugin"
 msgstr ""
 
-#: src/Eventful.php:136
+#: src/Eventful.php:141
 msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Eventful.php:137
+#: src/Eventful.php:142
 msgid "Activate Now"
 msgstr ""
 

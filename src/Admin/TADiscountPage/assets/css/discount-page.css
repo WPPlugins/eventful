@@ -51,3 +51,6 @@
   margin: 0;
   margin-bottom: 10px;
 }
+.notice a.notice-dismiss {
+  text-decoration: none;
+}

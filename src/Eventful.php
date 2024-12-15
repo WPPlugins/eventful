@@ -93,9 +93,14 @@ class Eventful
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->define_common_hooks();
-
+        add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
         add_action('plugins_loaded', [$this, 'init']);
-        add_action('activated_plugin', array($this, 'redirect_to'));
+        add_action('activated_plugin', [$this, 'redirect_to']);
+    }
+
+    public function eventful_load_textdomain()
+    {
+        load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
     }
 
     public function init()
@@ -298,7 +303,7 @@ class Eventful
     public function redirect_to($plugin)
     {
         if (EVENTFUL_BASENAME === $plugin) {
-            $redirect_url = admin_url('edit.php?post_type=eventful&page=eventful_settings');
+            $redirect_url = admin_url('edit.php?post_type=eventful');
             exit(wp_kses_post(wp_safe_redirect($redirect_url)));
         }
     }

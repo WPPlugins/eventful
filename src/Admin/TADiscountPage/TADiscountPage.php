@@ -7,9 +7,9 @@ class TADiscountPage
 	public function __construct()
 	{
 		add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
-		add_action('admin_notices', array($this, 'discount_admin_notice'));
-		add_action('admin_init', array($this, 'discount_admin_notice_dismissed'));
-		add_action('eventful_before_upgrade_pro_menu', array($this, 'create_menu_page'));
+		// add_action('admin_notices', array($this, 'discount_admin_notice'));
+		// add_action('admin_init', array($this, 'discount_admin_notice_dismissed'));
+		// add_action('eventful_before_upgrade_pro_menu', array($this, 'create_menu_page'));
 	}	
 
 	public $args = array(
@@ -653,7 +653,6 @@ class TADiscountPage
 			'nonce'
 		);
 
-
 		$discount_url =  add_query_arg('page', 'ta_discounts', admin_url('admin.php'));
 
 		// Only show the notice if the user meta 'themeatelier_discount_dismissed' does not exist
@@ -666,7 +665,7 @@ class TADiscountPage
 					<h3>Black Friday Bonanza on ThemeAtelier Premium Plugins!</h3>
 					<p>This Black Friday, unlock the ultimate power for your projects with an exclusive 40% discount on our premium plugins! Elevate your WordPress game with cutting-edge features at the best price of the year. Don’t miss this once-a-year opportunity to supercharge your projects with unbeatable savings.</p>
 					<a class="button" href="<?php echo esc_url($discount_url); ?>/#wp_plugins">Grab the Deal</a>
-
+					<a href="<?php echo esc_url($dismiss_url); ?>" class="notice-dismiss"></a>
 				</div>
 			</div>
 <?php
@@ -678,7 +677,8 @@ class TADiscountPage
 	{
 		$user_id = get_current_user_id();
 		// Check if the URL parameter is present and the nonce is valid
-		if (isset($_GET['themeatelier_discount_dismissed']) && check_admin_referer('themeatelier_discount_dismissed_nonce', 'nonce')) {
+		if (! empty($_GET['themeatelier_discount_dismissed'])) {
+			check_admin_referer('themeatelier_discount_dismissed_nonce', 'nonce');
 			// Add user meta to prevent the notice from displaying again
 			add_user_meta($user_id, 'themeatelier_discount_dismissed', 'true', true);
 		}
