@@ -3,6 +3,9 @@
  */
 
 /* Help Page */
+#adminmenu #menu-posts-eventful li:nth-child(6) a{
+  color:#f9be48;
+}
 .text-center {
     text-align: center;
   }

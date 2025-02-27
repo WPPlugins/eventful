@@ -139,6 +139,7 @@ class EventfulQueryInside
 			$args['post_parent'] = 0;
 		}
 		$args['post_status'] = 'publish';
+		$args['meta_key']    = '_EventStartDate';
 		$advanced_filters    = isset($view_options['eventful_advanced_filter']) && !empty($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : '';
 		if ($advanced_filters) {
 			foreach ($advanced_filters as $advanced_filter) {
@@ -200,7 +201,6 @@ class EventfulQueryInside
 						$orderby = isset($view_options['eventful_filter_by_order']['eventful_select_filter_orderby']) ? $view_options['eventful_filter_by_order']['eventful_select_filter_orderby'] : '';
 						$order   = isset($view_options['eventful_filter_by_order']['eventful_select_filter_order']) ? $view_options['eventful_filter_by_order']['eventful_select_filter_order'] : '';
 
-						
 							if ('rand' === $orderby) {
 								if ($paged && get_query_var('paged') === 0 && get_query_var('paged') !== null) {
 									set_transient('eventful_rand', wp_rand());

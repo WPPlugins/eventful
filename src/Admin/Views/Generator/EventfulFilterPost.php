@@ -450,8 +450,7 @@ class EventfulFilterPost {
 										'options' => array(
 											'ID'           => esc_html__( 'ID', 'eventful' ),
 											'title'        => esc_html__( 'Title', 'eventful' ),
-											'date'         => esc_html__( 'Date', 'eventful' ),
-											'modified'     => esc_html__( 'Modified date', 'eventful' ),
+											'_EventStartDate'         => esc_html__( 'Event Start Date', 'eventful' ),
 											'post_slug'    => esc_html__( 'Post slug', 'eventful' ),
 											'post_type'    => esc_html__( 'Post type', 'eventful' ),
 											'rand'         => esc_html__( 'Random', 'eventful' ),
@@ -537,8 +536,7 @@ class EventfulFilterPost {
 												'options'  => array(
 													'ID'   => esc_html__( 'ID', 'eventful' ),
 													'title' => esc_html__( 'Title', 'eventful' ),
-													'date' => esc_html__( 'Date', 'eventful' ),
-													'modified' => esc_html__( 'Modified date', 'eventful' ),
+													'_EventStartDate' => esc_html__( 'Event Start Date', 'eventful' ),
 													'post_type' => esc_html__( 'Post type', 'eventful' ),
 													'rand' => esc_html__( 'Random', 'eventful' ),
 													'comment_count' => esc_html__( 'Comment count', 'eventful' ),
@@ -577,7 +575,7 @@ class EventfulFilterPost {
 											'ASC'  => esc_html__( 'Ascending', 'eventful' ),
 											'DESC' => esc_html__( 'Descending', 'eventful' ),
 										),
-										'default'    => 'DESC',
+										'default'    => 'ASC',
 										'dependency' => array( 'eventful_select_filter_orderby', '!=', 'post__in' ),
 									),
 									array(

@@ -23,10 +23,9 @@
 
 namespace ThemeAtelier\Eventful\Admin;
 
-use ThemeAtelier\Eventful\Admin\TADiscountPage\TADiscountPage;
 use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulSettings;
-
+use ThemeAtelier\Eventful\Admin\HelpPage\Help;
 class Admin
 {
 
@@ -51,16 +50,7 @@ class Admin
 		EventfulMetaboxes::eventful_option_metabox('eventful_view_options');
 		EventfulMetaboxes::eventful_shortcode_metabox('eventful_display_shortcode');
 		EventfulSettings::settings('eventful_settings');
-
-		$active_plugins = get_option('active_plugins');
-		foreach ($active_plugins as $active_plugin) {
-			$_temp = strpos($active_plugin, 'eventful.php');
-			if (false != $_temp) {
-				add_filter('plugin_action_links_' . $active_plugin, array($this, 'eventful_add_plugin_action_links'));
-			}
-		}
-
-		new TADiscountPage();
+		Help::instance();
 	}
 
 	public function eventful_support_submenu()
@@ -74,31 +64,12 @@ class Admin
 			array($this, 'eventful_settings'),
 		);
 
-		do_action('eventful_before_upgrade_pro_menu');
-		add_submenu_page(
-			'edit.php?post_type=eventful',
-			__('👑 Upgrade to Pro!', 'eventful'),
-			sprintf(
-				'<span style="color:green;font-weight:bold" class="eventful-text">%s</span>',
-				__('👑 Upgrade to Pro!', 'eventful')
-			),
-			'manage_options',
-			'https://1.envato.market/eventful'
-		);
-		do_action('after_upgrade_pro_menu');
+		do_action('eventful_recommended_page_menu');
 	}
 
 	public function eventful_settings() {}
 
-	public function eventful_add_plugin_action_links($links)
-	{
-		$new_links = array(
-			sprintf('<a href="%s">%s</a>', admin_url('post-new.php?post_type=eventful'), esc_html__('Add New', 'eventful')),
-			sprintf('<a href="%s">%s</a>', admin_url('edit.php?post_type=eventful'), esc_html__('Settings', 'eventful')),
-			sprintf('<a target="_blank" style="font-weight:bold;color:#0015B5" href="%s">%s</a>', 'https://1.envato.market/eventful', esc_html__('Get Pro!', 'eventful')),
-		);
-		return array_merge($new_links, $links);
-	}
+	
 
 	/**
 	 * Register the stylesheets for the admin area.
@@ -125,6 +96,8 @@ class Admin
 			wp_enqueue_style('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), $this->version, 'all');
 			wp_enqueue_style('icoFont', EVENTFUL_URL . 'src/assets/css/icofont' . $this->suffix . '.css', array(), $this->version, 'all');
 		}
+
+		
 	}
 
 	/**

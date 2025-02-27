@@ -5,7 +5,7 @@ Tags: Calendar, Events, Layout, Shortcode, The Events Calendar
 Requires at least: 5.0
 Tested up to: 6.7.1
 Requires PHP: 7.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -108,6 +108,12 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 5. Event carousel centered
 
 == Changelog ==
+= 2.0.2  – Feb 27, 2025 =
+* Fixed: Filtering option.
+* Fixed: Translation issue with latest WordPress version
+* Added: Help and video tutorials tabs.
+* Tested: WordPress 6.7.2 compatibility.
+
 = 2.0.1  – Des 15, 2024 =
 * Tested: WordPress 6.7.1 compatibility.
 

@@ -93,13 +93,14 @@ class Eventful
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->define_common_hooks();
-        add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
+        add_action('init', [$this, 'eventful_load_textdomain']);
         add_action('plugins_loaded', [$this, 'init']);
         add_action('activated_plugin', [$this, 'redirect_to']);
     }
 
     public function eventful_load_textdomain()
     {
+        load_textdomain( 'eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters( 'plugin_locale', get_locale(), 'eventful' ) . '.mo' );
         load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
     }
 

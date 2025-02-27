@@ -135,9 +135,9 @@ class Client
 
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-        $plugin_data = get_plugin_data($this->file);
-
-        $this->project_version = $plugin_data['Version'];
+        // $plugin_data = get_plugin_data($this->file);
+        // $this->project_version = $plugin_data['Version'];
+        $this->project_version = EVENTFUL_VERSION;
         $this->type = 'plugin';
         $this->textdomain = $this->slug;
     }
