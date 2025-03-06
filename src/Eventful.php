@@ -6,7 +6,7 @@ use ThemeAtelier\Eventful\Loader;
 use ThemeAtelier\Eventful\Helpers\EventfulPostTypes;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
-
+use ThemeAtelier\Eventful\Helpers\ReviewNotice;
 /**
  * The file that defines the core plugin class
  *
@@ -96,6 +96,8 @@ class Eventful
         add_action('init', [$this, 'eventful_load_textdomain']);
         add_action('plugins_loaded', [$this, 'init']);
         add_action('activated_plugin', [$this, 'redirect_to']);
+        new ReviewNotice();
+
     }
 
     public function eventful_load_textdomain()

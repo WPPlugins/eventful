@@ -97,7 +97,7 @@ class Admin
 			wp_enqueue_style('icoFont', EVENTFUL_URL . 'src/assets/css/icofont' . $this->suffix . '.css', array(), $this->version, 'all');
 		}
 
-		
+		wp_enqueue_style('admin-custom', EVENTFUL_URL . 'src/assets/css/admin-custom' . $this->suffix . '.css', array(), $this->version, 'all');
 	}
 
 	/**
