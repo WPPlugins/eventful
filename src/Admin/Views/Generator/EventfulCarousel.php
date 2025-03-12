@@ -60,7 +60,7 @@ class EventfulCarousel
 						'title'      => esc_html__( 'Column Width', 'eventful' ),
 						'subtitle'   => esc_html__( 'Set a width for the column.', 'eventful' ),
 						'sanitize'   => 'eventful_sanitize_number_field',
-						'default'    => '250',
+						'default'    => '450',
 						'min'        => 0,
 						'max'        => 1000,
 						'step'       => 10,

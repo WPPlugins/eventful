@@ -524,7 +524,7 @@ class Help
                     </div>
                     <div class="section_quick_help">
                         <div class="quick_help_wrapper">
-                            <a target="_blank" href="https://docs.themeatelier.net/docs/eventful/overview" class="quick_help_item">
+                            <a target="_blank" href="https://docs.themeatelier.net/docs/eventful-pro/overview" class="quick_help_item">
                                 <div class="quick_help_item_icon"><i class="icofont-file-alt"></i></div>
                                 <div class="quick_help_item_content">
                                     <h4 class="quick_help_item_title">

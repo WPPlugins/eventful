@@ -10,8 +10,8 @@ jQuery(document).ready(function ($) {
           eventfulCarousel = $("#" + eventful_container_id + " .ta-eventful-carousel"),
           eventfulAccordion = $("#" + eventful_container_id + " .ta-collapse"),
           eventfulfilter = $("#" + eventful_container_id + ".eventful-filter-wrapper"),
-          ajaxurl = speventful.ajaxurl,
-          nonce = speventful.nonce,
+          ajaxurl = ta_eventful.ajaxurl,
+          nonce = ta_eventful.nonce,
           eventfulCarouselDir = eventfulCarousel.attr("dir"),
           eventfulSwiper,
           eventfulCarouselData = eventfulCarousel.data("carousel");

@@ -16,7 +16,7 @@
  * Plugin Name:       Eventful
  * Plugin URI:        https://wp-plugins.themeatelier.net/eventful
  * Description:       Professional Event Post Layouts Addon For WordPress
- * Version:           2.0.3
+ * Version:           2.0.4
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -39,7 +39,7 @@ use ThemeAtelier\Eventful\Eventful;
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'EVENTFUL_VERSION', '2.0.3' );
+define( 'EVENTFUL_VERSION', '2.0.4' );
 define('EVENTFUL_FILE', __FILE__);
 define('EVENTFUL_BASENAME', plugin_basename(__FILE__));
 define('EVENTFUL_DIR_PATH', plugin_dir_path(__FILE__));
@@ -50,6 +50,7 @@ define('EVENTFUL_PATH', dirname(EVENTFUL_FILE));
 define('EVENTFUL_ALERT_MSG', esc_html__('You should not access this file directly.!', 'eventful'));
 define('EVENTFUL_DIR_NAME', dirname(__FILE__));
 define('EVENTFUL_COUNTRIES', EVENTFUL_DIR_PATH . 'src/Helpers/Countries/');
+define( 'EVENTFUL_PLUGINS_URL', plugins_url( '', __FILE__ ) );
 
 /**
  * Begins execution of the plugin.

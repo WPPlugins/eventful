@@ -329,6 +329,7 @@ if (! class_exists('Eventful')) {
         'link_color',
         'map',
         'media',
+        'preview',
         'notice',
         'number',
         'palette',
@@ -505,6 +506,7 @@ if (! class_exists('Eventful')) {
       // Main variables
       wp_localize_script('eventful', 'eventful_vars', array(
         'color_palette'     => apply_filters('eventful_color_palette', array()),
+        'previewJS'     => esc_url(EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $min . '.js'),
         'i18n'              => array(
           'confirm'         => esc_html__('Are you sure?', 'eventful'),
           'typing_text'     => esc_html__('Please enter %s or more characters', 'eventful'),

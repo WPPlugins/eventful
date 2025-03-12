@@ -69,9 +69,6 @@ class Frontend
 		add_action('wp_ajax_eventful_post_eventfulup', array($this, 'eventful_post_eventfulup'));
 		add_action('wp_ajax_nopriv_eventful_post_eventfulup', array($this, 'eventful_post_eventfulup'));
 
-		add_action('wp_ajax_eventful_post_eventfulup_next_prev', array($this, 'eventful_post_eventfulup_next_prev'));
-		add_action('wp_ajax_nopriv_eventful_post_eventfulup_next_prev', array($this, 'eventful_post_eventfulup_next_prev'));
-
 		add_action('wp_ajax_post_pagination_bar', array($this, 'post_pagination_bar'));
 		add_action('wp_ajax_nopriv_post_pagination_bar', array($this, 'post_pagination_bar'));
 
@@ -149,7 +146,8 @@ class Frontend
 			// Include dynamic style file.
 			$view_options = get_post_meta($eventful_id, 'eventful_view_options', true);
 			$layouts      = get_post_meta($eventful_id, 'eventful_layouts', true);
-			include 'dynamic-css/dynamic-css.php';
+			$custom_css = self::load_dynamic_style($eventful_id, $view_options, $layouts);
+			echo '<style id="eventful_css' . $eventful_id . '">' . wp_strip_all_tags($custom_css) . '</style>'; // phpcs:ignore
 			if ($eventful_enqueue_google_font) {
 				// Google fonts.
 				$view_options     = get_post_meta($eventful_id, 'eventful_view_options', true);
@@ -215,12 +213,19 @@ class Frontend
 		wp_register_script('eventful-script', EVENTFUL_URL_ASSETS . 'js/scripts' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
 		wp_localize_script(
 			'eventful-script',
-			'speventful',
+			'ta_eventful',
 			array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
-				'nonce'   => wp_create_nonce('speventful_nonce'),
+				'nonce'   => wp_create_nonce('ta_eventful_nonce'),
 			)
 		);
+	}
+
+	public static function load_dynamic_style($eventful_id, $view_options, $layouts)
+	{
+		$custom_css = '';
+		include 'dynamic-css/dynamic-css.php';
+		return $custom_css;
 	}
 
 	/**
@@ -228,7 +233,7 @@ class Frontend
 	 */
 	public static function post_grid_ajax()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
@@ -244,6 +249,7 @@ class Frontend
 		$layout        = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$view_options  = get_post_meta($views_id, 'eventful_view_options', true);
+
 		// Post display settings.
 		if ('filter_layout' === $layout_preset) {
 			$pagination_type        = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
@@ -274,7 +280,8 @@ class Frontend
 		$total_posts                      = count(get_posts($new_query_args));
 		$post_limit                       = $total_posts;
 		if ($post_limit > 0) {
-			$post_per_page = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : '';
+			$post_per_page = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
+
 			$post_per_page = ($post_per_page > $post_limit) ? $post_limit : $post_per_page;
 			if ($post_limit < 1) {
 				$total_page = 0;
@@ -306,7 +313,7 @@ class Frontend
 			return;
 		}
 
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
@@ -346,7 +353,7 @@ class Frontend
 	 */
 	public static function post_pagination_bar_mobile()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
@@ -387,7 +394,7 @@ class Frontend
 	 */
 	public static function eventful_post_order()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$views_id               = isset($_POST['id']) ? absint($_POST['id']) : '';

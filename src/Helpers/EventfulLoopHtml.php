@@ -650,7 +650,6 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_post_responsive_columns($layout, $columns)
 	{
-
 		$eventful_post_columns = '';
 		if ('carousel_layout' === $layout) {
 			$eventful_post_columns .= ' swiper-slide swiper-lazy';
@@ -680,7 +679,7 @@ class EventfulLoopHtml
 		}
 		if (('carousel_layout' === $layout || 'grid_layout' === $layout || 'filter_layout' === $layout) && ('default' === EventfulFunctions::eventful_metabox_value('post_content_orientation', $options))) {
 ?>
-			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns, $post->ID)); ?>">
+			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)); ?>">
 				<div class="eventful__item eventful-item-<?php echo esc_attr($post->ID); ?>" data-id="<?php echo esc_attr($post->ID); ?>">
 					<?php
 					self::eventful_post_content_with_thumb($sorter, $layout, $visitor_count, $scode_id, $post, $options);
@@ -700,7 +699,7 @@ class EventfulLoopHtml
 				$animation_class = '';
 			}
 		?>
-			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns, $post->ID)); ?>">
+			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)); ?>">
 				<div class="<?php echo esc_attr(self::eventful_alt_post_class($options, $layout)); ?> eventful-item-<?php echo esc_attr($post->ID); ?>" data-id="<?php echo esc_attr($post->ID); ?>">
 					<?php
 					self::eventful_post_thumb_html($sorter, $scode_id, $post, $options, $layout);
@@ -772,7 +771,7 @@ class EventfulLoopHtml
 	{
 		$options              = $view_options;
 		$layout_preset        = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : 'carousel_layout';
-		$eventful_settings         = get_option('eventful_settings');
+		$eventful_settings    = get_option('eventful_settings');
 		$grid_style           = isset($view_options['eventful_grid_style']) ? $view_options['eventful_grid_style'] : 'even';
 		$post_content_sorter  = isset($view_options['post_content_sorter']) ? $view_options['post_content_sorter'] : '';
 		$show_section_title   = isset($view_options['section_title']) ? $view_options['section_title'] : false;
@@ -818,9 +817,9 @@ class EventfulLoopHtml
 		if (!empty($eventful_custom_js)) {
 			wp_add_inline_script('eventful-script', $eventful_custom_js);
 		}
-		$spsp_lang = '';
+		$ta_lang = '';
 		if (function_exists('pll_current_language')) {
-			$spsp_lang = pll_current_language();
+			$ta_lang = pll_current_language();
 		}
 
 		if ('carousel_layout' === $layout_preset) {

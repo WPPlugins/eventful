@@ -25,6 +25,32 @@ class EventfulMetaboxes
 	 */
 	public static function eventful_layout_metabox($prefix)
 	{
+		/**
+		 * Preview metabox.
+		 *
+		 * @param string $prefix The metabox main Key.
+		 * @return void
+		 */
+		Eventful::createMetabox(
+			'eventful_live_preview',
+			array(
+				'title'             	=> __('Live Preview', 'eventful'),
+				'post_type'         	=> 'eventful',
+				'show_restore'      	=> false,
+				'eventful_shortcode' 	=> false,
+				'context'           	=> 'normal',
+			)
+		);
+		Eventful::createSection(
+			'eventful_live_preview',
+			array(
+				'fields' => array(
+					array(
+						'type' => 'preview',
+					),
+				),
+			)
+		);
 		Eventful::createMetabox(
 			$prefix,
 			array(

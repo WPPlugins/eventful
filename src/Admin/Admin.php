@@ -26,6 +26,8 @@ namespace ThemeAtelier\Eventful\Admin;
 use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulSettings;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
+use ThemeAtelier\Eventful\Admin\Preview\Preview;
+
 class Admin
 {
 
@@ -51,6 +53,8 @@ class Admin
 		EventfulMetaboxes::eventful_shortcode_metabox('eventful_display_shortcode');
 		EventfulSettings::settings('eventful_settings');
 		Help::instance();
+
+		new Preview();
 	}
 
 	public function eventful_support_submenu()
@@ -93,11 +97,32 @@ class Admin
 		$current_screen        = get_current_screen();
 		$the_current_post_type = $current_screen->post_type;
 		if ('eventful' == $the_current_post_type) {
-			wp_enqueue_style('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), $this->version, 'all');
-			wp_enqueue_style('icoFont', EVENTFUL_URL . 'src/assets/css/icofont' . $this->suffix . '.css', array(), $this->version, 'all');
+			$eventful_settings        = get_option('eventful_settings');
+            $eventful_icofont_css = isset($eventful_settings['eventful_icofont_css']) ? $eventful_settings['eventful_icofont_css'] : true;
+            $eventful_swiper_css      = isset($eventful_settings['eventful_swiper_css']) ? $eventful_settings['eventful_swiper_css'] : true;
+            $eventful_bxslider_css    = isset($eventful_settings['eventful_bxSlider_css']) ? $eventful_settings['eventful_bxSlider_css'] : true;
+            $eventful_like_css        = isset($eventful_settings['eventful_like_css']) ? $eventful_settings['eventful_like_css'] : true;
+
+			wp_enqueue_style('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+			if ($eventful_icofont_css) {
+                wp_enqueue_style('icofont', EVENTFUL_URL . 'src/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
+            }
+			if ($eventful_swiper_css) {
+                wp_enqueue_style('swiper-bundle', EVENTFUL_URL . 'src/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            }
+            if ($eventful_bxslider_css) {
+                wp_enqueue_style('bxslider', EVENTFUL_URL . 'src/assets/css/jquery.bxslider' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            }
+            if ($eventful_like_css) {
+                wp_enqueue_style('eventful-likes', EVENTFUL_URL . 'src/assets/css/eventful-likes-public' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            }
+            wp_enqueue_style('style', EVENTFUL_URL . 'src/assets/css/style' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('eventful-grid', EVENTFUL_URL . 'src/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('admin-preview', EVENTFUL_URL . 'src/Admin/assets/css/admin-preview' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('eventful-style', EVENTFUL_URL . 'src/assets/css/style' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 		}
 
-		wp_enqueue_style('admin-custom', EVENTFUL_URL . 'src/assets/css/admin-custom' . $this->suffix . '.css', array(), $this->version, 'all');
+		wp_enqueue_style('admin-custom', EVENTFUL_URL . 'src/assets/css/admin-custom' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 	}
 
 	/**
@@ -122,7 +147,20 @@ class Admin
 		$current_screen        	= get_current_screen();
 		$the_current_post_type 	= $current_screen->post_type;
 		if ('eventful' == $the_current_post_type) {
-			wp_enqueue_script('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array('jquery'), $this->version, true);
+			wp_enqueue_script('eventful-swiper', EVENTFUL_URL . 'src/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-bxslider', EVENTFUL_URL . 'src/assets/js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-lazy', EVENTFUL_URL . 'src/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-script', EVENTFUL_URL . 'src/Admin/assets/js/preview' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+
+            wp_localize_script(
+                'eventful-admin',
+                'ta_eventful',
+                array(
+                    'ajaxurl' => admin_url('admin-ajax.php'),
+                    'nonce'   => wp_create_nonce('ta_eventful_nonce'),
+                )
+            );
 		}
 	}
 

@@ -39,6 +39,8 @@ if ( ! class_exists( 'EventfulMetabox' ) ) {
       'class'              => '',
       'defaults'           => array(),
     );
+    protected $page_templates;
+    protected $post_formats;
 
     // run metabox construct
     public function __construct( $key, $params = array() ) {
@@ -273,7 +275,7 @@ if ( ! class_exists( 'EventfulMetabox' ) ) {
             }
 
             echo '</div>';
-
+            echo '<button class="eventful_preview_btn" id="eventful-show-preview" data-id="' . esc_attr($post->ID) . '"href=""> <i class="icofont-eye-open" aria-hidden="true"></i>' . esc_html__('Show Preview', 'domain-for-sale-pro')  . '</button>';
             if ( ! empty( $this->args['show_restore'] ) || ! empty( $this->args['show_reset'] ) ) {
 
               echo '<div class="eventful-sections-reset">';

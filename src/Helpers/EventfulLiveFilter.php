@@ -29,8 +29,8 @@ class EventfulLiveFilter
 	public function __construct()
 	{
 		add_action('wp_ajax_eventful_live_filter_reset', array($this, 'eventful_live_filter_reset'));
-		add_action('wp_ajax_eventful_admin_live_filter_reset', array($this, 'eventful_admin_live_filter_reset'));
 		add_action('wp_ajax_nopriv_eventful_live_filter_reset', array($this, 'eventful_live_filter_reset'));
+		add_action('wp_ajax_eventful_admin_live_filter_reset', array($this, 'eventful_admin_live_filter_reset'));
 	}
 	/**
 	 * Live filter markup style.
@@ -173,7 +173,7 @@ class EventfulLiveFilter
 			return;
 		}
 
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$eventful_gl_id           = isset($_POST['id']) ? absint($_POST['id']) : '';
@@ -384,7 +384,7 @@ class EventfulLiveFilter
 		if (!current_user_can('manage_options')) {
 			return;
 		}
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'speventful_nonce')) {
+		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'ta_eventful_nonce')) {
 			return false;
 		}
 		$eventful_gl_id           = isset($_POST['id']) ? absint($_POST['id']) : '';
