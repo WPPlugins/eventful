@@ -23,7 +23,7 @@ if ( ! class_exists( 'EVENTFUL_Field_repeater' ) ) {
 				array(
 					'max'          => 0,
 					'min'          => 0,
-					'button_title' => '<i class="fas fa-plus-circle"></i>',
+					'button_title' => '<i class="icofont-plus-circle"></i>',
 				)
 			);
 
@@ -48,9 +48,9 @@ if ( ! class_exists( 'EVENTFUL_Field_repeater' ) ) {
 				echo '</div>';
 				echo '<div class="eventful-repeater-helper">';
 				echo '<div class="eventful-repeater-helper-inner">';
-				echo '<i class="eventful-repeater-sort fas fa-arrows-alt"></i>';
-				echo '<i class="eventful-repeater-clone far fa-clone"></i>';
-				echo '<i class="eventful-repeater-remove eventful-confirm fas fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
+				echo '<i class="eventful-repeater-sort icofont-drag"></i>';
+				echo '<i class="eventful-repeater-clone icofont-copy-invert"></i>';
+				echo '<i class="eventful-repeater-remove eventful-confirm icofont-clock-time" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
 				echo '</div>';
 				echo '</div>';
 				echo '</div>';
@@ -76,9 +76,9 @@ if ( ! class_exists( 'EVENTFUL_Field_repeater' ) ) {
 						echo '</div>';
 						echo '<div class="eventful-repeater-helper">';
 						echo '<div class="eventful-repeater-helper-inner">';
-						echo '<i class="eventful-repeater-sort fas fa-arrows-alt"></i>';
-						echo '<i class="eventful-repeater-clone far fa-clone"></i>';
-						echo '<i class="eventful-repeater-remove eventful-confirm fas fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
+						echo '<i class="eventful-repeater-sort icofont-drag"></i>';
+						echo '<i class="eventful-repeater-clone icofont-copy-invert"></i>';
+						echo '<i class="eventful-repeater-remove eventful-confirm icofont-clock-time" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
 						echo '</div>';
 						echo '</div>';
 						echo '</div>';

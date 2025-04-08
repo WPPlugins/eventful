@@ -37,12 +37,12 @@ if ( ! class_exists( 'EVENTFUL_Field_column' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'lg_desktop_icon'              => '<i class="fas fa-tv"></i>',
-					'desktop_icon'                 => '<i class="fas fa-desktop"></i>',
-					'tablet_icon'                  => '<i class="fas fa-tablet-alt"></i>',
-					'mobile_landscape_icon'        => '<i class="fas fa-mobile-alt"></i>',
-					'mobile_icon'                  => '<i class="fas fa-mobile-alt"></i>',
-					'all_icon'                     => '<i class="fas fa-arrows-alt-h"></i>',
+					'lg_desktop_icon'              => '<i class="icofont-monitor"></i>',
+					'desktop_icon'                 => '<i class="icofont-laptop-alt"></i>',
+					'tablet_icon'                  => '<i class="icofont-laptop"></i>',
+					'mobile_landscape_icon'        => '<i class="icofont-ui-touch-phone"></i>',
+					'mobile_icon'                  => '<i class="icofont-iphone"></i>',
+					'all_icon'                     => '<i class="icofont-drag-h"></i>',
 					'lg_desktop_placeholder'       => esc_html__( 'Large Desktop', 'eventful' ),
 					'desktop_placeholder'          => esc_html__( 'Desktop', 'eventful' ),
 					'tablet_placeholder'           => esc_html__( 'Tablet', 'eventful' ),

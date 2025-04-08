@@ -114,6 +114,7 @@ if ( ! class_exists( 'EventfulCustomizeControl' ) && class_exists( 'WP_Customize
 					'sorter',
 					'spacing',
 					'switcher',
+					'section_tab',
 					'tabbed',
 					'typography',
 				)

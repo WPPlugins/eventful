@@ -1,3 +1,61 @@
+/**** PRO CSS ****/
+.eventful-pro-only {
+  position: relative;
+  /* pointer-events: none; */
+  opacity: 0.75;
+}
+
+.eventful-pro-only::after {
+  content: "PRO";
+  position: absolute;
+  right: 10px;
+  top: 0px;
+  font-weight: 600;
+  z-index: 999;
+  background-color: #cbd6df;
+  color: #5e6e7d;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+
+.eventful-field-button_set .disabled.eventful--button {
+  opacity: 0.9;
+  pointer-events: none;
+}
+.eventful-pro-options .eventful-fieldset, .eventful-pro-options .eventful-cloneable-add {
+	opacity: .7;
+	pointer-events: none;
+}
+.eventful-field-button_set .disabled.eventful--button:after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #5e6e7d;
+  background-color: #cbd6df;
+  font-weight: 600;
+  padding: 0 4px;
+  content: "PRO";
+  text-align: center;
+  font-size: 8px;
+  line-height: 11px;
+  opacity: 1;
+  border-radius: 0 2px 0 2px;
+}
+
+.eventful--switcher.only_pro_switcher .eventful--ball::after,
+.eventful-field.only_pro .eventful--inputs:after {
+  content: "PRO";
+  position: relative;
+  text-align: center;
+  width: 24px;
+  float: right;
+  font-weight: 600;
+  font-size: 8px;
+  color: #8796a1;
+  opacity: 1;
+  line-height: 18px;
+}
+
 /* Review notice */
 #eventful-review-notice {
     padding: 18px 15px 18px 0;

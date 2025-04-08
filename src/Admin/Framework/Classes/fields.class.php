@@ -122,7 +122,7 @@ if (!class_exists('EventfulFields')) {
 
       $output  = (!empty($this->field['after'])) ? '<div class="eventful-after-text">' . $this->field['after'] . '</div>' : '';
       $output .= (!empty($this->field['desc'])) ? '<div class="clear"></div><div class="eventful-desc-text">' . $this->field['desc'] . '</div>' : '';
-      $output .= (!empty($this->field['help'])) ? '<div class="eventful-help"><span class="eventful-help-text">' . $this->field['help'] . '</span><i class="fas fa-question-circle"></i></div>' : '';
+      $output .= (!empty($this->field['help'])) ? '<div class="eventful-help"><span class="eventful-help-text">' . $this->field['help'] . '</span><i class="icofont-question-circle"></i></div>' : '';
       $output .= (!empty($this->field['_error'])) ? '<div class="eventful-error-text">' . $this->field['_error'] . '</div>' : '';
 
       return $output;

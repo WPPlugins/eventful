@@ -47,10 +47,17 @@ if ( ! class_exists( 'EVENTFUL_Field_button_set' ) ) {
 						$extra   = ( $args['multiple'] ) ? '[]' : '';
 						$active  = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' eventful--active' : '';
 						$checked = ( in_array( $key, $value ) || ( empty( $value ) && empty( $key ) ) ) ? ' checked' : '';
+						$pro_only = isset($option['pro_only']) ? ' disabled' : '';
 
-						echo '<div class="eventful--sibling eventful--button' . esc_attr( $active ) . '">';
-						echo '<input type="' . esc_attr( $type ) . '" name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr( $key ) . '"' . wp_kses_post( $this->field_attributes() ) . esc_attr( $checked ) . '/>';
-						echo wp_kses_post($option);
+						echo '<div class="eventful--sibling ' . esc_attr($pro_only) . ' eventful--button' . esc_attr($active) . '">';
+						echo '<input type="' . esc_attr($type) . '" ' . esc_attr($pro_only) . ' name="' . esc_attr($this->field_name($extra)) . '" value="' . esc_attr($key) . '"' . wp_kses_post($this->field_attributes()) . esc_attr($checked) . '/>';
+						if (! empty($option['text'])) {
+						  echo wp_kses_post($option['text']);
+						} elseif (! empty($option['option_name'])) {
+						  echo wp_kses_post($option['option_name']);
+						} else {
+						  echo wp_kses_post($option);
+						}
 						echo '</div>';
 
 					}

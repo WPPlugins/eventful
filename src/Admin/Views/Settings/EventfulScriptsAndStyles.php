@@ -71,15 +71,6 @@ class EventfulScriptsAndStyles
 						'default'    => true,
 					),
 					array(
-						'id'         => 'eventful_fontawesome_css',
-						'type'       => 'switcher',
-						'title'      => esc_html__('Font Awesome CSS', 'eventful'),
-						'text_on'    => esc_html__('Enqueued', 'eventful'),
-						'text_off'   => esc_html__('Dequeued', 'eventful'),
-						'text_width' => 95,
-						'default'    => true,
-					),
-					array(
 						'id'         => 'eventful_icofont_css',
 						'type'       => 'switcher',
 						'title'      => esc_html__('IcoFont', 'eventful'),

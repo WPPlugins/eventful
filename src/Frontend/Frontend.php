@@ -104,15 +104,12 @@ class Frontend
 
 		$eventful_settings        = get_option('eventful_settings');
 
-		$eventful_fontawesome_css = isset($eventful_settings['eventful_fontawesome_css']) ? $eventful_settings['eventful_fontawesome_css'] : true;
 		$eventful_icofont_css = isset($eventful_settings['eventful_icofont_css']) ? $eventful_settings['eventful_icofont_css'] : true;
 		$eventful_swiper_css      = isset($eventful_settings['eventful_swiper_css']) ? $eventful_settings['eventful_swiper_css'] : true;
 		$eventful_bxslider_css    = isset($eventful_settings['eventful_bxSlider_css']) ? $eventful_settings['eventful_bxSlider_css'] : true;
 		$eventful_like_css        = isset($eventful_settings['eventful_like_css']) ? $eventful_settings['eventful_like_css'] : true;
 		$eventful_magnific_css    = isset($eventful_settings['eventful_magnific_css']) ? $eventful_settings['eventful_magnific_css'] : true;
-		if ($eventful_fontawesome_css) {
-			wp_enqueue_style('eventful-font-awesome', EVENTFUL_URL_ASSETS . 'css/fontawesome.min.css', array(), EVENTFUL_VERSION, 'all');
-		}
+
 		if ($eventful_icofont_css) {
 			wp_enqueue_style('icofont', EVENTFUL_URL . 'src/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
 		}
@@ -208,7 +205,7 @@ class Frontend
 	public function enqueue_scripts()
 	{
 		wp_register_script('eventful-swiper', EVENTFUL_URL_ASSETS . 'js/swiper-bundle' . $this->suffix . '.js', array('jquery'), '6.5.7', true);
-		wp_register_script('eventful-bxslider', EVENTFUL_URL_ASSETS . 'js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), '4.2.1d', true);
+		wp_register_script('eventful-bxslider', EVENTFUL_URL_ASSETS . 'js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), '4.2.1', true);
 		wp_register_script('eventful-lazy', EVENTFUL_URL_ASSETS . 'js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-script', EVENTFUL_URL_ASSETS . 'js/scripts' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
 		wp_localize_script(

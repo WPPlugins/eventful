@@ -40,11 +40,12 @@ if ( ! class_exists( 'EVENTFUL_Field_layout_preset' ) ) {
 					$extra              = ( $args['multiple'] ) ? '[]' : '';
 					$active             = ( in_array( $key, $value ) ) ? ' eventful--active' : '';
 					$checked            = ( in_array( $key, $value ) ) ? ' checked' : '';
-					$eventful_only_class = isset( $option['pro_only'] ) ? ' eventful-only' : '';
+					$pro_only           = isset($option['pro_only']) ? ' disabled' : '';
+					$eventful_only_class = isset( $option['pro_only'] ) ? ' eventful-pro-only' : '';
 
 					echo '<div class="eventful--sibling eventful--image' . esc_attr($active . $eventful_only_class) . '">';
 					echo '<img src="' . esc_url( $option['image'] ) . '" alt="' . esc_attr( $option['text'] ) . '" />';
-					echo '<input type="' . esc_attr($type) . '" name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr($key) . '"' . wp_kses_post($this->field_attributes()) . esc_attr($checked) . '/>';
+					echo '<input ' . esc_attr($pro_only) . ' type="' . esc_attr($type) . '" name="' . esc_attr( $this->field_name( $extra ) ) . '" value="' . esc_attr($key) . '"' . wp_kses_post($this->field_attributes()) . esc_attr($checked) . '/>';
 					echo '<span class="ta-carousel-type">' . esc_html( $option['text'] ) . '</span>';
 					echo '</div>';
 

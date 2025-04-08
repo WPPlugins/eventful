@@ -345,6 +345,7 @@ if (! class_exists('Eventful')) {
         'box_shadow',
         'subheading',
         'submessage',
+        'section_tab',
         'switcher',
         'tabbed',
         'text',
@@ -469,15 +470,6 @@ if (! class_exists('Eventful')) {
       // Wp color picker
       wp_enqueue_style('wp-color-picker');
       wp_enqueue_script('wp-color-picker');
-
-      // Font awesome 4 and 5 loader
-      if (apply_filters('eventful_fa4', false)) {
-        wp_enqueue_style('font-awesome_v4-fa', EVENTFUL_URL . 'src/Admin/Framework/assets/css/font-awesome_v4.min.css', array(), '4.7.0', 'all');
-      } else {
-
-        wp_enqueue_style('font-awesome_v5-fa5', EVENTFUL_URL . 'src/Admin/Framework/assets/css/font-awesome_v5.min.css', array(), '5.15.5', 'all');
-        wp_enqueue_style('font-awesome_v4-fa', EVENTFUL_URL . 'src/Admin/Framework/assets/css/font-awesome_v4.min.css', array(), '4.7.0', 'all');
-      }
 
       // Check for developer mode
       $min = (self::$premium && SCRIPT_DEBUG) ? '' : '.min';

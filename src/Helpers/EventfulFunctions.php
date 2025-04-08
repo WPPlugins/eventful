@@ -594,7 +594,7 @@ class EventfulFunctions
 						$author_output = sprintf('<img src="%1$s"  width="16"  height="16" title=" %2$s">%3$s', get_avatar_url(get_the_author_meta('ID', $post->post_author)), esc_html(get_the_author_meta('display_name', $post->post_author)), esc_html(get_the_author_meta('display_name', $post->post_author)));
 					} elseif ('name_with_icon' === $author_avatar) {
 
-						$meta_icon     = !empty($meta_icon) ? $meta_icon : '<i class="fas fa-user"></i>';
+						$meta_icon     = !empty($meta_icon) ? $meta_icon : '<i class="icofont-user-alt-3"></i>';
 						$author_output = sprintf('%1$s %2$s', wp_kses($meta_icon, $allowed_html), esc_html(get_the_author_meta('display_name', $post->post_author)));
 					}
 

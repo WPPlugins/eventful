@@ -2,7 +2,7 @@
 
 /**
  * 
- * @package    iDonate - blood donor management system WordPress Plugin
+ * @package    Eventful - Event Showcase Plugin
  * @version    1.0
  * @author     ThemeAtelier
  * @Websites: https://themeatelier.net/

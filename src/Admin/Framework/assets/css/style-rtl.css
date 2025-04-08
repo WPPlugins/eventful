@@ -327,6 +327,46 @@
 }
 
 /**
+ * 03. 29. Field: section tab
+ */
+ .eventful-field-section_tab .eventful-section_tab-content {
+  border: 1px solid #ccd0d4;
+  background-color: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+.eventful-field-section_tab .eventful-section_tab-content > .eventful-field {
+  padding: 15px;
+}
+.eventful-field-section_tab .eventful-section_tab-nav .eventful--icon {
+  padding-right: 5px;
+}
+.eventful-field-section_tab .eventful-section_tab-nav a {
+  display: inline-block;
+  padding: 12px 15px;
+  margin-top: 1px;
+  margin-right: 5px;
+  margin-bottom: -1px;
+  position: relative;
+  text-decoration: none;
+  color: #444;
+  font-weight: 600;
+  border: 1px solid #ccd0d4;
+  background-color: #f3f3f3;
+  transition: all 0.2s;
+}
+.eventful-field-section_tab .eventful-section_tab-nav a:hover {
+  background-color: #f9f9f9;
+}
+.eventful-field-section_tab .eventful-section_tab-nav a.eventful-section_tab-active {
+  background-color: #fff;
+  border-bottom-color: #fff;
+}
+.eventful-field-section_tab .eventful-section_tab-nav a:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/**
  * 02. 12. Field: media
  */
 .eventful-field-media .button {

@@ -25,9 +25,18 @@
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 			).hide()
 			$(
+				'.display_options .eventful-field-section_tab a.section_tab_2'
+			).show()
+			$(
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a'
 			).trigger('click');
 		} else {
+			$(
+				'.display_options .eventful-field-section_tab a.section_tab_0'
+			).trigger('click');
+			$(
+				'.display_options .eventful-field-section_tab a.section_tab_2'
+			).hide()
 			$(
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 			).show()
@@ -45,12 +54,21 @@
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 				).hide()
 				$(
+					'.display_options .eventful-field-section_tab a.section_tab_2'
+				).show()
+				$(
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a'
 				).trigger('click');
 			} else {
 				$(
+					'.display_options .eventful-field-section_tab a.section_tab_0'
+				).trigger('click');
+				$(
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 				).show()
+				$(
+					'.display_options .eventful-field-section_tab a.section_tab_2'
+				).hide()
 			}
 		})
 

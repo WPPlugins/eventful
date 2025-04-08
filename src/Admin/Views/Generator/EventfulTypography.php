@@ -24,7 +24,7 @@ class EventfulTypography {
 			$prefix,
 			array(
 				'title'           => esc_html__( 'Typography', 'eventful' ),
-				'icon'            => 'fas fa-font',
+				'icon'            => 'icofont-font',
 				'enqueue_webfont' => true,
 				'fields'          => array(
 					array(

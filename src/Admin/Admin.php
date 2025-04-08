@@ -186,7 +186,7 @@ class Admin
 	 * Display admin columns for the eventfuls.
 	 *
 	 * @param mix    $column The columns.
-	 * @param string $post_id The post ID.
+	 * @param string $event_id The event ID.
 	 * @return void
 	 */
 	public function eventful_display_admin_fields($column, $post_id)
@@ -240,7 +240,7 @@ class Admin
 	 * Display admin columns for the eventfuls.
 	 *
 	 * @param mix    $column The columns.
-	 * @param string $post_id The post ID.
+	 * @param string $event_id The event ID.
 	 * @return void
 	 */
 	public function display_eventful_admin_fields($column, $post_id)

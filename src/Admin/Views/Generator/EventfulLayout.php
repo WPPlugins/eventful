@@ -29,7 +29,7 @@ class EventfulLayout
 					array(
 						'type'  => 'metabox_branding',
 						'image' => EVENTFUL_URL . 'src/Admin/assets/img/eventful-logo.svg',
-						'after' => '<i class="fas fa-life-ring"></i> Support',
+						'after' => '<i class="icofont-life-ring"></i> Support',
 						'link'  => 'https://themeatelier.net/',
 						'class' => 'eventful-admin-header',
 					),
@@ -46,6 +46,11 @@ class EventfulLayout
 							'carousel_layout'  => array(
 								'image' => EVENTFUL_URL . 'src/Admin/assets/img/carousel.png',
 								'text'  => esc_html__('Carousel', 'eventful'),
+							),
+							'list_layout'  => array(
+								'image' => EVENTFUL_URL . 'src/Admin/assets/img/list.png',
+								'text'  => esc_html__('List', 'eventful'),
+								'pro_only'        => true,
 							),
 						),
 						'default' => 'grid_layout',

@@ -63,7 +63,7 @@ if ( ! class_exists( 'EVENTFUL_Field_sortable' ) ) {
 
 				echo '</div>';
 
-				echo '<div class="eventful-sortable-helper"><i class="fas fa-arrows-alt"></i></div>';
+				echo '<div class="eventful-sortable-helper"><i class="icofont-drag"></i></div>';
 
 				echo '</div>';
 

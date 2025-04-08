@@ -133,11 +133,7 @@ class EventfulQueryInside
 		if ($password_protected) {
 			$args['has_password'] = false;
 		}
-		// Exclude children posts.
-		$exclude_children = in_array('children', $exclude_too, true);
-		if ($exclude_children) {
-			$args['post_parent'] = 0;
-		}
+
 		$args['post_status'] = 'publish';
 		$args['meta_key']    = '_EventStartDate';
 		$advanced_filters    = isset($view_options['eventful_advanced_filter']) && !empty($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : '';

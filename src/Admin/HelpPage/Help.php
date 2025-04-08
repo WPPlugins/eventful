@@ -33,7 +33,7 @@ class Help
         'bizreview'                 => 'bizreview.php',
         'booklet-booking-system'    => 'booklet.php',
         'skype-chat'                => 'skype-chat.php',
-        'chat-help'                 => 'chat-whatsapp.php',
+        'chat-help'                 => 'eventful.php',
         'chat-telegram'             => 'telegram-chat.php',
         'chat-viber'                => 'chat-viber-lite.php',
         'click-to-dial'             => 'click-to-dial.php',
@@ -559,7 +559,7 @@ class Help
             <!-- Recommended Page -->
             <section id="recommended-tab" class="recommended_page tab-content">
                 <div class="themeatelier-container">
-                    <h2 class="recommended_page_title">Enhance your Website with our Free Robust Plugins</h2>
+                    <h2 class="help_page_title">Enhance your Website with our Free Robust Plugins</h2>
                     <div class="themeatelier-wp-list-table plugin-install-php">
                         <div class="recommended_plugins" id="the-list">
                             <?php
@@ -573,11 +573,7 @@ class Help
             <!-- Lite To Pro Page -->
             <section class="themeatelier__help lite_vs_pro_page tab-content" id="lite-to-pro-tab">
                 <div class="themeatelier-container">
-                    <div class="themeatelier-call-to-action-top">
-                        <h2 class="themeatelier-section-title">Lite Vs Pro Comparison</h2>
-                    
-                    </div>
-
+                <h2 class="help_page_title">Lite Vs Pro Comparison</h2>
                     
                     <div class="lite_vs_pro_page_wrap">
                         <div class="themeatelier-features">
@@ -669,7 +665,7 @@ class Help
                         <div class="themeatelier-upgrade-to-pro">
                             <h2 class="themeatelier-section-title"><?php echo esc_html__('Upgrade To PRO & Enjoy Advanced Features!', 'eventful'); ?></h2>
                             <span class="themeatelier-section-subtitle">
-                                <?php echo sprintf(esc_html__('Already, %s people are using Whatsapp Chat Help on their websites to create beautiful showcases, why won’t you!', 'eventful'), '<b>50000+</b>'); ?>
+                                <?php echo sprintf(esc_html__('Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!', 'eventful'), '<b>1300+</b>'); ?>
                             </span>
                             <div class="themeatelier-upgrade-to-pro-btn">
                                 <div class="themeatelier-action-btn">
@@ -689,7 +685,7 @@ class Help
                     <div class="chat_testimonial">
                         <div class="chat_testimonial_title_section">
                             <span class="chat_testimonial-subtitle"><?php echo esc_html__('NO NEED TO TAKE OUR WORD FOR IT', 'eventful'); ?></span>
-                            <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Whatsapp Chat Help Pro!', 'eventful'); ?></h2>
+                            <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Eventful Pro!', 'eventful'); ?></h2>
                         </div>
                         <div class="chat_testimonial_wrap">
                             
@@ -753,9 +749,20 @@ class Help
             <!-- About Page -->
             <section id="pro-plugins-tab" class="themeatelier__help about-page tab-content">
                 <div class="themeatelier-container">
-                    <div class="themeatelier-our-plugin-list">
-                        <h3 class="themeatelier-section-title">Upgrade your Website with our High-quality Plugins!</h3>
+                <h2 class="help_page_title">Upgrade your Website with our High-quality Plugins!</h2>
+                <div class="themeatelier-our-plugin-list">
+                        
                         <div class="themeatelier-our-plugin-list-wrap">
+                        <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful/">
+                                <div class="box_btn">
+                                View Details 
+                                    <i class="icofont-long-arrow-right"></i>
+                                </div>
+                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.png') ?>" alt="logo">
+                                <h4>Eventful - Events Showcase for The "The Events Calendar</h4>
+                                <p>With "Eventful," you can effortlessly create intelligent layouts for "The Events Calendar" plugin, effectively addressing and resolving compatibility issues that may arise.</p>
+                            </a>
+
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/whatsapp-chat-help/">
                                 <div class="box_btn">
                                     View Details 
@@ -764,6 +771,35 @@ class Help
                                 <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/thumbnail-1.jpg') ?>" alt="logo">
                                 <h4>WhatsApp Chat Help</h4>
                                 <p>Whatsapp chat support is a WordPress plugin that allows website owners to easily add a WhatsApp chat button to their website.</p>
+                            </a>
+
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/darkify/">
+                                <div class="box_btn">
+                                    View Details 
+                                    <i class="icofont-long-arrow-right"></i>
+                                </div>
+                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/darkify.gif') ?>" alt="logo">
+                                <h4>Darkfiy - WordPress Dark Mode Plugin</h4>
+                                <p>Darkify – is an extremely advanced dark mode plugin for any WordPress website. The plugin has the option to enable a dark mode switcher for the front end and also WordPress admin.</p>
+                            </a>
+
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/greet-bubble/">
+                                <div class="box_btn">
+                                    View Details 
+                                    <i class="icofont-long-arrow-right"></i>
+                                </div>
+                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/greet-logo.png') ?>" alt="logo">
+                                <h4>Greet Bubble - Video Bubble Plugin for WordPress</h4>
+                                <p>Placing a video on websites can increase the sales of your services or products in a significant way. Greet is a professional video bubble plugin for showing a welcome video on your websites in a great and fun way.</p>
+                            </a>
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful-for-elementor/">
+                                <div class="box_btn">
+                                    View Details 
+                                    <i class="icofont-long-arrow-right"></i>
+                                </div>
+                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful-for-elementor.png') ?>" alt="logo">
+                                <h4>Eventful for Elementor - Events Showcase for The "The Events Calendar"</h4>
+                                <p>Easily display events from The Events Calendar plugin with Elementor widgets, offering seamless customization and powerful layout options.</p>
                             </a>
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/domain-for-sale/">
                                 <div class="box_btn">
@@ -774,15 +810,7 @@ class Help
                                 <h4>Domain For Sale</h4>
                                 <p>The ultimate WordPress plugin for domain sales, appraisals, auctions, and marketplace management.</p>
                             </a>
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful/">
-                                <div class="box_btn">
-                                View Details 
-                                    <i class="icofont-long-arrow-right"></i>
-                                </div>
-                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.png') ?>" alt="logo">
-                                <h4>Eventful</h4>
-                                <p>With "Eventful," you can effortlessly create intelligent layouts for "The Events Calendar" plugin, effectively addressing and resolving compatibility issues that may arise.</p>
-                            </a>
+                            
                         </div>
                     </div>
                 </div>

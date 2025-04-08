@@ -68,6 +68,14 @@ if ( ! class_exists( 'EventfulAbstract' ) ) {
               }
             }
 
+            if( $field_type === 'section_tab' ) {
+              if ( ! empty( $field['tabs'] ) ) {
+                foreach ( $field['tabs'] as $accordion ) {
+                  $this->recursive_output_css( $accordion['fields'], $field );
+                }
+              }
+            }
+
             if ( class_exists( $field_class ) ) {
 
               if ( method_exists( $field_class, 'output' ) || method_exists( $field_class, 'enqueue_google_fonts' ) ) {

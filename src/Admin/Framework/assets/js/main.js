@@ -8,17 +8,17 @@
  * -----------------------------------------------------------
  *
  */
-;(function( $, window, document, undefined ) {
+; (function ($, window, document, undefined) {
   'use strict';
 
   //
   // Constants
   //
-  var EVENTFUL   = EVENTFUL || {};
+  var EVENTFUL = EVENTFUL || {};
 
   EVENTFUL.funcs = {};
 
-  EVENTFUL.vars  = {
+  EVENTFUL.vars = {
     onloaded: false,
     $body: $('body'),
     $window: $(window),
@@ -38,34 +38,34 @@
     //
     // Generate UID
     //
-    uid: function( prefix ) {
-      return ( prefix || '' ) + Math.random().toString(36).substr(2, 9);
+    uid: function (prefix) {
+      return (prefix || '') + Math.random().toString(36).substr(2, 9);
     },
 
     // Quote regular expression characters
     //
-    preg_quote: function( str ) {
-      return (str+'').replace(/(\[|\])/g, "\\$1");
+    preg_quote: function (str) {
+      return (str + '').replace(/(\[|\])/g, "\\$1");
     },
 
     //
     // Reneme input names
     //
-    name_nested_replace: function( $selector, field_id ) {
+    name_nested_replace: function ($selector, field_id) {
 
       var checks = [];
-      var regex  = new RegExp(EVENTFUL.helper.preg_quote(field_id +'[\\d+]'), 'g');
+      var regex = new RegExp(EVENTFUL.helper.preg_quote(field_id + '[\\d+]'), 'g');
 
-      $selector.find(':radio').each(function() {
-        if ( this.checked || this.orginal_checked ) {
+      $selector.find(':radio').each(function () {
+        if (this.checked || this.orginal_checked) {
           this.orginal_checked = true;
         }
       });
 
-      $selector.each( function( index ) {
-        $(this).find(':input').each(function() {
-          this.name = this.name.replace(regex, field_id +'['+ index +']');
-          if ( this.orginal_checked ) {
+      $selector.each(function (index) {
+        $(this).find(':input').each(function () {
+          this.name = this.name.replace(regex, field_id + '[' + index + ']');
+          if (this.orginal_checked) {
             this.checked = true;
           }
         });
@@ -76,20 +76,20 @@
     //
     // Debounce
     //
-    debounce: function( callback, threshold, immediate ) {
+    debounce: function (callback, threshold, immediate) {
       var timeout;
-      return function() {
+      return function () {
         var context = this, args = arguments;
-        var later = function() {
+        var later = function () {
           timeout = null;
-          if ( !immediate ) {
+          if (!immediate) {
             callback.apply(context, args);
           }
         };
-        var callNow = ( immediate && !timeout );
-        clearTimeout( timeout );
-        timeout = setTimeout( later, threshold );
-        if ( callNow ) {
+        var callNow = (immediate && !timeout);
+        clearTimeout(timeout);
+        timeout = setTimeout(later, threshold);
+        if (callNow) {
           callback.apply(context, args);
         }
       };
@@ -100,23 +100,23 @@
   //
   // Custom clone for textarea and select clone() bug
   //
-  $.fn.eventful_clone = function() {
+  $.fn.eventful_clone = function () {
 
-    var base   = $.fn.clone.apply(this, arguments),
-        clone  = this.find('select').add(this.filter('select')),
-        cloned = base.find('select').add(base.filter('select'));
+    var base = $.fn.clone.apply(this, arguments),
+      clone = this.find('select').add(this.filter('select')),
+      cloned = base.find('select').add(base.filter('select'));
 
-    for( var i = 0; i < clone.length; ++i ) {
-      for( var j = 0; j < clone[i].options.length; ++j ) {
+    for (var i = 0; i < clone.length; ++i) {
+      for (var j = 0; j < clone[i].options.length; ++j) {
 
-        if ( clone[i].options[j].selected === true ) {
+        if (clone[i].options[j].selected === true) {
           cloned[i].options[j].selected = true;
         }
 
       }
     }
 
-    this.find(':radio').each( function() {
+    this.find(':radio').each(function () {
       this.orginal_checked = this.checked;
     });
 
@@ -127,9 +127,9 @@
   //
   // Expand All Options
   //
-  $.fn.eventful_expand_all = function() {
-    return this.each( function() {
-      $(this).on('click', function( e ) {
+  $.fn.eventful_expand_all = function () {
+    return this.each(function () {
+      $(this).on('click', function (e) {
 
         e.preventDefault();
         $('.eventful-wrapper').toggleClass('eventful-show-all');
@@ -143,50 +143,50 @@
   //
   // Options Navigation
   //
-  $.fn.eventful_nav_options = function() {
-    return this.each( function() {
+  $.fn.eventful_nav_options = function () {
+    return this.each(function () {
 
-      var $nav    = $(this),
-          $window = $(window),
-          $wpwrap = $('#wpwrap'),
-          $links  = $nav.find('a'),
-          $last;
+      var $nav = $(this),
+        $window = $(window),
+        $wpwrap = $('#wpwrap'),
+        $links = $nav.find('a'),
+        $last;
 
-      $window.on('hashchange eventful.hashchange', function() {
+      $window.on('hashchange eventful.hashchange', function () {
 
-        var hash  = window.location.hash.replace('#tab=', '');
-        var slug  = hash ? hash : $links.first().attr('href').replace('#tab=', '');
-        var $link = $('[data-tab-id="'+slug+'"]');
+        var hash = window.location.hash.replace('#tab=', '');
+        var slug = hash ? hash : $links.first().attr('href').replace('#tab=', '');
+        var $link = $('[data-tab-id="' + slug + '"]');
 
-        if ( $link.length ) {
+        if ($link.length) {
 
           $link.closest('.eventful-tab-item').addClass('eventful-tab-expanded').siblings().removeClass('eventful-tab-expanded');
 
-          if( $link.next().is('ul') ) {
+          if ($link.next().is('ul')) {
 
             $link = $link.next().find('li').first().find('a');
-            slug  = $link.data('tab-id');
+            slug = $link.data('tab-id');
 
           }
 
           $links.removeClass('eventful-active');
           $link.addClass('eventful-active');
 
-          if ( $last ) {
+          if ($last) {
             $last.addClass('hidden');
           }
 
-          var $section = $('[data-section-id="'+slug+'"]');
+          var $section = $('[data-section-id="' + slug + '"]');
 
           $section.removeClass('hidden');
           $section.eventful_reload_script();
 
-          $('.eventful-section-id').val( $section.index()+1 );
+          $('.eventful-section-id').val($section.index() + 1);
 
           $last = $section;
 
-          if ( $wpwrap.hasClass('wp-responsive-open') ) {
-            $('html, body').animate({scrollTop:($section.offset().top-50)}, 200);
+          if ($wpwrap.hasClass('wp-responsive-open')) {
+            $('html, body').animate({ scrollTop: ($section.offset().top - 50) }, 200);
             $wpwrap.removeClass('wp-responsive-open');
           }
 
@@ -200,17 +200,17 @@
   //
   // Metabox Tabs
   //
-  $.fn.eventful_nav_metabox = function() {
-    return this.each( function() {
+  $.fn.eventful_nav_metabox = function () {
+    return this.each(function () {
 
-      var $nav      = $(this),
-          $links    = $nav.find('a'),
-          $sections = $nav.parent().find('.eventful-section'),
-          $last;
+      var $nav = $(this),
+        $links = $nav.find('a'),
+        $sections = $nav.parent().find('.eventful-section'),
+        $last;
 
-      $links.each( function( index ) {
+      $links.each(function (index) {
 
-        $(this).on('click', function( e ) {
+        $(this).on('click', function (e) {
 
           e.preventDefault();
 
@@ -219,7 +219,7 @@
           $links.removeClass('eventful-active');
           $link.addClass('eventful-active');
 
-          if ( $last !== undefined ) {
+          if ($last !== undefined) {
             $last.addClass('hidden');
           }
 
@@ -242,15 +242,15 @@
   //
   // Metabox Page Templates Listener
   //
-  $.fn.eventful_page_templates = function() {
-    if ( this.length ) {
+  $.fn.eventful_page_templates = function () {
+    if (this.length) {
 
-      $(document).on('change', '.editor-page-attributes__template select, #page_template, .edit-post-post-status + div select', function() {
+      $(document).on('change', '.editor-page-attributes__template select, #page_template, .edit-post-post-status + div select', function () {
 
         var maybe_value = $(this).val() || 'default';
 
         $('.eventful-page-templates').removeClass('eventful-metabox-show').addClass('eventful-metabox-hide');
-        $('.eventful-page-'+maybe_value.toLowerCase().replace(/[^a-zA-Z0-9]+/g,'-')).removeClass('eventful-metabox-hide').addClass('eventful-metabox-show');
+        $('.eventful-page-' + maybe_value.toLowerCase().replace(/[^a-zA-Z0-9]+/g, '-')).removeClass('eventful-metabox-hide').addClass('eventful-metabox-show');
 
       });
 
@@ -260,18 +260,18 @@
   //
   // Metabox Post Formats Listener
   //
-  $.fn.eventful_post_formats = function() {
-    if ( this.length ) {
+  $.fn.eventful_post_formats = function () {
+    if (this.length) {
 
-      $(document).on('change', '.editor-post-format select, #formatdiv input[name="post_format"]', function() {
+      $(document).on('change', '.editor-post-format select, #formatdiv input[name="post_format"]', function () {
 
         var maybe_value = $(this).val() || 'default';
 
         // Fallback for classic editor version
-        maybe_value = ( maybe_value === '0' ) ? 'default' : maybe_value;
+        maybe_value = (maybe_value === '0') ? 'default' : maybe_value;
 
         $('.eventful-post-formats').removeClass('eventful-metabox-show').addClass('eventful-metabox-hide');
-        $('.eventful-post-format-'+maybe_value).removeClass('eventful-metabox-hide').addClass('eventful-metabox-show');
+        $('.eventful-post-format-' + maybe_value).removeClass('eventful-metabox-hide').addClass('eventful-metabox-show');
 
       });
 
@@ -281,30 +281,30 @@
   //
   // Search
   //
-  $.fn.eventful_search = function() {
-    return this.each( function() {
+  $.fn.eventful_search = function () {
+    return this.each(function () {
 
-      var $this  = $(this),
-          $input = $this.find('input');
+      var $this = $(this),
+        $input = $this.find('input');
 
-      $input.on('change keyup', function() {
+      $input.on('change keyup', function () {
 
-        var value    = $(this).val(),
-            $wrapper = $('.eventful-wrapper'),
-            $section = $wrapper.find('.eventful-section'),
-            $fields  = $section.find('> .eventful-field:not(.eventful-depend-on)'),
-            $titles  = $fields.find('> .eventful-title, .eventful-search-tags');
+        var value = $(this).val(),
+          $wrapper = $('.eventful-wrapper'),
+          $section = $wrapper.find('.eventful-section'),
+          $fields = $section.find('> .eventful-field:not(.eventful-depend-on)'),
+          $titles = $fields.find('> .eventful-title, .eventful-search-tags');
 
-        if ( value.length > 3 ) {
+        if (value.length > 3) {
 
           $fields.addClass('eventful-metabox-hide');
           $wrapper.addClass('eventful-search-all');
 
-          $titles.each( function() {
+          $titles.each(function () {
 
             var $title = $(this);
 
-            if ( $title.text().match( new RegExp('.*?' + value + '.*?', 'i') ) ) {
+            if ($title.text().match(new RegExp('.*?' + value + '.*?', 'i'))) {
 
               var $field = $title.closest('.eventful-field');
 
@@ -330,52 +330,52 @@
   //
   // Sticky Header
   //
-  $.fn.eventful_sticky = function() {
-    return this.each( function() {
+  $.fn.eventful_sticky = function () {
+    return this.each(function () {
 
-      var $this     = $(this),
-          $window   = $(window),
-          $inner    = $this.find('.eventful-header-inner'),
-          padding   = parseInt( $inner.css('padding-left') ) + parseInt( $inner.css('padding-right') ),
-          offset    = 32,
-          scrollTop = 0,
-          lastTop   = 0,
-          ticking   = false,
-          stickyUpdate = function() {
+      var $this = $(this),
+        $window = $(window),
+        $inner = $this.find('.eventful-header-inner'),
+        padding = parseInt($inner.css('padding-left')) + parseInt($inner.css('padding-right')),
+        offset = 32,
+        scrollTop = 0,
+        lastTop = 0,
+        ticking = false,
+        stickyUpdate = function () {
 
-            var offsetTop = $this.offset().top,
-                stickyTop = Math.max(offset, offsetTop - scrollTop ),
-                winWidth  = $window.innerWidth();
+          var offsetTop = $this.offset().top,
+            stickyTop = Math.max(offset, offsetTop - scrollTop),
+            winWidth = $window.innerWidth();
 
-            if ( stickyTop <= offset && winWidth > 782 ) {
-              $inner.css({width: $this.outerWidth()-padding});
-              $this.css({height: $this.outerHeight()}).addClass( 'eventful-sticky' );
-            } else {
-              $inner.removeAttr('style');
-              $this.removeAttr('style').removeClass( 'eventful-sticky' );
-            }
+          if (stickyTop <= offset && winWidth > 782) {
+            $inner.css({ width: $this.outerWidth() - padding });
+            $this.css({ height: $this.outerHeight() }).addClass('eventful-sticky');
+          } else {
+            $inner.removeAttr('style');
+            $this.removeAttr('style').removeClass('eventful-sticky');
+          }
 
-          },
-          requestTick = function() {
+        },
+        requestTick = function () {
 
-            if ( !ticking ) {
-              requestAnimationFrame( function() {
-                stickyUpdate();
-                ticking = false;
-              });
-            }
+          if (!ticking) {
+            requestAnimationFrame(function () {
+              stickyUpdate();
+              ticking = false;
+            });
+          }
 
-            ticking = true;
+          ticking = true;
 
-          },
-          onSticky  = function() {
+        },
+        onSticky = function () {
 
-            scrollTop = $window.scrollTop();
-            requestTick();
+          scrollTop = $window.scrollTop();
+          requestTick();
 
-          };
+        };
 
-      $window.on( 'scroll resize', onSticky);
+      $window.on('scroll resize', onSticky);
 
       onSticky();
 
@@ -385,38 +385,38 @@
   //
   // Dependency System
   //
-  $.fn.eventful_dependency = function() {
-    return this.each( function() {
+  $.fn.eventful_dependency = function () {
+    return this.each(function () {
 
-      var $this   = $(this),
-          $fields = $this.children('[data-controller]');
+      var $this = $(this),
+        $fields = $this.children('[data-controller]');
 
-      if( $fields.length ) {
+      if ($fields.length) {
 
         var normal_ruleset = $.eventful_deps.createRuleset(),
-            global_ruleset = $.eventful_deps.createRuleset(),
-            normal_depends = [],
-            global_depends = [];
+          global_ruleset = $.eventful_deps.createRuleset(),
+          normal_depends = [],
+          global_depends = [];
 
-        $fields.each( function() {
+        $fields.each(function () {
 
-          var $field      = $(this),
-              controllers = $field.data('controller').split('|'),
-              conditions  = $field.data('condition').split('|'),
-              values      = $field.data('value').toString().split('|'),
-              is_global   = $field.data('depend-global') ? true : false,
-              ruleset     = ( is_global ) ? global_ruleset : normal_ruleset;
+          var $field = $(this),
+            controllers = $field.data('controller').split('|'),
+            conditions = $field.data('condition').split('|'),
+            values = $field.data('value').toString().split('|'),
+            is_global = $field.data('depend-global') ? true : false,
+            ruleset = (is_global) ? global_ruleset : normal_ruleset;
 
-          $.each(controllers, function( index, depend_id ) {
+          $.each(controllers, function (index, depend_id) {
 
-            var value     = values[index] || '',
-                condition = conditions[index] || conditions[0];
+            var value = values[index] || '',
+              condition = conditions[index] || conditions[0];
 
-            ruleset = ruleset.createRule('[data-depend-id="'+ depend_id +'"]', condition, value);
+            ruleset = ruleset.createRule('[data-depend-id="' + depend_id + '"]', condition, value);
 
             ruleset.include($field);
 
-            if ( is_global ) {
+            if (is_global) {
               global_depends.push(depend_id);
             } else {
               normal_depends.push(depend_id);
@@ -426,11 +426,11 @@
 
         });
 
-        if ( normal_depends.length ) {
+        if (normal_depends.length) {
           $.eventful_deps.enable($this, normal_ruleset, normal_depends);
         }
 
-        if ( global_depends.length ) {
+        if (global_depends.length) {
           $.eventful_deps.enable(EVENTFUL.vars.$body, global_ruleset, global_depends);
         }
 
@@ -442,27 +442,27 @@
   //
   // Field: accordion
   //
-  $.fn.eventful_field_accordion = function() {
-    return this.each( function() {
+  $.fn.eventful_field_accordion = function () {
+    return this.each(function () {
 
       var $titles = $(this).find('.eventful-accordion-title');
 
-      $titles.on('click', function() {
+      $titles.on('click', function () {
 
-        var $title   = $(this),
-            $icon    = $title.find('.eventful-accordion-icon'),
-            $content = $title.next();
+        var $title = $(this),
+          $icon = $title.find('.eventful-accordion-icon'),
+          $content = $title.next();
 
-        if ( $icon.hasClass('fa-angle-right') ) {
+        if ($icon.hasClass('fa-angle-right')) {
           $icon.removeClass('fa-angle-right').addClass('fa-angle-down');
         } else {
           $icon.removeClass('fa-angle-down').addClass('fa-angle-right');
         }
 
-        if ( !$content.data( 'opened' ) ) {
+        if (!$content.data('opened')) {
 
           $content.eventful_reload_script();
-          $content.data( 'opened', true );
+          $content.data('opened', true);
 
         }
 
@@ -476,30 +476,30 @@
   //
   // Field: backup
   //
-  $.fn.eventful_field_backup = function() {
-    return this.each( function() {
+  $.fn.eventful_field_backup = function () {
+    return this.each(function () {
 
-      if ( window.wp.customize === undefined ) { return; }
+      if (window.wp.customize === undefined) { return; }
 
-      var base    = this,
-          $this   = $(this),
-          $body   = $('body'),
-          $import = $this.find('.eventful-import'),
-          $reset  = $this.find('.eventful-reset');
+      var base = this,
+        $this = $(this),
+        $body = $('body'),
+        $import = $this.find('.eventful-import'),
+        $reset = $this.find('.eventful-reset');
 
-      base.notificationOverlay = function() {
+      base.notificationOverlay = function () {
 
-        if ( wp.customize.notifications && wp.customize.OverlayNotification ) {
+        if (wp.customize.notifications && wp.customize.OverlayNotification) {
 
           // clear if there is any saved data.
-          if ( !wp.customize.state('saved').get() ) {
+          if (!wp.customize.state('saved').get()) {
             wp.customize.state('changesetStatus').set('trash');
-            wp.customize.each( function( setting ) { setting._dirty = false; });
+            wp.customize.each(function (setting) { setting._dirty = false; });
             wp.customize.state('saved').set(true);
           }
 
           // then show a notification overlay
-          wp.customize.notifications.add( new wp.customize.OverlayNotification('eventful_field_backup_notification', {
+          wp.customize.notifications.add(new wp.customize.OverlayNotification('eventful_field_backup_notification', {
             type: 'default',
             message: '&nbsp;',
             loading: true
@@ -509,11 +509,11 @@
 
       };
 
-      $reset.on('click', function( e ) {
+      $reset.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( EVENTFUL.vars.is_confirm ) {
+        if (EVENTFUL.vars.is_confirm) {
 
           base.notificationOverlay();
 
@@ -521,34 +521,34 @@
             unique: $reset.data('unique'),
             nonce: $reset.data('nonce')
           })
-          .done( function( response ) {
-            window.location.reload(true);
-          })
-          .fail( function( response ) {
-            alert( response.error );
-            wp.customize.notifications.remove('eventful_field_backup_notification');
-          });
+            .done(function (response) {
+              window.location.reload(true);
+            })
+            .fail(function (response) {
+              alert(response.error);
+              wp.customize.notifications.remove('eventful_field_backup_notification');
+            });
 
         }
 
       });
 
-      $import.on('click', function( e ) {
+      $import.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( EVENTFUL.vars.is_confirm ) {
+        if (EVENTFUL.vars.is_confirm) {
 
           base.notificationOverlay();
 
-          window.wp.ajax.post( 'eventful-import', {
+          window.wp.ajax.post('eventful-import', {
             unique: $import.data('unique'),
             nonce: $import.data('nonce'),
             data: $this.find('.eventful-import-data').val()
-          }).done( function( response ) {
+          }).done(function (response) {
             window.location.reload(true);
-          }).fail( function( response ) {
-            alert( response.error );
+          }).fail(function (response) {
+            alert(response.error);
             wp.customize.notifications.remove('eventful_field_backup_notification');
           });
 
@@ -562,8 +562,8 @@
   //
   // Field: background
   //
-  $.fn.eventful_field_background = function() {
-    return this.each( function() {
+  $.fn.eventful_field_background = function () {
+    return this.each(function () {
       $(this).find('.eventful--background-image').eventful_reload_script();
     });
   };
@@ -571,36 +571,36 @@
   //
   // Field: code_editor
   //
-  $.fn.eventful_field_code_editor = function() {
-    return this.each( function() {
+  $.fn.eventful_field_code_editor = function () {
+    return this.each(function () {
 
-      if ( typeof CodeMirror !== 'function' ) { return; }
+      if (typeof CodeMirror !== 'function') { return; }
 
-      var $this       = $(this),
-          $textarea   = $this.find('textarea'),
-          $inited     = $this.find('.CodeMirror'),
-          data_editor = $textarea.data('editor');
+      var $this = $(this),
+        $textarea = $this.find('textarea'),
+        $inited = $this.find('.CodeMirror'),
+        data_editor = $textarea.data('editor');
 
-      if ( $inited.length ) {
+      if ($inited.length) {
         $inited.remove();
       }
 
       var interval = setInterval(function () {
-        if ( $this.is(':visible') ) {
+        if ($this.is(':visible')) {
 
-          var code_editor = CodeMirror.fromTextArea( $textarea[0], data_editor );
+          var code_editor = CodeMirror.fromTextArea($textarea[0], data_editor);
 
           // load code-mirror theme css.
-          if ( data_editor.theme !== 'default' && EVENTFUL.vars.code_themes.indexOf(data_editor.theme) === -1 ) {
+          if (data_editor.theme !== 'default' && EVENTFUL.vars.code_themes.indexOf(data_editor.theme) === -1) {
 
             var $cssLink = $('<link>');
 
-            $('#eful-codemirror-css').after( $cssLink );
+            $('#eful-codemirror-css').after($cssLink);
 
             $cssLink.attr({
               rel: 'stylesheet',
-              id: 'eful-codemirror-'+ data_editor.theme +'-css',
-              href: data_editor.cdnURL +'/css/'+ data_editor.theme +'.min.css',
+              id: 'eful-codemirror-' + data_editor.theme + '-css',
+              href: data_editor.cdnURL + '/css/' + data_editor.theme + '.min.css',
               type: 'text/css',
               media: 'all'
             });
@@ -609,11 +609,11 @@
 
           }
 
-          CodeMirror.modeURL = data_editor.cdnURL +'/js/%N.min.js';
+          CodeMirror.modeURL = data_editor.cdnURL + '/js/%N.min.js';
           CodeMirror.autoLoadMode(code_editor, data_editor.mode);
 
-          code_editor.on( 'change', function( editor, event ) {
-            $textarea.val( code_editor.getValue() ).trigger('change');
+          code_editor.on('change', function (editor, event) {
+            $textarea.val(code_editor.getValue()).trigger('change');
           });
 
           clearInterval(interval);
@@ -627,48 +627,48 @@
   //
   // Field: date
   //
-  $.fn.eventful_field_date = function() {
-    return this.each( function() {
+  $.fn.eventful_field_date = function () {
+    return this.each(function () {
 
-      var $this    = $(this),
-          $inputs  = $this.find('input'),
-          settings = $this.find('.eventful-date-settings').data('settings'),
-          wrapper  = '<div class="eventful-datepicker-wrapper"></div>';
+      var $this = $(this),
+        $inputs = $this.find('input'),
+        settings = $this.find('.eventful-date-settings').data('settings'),
+        wrapper = '<div class="eventful-datepicker-wrapper"></div>';
 
       var defaults = {
         showAnim: '',
-        beforeShow: function(input, inst) {
+        beforeShow: function (input, inst) {
           $(inst.dpDiv).addClass('eventful-datepicker-wrapper');
         },
-        onClose: function( input, inst ) {
+        onClose: function (input, inst) {
           $(inst.dpDiv).removeClass('eventful-datepicker-wrapper');
         },
       };
 
       settings = $.extend({}, settings, defaults);
 
-      if ( $inputs.length === 2 ) {
+      if ($inputs.length === 2) {
 
         settings = $.extend({}, settings, {
-          onSelect: function( selectedDate ) {
+          onSelect: function (selectedDate) {
 
-            var $this  = $(this),
-                $from  = $inputs.first(),
-                option = ( $inputs.first().attr('id') === $(this).attr('id') ) ? 'minDate' : 'maxDate',
-                date   = $.datepicker.parseDate( settings.dateFormat, selectedDate );
+            var $this = $(this),
+              $from = $inputs.first(),
+              option = ($inputs.first().attr('id') === $(this).attr('id')) ? 'minDate' : 'maxDate',
+              date = $.datepicker.parseDate(settings.dateFormat, selectedDate);
 
-            $inputs.not(this).datepicker('option', option, date );
+            $inputs.not(this).datepicker('option', option, date);
 
           }
         });
 
       }
 
-      $inputs.each( function() {
+      $inputs.each(function () {
 
         var $input = $(this);
 
-        if ( $input.hasClass('hasDatepicker') ) {
+        if ($input.hasClass('hasDatepicker')) {
           $input.removeAttr('id').removeClass('hasDatepicker');
         }
 
@@ -682,32 +682,32 @@
   //
   // Field: datetime
   //
-  $.fn.eventful_field_datetime = function() {
-    return this.each( function() {
+  $.fn.eventful_field_datetime = function () {
+    return this.each(function () {
 
-      var $this    = $(this),
-          $inputs  = $this.find('input'),
-          settings = $this.find('.eventful-datetime-settings').data('settings');
+      var $this = $(this),
+        $inputs = $this.find('input'),
+        settings = $this.find('.eventful-datetime-settings').data('settings');
 
       settings = $.extend({}, settings, {
-        onReady: function( selectedDates, dateStr, instance) {
+        onReady: function (selectedDates, dateStr, instance) {
           $(instance.calendarContainer).addClass('eventful-flatpickr');
         },
       });
 
-      if ( $inputs.length === 2 ) {
+      if ($inputs.length === 2) {
         settings = $.extend({}, settings, {
-          onChange: function( selectedDates, dateStr, instance) {
-            if ( $(instance.element).data('type') === 'from' ) {
-              $inputs.last().get(0)._flatpickr.set( 'minDate', selectedDates[0] );
+          onChange: function (selectedDates, dateStr, instance) {
+            if ($(instance.element).data('type') === 'from') {
+              $inputs.last().get(0)._flatpickr.set('minDate', selectedDates[0]);
             } else {
-              $inputs.first().get(0)._flatpickr.set( 'maxDate', selectedDates[0] );
+              $inputs.first().get(0)._flatpickr.set('maxDate', selectedDates[0]);
             }
           },
         });
       }
 
-      $inputs.each( function() {
+      $inputs.each(function () {
         $(this).flatpickr(settings);
       });
 
@@ -717,8 +717,8 @@
   //
   // Field: fieldset
   //
-  $.fn.eventful_field_fieldset = function() {
-    return this.each( function() {
+  $.fn.eventful_field_fieldset = function () {
+    return this.each(function () {
       $(this).find('.eventful-fieldset-content').eventful_reload_script();
     });
   };
@@ -726,30 +726,30 @@
   //
   // Field: gallery
   //
-  $.fn.eventful_field_gallery = function() {
-    return this.each( function() {
+  $.fn.eventful_field_gallery = function () {
+    return this.each(function () {
 
-      var $this  = $(this),
-          $edit  = $this.find('.eventful-edit-gallery'),
-          $clear = $this.find('.eventful-clear-gallery'),
-          $list  = $this.find('ul'),
-          $input = $this.find('input'),
-          $img   = $this.find('img'),
-          wp_media_frame;
+      var $this = $(this),
+        $edit = $this.find('.eventful-edit-gallery'),
+        $clear = $this.find('.eventful-clear-gallery'),
+        $list = $this.find('ul'),
+        $input = $this.find('input'),
+        $img = $this.find('img'),
+        wp_media_frame;
 
-      $this.on('click', '.eventful-button, .eventful-edit-gallery', function( e ) {
+      $this.on('click', '.eventful-button, .eventful-edit-gallery', function (e) {
 
-        var $el   = $(this),
-            ids   = $input.val(),
-            what  = ( $el.hasClass('eventful-edit-gallery') ) ? 'edit' : 'add',
-            state = ( what === 'add' && !ids.length ) ? 'gallery' : 'gallery-edit';
+        var $el = $(this),
+          ids = $input.val(),
+          what = ($el.hasClass('eventful-edit-gallery')) ? 'edit' : 'add',
+          state = (what === 'add' && !ids.length) ? 'gallery' : 'gallery-edit';
 
         e.preventDefault();
 
-        if ( typeof window.wp === 'undefined' || ! window.wp.media || ! window.wp.media.gallery ) { return; }
+        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) { return; }
 
-         // Open media with state
-        if ( state === 'gallery' ) {
+        // Open media with state
+        if (state === 'gallery') {
 
           wp_media_frame = window.wp.media({
             library: {
@@ -764,31 +764,31 @@
 
         } else {
 
-          wp_media_frame = window.wp.media.gallery.edit( '[gallery ids="'+ ids +'"]' );
+          wp_media_frame = window.wp.media.gallery.edit('[gallery ids="' + ids + '"]');
 
-          if ( what === 'add' ) {
+          if (what === 'add') {
             wp_media_frame.setState('gallery-library');
           }
 
         }
 
         // Media Update
-        wp_media_frame.on( 'update', function( selection ) {
+        wp_media_frame.on('update', function (selection) {
 
           $list.empty();
 
-          var selectedIds = selection.models.map( function( attachment ) {
+          var selectedIds = selection.models.map(function (attachment) {
 
-            var item  = attachment.toJSON();
-            var thumb = ( item.sizes && item.sizes.thumbnail && item.sizes.thumbnail.url ) ? item.sizes.thumbnail.url : item.url;
+            var item = attachment.toJSON();
+            var thumb = (item.sizes && item.sizes.thumbnail && item.sizes.thumbnail.url) ? item.sizes.thumbnail.url : item.url;
 
-            $list.append('<li><img src="'+ thumb +'"></li>');
+            $list.append('<li><img src="' + thumb + '"></li>');
 
             return item.id;
 
           });
 
-          $input.val( selectedIds.join( ',' ) ).trigger('change');
+          $input.val(selectedIds.join(',')).trigger('change');
           $clear.removeClass('hidden');
           $edit.removeClass('hidden');
 
@@ -796,7 +796,7 @@
 
       });
 
-      $clear.on('click', function( e ) {
+      $clear.on('click', function (e) {
         e.preventDefault();
         $list.empty();
         $input.val('').trigger('change');
@@ -811,76 +811,76 @@
   //
   // Field: group
   //
-  $.fn.eventful_field_group = function() {
-    return this.each( function() {
+  $.fn.eventful_field_group = function () {
+    return this.each(function () {
 
-      var $this           = $(this),
-          $fieldset    = $this.children('.eventful-fieldset'),
-          $group       = $fieldset.length ? $fieldset : $this,
-          $wrapper     = $group.children('.eventful-cloneable-wrapper'),
-          $hidden      = $group.children('.eventful-cloneable-hidden'),
-          $max         = $group.children('.eventful-cloneable-max'),
-          $min         = $group.children('.eventful-cloneable-min'),
-          title_by     = $wrapper.data('title-by'),
-          title_prefix = $wrapper.data('title-by-prefix'),
-          field_id     = $wrapper.data('field-id'),
-          is_number    = Boolean( Number( $wrapper.data('title-number') ) ),
-          max          = parseInt( $wrapper.data('max') ),
-          min          = parseInt( $wrapper.data('min') );
+      var $this = $(this),
+        $fieldset = $this.children('.eventful-fieldset'),
+        $group = $fieldset.length ? $fieldset : $this,
+        $wrapper = $group.children('.eventful-cloneable-wrapper'),
+        $hidden = $group.children('.eventful-cloneable-hidden'),
+        $max = $group.children('.eventful-cloneable-max'),
+        $min = $group.children('.eventful-cloneable-min'),
+        title_by = $wrapper.data('title-by'),
+        title_prefix = $wrapper.data('title-by-prefix'),
+        field_id = $wrapper.data('field-id'),
+        is_number = Boolean(Number($wrapper.data('title-number'))),
+        max = parseInt($wrapper.data('max')),
+        min = parseInt($wrapper.data('min'));
 
       // clear accordion arrows if multi-instance
-      if ( $wrapper.hasClass('ui-accordion') ) {
+      if ($wrapper.hasClass('ui-accordion')) {
         $wrapper.find('.ui-accordion-header-icon').remove();
       }
 
-      var update_title_numbers = function( $selector ) {
-        $selector.find('.eventful-cloneable-title-number').each( function( index ) {
-          $(this).html( ( $(this).closest('.eventful-cloneable-item').index()+1 ) + '.' );
+      var update_title_numbers = function ($selector) {
+        $selector.find('.eventful-cloneable-title-number').each(function (index) {
+          $(this).html(($(this).closest('.eventful-cloneable-item').index() + 1) + '.');
         });
       };
 
       $wrapper.accordion({
         header: '> .eventful-cloneable-item > .eventful-cloneable-title',
-        collapsible : true,
+        collapsible: true,
         active: false,
         animate: false,
         heightStyle: 'content',
         icons: {
-          'header': 'eventful-cloneable-header-icon fas fa-angle-right',
-          'activeHeader': 'eventful-cloneable-header-icon fas fa-angle-down'
+          'header': 'eventful-cloneable-header-icon icofont-rounded-right',
+          'activeHeader': 'eventful-cloneable-header-icon icofont-simple-down'
         },
-        activate: function( event, ui ) {
+        activate: function (event, ui) {
 
-          var $panel  = ui.newPanel;
+          var $panel = ui.newPanel;
           var $header = ui.newHeader;
 
-          if ( $panel.length && !$panel.data( 'opened' ) ) {
+          if ($panel.length && !$panel.data('opened')) {
 
             var $title = $header.find('.eventful-cloneable-value');
             var inputs = [];
 
-            $.each(title_by, function( key, title_key ) {
-              inputs.push($panel.find( '[data-depend-id="'+ title_key +'"]' ));
+            $.each(title_by, function (key, title_key) {
+              inputs.push($panel.find('[data-depend-id="' + title_key + '"]'));
             });
 
-            $.each(inputs, function( key, $input ) {
+            $.each(inputs, function (key, $input) {
 
-              $input.on('change keyup eventful.keyup', function() {
+              $input.on('change keyup eventful.keyup', function () {
 
                 var titles = [];
 
-                $.each(inputs, function( key, $input ) {
+                $.each(inputs, function (key, $input) {
 
                   var input_value = $input.val();
 
-                  if ( input_value ) {
-                    titles.push( input_value );
+                  if (input_value) {
+                    titles.push(input_value);
                   }
 
                 });
 
-                if ( titles.length ) {
-                  $title.text( titles.join( title_prefix ) );
+                if (titles.length) {
+                  $title.text(titles.join(title_prefix));
                 }
 
               }).trigger('eventful.keyup');
@@ -888,13 +888,13 @@
             });
 
             $panel.eventful_reload_script();
-            $panel.data( 'opened', true );
-            $panel.data( 'retry', false );
+            $panel.data('opened', true);
+            $panel.data('retry', false);
 
-          } else if ( $panel.data( 'retry' ) ) {
+          } else if ($panel.data('retry')) {
 
             $panel.eventful_reload_script_retry();
-            $panel.data( 'retry', false );
+            $panel.data('retry', false);
 
           }
 
@@ -907,26 +907,26 @@
         helper: 'original',
         cursor: 'move',
         placeholder: 'widget-placeholder',
-        start: function( event, ui ) {
+        start: function (event, ui) {
 
-          $wrapper.accordion({ active:false });
+          $wrapper.accordion({ active: false });
           $wrapper.sortable('refreshPositions');
           ui.item.children('.eventful-cloneable-content').data('retry', true);
 
         },
-        update: function( event, ui ) {
+        update: function (event, ui) {
 
-          EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-cloneable-item'), field_id );
+          EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-cloneable-item'), field_id);
           $wrapper.eventful_customizer_refresh();
 
-          if ( is_number ) {
+          if (is_number) {
             update_title_numbers($wrapper);
           }
 
         },
       });
 
-      $group.children('.eventful-cloneable-add').on('click', function( e ) {
+      $group.children('.eventful-cloneable-add').on('click', function (e) {
 
         e.preventDefault();
 
@@ -934,7 +934,7 @@
 
         $min.hide();
 
-        if ( max && (count+1) > max ) {
+        if (max && (count + 1) > max) {
           $max.show();
           return;
         }
@@ -943,23 +943,23 @@
 
         $cloned_item.removeClass('eventful-cloneable-hidden');
 
-        $cloned_item.find(':input[name!="_pseudo"]').each( function() {
-          this.name = this.name.replace( '___', '' ).replace( field_id +'[0]', field_id +'['+ count +']' );
+        $cloned_item.find(':input[name!="_pseudo"]').each(function () {
+          this.name = this.name.replace('___', '').replace(field_id + '[0]', field_id + '[' + count + ']');
         });
 
         $wrapper.append($cloned_item);
         $wrapper.accordion('refresh');
-        $wrapper.accordion({active: count});
+        $wrapper.accordion({ active: count });
         $wrapper.eventful_customizer_refresh();
-        $wrapper.eventful_customizer_listen({closest: true});
+        $wrapper.eventful_customizer_listen({ closest: true });
 
-        if ( is_number ) {
+        if (is_number) {
           update_title_numbers($wrapper);
         }
 
       });
 
-      var event_clone = function( e ) {
+      var event_clone = function (e) {
 
         e.preventDefault();
 
@@ -967,17 +967,17 @@
 
         $min.hide();
 
-        if ( max && (count+1) > max ) {
+        if (max && (count + 1) > max) {
           $max.show();
           return;
         }
 
-        var $this           = $(this),
-            $parent         = $this.parent().parent(),
-            $cloned_helper  = $parent.children('.eventful-cloneable-helper').eventful_clone(true),
-            $cloned_title   = $parent.children('.eventful-cloneable-title').eventful_clone(),
-            $cloned_content = $parent.children('.eventful-cloneable-content').eventful_clone(),
-            $cloned_item    = $('<div class="eventful-cloneable-item" />');
+        var $this = $(this),
+          $parent = $this.parent().parent(),
+          $cloned_helper = $parent.children('.eventful-cloneable-helper').eventful_clone(true),
+          $cloned_title = $parent.children('.eventful-cloneable-title').eventful_clone(),
+          $cloned_content = $parent.children('.eventful-cloneable-content').eventful_clone(),
+          $cloned_item = $('<div class="eventful-cloneable-item" />');
 
         $cloned_item.append($cloned_helper);
         $cloned_item.append($cloned_title);
@@ -985,13 +985,13 @@
 
         $wrapper.children().eq($parent.index()).after($cloned_item);
 
-        EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-cloneable-item'), field_id );
+        EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-cloneable-item'), field_id);
 
         $wrapper.accordion('refresh');
         $wrapper.eventful_customizer_refresh();
-        $wrapper.eventful_customizer_listen({closest: true});
+        $wrapper.eventful_customizer_listen({ closest: true });
 
-        if ( is_number ) {
+        if (is_number) {
           update_title_numbers($wrapper);
         }
 
@@ -1000,7 +1000,7 @@
       $wrapper.children('.eventful-cloneable-item').children('.eventful-cloneable-helper').on('click', '.eventful-cloneable-clone', event_clone);
       $group.children('.eventful-cloneable-hidden').children('.eventful-cloneable-helper').on('click', '.eventful-cloneable-clone', event_clone);
 
-      var event_remove = function( e ) {
+      var event_remove = function (e) {
 
         e.preventDefault();
 
@@ -1009,18 +1009,18 @@
         $max.hide();
         $min.hide();
 
-        if ( min && (count-1) < min ) {
+        if (min && (count - 1) < min) {
           $min.show();
           return;
         }
 
         $(this).closest('.eventful-cloneable-item').remove();
 
-        EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-cloneable-item'), field_id );
+        EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-cloneable-item'), field_id);
 
         $wrapper.eventful_customizer_refresh();
 
-        if ( is_number ) {
+        if (is_number) {
           update_title_numbers($wrapper);
         }
 
@@ -1035,37 +1035,37 @@
   //
   // Field: icon
   //
-  $.fn.eventful_field_icon = function() {
-    return this.each( function() {
+  $.fn.eventful_field_icon = function () {
+    return this.each(function () {
 
       var $this = $(this);
 
-      $this.on('click', '.eventful-icon-add', function( e ) {
+      $this.on('click', '.eventful-icon-add', function (e) {
 
         e.preventDefault();
 
         var $button = $(this);
-        var $modal  = $('#eventful-modal-icon');
+        var $modal = $('#eventful-modal-icon');
 
         $modal.removeClass('hidden');
 
         EVENTFUL.vars.$icon_target = $this;
 
-        if ( !EVENTFUL.vars.icon_modal_loaded ) {
+        if (!EVENTFUL.vars.icon_modal_loaded) {
 
           $modal.find('.eventful-modal-loading').show();
 
-          window.wp.ajax.post( 'eventful-get-icons', {
+          window.wp.ajax.post('eventful-get-icons', {
             nonce: $button.data('nonce')
-          }).done( function( response ) {
+          }).done(function (response) {
 
             $modal.find('.eventful-modal-loading').hide();
 
             EVENTFUL.vars.icon_modal_loaded = true;
 
-            var $load = $modal.find('.eventful-modal-load').html( response.content );
+            var $load = $modal.find('.eventful-modal-load').html(response.content);
 
-            $load.on('click', 'i', function( e ) {
+            $load.on('click', 'i', function (e) {
 
               e.preventDefault();
 
@@ -1080,16 +1080,16 @@
 
             });
 
-            $modal.on('change keyup', '.eventful-icon-search', function() {
+            $modal.on('change keyup', '.eventful-icon-search', function () {
 
-              var value  = $(this).val(),
-                  $icons = $load.find('i');
+              var value = $(this).val(),
+                $icons = $load.find('i');
 
-              $icons.each( function() {
+              $icons.each(function () {
 
                 var $elem = $(this);
 
-                if ( $elem.attr('title').search( new RegExp( value, 'i' ) ) < 0 ) {
+                if ($elem.attr('title').search(new RegExp(value, 'i')) < 0) {
                   $elem.hide();
                 } else {
                   $elem.show();
@@ -1099,14 +1099,14 @@
 
             });
 
-            $modal.on('click', '.eventful-modal-close, .eventful-modal-overlay', function() {
+            $modal.on('click', '.eventful-modal-close, .eventful-modal-overlay', function () {
               $modal.addClass('hidden');
             });
 
-          }).fail( function( response ) {
+          }).fail(function (response) {
             $modal.find('.eventful-modal-loading').hide();
-            $modal.find('.eventful-modal-load').html( response.error );
-            $modal.on('click', function() {
+            $modal.find('.eventful-modal-load').html(response.error);
+            $modal.on('click', function () {
               $modal.addClass('hidden');
             });
           });
@@ -1114,7 +1114,7 @@
 
       });
 
-      $this.on('click', '.eventful-icon-remove', function( e ) {
+      $this.on('click', '.eventful-icon-remove', function (e) {
         e.preventDefault();
         $this.find('.eventful-icon-preview').addClass('hidden');
         $this.find('input').val('').trigger('change');
@@ -1127,71 +1127,71 @@
   //
   // Field: map
   //
-  $.fn.eventful_field_map = function() {
-    return this.each( function() {
+  $.fn.eventful_field_map = function () {
+    return this.each(function () {
 
-      if ( typeof L === 'undefined' ) { return; }
+      if (typeof L === 'undefined') { return; }
 
-      var $this         = $(this),
-          $map          = $this.find('.eventful--map-osm'),
-          $search_input = $this.find('.eventful--map-search input'),
-          $latitude     = $this.find('.eventful--latitude'),
-          $longitude    = $this.find('.eventful--longitude'),
-          $zoom         = $this.find('.eventful--zoom'),
-          map_data      = $map.data( 'map' );
+      var $this = $(this),
+        $map = $this.find('.eventful--map-osm'),
+        $search_input = $this.find('.eventful--map-search input'),
+        $latitude = $this.find('.eventful--latitude'),
+        $longitude = $this.find('.eventful--longitude'),
+        $zoom = $this.find('.eventful--zoom'),
+        map_data = $map.data('map');
 
-      var mapInit = L.map( $map.get(0), map_data);
+      var mapInit = L.map($map.get(0), map_data);
 
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(mapInit);
 
-      var mapMarker = L.marker(map_data.center,{draggable: true}).addTo(mapInit);
+      var mapMarker = L.marker(map_data.center, { draggable: true }).addTo(mapInit);
 
-      var update_latlng = function( data ) {
-        $latitude.val( data.lat );
-        $longitude.val( data.lng );
-        $zoom.val( mapInit.getZoom() );
+      var update_latlng = function (data) {
+        $latitude.val(data.lat);
+        $longitude.val(data.lng);
+        $zoom.val(mapInit.getZoom());
       };
 
-      mapInit.on( 'click', function ( data ) {
-        mapMarker.setLatLng( data.latlng );
-        update_latlng( data.latlng );
+      mapInit.on('click', function (data) {
+        mapMarker.setLatLng(data.latlng);
+        update_latlng(data.latlng);
       });
 
-      mapInit.on( 'zoom', function () {
-        update_latlng( mapMarker.getLatLng() );
+      mapInit.on('zoom', function () {
+        update_latlng(mapMarker.getLatLng());
       });
 
-      mapMarker.on( 'drag', function () {
-        update_latlng( mapMarker.getLatLng() );
+      mapMarker.on('drag', function () {
+        update_latlng(mapMarker.getLatLng());
       });
 
-      if ( ! $search_input.length ) {
-        $search_input = $( '[data-depend-id="'+ $this.find('.eventful--address-field').data( 'address-field' ) +'"]' );
+      if (!$search_input.length) {
+        $search_input = $('[data-depend-id="' + $this.find('.eventful--address-field').data('address-field') + '"]');
       }
 
       var cache = {};
 
       $search_input.autocomplete({
-        source: function ( request, response ) {
+        source: function (request, response) {
 
           var term = request.term;
 
-          if ( term in cache ) {
-            response( cache[term] );
+          if (term in cache) {
+            response(cache[term]);
             return;
           }
 
-          $.get( 'https://nominatim.openstreetmap.org/search', {
+          $.get('https://nominatim.openstreetmap.org/search', {
             format: 'json',
             q: term,
-          }, function( results ) {
+          }, function (results) {
 
             var data;
 
-            if ( results.length ) {
-              data = results.map( function( item ) {
+            if (results.length) {
+              data = results.map(function (item) {
                 return {
                   value: item.display_name,
                   label: item.display_name,
@@ -1212,15 +1212,15 @@
           });
 
         },
-        select: function ( event, ui ) {
+        select: function (event, ui) {
 
-          if ( ui.item.value === 'no-data' ) { return false; }
+          if (ui.item.value === 'no-data') { return false; }
 
-          var latLng = L.latLng( ui.item.lat, ui.item.lon );
+          var latLng = L.latLng(ui.item.lat, ui.item.lon);
 
-          mapInit.panTo( latLng );
-          mapMarker.setLatLng( latLng );
-          update_latlng( latLng );
+          mapInit.panTo(latLng);
+          mapMarker.setLatLng(latLng);
+          update_latlng(latLng);
 
         },
         create: function (event, ui) {
@@ -1228,17 +1228,17 @@
         }
       });
 
-      var input_update_latlng = function() {
+      var input_update_latlng = function () {
 
-        var latLng = L.latLng( $latitude.val(), $longitude.val() );
+        var latLng = L.latLng($latitude.val(), $longitude.val());
 
-        mapInit.panTo( latLng );
-        mapMarker.setLatLng( latLng );
+        mapInit.panTo(latLng);
+        mapMarker.setLatLng(latLng);
 
       };
 
-      $latitude.on('change', input_update_latlng );
-      $longitude.on('change', input_update_latlng );
+      $latitude.on('change', input_update_latlng);
+      $longitude.on('change', input_update_latlng);
 
     });
   };
@@ -1246,18 +1246,18 @@
   //
   // Field: link
   //
-  $.fn.eventful_field_link = function() {
-    return this.each( function() {
+  $.fn.eventful_field_link = function () {
+    return this.each(function () {
 
-      var $this   = $(this),
-          $link   = $this.find('.eventful--link'),
-          $add    = $this.find('.eventful--add'),
-          $edit   = $this.find('.eventful--edit'),
-          $remove = $this.find('.eventful--remove'),
-          $result = $this.find('.eventful--result'),
-          uniqid  = EVENTFUL.helper.uid('eventful-wplink-textarea-');
+      var $this = $(this),
+        $link = $this.find('.eventful--link'),
+        $add = $this.find('.eventful--add'),
+        $edit = $this.find('.eventful--edit'),
+        $remove = $this.find('.eventful--remove'),
+        $result = $this.find('.eventful--result'),
+        uniqid = EVENTFUL.helper.uid('eventful-wplink-textarea-');
 
-      $add.on('click', function( e ) {
+      $add.on('click', function (e) {
 
         e.preventDefault();
 
@@ -1265,7 +1265,7 @@
 
       });
 
-      $edit.on('click', function( e ) {
+      $edit.on('click', function (e) {
 
         e.preventDefault();
 
@@ -1277,7 +1277,7 @@
 
       });
 
-      $remove.on('click', function( e ) {
+      $remove.on('click', function (e) {
 
         e.preventDefault();
 
@@ -1292,18 +1292,18 @@
 
       });
 
-      $link.attr('id', uniqid).on('change', function() {
+      $link.attr('id', uniqid).on('change', function () {
 
-        var atts   = window.wpLink.getAttrs(),
-            href   = atts.href,
-            text   = $('#wp-link-text').val(),
-            target = ( atts.target ) ? atts.target : '';
+        var atts = window.wpLink.getAttrs(),
+          href = atts.href,
+          text = $('#wp-link-text').val(),
+          target = (atts.target) ? atts.target : '';
 
         $this.find('.eventful--url').val(href).trigger('change');
         $this.find('.eventful--text').val(text);
         $this.find('.eventful--target').val(target);
 
-        $result.html('{url:"'+href+'", text:"'+text+'", target:"'+target+'"}');
+        $result.html('{url:"' + href + '", text:"' + text + '", target:"' + target + '"}');
 
         $add.addClass('hidden');
         $edit.removeClass('hidden');
@@ -1319,25 +1319,25 @@
   //
   // Field: media
   //
-  $.fn.eventful_field_media = function() {
-    return this.each( function() {
+  $.fn.eventful_field_media = function () {
+    return this.each(function () {
 
-      var $this            = $(this),
-          $upload_button   = $this.find('.eventful--button'),
-          $remove_button   = $this.find('.eventful--remove'),
-          $library         = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
-          $auto_attributes = ( $this.hasClass('eventful-assign-field-background') ) ? $this.closest('.eventful-field-background').find('.eventful--auto-attributes') : false,
-          wp_media_frame;
+      var $this = $(this),
+        $upload_button = $this.find('.eventful--button'),
+        $remove_button = $this.find('.eventful--remove'),
+        $library = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
+        $auto_attributes = ($this.hasClass('eventful-assign-field-background')) ? $this.closest('.eventful-field-background').find('.eventful--auto-attributes') : false,
+        wp_media_frame;
 
-      $upload_button.on('click', function( e ) {
+      $upload_button.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( typeof window.wp === 'undefined' || ! window.wp.media || ! window.wp.media.gallery ) {
+        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) {
           return;
         }
 
-        if ( wp_media_frame ) {
+        if (wp_media_frame) {
           wp_media_frame.open();
           return;
         }
@@ -1348,34 +1348,34 @@
           }
         });
 
-        wp_media_frame.on( 'select', function() {
+        wp_media_frame.on('select', function () {
 
           var thumbnail;
-          var attributes   = wp_media_frame.state().get('selection').first().attributes;
+          var attributes = wp_media_frame.state().get('selection').first().attributes;
           var preview_size = $upload_button.data('preview-size') || 'thumbnail';
 
-          if ( $library.length && $library.indexOf(attributes.subtype) === -1 && $library.indexOf(attributes.type) === -1 ) {
+          if ($library.length && $library.indexOf(attributes.subtype) === -1 && $library.indexOf(attributes.type) === -1) {
             return;
           }
 
-          $this.find('.eventful--id').val( attributes.id );
-          $this.find('.eventful--width').val( attributes.width );
-          $this.find('.eventful--height').val( attributes.height );
-          $this.find('.eventful--alt').val( attributes.alt );
-          $this.find('.eventful--title').val( attributes.title );
-          $this.find('.eventful--description').val( attributes.description );
+          $this.find('.eventful--id').val(attributes.id);
+          $this.find('.eventful--width').val(attributes.width);
+          $this.find('.eventful--height').val(attributes.height);
+          $this.find('.eventful--alt').val(attributes.alt);
+          $this.find('.eventful--title').val(attributes.title);
+          $this.find('.eventful--description').val(attributes.description);
 
-          if ( typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.thumbnail !== 'undefined' && preview_size === 'thumbnail' ) {
+          if (typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.thumbnail !== 'undefined' && preview_size === 'thumbnail') {
             thumbnail = attributes.sizes.thumbnail.url;
-          } else if ( typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.full !== 'undefined' ) {
+          } else if (typeof attributes.sizes !== 'undefined' && typeof attributes.sizes.full !== 'undefined') {
             thumbnail = attributes.sizes.full.url;
-          } else if ( attributes.type === 'image' ) {
+          } else if (attributes.type === 'image') {
             thumbnail = attributes.url;
           } else {
             thumbnail = attributes.icon;
           }
 
-          if ( $auto_attributes ) {
+          if ($auto_attributes) {
             $auto_attributes.removeClass('eventful--attributes-hidden');
           }
 
@@ -1383,8 +1383,8 @@
 
           $this.find('.eventful--preview').removeClass('hidden');
           $this.find('.eventful--src').attr('src', thumbnail);
-          $this.find('.eventful--thumbnail').val( thumbnail );
-          $this.find('.eventful--url').val( attributes.url ).trigger('change');
+          $this.find('.eventful--thumbnail').val(thumbnail);
+          $this.find('.eventful--url').val(attributes.url).trigger('change');
 
         });
 
@@ -1392,11 +1392,11 @@
 
       });
 
-      $remove_button.on('click', function( e ) {
+      $remove_button.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( $auto_attributes ) {
+        if ($auto_attributes) {
           $auto_attributes.addClass('eventful--attributes-hidden');
         }
 
@@ -1414,19 +1414,19 @@
   //
   // Field: repeater
   //
-  $.fn.eventful_field_repeater = function() {
-    return this.each( function() {
+  $.fn.eventful_field_repeater = function () {
+    return this.each(function () {
 
-      var $this     = $(this),
-          $fieldset = $this.children('.eventful-fieldset'),
-          $repeater = $fieldset.length ? $fieldset : $this,
-          $wrapper  = $repeater.children('.eventful-repeater-wrapper'),
-          $hidden   = $repeater.children('.eventful-repeater-hidden'),
-          $max      = $repeater.children('.eventful-repeater-max'),
-          $min      = $repeater.children('.eventful-repeater-min'),
-          field_id  = $wrapper.data('field-id'),
-          max       = parseInt( $wrapper.data('max') ),
-          min       = parseInt( $wrapper.data('min') );
+      var $this = $(this),
+        $fieldset = $this.children('.eventful-fieldset'),
+        $repeater = $fieldset.length ? $fieldset : $this,
+        $wrapper = $repeater.children('.eventful-repeater-wrapper'),
+        $hidden = $repeater.children('.eventful-repeater-hidden'),
+        $max = $repeater.children('.eventful-repeater-max'),
+        $min = $repeater.children('.eventful-repeater-min'),
+        field_id = $wrapper.data('field-id'),
+        max = parseInt($wrapper.data('max')),
+        min = parseInt($wrapper.data('min'));
 
       $wrapper.children('.eventful-repeater-item').children('.eventful-repeater-content').eventful_reload_script();
 
@@ -1436,16 +1436,16 @@
         helper: 'original',
         cursor: 'move',
         placeholder: 'widget-placeholder',
-        update: function( event, ui ) {
+        update: function (event, ui) {
 
-          EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-repeater-item'), field_id );
+          EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-repeater-item'), field_id);
           $wrapper.eventful_customizer_refresh();
           ui.item.eventful_reload_script_retry();
 
         }
       });
 
-      $repeater.children('.eventful-repeater-add').on('click', function( e ) {
+      $repeater.children('.eventful-repeater-add').on('click', function (e) {
 
         e.preventDefault();
 
@@ -1453,7 +1453,7 @@
 
         $min.hide();
 
-        if ( max && (count+1) > max ) {
+        if (max && (count + 1) > max) {
           $max.show();
           return;
         }
@@ -1462,18 +1462,18 @@
 
         $cloned_item.removeClass('eventful-repeater-hidden');
 
-        $cloned_item.find(':input[name!="_pseudo"]').each( function() {
-          this.name = this.name.replace( '___', '' ).replace( field_id +'[0]', field_id +'['+ count +']' );
+        $cloned_item.find(':input[name!="_pseudo"]').each(function () {
+          this.name = this.name.replace('___', '').replace(field_id + '[0]', field_id + '[' + count + ']');
         });
 
         $wrapper.append($cloned_item);
         $cloned_item.children('.eventful-repeater-content').eventful_reload_script();
         $wrapper.eventful_customizer_refresh();
-        $wrapper.eventful_customizer_listen({closest: true});
+        $wrapper.eventful_customizer_listen({ closest: true });
 
       });
 
-      var event_clone = function( e ) {
+      var event_clone = function (e) {
 
         e.preventDefault();
 
@@ -1481,16 +1481,16 @@
 
         $min.hide();
 
-        if ( max && (count+1) > max ) {
+        if (max && (count + 1) > max) {
           $max.show();
           return;
         }
 
-        var $this           = $(this),
-            $parent         = $this.parent().parent().parent(),
-            $cloned_content = $parent.children('.eventful-repeater-content').eventful_clone(),
-            $cloned_helper  = $parent.children('.eventful-repeater-helper').eventful_clone(true),
-            $cloned_item    = $('<div class="eventful-repeater-item" />');
+        var $this = $(this),
+          $parent = $this.parent().parent().parent(),
+          $cloned_content = $parent.children('.eventful-repeater-content').eventful_clone(),
+          $cloned_helper = $parent.children('.eventful-repeater-helper').eventful_clone(true),
+          $cloned_item = $('<div class="eventful-repeater-item" />');
 
         $cloned_item.append($cloned_content);
         $cloned_item.append($cloned_helper);
@@ -1499,17 +1499,17 @@
 
         $cloned_item.children('.eventful-repeater-content').eventful_reload_script();
 
-        EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-repeater-item'), field_id );
+        EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-repeater-item'), field_id);
 
         $wrapper.eventful_customizer_refresh();
-        $wrapper.eventful_customizer_listen({closest: true});
+        $wrapper.eventful_customizer_listen({ closest: true });
 
       };
 
       $wrapper.children('.eventful-repeater-item').children('.eventful-repeater-helper').on('click', '.eventful-repeater-clone', event_clone);
       $repeater.children('.eventful-repeater-hidden').children('.eventful-repeater-helper').on('click', '.eventful-repeater-clone', event_clone);
 
-      var event_remove = function( e ) {
+      var event_remove = function (e) {
 
         e.preventDefault();
 
@@ -1518,14 +1518,14 @@
         $max.hide();
         $min.hide();
 
-        if ( min && (count-1) < min ) {
+        if (min && (count - 1) < min) {
           $min.show();
           return;
         }
 
         $(this).closest('.eventful-repeater-item').remove();
 
-        EVENTFUL.helper.name_nested_replace( $wrapper.children('.eventful-repeater-item'), field_id );
+        EVENTFUL.helper.name_nested_replace($wrapper.children('.eventful-repeater-item'), field_id);
 
         $wrapper.eventful_customizer_refresh();
 
@@ -1540,16 +1540,16 @@
   //
   // Field: slider
   //
-  $.fn.eventful_field_slider = function() {
-    return this.each( function() {
+  $.fn.eventful_field_slider = function () {
+    return this.each(function () {
 
-      var $this   = $(this),
-          $input  = $this.find('input'),
-          $slider = $this.find('.eventful-slider-ui'),
-          data    = $input.data(),
-          value   = $input.val() || 0;
+      var $this = $(this),
+        $input = $this.find('input'),
+        $slider = $this.find('.eventful-slider-ui'),
+        data = $input.data(),
+        value = $input.val() || 0;
 
-      if ( $slider.hasClass('ui-slider') ) {
+      if ($slider.hasClass('ui-slider')) {
         $slider.empty();
       }
 
@@ -1559,12 +1559,12 @@
         min: data.min || 0,
         max: data.max || 100,
         step: data.step || 1,
-        slide: function( e, o ) {
-          $input.val( o.value ).trigger('change');
+        slide: function (e, o) {
+          $input.val(o.value).trigger('change');
         }
       });
 
-      $input.on('keyup', function() {
+      $input.on('keyup', function () {
         $slider.slider('value', $input.val());
       });
 
@@ -1574,8 +1574,8 @@
   //
   // Field: sortable
   //
-  $.fn.eventful_field_sortable = function() {
-    return this.each( function() {
+  $.fn.eventful_field_sortable = function () {
+    return this.each(function () {
 
       var $sortable = $(this).find('.eventful-sortable');
 
@@ -1584,7 +1584,7 @@
         helper: 'original',
         cursor: 'move',
         placeholder: 'widget-placeholder',
-        update: function( event, ui ) {
+        update: function (event, ui) {
           $sortable.eventful_customizer_refresh();
         }
       });
@@ -1597,22 +1597,22 @@
   //
   // Field: sorter
   //
-  $.fn.eventful_field_sorter = function() {
-    return this.each( function() {
+  $.fn.eventful_field_sorter = function () {
+    return this.each(function () {
 
-      var $this         = $(this),
-          $enabled      = $this.find('.eventful-enabled'),
-          $has_disabled = $this.find('.eventful-disabled'),
-          $disabled     = ( $has_disabled.length ) ? $has_disabled : false;
+      var $this = $(this),
+        $enabled = $this.find('.eventful-enabled'),
+        $has_disabled = $this.find('.eventful-disabled'),
+        $disabled = ($has_disabled.length) ? $has_disabled : false;
 
       $enabled.sortable({
         connectWith: $disabled,
         placeholder: 'ui-sortable-placeholder',
-        update: function( event, ui ) {
+        update: function (event, ui) {
 
           var $el = ui.item.find('input');
 
-          if ( ui.item.parent().hasClass('eventful-enabled') ) {
+          if (ui.item.parent().hasClass('eventful-enabled')) {
             $el.attr('name', $el.attr('name').replace('disabled', 'enabled'));
           } else {
             $el.attr('name', $el.attr('name').replace('enabled', 'disabled'));
@@ -1623,12 +1623,12 @@
         }
       });
 
-      if ( $disabled ) {
+      if ($disabled) {
 
         $disabled.sortable({
           connectWith: $enabled,
           placeholder: 'ui-sortable-placeholder',
-          update: function( event, ui ) {
+          update: function (event, ui) {
             $this.eventful_customizer_refresh();
           }
         });
@@ -1641,15 +1641,15 @@
   //
   // Field: spinner
   //
-  $.fn.eventful_field_spinner = function() {
-    return this.each( function() {
+  $.fn.eventful_field_spinner = function () {
+    return this.each(function () {
 
-      var $this   = $(this),
-          $input  = $this.find('input'),
-          $inited = $this.find('.ui-button'),
-          data    = $input.data();
+      var $this = $(this),
+        $input = $this.find('input'),
+        $inited = $this.find('.ui-button'),
+        data = $input.data();
 
-      if ( $inited.length ) {
+      if ($inited.length) {
         $inited.remove();
       }
 
@@ -1657,12 +1657,12 @@
         min: data.min || 0,
         max: data.max || 100,
         step: data.step || 1,
-        create: function( event, ui ) {
-          if ( data.unit ) {
-            $input.after('<span class="ui-button eventful--unit">'+ data.unit +'</span>');
+        create: function (event, ui) {
+          if (data.unit) {
+            $input.after('<span class="ui-button eventful--unit">' + data.unit + '</span>');
           }
         },
-        spin: function (event, ui ) {
+        spin: function (event, ui) {
           $input.val(ui.value).trigger('change');
         }
       });
@@ -1673,17 +1673,17 @@
   //
   // Field: switcher
   //
-  $.fn.eventful_field_switcher = function() {
-    return this.each( function() {
+  $.fn.eventful_field_switcher = function () {
+    return this.each(function () {
 
       var $switcher = $(this).find('.eventful--switcher');
 
-      $switcher.on('click', function() {
+      $switcher.on('click', function () {
 
-        var value  = 0;
+        var value = 0;
         var $input = $switcher.find('input');
 
-        if ( $switcher.hasClass('eventful--active') ) {
+        if ($switcher.hasClass('eventful--active')) {
           $switcher.removeClass('eventful--active');
         } else {
           value = 1;
@@ -1700,22 +1700,22 @@
   //
   // Field: tabbed
   //
-  $.fn.eventful_field_tabbed = function() {
-    return this.each( function() {
+  $.fn.eventful_field_tabbed = function () {
+    return this.each(function () {
 
-      var $this     = $(this),
-          $links    = $this.find('.eventful-tabbed-nav a'),
-          $contents = $this.find('.eventful-tabbed-content');
+      var $this = $(this),
+        $links = $this.find('.eventful-tabbed-nav a'),
+        $contents = $this.find('.eventful-tabbed-content');
 
       $contents.eq(0).eventful_reload_script();
 
-      $links.on( 'click', function( e ) {
+      $links.on('click', function (e) {
 
-       e.preventDefault();
+        e.preventDefault();
 
-        var $link    = $(this),
-            index    = $link.index(),
-            $content = $contents.eq(index);
+        var $link = $(this),
+          index = $link.index(),
+          $content = $contents.eq(index);
 
         $link.addClass('eventful-tabbed-active').siblings().removeClass('eventful-tabbed-active');
         $content.eventful_reload_script();
@@ -1727,22 +1727,51 @@
   };
 
   //
-  // Field: typography
+  // Field: section_tab
   //
-  $.fn.eventful_field_typography = function() {
+  $.fn.eventful_field_section_tab = function () {
     return this.each(function () {
 
-      var base          = this;
-      var $this         = $(this);
-      var loaded_fonts  = [];
-      var webfonts      = eventful_typography_json.webfonts;
-      var googlestyles  = eventful_typography_json.googlestyles;
+      var $this = $(this),
+        $links = $this.find('.eventful-section_tab-nav a'),
+        $contents = $this.find('.eventful-section_tab-content');
+
+      $contents.eq(0).eventful_reload_script();
+
+      $links.on('click', function (e) {
+
+        e.preventDefault();
+
+        var $link = $(this),
+          index = $link.index(),
+          $content = $contents.eq(index);
+
+        $link.addClass('eventful-section_tab-active').siblings().removeClass('eventful-section_tab-active');
+        $content.eventful_reload_script();
+        $content.removeClass('hidden').siblings().addClass('hidden');
+
+      });
+
+    });
+  };
+
+  //
+  // Field: typography
+  //
+  $.fn.eventful_field_typography = function () {
+    return this.each(function () {
+
+      var base = this;
+      var $this = $(this);
+      var loaded_fonts = [];
+      var webfonts = eventful_typography_json.webfonts;
+      var googlestyles = eventful_typography_json.googlestyles;
       var defaultstyles = eventful_typography_json.defaultstyles;
 
       //
       //
       // Sanitize google font subset
-      base.sanitize_subset = function( subset ) {
+      base.sanitize_subset = function (subset) {
         subset = subset.replace('-ext', ' Extended');
         subset = subset.charAt(0).toUpperCase() + subset.slice(1);
         return subset;
@@ -1751,29 +1780,29 @@
       //
       //
       // Sanitize google font styles (weight and style)
-      base.sanitize_style = function( style ) {
+      base.sanitize_style = function (style) {
         return googlestyles[style] ? googlestyles[style] : style;
       };
 
       //
       //
       // Load google font
-      base.load_google_font = function( font_family, weight, style ) {
+      base.load_google_font = function (font_family, weight, style) {
 
-        if ( font_family && typeof WebFont === 'object' ) {
+        if (font_family && typeof WebFont === 'object') {
 
           weight = weight ? weight.replace('normal', '') : '';
-          style  = style ? style.replace('normal', '') : '';
+          style = style ? style.replace('normal', '') : '';
 
-          if ( weight || style ) {
-            font_family = font_family +':'+ weight + style;
+          if (weight || style) {
+            font_family = font_family + ':' + weight + style;
           }
 
-          if ( loaded_fonts.indexOf( font_family ) === -1 ) {
+          if (loaded_fonts.indexOf(font_family) === -1) {
             WebFont.load({ google: { families: [font_family] } });
           }
 
-          loaded_fonts.push( font_family );
+          loaded_fonts.push(font_family);
 
         }
 
@@ -1782,31 +1811,31 @@
       //
       //
       // Append select options
-      base.append_select_options = function( $select, options, condition, type, is_multi ) {
+      base.append_select_options = function ($select, options, condition, type, is_multi) {
 
         $select.find('option').not(':first').remove();
 
         var opts = '';
 
-        $.each( options, function( key, value ) {
+        $.each(options, function (key, value) {
 
           var selected;
           var name = value;
 
           // is_multi
-          if ( is_multi ) {
-            selected = ( condition && condition.indexOf(value) !== -1 ) ? ' selected' : '';
+          if (is_multi) {
+            selected = (condition && condition.indexOf(value) !== -1) ? ' selected' : '';
           } else {
-            selected = ( condition && condition === value ) ? ' selected' : '';
+            selected = (condition && condition === value) ? ' selected' : '';
           }
 
-          if ( type === 'subset' ) {
-            name = base.sanitize_subset( value );
-          } else if ( type === 'style' ){
-            name = base.sanitize_style( value );
+          if (type === 'subset') {
+            name = base.sanitize_subset(value);
+          } else if (type === 'style') {
+            name = base.sanitize_style(value);
           }
 
-          opts += '<option value="'+ value +'"'+ selected +'>'+ name +'</option>';
+          opts += '<option value="' + value + '"' + selected + '>' + name + '</option>';
 
         });
 
@@ -1819,27 +1848,27 @@
         //
         //
         // Constants
-        var selected_styles  = [];
-        var $typography      = $this.find('.eventful--typography');
-        var $type            = $this.find('.eventful--type');
-        var $styles          = $this.find('.eventful--block-font-style');
-        var unit             = $typography.data('unit');
+        var selected_styles = [];
+        var $typography = $this.find('.eventful--typography');
+        var $type = $this.find('.eventful--type');
+        var $styles = $this.find('.eventful--block-font-style');
+        var unit = $typography.data('unit');
         var line_height_unit = $typography.data('line-height-unit');
-        var exclude_fonts    = $typography.data('exclude') ? $typography.data('exclude').split(',') : [];
+        var exclude_fonts = $typography.data('exclude') ? $typography.data('exclude').split(',') : [];
 
         //
         //
         // Chosen init
-        if ( $this.find('.eventful--chosen').length ) {
+        if ($this.find('.eventful--chosen').length) {
 
           var $chosen_selects = $this.find('select');
 
-          $chosen_selects.each( function() {
+          $chosen_selects.each(function () {
 
             var $chosen_select = $(this),
-                $chosen_inited = $chosen_select.parent().find('.chosen-container');
+              $chosen_inited = $chosen_select.parent().find('.chosen-container');
 
-            if ( $chosen_inited.length ) {
+            if ($chosen_inited.length) {
               $chosen_inited.remove();
             }
 
@@ -1857,26 +1886,26 @@
         //
         // Font family select
         var $font_family_select = $this.find('.eventful--font-family');
-        var first_font_family   = $font_family_select.val();
+        var first_font_family = $font_family_select.val();
 
         // Clear default font family select options
         $font_family_select.find('option').not(':first-child').remove();
 
         var opts = '';
 
-        $.each(webfonts, function( type, group ) {
+        $.each(webfonts, function (type, group) {
 
           // Check for exclude fonts
-          if ( exclude_fonts && exclude_fonts.indexOf(type) !== -1 ) { return; }
+          if (exclude_fonts && exclude_fonts.indexOf(type) !== -1) { return; }
 
           opts += '<optgroup label="' + group.label + '">';
 
-          $.each(group.fonts, function( key, value ) {
+          $.each(group.fonts, function (key, value) {
 
             // use key if value is object
-            value = ( typeof value === 'object' ) ? key : value;
-            var selected = ( value === first_font_family ) ? ' selected' : '';
-            opts += '<option value="'+ value +'" data-type="'+ type +'"'+ selected +'>'+ value +'</option>';
+            value = (typeof value === 'object') ? key : value;
+            var selected = (value === first_font_family) ? ' selected' : '';
+            opts += '<option value="' + value + '" data-type="' + type + '"' + selected + '>' + value + '</option>';
 
           });
 
@@ -1892,29 +1921,29 @@
         // Font style select
         var $font_style_block = $this.find('.eventful--block-font-style');
 
-        if ( $font_style_block.length ) {
+        if ($font_style_block.length) {
 
           var $font_style_select = $this.find('.eventful--font-style-select');
-          var first_style_value  = $font_style_select.val() ? $font_style_select.val().replace(/normal/g, '' ) : '';
+          var first_style_value = $font_style_select.val() ? $font_style_select.val().replace(/normal/g, '') : '';
 
           //
           // Font Style on on change listener
-          $font_style_select.on('change eventful.change', function( event ) {
+          $font_style_select.on('change eventful.change', function (event) {
 
             var style_value = $font_style_select.val();
 
             // set a default value
-            if ( !style_value && selected_styles && selected_styles.indexOf('normal') === -1 ) {
+            if (!style_value && selected_styles && selected_styles.indexOf('normal') === -1) {
               style_value = selected_styles[0];
             }
 
             // set font weight, for eg. replacing 800italic to 800
-            var font_normal = ( style_value && style_value !== 'italic' && style_value === 'normal' ) ? 'normal' : '';
-            var font_weight = ( style_value && style_value !== 'italic' && style_value !== 'normal' ) ? style_value.replace('italic', '') : font_normal;
-            var font_style  = ( style_value && style_value.substr(-6) === 'italic' ) ? 'italic' : '';
+            var font_normal = (style_value && style_value !== 'italic' && style_value === 'normal') ? 'normal' : '';
+            var font_weight = (style_value && style_value !== 'italic' && style_value !== 'normal') ? style_value.replace('italic', '') : font_normal;
+            var font_style = (style_value && style_value.substr(-6) === 'italic') ? 'italic' : '';
 
-            $this.find('.eventful--font-weight').val( font_weight );
-            $this.find('.eventful--font-style').val( font_style );
+            $this.find('.eventful--font-weight').val(font_weight);
+            $this.find('.eventful--font-style').val(font_style);
 
           });
 
@@ -1923,9 +1952,9 @@
           // Extra font style select
           var $extra_font_style_block = $this.find('.eventful--block-extra-styles');
 
-          if ( $extra_font_style_block.length ) {
+          if ($extra_font_style_block.length) {
             var $extra_font_style_select = $this.find('.eventful--extra-styles');
-            var first_extra_style_value  = $extra_font_style_select.val();
+            var first_extra_style_value = $extra_font_style_select.val();
           }
 
         }
@@ -1934,7 +1963,7 @@
         //
         // Subsets select
         var $subset_block = $this.find('.eventful--block-subset');
-        if ( $subset_block.length ) {
+        if ($subset_block.length) {
           var $subset_select = $this.find('.eventful--subset');
           var first_subset_select_value = $subset_select.val();
           var subset_multi_select = $subset_select.data('multiple') || false;
@@ -1948,55 +1977,55 @@
         //
         //
         // Font Family on Change Listener
-        $font_family_select.on('change eventful.change', function( event ) {
+        $font_family_select.on('change eventful.change', function (event) {
 
           // Hide subsets on change
-          if ( $subset_block.length ) {
+          if ($subset_block.length) {
             $subset_block.addClass('hidden');
           }
 
           // Hide extra font style on change
-          if ( $extra_font_style_block.length ) {
+          if ($extra_font_style_block.length) {
             $extra_font_style_block.addClass('hidden');
           }
 
           // Hide backup font family on change
-          if ( $backup_font_family_block.length ) {
+          if ($backup_font_family_block.length) {
             $backup_font_family_block.addClass('hidden');
           }
 
           var $selected = $font_family_select.find(':selected');
-          var value     = $selected.val();
-          var type      = $selected.data('type');
+          var value = $selected.val();
+          var type = $selected.data('type');
 
-          if ( type && value ) {
+          if (type && value) {
 
             // Show backup fonts if font type google or custom
-            if ( ( type === 'google' || type === 'custom' ) && $backup_font_family_block.length ) {
+            if ((type === 'google' || type === 'custom') && $backup_font_family_block.length) {
               $backup_font_family_block.removeClass('hidden');
             }
 
             // Appending font style select options
-            if ( $font_style_block.length ) {
+            if ($font_style_block.length) {
 
               // set styles for multi and normal style selectors
               var styles = defaultstyles;
 
               // Custom or gogle font styles
-              if ( type === 'google' && webfonts[type].fonts[value][0] ) {
+              if (type === 'google' && webfonts[type].fonts[value][0]) {
                 styles = webfonts[type].fonts[value][0];
-              } else if ( type === 'custom' && webfonts[type].fonts[value] ) {
+              } else if (type === 'custom' && webfonts[type].fonts[value]) {
                 styles = webfonts[type].fonts[value];
               }
 
               selected_styles = styles;
 
               // Set selected style value for avoid load errors
-              var set_auto_style  = ( styles.indexOf('normal') !== -1 ) ? 'normal' : styles[0];
-              var set_style_value = ( first_style_value && styles.indexOf(first_style_value) !== -1 ) ? first_style_value : set_auto_style;
+              var set_auto_style = (styles.indexOf('normal') !== -1) ? 'normal' : styles[0];
+              var set_style_value = (first_style_value && styles.indexOf(first_style_value) !== -1) ? first_style_value : set_auto_style;
 
               // Append style select options
-              base.append_select_options( $font_style_select, styles, set_style_value, 'style' );
+              base.append_select_options($font_style_select, styles, set_style_value, 'style');
 
               // Clear first value
               first_style_value = false;
@@ -2005,10 +2034,10 @@
               $font_style_block.removeClass('hidden');
 
               // Appending extra font style select options
-              if ( type === 'google' && $extra_font_style_block.length && styles.length > 1 ) {
+              if (type === 'google' && $extra_font_style_block.length && styles.length > 1) {
 
                 // Append extra-style select options
-                base.append_select_options( $extra_font_style_select, styles, first_extra_style_value, 'style', true );
+                base.append_select_options($extra_font_style_select, styles, first_extra_style_value, 'style', true);
 
                 // Clear first value
                 first_extra_style_value = false;
@@ -2021,16 +2050,16 @@
             }
 
             // Appending google fonts subsets select options
-            if ( type === 'google' && $subset_block.length && webfonts[type].fonts[value][1] ) {
+            if (type === 'google' && $subset_block.length && webfonts[type].fonts[value][1]) {
 
-              var subsets          = webfonts[type].fonts[value][1];
-              var set_auto_subset  = ( subsets.length < 2 && subsets[0] !== 'latin' ) ? subsets[0] : '';
-              var set_subset_value = ( first_subset_select_value && subsets.indexOf(first_subset_select_value) !== -1 ) ? first_subset_select_value : set_auto_subset;
+              var subsets = webfonts[type].fonts[value][1];
+              var set_auto_subset = (subsets.length < 2 && subsets[0] !== 'latin') ? subsets[0] : '';
+              var set_subset_value = (first_subset_select_value && subsets.indexOf(first_subset_select_value) !== -1) ? first_subset_select_value : set_auto_subset;
 
               // check for multiple subset select
-              set_subset_value = ( subset_multi_select && first_subset_select_value ) ? first_subset_select_value : set_subset_value;
+              set_subset_value = (subset_multi_select && first_subset_select_value) ? first_subset_select_value : set_subset_value;
 
-              base.append_select_options( $subset_select, subsets, set_subset_value, 'subset', subset_multi_select );
+              base.append_select_options($subset_select, subsets, set_subset_value, 'subset', subset_multi_select);
 
               first_subset_select_value = false;
 
@@ -2044,13 +2073,13 @@
             $styles.find(':input').val('');
 
             // Clear subsets options if type and value empty
-            if ( $subset_block.length ) {
+            if ($subset_block.length) {
               $subset_select.find('option').not(':first-child').remove();
               $subset_select.trigger('chosen:updated');
             }
 
             // Clear font styles options if type and value empty
-            if ( $font_style_block.length ) {
+            if ($font_style_block.length) {
               $font_style_select.find('option').not(':first-child').remove();
               $font_style_select.trigger('chosen:updated');
             }
@@ -2067,66 +2096,66 @@
         // Preview
         var $preview_block = $this.find('.eventful--block-preview');
 
-        if ( $preview_block.length ) {
+        if ($preview_block.length) {
 
           var $preview = $this.find('.eventful--preview');
 
           // Set preview styles on change
-          $this.on('change', EVENTFUL.helper.debounce( function( event ) {
+          $this.on('change', EVENTFUL.helper.debounce(function (event) {
 
             $preview_block.removeClass('hidden');
 
-            var font_family       = $font_family_select.val(),
-                font_weight       = $this.find('.eventful--font-weight').val(),
-                font_style        = $this.find('.eventful--font-style').val(),
-                font_size         = $this.find('.eventful--font-size').val(),
-                font_variant      = $this.find('.eventful--font-variant').val(),
-                line_height       = $this.find('.eventful--line-height').val(),
-                text_align        = $this.find('.eventful--text-align').val(),
-                text_transform    = $this.find('.eventful--text-transform').val(),
-                text_decoration   = $this.find('.eventful--text-decoration').val(),
-                text_color        = $this.find('.eventful--color').val(),
-                word_spacing      = $this.find('.eventful--word-spacing').val(),
-                letter_spacing    = $this.find('.eventful--letter-spacing').val(),
-                custom_style      = $this.find('.eventful--custom-style').val(),
-                type              = $this.find('.eventful--type').val();
+            var font_family = $font_family_select.val(),
+              font_weight = $this.find('.eventful--font-weight').val(),
+              font_style = $this.find('.eventful--font-style').val(),
+              font_size = $this.find('.eventful--font-size').val(),
+              font_variant = $this.find('.eventful--font-variant').val(),
+              line_height = $this.find('.eventful--line-height').val(),
+              text_align = $this.find('.eventful--text-align').val(),
+              text_transform = $this.find('.eventful--text-transform').val(),
+              text_decoration = $this.find('.eventful--text-decoration').val(),
+              text_color = $this.find('.eventful--color').val(),
+              word_spacing = $this.find('.eventful--word-spacing').val(),
+              letter_spacing = $this.find('.eventful--letter-spacing').val(),
+              custom_style = $this.find('.eventful--custom-style').val(),
+              type = $this.find('.eventful--type').val();
 
-            if ( type === 'google' ) {
+            if (type === 'google') {
               base.load_google_font(font_family, font_weight, font_style);
             }
 
             var properties = {};
 
-            if ( font_family     ) { properties.fontFamily     = font_family;                    }
-            if ( font_weight     ) { properties.fontWeight     = font_weight;                    }
-            if ( font_style      ) { properties.fontStyle      = font_style;                     }
-            if ( font_variant    ) { properties.fontVariant    = font_variant;                   }
-            if ( font_size       ) { properties.fontSize       = font_size + unit;               }
-            if ( line_height     ) { properties.lineHeight     = line_height + line_height_unit; }
-            if ( letter_spacing  ) { properties.letterSpacing  = letter_spacing + unit;          }
-            if ( word_spacing    ) { properties.wordSpacing    = word_spacing + unit;            }
-            if ( text_align      ) { properties.textAlign      = text_align;                     }
-            if ( text_transform  ) { properties.textTransform  = text_transform;                 }
-            if ( text_decoration ) { properties.textDecoration = text_decoration;                }
-            if ( text_color      ) { properties.color          = text_color;                     }
+            if (font_family) { properties.fontFamily = font_family; }
+            if (font_weight) { properties.fontWeight = font_weight; }
+            if (font_style) { properties.fontStyle = font_style; }
+            if (font_variant) { properties.fontVariant = font_variant; }
+            if (font_size) { properties.fontSize = font_size + unit; }
+            if (line_height) { properties.lineHeight = line_height + line_height_unit; }
+            if (letter_spacing) { properties.letterSpacing = letter_spacing + unit; }
+            if (word_spacing) { properties.wordSpacing = word_spacing + unit; }
+            if (text_align) { properties.textAlign = text_align; }
+            if (text_transform) { properties.textTransform = text_transform; }
+            if (text_decoration) { properties.textDecoration = text_decoration; }
+            if (text_color) { properties.color = text_color; }
 
             $preview.removeAttr('style');
 
             // Customs style attribute
-            if ( custom_style ) { $preview.attr('style', custom_style); }
+            if (custom_style) { $preview.attr('style', custom_style); }
 
             $preview.css(properties);
 
-          }, 100 ) );
+          }, 100));
 
           // Preview black and white backgrounds trigger
-          $preview_block.on('click', function() {
+          $preview_block.on('click', function () {
 
             $preview.toggleClass('eventful--black-background');
 
             var $toggle = $preview_block.find('.eventful--toggle');
 
-            if ( $toggle.hasClass('fa-toggle-off') ) {
+            if ($toggle.hasClass('fa-toggle-off')) {
               $toggle.removeClass('fa-toggle-off').addClass('fa-toggle-on');
             } else {
               $toggle.removeClass('fa-toggle-on').addClass('fa-toggle-off');
@@ -2134,7 +2163,7 @@
 
           });
 
-          if ( !$preview_block.hasClass('hidden') ) {
+          if (!$preview_block.hasClass('hidden')) {
             $this.trigger('change');
           }
 
@@ -2150,27 +2179,27 @@
   //
   // Field: upload
   //
-  $.fn.eventful_field_upload = function() {
-    return this.each( function() {
+  $.fn.eventful_field_upload = function () {
+    return this.each(function () {
 
-      var $this          = $(this),
-          $input         = $this.find('input'),
-          $upload_button = $this.find('.eventful--button'),
-          $remove_button = $this.find('.eventful--remove'),
-          $preview_wrap  = $this.find('.eventful--preview'),
-          $preview_src   = $this.find('.eventful--src'),
-          $library       = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
-          wp_media_frame;
+      var $this = $(this),
+        $input = $this.find('input'),
+        $upload_button = $this.find('.eventful--button'),
+        $remove_button = $this.find('.eventful--remove'),
+        $preview_wrap = $this.find('.eventful--preview'),
+        $preview_src = $this.find('.eventful--src'),
+        $library = $upload_button.data('library') && $upload_button.data('library').split(',') || '',
+        wp_media_frame;
 
-      $upload_button.on('click', function( e ) {
+      $upload_button.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( typeof window.wp === 'undefined' || ! window.wp.media || ! window.wp.media.gallery ) {
+        if (typeof window.wp === 'undefined' || !window.wp.media || !window.wp.media.gallery) {
           return;
         }
 
-        if ( wp_media_frame ) {
+        if (wp_media_frame) {
           wp_media_frame.open();
           return;
         }
@@ -2181,12 +2210,12 @@
           },
         });
 
-        wp_media_frame.on( 'select', function() {
+        wp_media_frame.on('select', function () {
 
           var src;
           var attributes = wp_media_frame.state().get('selection').first().attributes;
 
-          if ( $library.length && $library.indexOf(attributes.subtype) === -1 && $library.indexOf(attributes.type) === -1 ) {
+          if ($library.length && $library.indexOf(attributes.subtype) === -1 && $library.indexOf(attributes.type) === -1) {
             return;
           }
 
@@ -2198,24 +2227,24 @@
 
       });
 
-      $remove_button.on('click', function( e ) {
+      $remove_button.on('click', function (e) {
         e.preventDefault();
         $input.val('').trigger('change');
       });
 
-      $input.on('change', function( e ) {
+      $input.on('change', function (e) {
 
         var $value = $input.val();
 
-        if ( $value ) {
+        if ($value) {
           $remove_button.removeClass('hidden');
         } else {
           $remove_button.addClass('hidden');
         }
 
-        if ( $preview_wrap.length ) {
+        if ($preview_wrap.length) {
 
-          if ( $.inArray( $value.split('.').pop().toLowerCase(), ['jpg', 'jpeg', 'gif', 'png', 'svg', 'webp'] ) !== -1 ) {
+          if ($.inArray($value.split('.').pop().toLowerCase(), ['jpg', 'jpeg', 'gif', 'png', 'svg', 'webp']) !== -1) {
             $preview_wrap.removeClass('hidden');
             $preview_src.attr('src', $value);
           } else {
@@ -2233,21 +2262,21 @@
   //
   // Field: wp_editor
   //
-  $.fn.eventful_field_wp_editor = function() {
-    return this.each( function() {
+  $.fn.eventful_field_wp_editor = function () {
+    return this.each(function () {
 
-      if ( typeof window.wp.editor === 'undefined' || typeof window.tinyMCEPreInit === 'undefined' || typeof window.tinyMCEPreInit.mceInit.eventful_wp_editor === 'undefined' ) {
+      if (typeof window.wp.editor === 'undefined' || typeof window.tinyMCEPreInit === 'undefined' || typeof window.tinyMCEPreInit.mceInit.eventful_wp_editor === 'undefined') {
         return;
       }
 
-      var $this     = $(this),
-          $editor   = $this.find('.eventful-wp-editor'),
-          $textarea = $this.find('textarea');
+      var $this = $(this),
+        $editor = $this.find('.eventful-wp-editor'),
+        $textarea = $this.find('textarea');
 
       // If there is wp-editor remove it for avoid dupliated wp-editor conflicts.
       var $has_wp_editor = $this.find('.wp-editor-wrap').length || $this.find('.mce-container').length;
 
-      if ( $has_wp_editor ) {
+      if ($has_wp_editor) {
         $editor.empty();
         $editor.append($textarea);
         $textarea.css('display', '');
@@ -2270,49 +2299,49 @@
       // Callback for old wp editor
       var wpEditor = wp.oldEditor ? wp.oldEditor : wp.editor;
 
-      if ( wpEditor && wpEditor.hasOwnProperty('autop') ) {
+      if (wpEditor && wpEditor.hasOwnProperty('autop')) {
         wp.editor.autop = wpEditor.autop;
         wp.editor.removep = wpEditor.removep;
         wp.editor.initialize = wpEditor.initialize;
       }
 
       // Add on change event handle
-      var editor_on_change = function( editor ) {
-        editor.on('change keyup', function() {
-          var value = ( field_editor_settings.wpautop ) ? editor.getContent() : wp.editor.removep(editor.getContent());
+      var editor_on_change = function (editor) {
+        editor.on('change keyup', function () {
+          var value = (field_editor_settings.wpautop) ? editor.getContent() : wp.editor.removep(editor.getContent());
           $textarea.val(value).trigger('change');
         });
       };
 
       // Extend editor selector and on change event handler
-      default_editor_settings.tinymce = $.extend( {}, default_editor_settings.tinymce, { selector: '#'+ uid, setup: editor_on_change } );
+      default_editor_settings.tinymce = $.extend({}, default_editor_settings.tinymce, { selector: '#' + uid, setup: editor_on_change });
 
       // Override editor tinymce settings
-      if ( field_editor_settings.tinymce === false ) {
+      if (field_editor_settings.tinymce === false) {
         default_editor_settings.tinymce = false;
         $editor.addClass('eventful-no-tinymce');
       }
 
       // Override editor quicktags settings
-      if ( field_editor_settings.quicktags === false ) {
+      if (field_editor_settings.quicktags === false) {
         default_editor_settings.quicktags = false;
         $editor.addClass('eventful-no-quicktags');
       }
 
       // Wait until :visible
       var interval = setInterval(function () {
-        if ( $this.is(':visible') ) {
+        if ($this.is(':visible')) {
           window.wp.editor.initialize(uid, default_editor_settings);
           clearInterval(interval);
         }
       });
 
       // Add Media buttons
-      if ( field_editor_settings.media_buttons && window.eventful_media_buttons ) {
+      if (field_editor_settings.media_buttons && window.eventful_media_buttons) {
 
         var $editor_buttons = $editor.find('.wp-media-buttons');
 
-        if ( $editor_buttons.length ) {
+        if ($editor_buttons.length) {
 
           $editor_buttons.find('.eventful-shortcode-button').data('editor-id', uid);
 
@@ -2322,7 +2351,7 @@
 
           $media_buttons.find('.eventful-shortcode-button').data('editor-id', uid);
 
-          $editor.prepend( $media_buttons );
+          $editor.prepend($media_buttons);
 
         }
 
@@ -2335,14 +2364,14 @@
   //
   // Confirm
   //
-  $.fn.eventful_confirm = function() {
-    return this.each( function() {
-      $(this).on('click', function( e ) {
+  $.fn.eventful_confirm = function () {
+    return this.each(function () {
+      $(this).on('click', function (e) {
 
-        var confirm_text   = $(this).data('confirm') || window.eventful_vars.i18n.confirm;
-        var confirm_answer = confirm( confirm_text );
+        var confirm_text = $(this).data('confirm') || window.eventful_vars.i18n.confirm;
+        var confirm_answer = confirm(confirm_text);
 
-        if ( confirm_answer ) {
+        if (confirm_answer) {
           EVENTFUL.vars.is_confirm = true;
           EVENTFUL.vars.form_modified = false;
         } else {
@@ -2354,17 +2383,17 @@
     });
   };
 
-  $.fn.serializeObject = function() {
+  $.fn.serializeObject = function () {
 
     var obj = {};
 
-    $.each( this.serializeArray(), function(i,o){
+    $.each(this.serializeArray(), function (i, o) {
       var n = o.name,
         v = o.value;
 
-        obj[n] = obj[n] === undefined ? v
-          : $.isArray( obj[n] ) ? obj[n].concat( v )
-          : [ obj[n], v ];
+      obj[n] = obj[n] === undefined ? v
+        : $.isArray(obj[n]) ? obj[n].concat(v)
+          : [obj[n], v];
     });
 
     return obj;
@@ -2374,83 +2403,83 @@
   //
   // Options Save
   //
-  $.fn.eventful_save = function() {
-    return this.each( function() {
+  $.fn.eventful_save = function () {
+    return this.each(function () {
 
-      var $this    = $(this),
-          $buttons = $('.eventful-save'),
-          $panel   = $('.eventful-options'),
-          flooding = false,
-          timeout;
+      var $this = $(this),
+        $buttons = $('.eventful-save'),
+        $panel = $('.eventful-options'),
+        flooding = false,
+        timeout;
 
-      $this.on('click', function( e ) {
+      $this.on('click', function (e) {
 
-        if ( !flooding ) {
+        if (!flooding) {
 
-          var $text  = $this.data('save'),
-              $value = $this.val();
+          var $text = $this.data('save'),
+            $value = $this.val();
 
           $buttons.attr('value', $text);
 
-          if ( $this.hasClass('eventful-save-ajax') ) {
+          if ($this.hasClass('eventful-save-ajax')) {
 
             e.preventDefault();
 
             $panel.addClass('eventful-saving');
             $buttons.prop('disabled', true);
 
-            window.wp.ajax.post( 'eventful_'+ $panel.data('unique') +'_ajax_save', {
+            window.wp.ajax.post('eventful_' + $panel.data('unique') + '_ajax_save', {
               data: $('#eventful-form').serializeJSONEVENTFUL()
             })
-            .done( function( response ) {
+              .done(function (response) {
 
-              // clear errors
-              $('.eventful-error').remove();
+                // clear errors
+                $('.eventful-error').remove();
 
-              if ( Object.keys( response.errors ).length ) {
+                if (Object.keys(response.errors).length) {
 
-                var error_icon = '<i class="eventful-label-error eventful-error">!</i>';
+                  var error_icon = '<i class="eventful-label-error eventful-error">!</i>';
 
-                $.each(response.errors, function( key, error_message ) {
+                  $.each(response.errors, function (key, error_message) {
 
-                  var $field = $('[data-depend-id="'+ key +'"]'),
-                      $link  = $('a[href="#tab='+ $field.closest('.eventful-section').data('section-id') +'"]' ),
-                      $tab   = $link.closest('.eventful-tab-item');
+                    var $field = $('[data-depend-id="' + key + '"]'),
+                      $link = $('a[href="#tab=' + $field.closest('.eventful-section').data('section-id') + '"]'),
+                      $tab = $link.closest('.eventful-tab-item');
 
-                  $field.closest('.eventful-fieldset').append( '<p class="eventful-error eventful-error-text">'+ error_message +'</p>' );
+                    $field.closest('.eventful-fieldset').append('<p class="eventful-error eventful-error-text">' + error_message + '</p>');
 
-                  if ( !$link.find('.eventful-error').length ) {
-                    $link.append( error_icon );
-                  }
+                    if (!$link.find('.eventful-error').length) {
+                      $link.append(error_icon);
+                    }
 
-                  if ( !$tab.find('.eventful-arrow .eventful-error').length ) {
-                    $tab.find('.eventful-arrow').append( error_icon );
-                  }
+                    if (!$tab.find('.eventful-arrow .eventful-error').length) {
+                      $tab.find('.eventful-arrow').append(error_icon);
+                    }
 
+                  });
+
+                }
+
+                $panel.removeClass('eventful-saving');
+                $buttons.prop('disabled', false).attr('value', $value);
+                flooding = false;
+
+                EVENTFUL.vars.form_modified = false;
+                EVENTFUL.vars.$form_warning.hide();
+
+                clearTimeout(timeout);
+
+                var $result_success = $('.eventful-form-success');
+                $result_success.empty().append(response.notice).fadeIn('fast', function () {
+                  timeout = setTimeout(function () {
+                    $result_success.fadeOut('fast');
+                  }, 1000);
                 });
 
-              }
-
-              $panel.removeClass('eventful-saving');
-              $buttons.prop('disabled', false).attr('value', $value);
-              flooding = false;
-
-              EVENTFUL.vars.form_modified = false;
-              EVENTFUL.vars.$form_warning.hide();
-
-              clearTimeout(timeout);
-
-              var $result_success = $('.eventful-form-success');
-              $result_success.empty().append(response.notice).fadeIn('fast', function() {
-                timeout = setTimeout( function() {
-                  $result_success.fadeOut('fast');
-                }, 1000);
+              })
+              .fail(function (response) {
+                alert(response.error);
               });
-
-            })
-            .fail( function( response ) {
-              alert( response.error );
-            });
 
           } else {
 
@@ -2470,26 +2499,26 @@
   //
   // Option Framework
   //
-  $.fn.eventful_options = function() {
-    return this.each( function() {
+  $.fn.eventful_options = function () {
+    return this.each(function () {
 
-      var $this         = $(this),
-          $content      = $this.find('.eventful-content'),
-          $form_success = $this.find('.eventful-form-success'),
-          $form_warning = $this.find('.eventful-form-warning'),
-          $save_button  = $this.find('.eventful-header .eventful-save');
+      var $this = $(this),
+        $content = $this.find('.eventful-content'),
+        $form_success = $this.find('.eventful-form-success'),
+        $form_warning = $this.find('.eventful-form-warning'),
+        $save_button = $this.find('.eventful-header .eventful-save');
 
       EVENTFUL.vars.$form_warning = $form_warning;
 
       // Shows a message white leaving theme options without saving
-      if ( $form_warning.length ) {
+      if ($form_warning.length) {
 
-        window.onbeforeunload = function() {
-          return ( EVENTFUL.vars.form_modified ) ? true : undefined;
+        window.onbeforeunload = function () {
+          return (EVENTFUL.vars.form_modified) ? true : undefined;
         };
 
-        $content.on('change keypress', ':input', function() {
-          if ( !EVENTFUL.vars.form_modified ) {
+        $content.on('change keypress', ':input', function () {
+          if (!EVENTFUL.vars.form_modified) {
             $form_success.hide();
             $form_warning.fadeIn('fast');
             EVENTFUL.vars.form_modified = true;
@@ -2498,14 +2527,14 @@
 
       }
 
-      if ( $form_success.hasClass('eventful-form-show') ) {
-        setTimeout( function() {
+      if ($form_success.hasClass('eventful-form-show')) {
+        setTimeout(function () {
           $form_success.fadeOut('fast');
         }, 1000);
       }
 
       $(document).keydown(function (event) {
-        if ( ( event.ctrlKey || event.metaKey ) && event.which === 83 ) {
+        if ((event.ctrlKey || event.metaKey) && event.which === 83) {
           $save_button.trigger('click');
           event.preventDefault();
           return false;
@@ -2518,26 +2547,26 @@
   //
   // Taxonomy Framework
   //
-  $.fn.eventful_taxonomy = function() {
-    return this.each( function() {
+  $.fn.eventful_taxonomy = function () {
+    return this.each(function () {
 
       var $this = $(this),
-          $form = $this.parents('form');
+        $form = $this.parents('form');
 
-      if ( $form.attr('id') === 'addtag' ) {
+      if ($form.attr('id') === 'addtag') {
 
         var $submit = $form.find('#submit'),
-            $cloned = $this.children('.eventful-field').eventful_clone();
+          $cloned = $this.children('.eventful-field').eventful_clone();
 
-        $submit.on( 'click', function() {
+        $submit.on('click', function () {
 
-          if ( !$form.find('.form-required').hasClass('form-invalid') ) {
+          if (!$form.find('.form-required').hasClass('form-invalid')) {
 
             $this.data('inited', false);
 
             $this.empty();
 
-            $this.html( $cloned );
+            $this.html($cloned);
 
             $cloned = $cloned.eventful_clone();
 
@@ -2555,31 +2584,31 @@
   //
   // Shortcode Framework
   //
-  $.fn.eventful_shortcode = function() {
+  $.fn.eventful_shortcode = function () {
 
     var base = this;
 
-    base.shortcode_parse = function( serialize, key ) {
+    base.shortcode_parse = function (serialize, key) {
 
       var shortcode = '';
 
-      $.each(serialize, function( shortcode_key, shortcode_values ) {
+      $.each(serialize, function (shortcode_key, shortcode_values) {
 
-        key = ( key ) ? key : shortcode_key;
+        key = (key) ? key : shortcode_key;
 
         shortcode += '[' + key;
 
-        $.each(shortcode_values, function( shortcode_tag, shortcode_value ) {
+        $.each(shortcode_values, function (shortcode_tag, shortcode_value) {
 
-          if ( shortcode_tag === 'content' ) {
+          if (shortcode_tag === 'content') {
 
             shortcode += ']';
             shortcode += shortcode_value;
-            shortcode += '[/'+ key +'';
+            shortcode += '[/' + key + '';
 
           } else {
 
-            shortcode += base.shortcode_tags( shortcode_tag, shortcode_value );
+            shortcode += base.shortcode_tags(shortcode_tag, shortcode_value);
 
           }
 
@@ -2593,26 +2622,26 @@
 
     };
 
-    base.shortcode_tags = function( shortcode_tag, shortcode_value ) {
+    base.shortcode_tags = function (shortcode_tag, shortcode_value) {
 
       var shortcode = '';
 
-      if ( shortcode_value !== '' ) {
+      if (shortcode_value !== '') {
 
-        if ( typeof shortcode_value === 'object' && !$.isArray( shortcode_value ) ) {
+        if (typeof shortcode_value === 'object' && !$.isArray(shortcode_value)) {
 
-          $.each(shortcode_value, function( sub_shortcode_tag, sub_shortcode_value ) {
+          $.each(shortcode_value, function (sub_shortcode_tag, sub_shortcode_value) {
 
             // sanitize spesific key/value
-            switch( sub_shortcode_tag ) {
+            switch (sub_shortcode_tag) {
 
               case 'background-image':
-                sub_shortcode_value = ( sub_shortcode_value.url  ) ? sub_shortcode_value.url : '';
-              break;
+                sub_shortcode_value = (sub_shortcode_value.url) ? sub_shortcode_value.url : '';
+                break;
 
             }
 
-            if ( sub_shortcode_value !== '' ) {
+            if (sub_shortcode_value !== '') {
               shortcode += ' ' + sub_shortcode_tag + '="' + sub_shortcode_value.toString() + '"';
             }
 
@@ -2630,13 +2659,13 @@
 
     };
 
-    base.insertAtChars = function( _this, currentValue ) {
+    base.insertAtChars = function (_this, currentValue) {
 
-      var obj = ( typeof _this[0].name !== 'undefined' ) ? _this[0] : _this;
+      var obj = (typeof _this[0].name !== 'undefined') ? _this[0] : _this;
 
-      if ( obj.value.length && typeof obj.selectionStart !== 'undefined' ) {
+      if (obj.value.length && typeof obj.selectionStart !== 'undefined') {
         obj.focus();
-        return obj.value.substring( 0, obj.selectionStart ) + currentValue + obj.value.substring( obj.selectionEnd, obj.value.length );
+        return obj.value.substring(0, obj.selectionStart) + currentValue + obj.value.substring(obj.selectionEnd, obj.value.length);
       } else {
         obj.focus();
         return currentValue;
@@ -2644,95 +2673,95 @@
 
     };
 
-    base.send_to_editor = function( html, editor_id ) {
+    base.send_to_editor = function (html, editor_id) {
 
       var tinymce_editor;
 
-      if ( typeof tinymce !== 'undefined' ) {
-        tinymce_editor = tinymce.get( editor_id );
+      if (typeof tinymce !== 'undefined') {
+        tinymce_editor = tinymce.get(editor_id);
       }
 
-      if ( tinymce_editor && !tinymce_editor.isHidden() ) {
-        tinymce_editor.execCommand( 'mceInsertContent', false, html );
+      if (tinymce_editor && !tinymce_editor.isHidden()) {
+        tinymce_editor.execCommand('mceInsertContent', false, html);
       } else {
-        var $editor = $('#'+editor_id);
-        $editor.val( base.insertAtChars( $editor, html ) ).trigger('change');
+        var $editor = $('#' + editor_id);
+        $editor.val(base.insertAtChars($editor, html)).trigger('change');
       }
 
     };
 
-    return this.each( function() {
+    return this.each(function () {
 
-      var $modal   = $(this),
-          $load    = $modal.find('.eventful-modal-load'),
-          $content = $modal.find('.eventful-modal-content'),
-          $insert  = $modal.find('.eventful-modal-insert'),
-          $loading = $modal.find('.eventful-modal-loading'),
-          $select  = $modal.find('select'),
-          modal_id = $modal.data('modal-id'),
-          nonce    = $modal.data('nonce'),
-          editor_id,
-          target_id,
-          gutenberg_id,
-          sc_key,
-          sc_name,
-          sc_view,
-          sc_group,
-          $cloned,
-          $button;
+      var $modal = $(this),
+        $load = $modal.find('.eventful-modal-load'),
+        $content = $modal.find('.eventful-modal-content'),
+        $insert = $modal.find('.eventful-modal-insert'),
+        $loading = $modal.find('.eventful-modal-loading'),
+        $select = $modal.find('select'),
+        modal_id = $modal.data('modal-id'),
+        nonce = $modal.data('nonce'),
+        editor_id,
+        target_id,
+        gutenberg_id,
+        sc_key,
+        sc_name,
+        sc_view,
+        sc_group,
+        $cloned,
+        $button;
 
-      $(document).on('click', '.eventful-shortcode-button[data-modal-id="'+ modal_id +'"]', function( e ) {
+      $(document).on('click', '.eventful-shortcode-button[data-modal-id="' + modal_id + '"]', function (e) {
 
         e.preventDefault();
 
-        $button      = $(this);
-        editor_id    = $button.data('editor-id')    || false;
-        target_id    = $button.data('target-id')    || false;
+        $button = $(this);
+        editor_id = $button.data('editor-id') || false;
+        target_id = $button.data('target-id') || false;
         gutenberg_id = $button.data('gutenberg-id') || false;
 
         $modal.removeClass('hidden');
 
         // single usage trigger first shortcode
-        if ( $modal.hasClass('eventful-shortcode-single') && sc_name === undefined ) {
+        if ($modal.hasClass('eventful-shortcode-single') && sc_name === undefined) {
           $select.trigger('change');
         }
 
       });
 
-      $select.on( 'change', function() {
+      $select.on('change', function () {
 
-        var $option   = $(this);
+        var $option = $(this);
         var $selected = $option.find(':selected');
 
-        sc_key   = $option.val();
-        sc_name  = $selected.data('shortcode');
-        sc_view  = $selected.data('view') || 'normal';
+        sc_key = $option.val();
+        sc_name = $selected.data('shortcode');
+        sc_view = $selected.data('view') || 'normal';
         sc_group = $selected.data('group') || sc_name;
 
         $load.empty();
 
-        if ( sc_key ) {
+        if (sc_key) {
 
           $loading.show();
 
-          window.wp.ajax.post( 'eventful-get-shortcode-'+ modal_id, {
+          window.wp.ajax.post('eventful-get-shortcode-' + modal_id, {
             shortcode_key: sc_key,
             nonce: nonce
           })
-          .done( function( response ) {
+            .done(function (response) {
 
-            $loading.hide();
+              $loading.hide();
 
-            var $appended = $(response.content).appendTo($load);
+              var $appended = $(response.content).appendTo($load);
 
-            $insert.parent().removeClass('hidden');
+              $insert.parent().removeClass('hidden');
 
-            $cloned = $appended.find('.eventful--repeat-shortcode').eventful_clone();
+              $cloned = $appended.find('.eventful--repeat-shortcode').eventful_clone();
 
-            $appended.eventful_reload_script();
-            $appended.find('.eventful-fields').eventful_reload_script();
+              $appended.eventful_reload_script();
+              $appended.find('.eventful-fields').eventful_reload_script();
 
-          });
+            });
 
         } else {
 
@@ -2742,62 +2771,62 @@
 
       });
 
-      $insert.on('click', function( e ) {
+      $insert.on('click', function (e) {
 
         e.preventDefault();
 
-        if ( $insert.prop('disabled') || $insert.attr('disabled') ) { return; }
+        if ($insert.prop('disabled') || $insert.attr('disabled')) { return; }
 
         var shortcode = '';
         var serialize = $modal.find('.eventful-field:not(.eventful-depend-on)').find(':input:not(.ignore)').serializeObjectEVENTFUL();
 
-        switch ( sc_view ) {
+        switch (sc_view) {
 
           case 'contents':
-            var contentsObj = ( sc_name ) ? serialize[sc_name] : serialize;
-            $.each(contentsObj, function( sc_key, sc_value ) {
-              var sc_tag = ( sc_name ) ? sc_name : sc_key;
-              shortcode += '['+ sc_tag +']'+ sc_value +'[/'+ sc_tag +']';
+            var contentsObj = (sc_name) ? serialize[sc_name] : serialize;
+            $.each(contentsObj, function (sc_key, sc_value) {
+              var sc_tag = (sc_name) ? sc_name : sc_key;
+              shortcode += '[' + sc_tag + ']' + sc_value + '[/' + sc_tag + ']';
             });
-          break;
+            break;
 
           case 'group':
 
             shortcode += '[' + sc_name;
-            $.each(serialize[sc_name], function( sc_key, sc_value ) {
-              shortcode += base.shortcode_tags( sc_key, sc_value );
+            $.each(serialize[sc_name], function (sc_key, sc_value) {
+              shortcode += base.shortcode_tags(sc_key, sc_value);
             });
             shortcode += ']';
-            shortcode += base.shortcode_parse( serialize[sc_group], sc_group );
+            shortcode += base.shortcode_parse(serialize[sc_group], sc_group);
             shortcode += '[/' + sc_name + ']';
 
-          break;
+            break;
 
           case 'repeater':
-            shortcode += base.shortcode_parse( serialize[sc_group], sc_group );
-          break;
+            shortcode += base.shortcode_parse(serialize[sc_group], sc_group);
+            break;
 
           default:
-            shortcode += base.shortcode_parse( serialize );
-          break;
+            shortcode += base.shortcode_parse(serialize);
+            break;
 
         }
 
-        shortcode = ( shortcode === '' ) ? '['+ sc_name +']' : shortcode;
+        shortcode = (shortcode === '') ? '[' + sc_name + ']' : shortcode;
 
-        if ( gutenberg_id ) {
+        if (gutenberg_id) {
 
           var content = window.eventful_gutenberg_props.attributes.hasOwnProperty('shortcode') ? window.eventful_gutenberg_props.attributes.shortcode : '';
-          window.eventful_gutenberg_props.setAttributes({shortcode: content + shortcode});
+          window.eventful_gutenberg_props.setAttributes({ shortcode: content + shortcode });
 
-        } else if ( editor_id ) {
+        } else if (editor_id) {
 
-          base.send_to_editor( shortcode, editor_id );
+          base.send_to_editor(shortcode, editor_id);
 
         } else {
 
           var $textarea = (target_id) ? $(target_id) : $button.parent().find('textarea');
-          $textarea.val( base.insertAtChars( $textarea, shortcode ) ).trigger('change');
+          $textarea.val(base.insertAtChars($textarea, shortcode)).trigger('change');
 
         }
 
@@ -2805,31 +2834,31 @@
 
       });
 
-      $modal.on('click', '.eventful--repeat-button', function( e ) {
+      $modal.on('click', '.eventful--repeat-button', function (e) {
 
         e.preventDefault();
 
         var $repeatable = $modal.find('.eventful--repeatable');
-        var $new_clone  = $cloned.eventful_clone();
+        var $new_clone = $cloned.eventful_clone();
         var $remove_btn = $new_clone.find('.eventful-repeat-remove');
 
-        var $appended = $new_clone.appendTo( $repeatable );
+        var $appended = $new_clone.appendTo($repeatable);
 
         $new_clone.find('.eventful-fields').eventful_reload_script();
 
-        EVENTFUL.helper.name_nested_replace( $modal.find('.eventful--repeat-shortcode'), sc_group );
+        EVENTFUL.helper.name_nested_replace($modal.find('.eventful--repeat-shortcode'), sc_group);
 
-        $remove_btn.on('click', function() {
+        $remove_btn.on('click', function () {
 
           $new_clone.remove();
 
-          EVENTFUL.helper.name_nested_replace( $modal.find('.eventful--repeat-shortcode'), sc_group );
+          EVENTFUL.helper.name_nested_replace($modal.find('.eventful--repeat-shortcode'), sc_group);
 
         });
 
       });
 
-      $modal.on('click', '.eventful-modal-close, .eventful-modal-overlay', function() {
+      $modal.on('click', '.eventful-modal-close, .eventful-modal-overlay', function () {
         $modal.addClass('hidden');
       });
 
@@ -2839,19 +2868,19 @@
   //
   // WP Color Picker
   //
-  if ( typeof Color === 'function' ) {
+  if (typeof Color === 'function') {
 
-    Color.prototype.toString = function() {
+    Color.prototype.toString = function () {
 
-      if ( this._alpha < 1 ) {
+      if (this._alpha < 1) {
         return this.toCSS('rgba', this._alpha).replace(/\s+/g, '');
       }
 
-      var hex = parseInt( this._color, 10 ).toString( 16 );
+      var hex = parseInt(this._color, 10).toString(16);
 
-      if ( this.error ) { return ''; }
+      if (this.error) { return ''; }
 
-      if ( hex.length < 6 ) {
+      if (hex.length < 6) {
         for (var i = 6 - hex.length - 1; i >= 0; i--) {
           hex = '0' + hex;
         }
@@ -2863,32 +2892,32 @@
 
   }
 
-  EVENTFUL.funcs.parse_color = function( color ) {
+  EVENTFUL.funcs.parse_color = function (color) {
 
     var value = color.replace(/\s+/g, ''),
-        trans = ( value.indexOf('rgba') !== -1 ) ? parseFloat( value.replace(/^.*,(.+)\)/, '$1') * 100 ) : 100,
-        rgba  = ( trans < 100 ) ? true : false;
+      trans = (value.indexOf('rgba') !== -1) ? parseFloat(value.replace(/^.*,(.+)\)/, '$1') * 100) : 100,
+      rgba = (trans < 100) ? true : false;
 
     return { value: value, transparent: trans, rgba: rgba };
 
   };
 
-  $.fn.eventful_color = function() {
-    return this.each( function() {
+  $.fn.eventful_color = function () {
+    return this.each(function () {
 
-      var $input        = $(this),
-          picker_color  = EVENTFUL.funcs.parse_color( $input.val() ),
-          palette_color = window.eventful_vars.color_palette.length ? window.eventful_vars.color_palette : true,
-          $container;
+      var $input = $(this),
+        picker_color = EVENTFUL.funcs.parse_color($input.val()),
+        palette_color = window.eventful_vars.color_palette.length ? window.eventful_vars.color_palette : true,
+        $container;
 
       // Destroy and Reinit
-      if ( $input.hasClass('wp-color-picker') ) {
+      if ($input.hasClass('wp-color-picker')) {
         $input.closest('.wp-picker-container').after($input).remove();
       }
 
       $input.wpColorPicker({
         palettes: palette_color,
-        change: function( event, ui ) {
+        change: function (event, ui) {
 
           var ui_color_value = ui.color.toString();
 
@@ -2897,32 +2926,32 @@
           $input.val(ui_color_value).trigger('change');
 
         },
-        create: function() {
+        create: function () {
 
           $container = $input.closest('.wp-picker-container');
 
           var a8cIris = $input.data('a8cIris'),
-              $transparent_wrap = $('<div class="eventful--transparent-wrap">' +
-                                '<div class="eventful--transparent-slider"></div>' +
-                                '<div class="eventful--transparent-offset"></div>' +
-                                '<div class="eventful--transparent-text"></div>' +
-                                '<div class="eventful--transparent-button">transparent <i class="fas fa-toggle-off"></i></div>' +
-                                '</div>').appendTo( $container.find('.wp-picker-holder') ),
-              $transparent_slider = $transparent_wrap.find('.eventful--transparent-slider'),
-              $transparent_text   = $transparent_wrap.find('.eventful--transparent-text'),
-              $transparent_offset = $transparent_wrap.find('.eventful--transparent-offset'),
-              $transparent_button = $transparent_wrap.find('.eventful--transparent-button');
+            $transparent_wrap = $('<div class="eventful--transparent-wrap">' +
+              '<div class="eventful--transparent-slider"></div>' +
+              '<div class="eventful--transparent-offset"></div>' +
+              '<div class="eventful--transparent-text"></div>' +
+              '<div class="eventful--transparent-button">transparent <i class="icofont-simple-down"></i></div>' +
+              '</div>').appendTo($container.find('.wp-picker-holder')),
+            $transparent_slider = $transparent_wrap.find('.eventful--transparent-slider'),
+            $transparent_text = $transparent_wrap.find('.eventful--transparent-text'),
+            $transparent_offset = $transparent_wrap.find('.eventful--transparent-offset'),
+            $transparent_button = $transparent_wrap.find('.eventful--transparent-button');
 
-          if ( $input.val() === 'transparent' ) {
+          if ($input.val() === 'transparent') {
             $container.addClass('eventful--transparent-active');
           }
 
-          $transparent_button.on('click', function() {
-            if ( $input.val() !== 'transparent' ) {
+          $transparent_button.on('click', function () {
+            if ($input.val() !== 'transparent') {
               $input.val('transparent').trigger('change').removeClass('iris-error');
               $container.addClass('eventful--transparent-active');
             } else {
-              $input.val( a8cIris._color.toString() ).trigger('change');
+              $input.val(a8cIris._color.toString()).trigger('change');
               $container.removeClass('eventful--transparent-active');
             }
           });
@@ -2932,23 +2961,23 @@
             step: 1,
             min: 0,
             max: 100,
-            slide: function( event, ui ) {
+            slide: function (event, ui) {
 
-              var slide_value = parseFloat( ui.value / 100 );
+              var slide_value = parseFloat(ui.value / 100);
               a8cIris._color._alpha = slide_value;
-              $input.wpColorPicker( 'color', a8cIris._color.toString() );
-              $transparent_text.text( ( slide_value === 1 || slide_value === 0 ? '' : slide_value ) );
+              $input.wpColorPicker('color', a8cIris._color.toString());
+              $transparent_text.text((slide_value === 1 || slide_value === 0 ? '' : slide_value));
 
             },
-            create: function() {
+            create: function () {
 
-              var slide_value = parseFloat( picker_color.transparent / 100 ),
-                  text_value  = slide_value < 1 ? slide_value : '';
+              var slide_value = parseFloat(picker_color.transparent / 100),
+                text_value = slide_value < 1 ? slide_value : '';
 
               $transparent_text.text(text_value);
               $transparent_offset.css('background-color', picker_color.value);
 
-              $container.on('click', '.wp-picker-clear', function() {
+              $container.on('click', '.wp-picker-clear', function () {
 
                 a8cIris._color._alpha = 1;
                 $transparent_text.text('');
@@ -2958,17 +2987,17 @@
 
               });
 
-              $container.on('click', '.wp-picker-default', function() {
+              $container.on('click', '.wp-picker-default', function () {
 
-                var default_color = EVENTFUL.funcs.parse_color( $input.data('default-color') ),
-                    default_value = parseFloat( default_color.transparent / 100 ),
-                    default_text  = default_value < 1 ? default_value : '';
+                var default_color = EVENTFUL.funcs.parse_color($input.data('default-color')),
+                  default_value = parseFloat(default_color.transparent / 100),
+                  default_text = default_value < 1 ? default_value : '';
 
                 a8cIris._color._alpha = default_value;
                 $transparent_text.text(default_text);
                 $transparent_slider.slider('option', 'value', default_color.transparent);
 
-                if ( default_color.value === 'transparent' ) {
+                if (default_color.value === 'transparent') {
                   $input.removeClass('iris-error');
                   $container.addClass('eventful--transparent-active');
                 }
@@ -2986,28 +3015,28 @@
   //
   // ChosenJS
   //
-  $.fn.eventful_chosen = function() {
-    return this.each( function() {
+  $.fn.eventful_chosen = function () {
+    return this.each(function () {
 
-      var $this       = $(this),
-          $inited     = $this.parent().find('.chosen-container'),
-          is_sortable = $this.hasClass('eventful-chosen-sortable') || false,
-          is_ajax     = $this.hasClass('eventful-chosen-ajax') || false,
-          is_multiple = $this.attr('multiple') || false,
-          set_width   = is_multiple ? '100%' : 'auto',
-          set_options = $.extend({
-            allow_single_deselect: true,
-            disable_search_threshold: 10,
-            width: set_width,
-            no_results_text: window.eventful_vars.i18n.no_results_text,
-          }, $this.data('chosen-settings'));
+      var $this = $(this),
+        $inited = $this.parent().find('.chosen-container'),
+        is_sortable = $this.hasClass('eventful-chosen-sortable') || false,
+        is_ajax = $this.hasClass('eventful-chosen-ajax') || false,
+        is_multiple = $this.attr('multiple') || false,
+        set_width = is_multiple ? '100%' : 'auto',
+        set_options = $.extend({
+          allow_single_deselect: true,
+          disable_search_threshold: 10,
+          width: set_width,
+          no_results_text: window.eventful_vars.i18n.no_results_text,
+        }, $this.data('chosen-settings'));
 
-      if ( $inited.length ) {
+      if ($inited.length) {
         $inited.remove();
       }
 
       // Chosen ajax
-      if ( is_ajax ) {
+      if (is_ajax) {
 
         var set_ajax_options = $.extend({
           data: {
@@ -3033,22 +3062,22 @@
       }
 
       // Chosen keep options order
-      if ( is_multiple ) {
+      if (is_multiple) {
 
         var $hidden_select = $this.parent().find('.eventful-hide-select');
-        var $hidden_value  = $hidden_select.val() || [];
+        var $hidden_value = $hidden_select.val() || [];
 
-        $this.on('change', function(obj, result) {
+        $this.on('change', function (obj, result) {
 
-          if ( result && result.selected ) {
-            $hidden_select.append( '<option value="'+ result.selected +'" selected="selected">'+ result.selected +'</option>' );
-          } else if ( result && result.deselected ) {
-            $hidden_select.find('option[value="'+ result.deselected +'"]').remove();
+          if (result && result.selected) {
+            $hidden_select.append('<option value="' + result.selected + '" selected="selected">' + result.selected + '</option>');
+          } else if (result && result.deselected) {
+            $hidden_select.find('option[value="' + result.deselected + '"]').remove();
           }
 
           // Force customize refresh
-          if ( window.wp.customize !== undefined && $hidden_select.children().length === 0 && $hidden_select.data('customize-setting-link') ) {
-            window.wp.customize.control( $hidden_select.data('customize-setting-link') ).setting.set('');
+          if (window.wp.customize !== undefined && $hidden_select.children().length === 0 && $hidden_select.data('customize-setting-link')) {
+            window.wp.customize.control($hidden_select.data('customize-setting-link')).setting.set('');
           }
 
           $hidden_select.trigger('change');
@@ -3061,13 +3090,13 @@
       }
 
       // Chosen sortable
-      if ( is_sortable ) {
+      if (is_sortable) {
 
         var $chosen_container = $this.parent().find('.chosen-container');
-        var $chosen_choices   = $chosen_container.find('.chosen-choices');
+        var $chosen_choices = $chosen_container.find('.chosen-choices');
 
-        $chosen_choices.bind('mousedown', function( event ) {
-          if ( $(event.target).is('span') ) {
+        $chosen_choices.bind('mousedown', function (event) {
+          if ($(event.target).is('span')) {
             event.stopPropagation();
           }
         });
@@ -3077,21 +3106,21 @@
           helper: 'orginal',
           cursor: 'move',
           placeholder: 'search-choice-placeholder',
-          start: function(e,ui) {
-            ui.placeholder.width( ui.item.innerWidth() );
-            ui.placeholder.height( ui.item.innerHeight() );
+          start: function (e, ui) {
+            ui.placeholder.width(ui.item.innerWidth());
+            ui.placeholder.height(ui.item.innerHeight());
           },
-          update: function( e, ui ) {
+          update: function (e, ui) {
 
             var select_options = '';
-            var chosen_object  = $this.data('chosen');
-            var $prev_select   = $this.parent().find('.eventful-hide-select');
+            var chosen_object = $this.data('chosen');
+            var $prev_select = $this.parent().find('.eventful-hide-select');
 
-            $chosen_choices.find('.search-choice-close').each( function() {
+            $chosen_choices.find('.search-choice-close').each(function () {
               var option_array_index = $(this).data('option-array-index');
-              $.each(chosen_object.results_data, function(index, data) {
-                if ( data.array_index === option_array_index ){
-                  select_options += '<option value="'+ data.value +'" selected>'+ data.value +'</option>';
+              $.each(chosen_object.results_data, function (index, data) {
+                if (data.array_index === option_array_index) {
+                  select_options += '<option value="' + data.value + '" selected>' + data.value + '</option>';
                 }
               });
             });
@@ -3111,15 +3140,15 @@
   //
   // Helper Checkbox Checker
   //
-  $.fn.eventful_checkbox = function() {
-    return this.each( function() {
+  $.fn.eventful_checkbox = function () {
+    return this.each(function () {
 
-      var $this     = $(this),
-          $input    = $this.find('.eventful--input'),
-          $checkbox = $this.find('.eventful--checkbox');
+      var $this = $(this),
+        $input = $this.find('.eventful--input'),
+        $checkbox = $this.find('.eventful--checkbox');
 
-      $checkbox.on('click', function() {
-        $input.val( Number( $checkbox.prop('checked') ) ).trigger('change');
+      $checkbox.on('click', function () {
+        $input.val(Number($checkbox.prop('checked'))).trigger('change');
       });
 
     });
@@ -3128,23 +3157,23 @@
   //
   // Helper Check/Uncheck All
   //
-  $.fn.eventful_checkbox_all = function() {
-    return this.each( function() {
+  $.fn.eventful_checkbox_all = function () {
+    return this.each(function () {
 
       var $this = $(this);
 
-      $this.on('click', function() {
+      $this.on('click', function () {
 
         var $inputs = $this.closest('.eventful-field-checkbox').find(':input'),
-            uncheck = false;
+          uncheck = false;
 
-        $inputs.each(function() {
-          if ( ! $(this).prop('checked') ) {
+        $inputs.each(function () {
+          if (!$(this).prop('checked')) {
             uncheck = true;
           }
         });
 
-        if ( uncheck ) {
+        if (uncheck) {
           $inputs.prop('checked', 'checked');
           $inputs.attr('checked', 'checked');
         } else {
@@ -3162,20 +3191,20 @@
   //
   // Siblings
   //
-  $.fn.eventful_siblings = function() {
-    return this.each( function() {
+  $.fn.eventful_siblings = function () {
+    return this.each(function () {
 
-      var $this     = $(this),
-          $siblings = $this.find('.eventful--sibling'),
-          multiple  = $this.data('multiple') || false;
-
-      $siblings.on('click', function() {
+      var $this = $(this),
+        $siblings = $this.find('.eventful--sibling:not(.eventful-pro-only)'),
+        multiple = $this.data('multiple') || false;
+      $this.find('.eventful--sibling.eventful-pro-only').find('input').prop('disable', true)
+      $siblings.on('click', function () {
 
         var $sibling = $(this);
 
-        if ( multiple ) {
+        if (multiple) {
 
-          if ( $sibling.hasClass('eventful--active') ) {
+          if ($sibling.hasClass('eventful--active')) {
             $sibling.removeClass('eventful--active');
             $sibling.find('input').prop('checked', false).trigger('change');
           } else {
@@ -3199,28 +3228,28 @@
   //
   // Help Tooltip
   //
-  $.fn.eventful_help = function() {
-    return this.each( function() {
+  $.fn.eventful_help = function () {
+    return this.each(function () {
 
       var $this = $(this),
-          $tooltip,
-          offset_left;
+        $tooltip,
+        offset_left;
 
       $this.on({
-        mouseenter: function() {
+        mouseenter: function () {
 
-          $tooltip = $( '<div class="eventful-tooltip"></div>' ).html( $this.find('.eventful-help-text').html() ).appendTo('body');
-          offset_left = ( EVENTFUL.vars.is_rtl ) ? ( $this.offset().left + 24 ) : ( $this.offset().left - $tooltip.outerWidth() );
+          $tooltip = $('<div class="eventful-tooltip"></div>').html($this.find('.eventful-help-text').html()).appendTo('body');
+          offset_left = (EVENTFUL.vars.is_rtl) ? ($this.offset().left + 24) : ($this.offset().left - $tooltip.outerWidth());
 
           $tooltip.css({
-            top: $this.offset().top - ( ( $tooltip.outerHeight() / 2 ) - 14 ),
+            top: $this.offset().top - (($tooltip.outerHeight() / 2) - 14),
             left: offset_left,
           });
 
         },
-        mouseleave: function() {
+        mouseleave: function () {
 
-          if ( $tooltip !== undefined ) {
+          if ($tooltip !== undefined) {
             $tooltip.remove();
           }
 
@@ -3234,30 +3263,30 @@
   //
   // Customize Refresh
   //
-  $.fn.eventful_customizer_refresh = function() {
-    return this.each( function() {
+  $.fn.eventful_customizer_refresh = function () {
+    return this.each(function () {
 
-      var $this    = $(this),
-          $complex = $this.closest('.eventful-customize-complex');
+      var $this = $(this),
+        $complex = $this.closest('.eventful-customize-complex');
 
-      if ( $complex.length ) {
+      if ($complex.length) {
 
-       var unique_id = $complex.data('unique-id');
+        var unique_id = $complex.data('unique-id');
 
-        if ( unique_id === undefined ) {
+        if (unique_id === undefined) {
           return;
         }
 
-        var $input    = $complex.find(':input'),
-            option_id = $complex.data('option-id'),
-            obj       = $input.serializeObjectEVENTFUL(),
-            data      = ( ! $.isEmptyObject(obj) && obj[unique_id] && obj[unique_id][option_id] ) ? obj[unique_id][option_id] : '',
-            control   = window.wp.customize.control(unique_id +'['+ option_id +']');
+        var $input = $complex.find(':input'),
+          option_id = $complex.data('option-id'),
+          obj = $input.serializeObjectEVENTFUL(),
+          data = (!$.isEmptyObject(obj) && obj[unique_id] && obj[unique_id][option_id]) ? obj[unique_id][option_id] : '',
+          control = window.wp.customize.control(unique_id + '[' + option_id + ']');
 
         // clear the value to force refresh.
         control.setting._value = null;
 
-        control.setting.set( data );
+        control.setting.set(data);
 
       } else {
 
@@ -3273,31 +3302,31 @@
   //
   // Customize Listen Form Elements
   //
-  $.fn.eventful_customizer_listen = function( options ) {
+  $.fn.eventful_customizer_listen = function (options) {
 
     var settings = $.extend({
       closest: false,
-    }, options );
+    }, options);
 
-    return this.each( function() {
+    return this.each(function () {
 
-      if ( window.wp.customize === undefined ) { return; }
+      if (window.wp.customize === undefined) { return; }
 
-      var $this     = ( settings.closest ) ? $(this).closest('.eventful-customize-complex') : $(this),
-          $input    = $this.find(':input'),
-          unique_id = $this.data('unique-id'),
-          option_id = $this.data('option-id');
+      var $this = (settings.closest) ? $(this).closest('.eventful-customize-complex') : $(this),
+        $input = $this.find(':input'),
+        unique_id = $this.data('unique-id'),
+        option_id = $this.data('option-id');
 
-      if ( unique_id === undefined ) {
+      if (unique_id === undefined) {
         return;
       }
 
-      $input.on('change keyup eventful.change', function() {
+      $input.on('change keyup eventful.change', function () {
 
         var obj = $this.find(':input').serializeObjectEVENTFUL();
-        var val = ( !$.isEmptyObject(obj) && obj[unique_id] && obj[unique_id][option_id] ) ? obj[unique_id][option_id] : '';
+        var val = (!$.isEmptyObject(obj) && obj[unique_id] && obj[unique_id][option_id]) ? obj[unique_id][option_id] : '';
 
-        window.wp.customize.control( unique_id +'['+ option_id +']' ).setting.set( val );
+        window.wp.customize.control(unique_id + '[' + option_id + ']').setting.set(val);
 
       });
 
@@ -3307,18 +3336,18 @@
   //
   // Customizer Listener for Reload JS
   //
-  $(document).on('expanded', '.control-section', function() {
+  $(document).on('expanded', '.control-section', function () {
 
-    var $this  = $(this);
+    var $this = $(this);
 
-    if ( $this.hasClass('open') && !$this.data('inited') ) {
+    if ($this.hasClass('open') && !$this.data('inited')) {
 
-      var $fields  = $this.find('.eventful-customize-field');
+      var $fields = $this.find('.eventful-customize-field');
       var $complex = $this.find('.eventful-customize-complex');
 
-      if ( $fields.length ) {
+      if ($fields.length) {
         $this.eventful_dependency();
-        $fields.eventful_reload_script({dependency: false});
+        $fields.eventful_reload_script({ dependency: false });
         $complex.eventful_customizer_listen();
       }
 
@@ -3331,13 +3360,13 @@
   //
   // Window on resize
   //
-  EVENTFUL.vars.$window.on('resize eventful.resize', EVENTFUL.helper.debounce( function( event ) {
+  EVENTFUL.vars.$window.on('resize eventful.resize', EVENTFUL.helper.debounce(function (event) {
 
     var window_width = navigator.userAgent.indexOf('AppleWebKit/') > -1 ? EVENTFUL.vars.$window.width() : window.innerWidth;
 
-    if ( window_width <= 782 && !EVENTFUL.vars.onloaded ) {
+    if (window_width <= 782 && !EVENTFUL.vars.onloaded) {
       $('.eventful-section').eventful_reload_script();
-      EVENTFUL.vars.onloaded  = true;
+      EVENTFUL.vars.onloaded = true;
     }
 
   }, 200)).trigger('eventful.resize');
@@ -3345,30 +3374,30 @@
   //
   // Widgets Framework
   //
-  $.fn.eventful_widgets = function() {
-    return this.each( function() {
+  $.fn.eventful_widgets = function () {
+    return this.each(function () {
 
-      $(document).on('widget-added widget-updated', function( event, $widget ) {
+      $(document).on('widget-added widget-updated', function (event, $widget) {
 
         var $fields = $widget.find('.eventful-fields');
 
-        if ( $fields.length ) {
+        if ($fields.length) {
           $fields.eventful_reload_script();
         }
 
       });
 
-      $(document).on('click', '.widget-top', function( event ) {
+      $(document).on('click', '.widget-top', function (event) {
 
         var $fields = $(this).parent().find('.eventful-fields');
 
-        if ( $fields.length ) {
+        if ($fields.length) {
           $fields.eventful_reload_script();
         }
 
       });
 
-      $('.widgets-sortables, .control-section-sidebar').on('sortstop', function( event, ui ) {
+      $('.widgets-sortables, .control-section-sidebar').on('sortstop', function (event, ui) {
         ui.item.find('.eventful-fields').eventful_reload_script_retry();
       });
 
@@ -3378,16 +3407,16 @@
   //
   // Nav Menu Options Framework
   //
-  $.fn.eventful_nav_menu = function() {
-    return this.each( function() {
+  $.fn.eventful_nav_menu = function () {
+    return this.each(function () {
 
       var $navmenu = $(this);
 
-      $navmenu.on('click', 'a.item-edit', function() {
+      $navmenu.on('click', 'a.item-edit', function () {
         $(this).closest('li.menu-item').find('.eventful-fields').eventful_reload_script();
       });
 
-      $navmenu.on('sortstop', function( event, ui ) {
+      $navmenu.on('sortstop', function (event, ui) {
         ui.item.find('.eventful-fields').eventful_reload_script_retry();
       });
 
@@ -3397,12 +3426,12 @@
   //
   // Retry Plugins
   //
-  $.fn.eventful_reload_script_retry = function() {
-    return this.each( function() {
+  $.fn.eventful_reload_script_retry = function () {
+    return this.each(function () {
 
       var $this = $(this);
 
-      if ( $this.data('inited') ) {
+      if ($this.data('inited')) {
         $this.children('.eventful-field-wp_editor').eventful_field_wp_editor();
       }
 
@@ -3412,18 +3441,18 @@
   //
   // Reload Plugins
   //
-  $.fn.eventful_reload_script = function( options ) {
+  $.fn.eventful_reload_script = function (options) {
 
     var settings = $.extend({
       dependency: true,
-    }, options );
+    }, options);
 
-    return this.each( function() {
+    return this.each(function () {
 
       var $this = $(this);
 
       // Avoid for conflicts
-      if ( !$this.data('inited') ) {
+      if (!$this.data('inited')) {
 
         // Field plugins
         $this.children('.eventful-field-accordion').eventful_field_accordion();
@@ -3445,6 +3474,7 @@
         $this.children('.eventful-field-sorter').eventful_field_sorter();
         $this.children('.eventful-field-spinner').eventful_field_spinner();
         $this.children('.eventful-field-switcher').eventful_field_switcher();
+        $this.children('.eventful-field-section_tab').eventful_field_section_tab();
         $this.children('.eventful-field-tabbed').eventful_field_tabbed();
         $this.children('.eventful-field-typography').eventful_field_typography();
         $this.children('.eventful-field-upload').eventful_field_upload();
@@ -3475,7 +3505,7 @@
         // Help Tooptip
         $this.children('.eventful-field').find('.eventful-help').eventful_help();
 
-        if ( settings.dependency ) {
+        if (settings.dependency) {
           $this.eventful_dependency();
         }
 
@@ -3491,7 +3521,7 @@
   //
   // Document ready and run scripts
   //
-  $(document).ready( function() {
+  $(document).ready(function () {
 
     $('.eventful-save').eventful_save();
     $('.eventful-options').eventful_options();
@@ -3513,22 +3543,32 @@
   });
 
 
-  // ======================================================
-	// Post
-	// ------------------------------------------------------
-	// Update terms list on the on 'change',of post taxonomy.
-	// $('.eventful_post_taxonomy select').on('change', function (event) {
-	// 	event.preventDefault();
-	// 	var taxSelector = $(this);
-	// 	var data = {
-	// 		action: 'eventful_get_terms', // Callback function.
-	// 		eventful_post_taxonomy: $(this).val(),
-	// 		ajax_nonce: $('#eventful_metabox_nonceeventful_view_options').val(),
-	// 	}
-	// 	$.post(ajaxurl, data, function (resp) {
-	// 		$(taxSelector).parent().parent('.eventful_post_taxonomy').next('.hide_taxonomy_name').next('.eventful_taxonomy_terms').find('select').html(resp);
-	// 		$(taxSelector).parent().parent('.eventful_post_taxonomy').next('.hide_taxonomy_name').next('.eventful_taxonomy_terms').find('select').trigger("chosen:updated");
-	// 	});
-	// });
+  // Disable Fields //
+  $("select option:contains((Pro))").attr("disabled", true).css("opacity", "1");
+  // Disable and style the switcher element
+  $(".switcher_pro_only .eventful--switcher")
+    .attr("disabled", "disabled")
+    .addClass("only_pro_switcher")
+    .css({ background: "#B0BCC4" });
 
-})( jQuery, window, document );
+  // Apply common styling to elements with the 'only_pro_switcher' class
+  $(".only_pro_switcher").css({
+    "pointer-events": "none",
+    color: "#8796A1",
+    position: "relative",
+  });
+
+  // Pro only tag.
+  $('.eventful-pagination-type li:nth-child(n+2) input').attr('disabled', true)
+  $("label:contains((Pro))").css({ 'pointer-events': 'none', 'opacity': '0.8', 'user-select': 'none' })
+  $("label:contains((Pro)) input").attr('disabled', true).css('opacity', '1')
+  $("select option:contains((Pro))").attr('disabled', true).css('opacity', '1')
+
+
+  $(document).on('click', '.wrapper_class_form', function () {
+    if ($('.eventful--active.wrapper_class_form').length) {
+      $('.chat_help_type_of_whatsapp input[value="number"]').prop('checked', true).trigger('change');
+    }
+  });
+
+})(jQuery, window, document);

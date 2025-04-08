@@ -21,11 +21,11 @@ if ( ! class_exists( 'EVENTFUL_Field_border' ) ) {
 			$args = wp_parse_args(
 				$this->field,
 				array(
-					'top_icon'           => '<i class="fas fa-long-arrow-alt-up"></i>',
-					'left_icon'          => '<i class="fas fa-long-arrow-alt-left"></i>',
-					'bottom_icon'        => '<i class="fas fa-long-arrow-alt-down"></i>',
-					'right_icon'         => '<i class="fas fa-long-arrow-alt-right"></i>',
-					'all_icon'           => '<i class="fas fa-arrows-alt"></i>',
+					'top_icon'           => '<i class="icofont-long-arrow-up"></i>',
+					'left_icon'          => '<i class="icofont-long-arrow-left"></i>',
+					'bottom_icon'        => '<i class="icofont-long-arrow-down"></i>',
+					'right_icon'         => '<i class="icofont-long-arrow-right"></i>',
+					'all_icon'           => '<i class="icofont-drag"></i>',
 					'top_placeholder'    => esc_html__( 'top', 'eventful' ),
 					'right_placeholder'  => esc_html__( 'right', 'eventful' ),
 					'bottom_placeholder' => esc_html__( 'bottom', 'eventful' ),

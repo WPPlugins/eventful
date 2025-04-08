@@ -52,9 +52,9 @@ if ( ! class_exists( 'EVENTFUL_Field_group' ) ) {
 				echo '<div class="eventful-cloneable-item eventful-cloneable-hidden" data-depend-id="' . esc_attr( $this->field['id'] ) . '">';
 
 				echo '<div class="eventful-cloneable-helper">';
-				echo '<i class="eventful-cloneable-sort fas fa-arrows-alt"></i>';
-				echo '<i class="eventful-cloneable-clone far fa-clone"></i>';
-				echo '<i class="eventful-cloneable-remove eventful-confirm fas fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
+				echo '<i class="eventful-cloneable-sort icofont-drag"></i>';
+				echo '<i class="eventful-cloneable-clone icofont-copy-invert"></i>';
+				echo '<i class="eventful-cloneable-remove eventful-confirm icofont-clock-time" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
 				echo '</div>';
 
 				echo '<h4 class="eventful-cloneable-title">';
@@ -107,9 +107,9 @@ if ( ! class_exists( 'EVENTFUL_Field_group' ) ) {
 						echo '<div class="eventful-cloneable-item">';
 
 						echo '<div class="eventful-cloneable-helper">';
-						echo '<i class="eventful-cloneable-sort fas fa-arrows-alt"></i>';
-						echo '<i class="eventful-cloneable-clone far fa-clone"></i>';
-						echo '<i class="eventful-cloneable-remove eventful-confirm fas fa-times" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
+						echo '<i class="eventful-cloneable-sort icofont-drag"></i>';
+						echo '<i class="eventful-cloneable-clone icofont-copy-invert"></i>';
+						echo '<i class="eventful-cloneable-remove eventful-confirm icofont-clock-time" data-confirm="' . esc_html__( 'Are you sure to delete this item?', 'eventful' ) . '"></i>';
 						echo '</div>';
 
 						echo '<h4 class="eventful-cloneable-title">';

@@ -1,7 +1,5 @@
 <?php
-
 namespace ThemeAtelier\Eventful;
-
 use ThemeAtelier\Eventful\Loader;
 use ThemeAtelier\Eventful\Helpers\EventfulPostTypes;
 use ThemeAtelier\Eventful\Admin\Admin;
@@ -97,7 +95,6 @@ class Eventful
         add_action('plugins_loaded', [$this, 'init']);
         add_action('activated_plugin', [$this, 'redirect_to']);
         new ReviewNotice();
-
     }
 
     public function eventful_load_textdomain()
@@ -110,7 +107,6 @@ class Eventful
     {
         if (!class_exists('Tribe__Events__Main')) {
             add_action('admin_notices', [$this, 'tribe_event_main_fail_load']);
-
             return;
         }
     }
@@ -154,8 +150,6 @@ class Eventful
             $message .= '<p>' . esc_html__('Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features.', 'eventful') . '</p>';
             $message .= '<p>' . sprintf('<a href="%s" class="button-primary">%s</a>', $install_url, esc_html__('Install Now', 'eventful')) . '</p>';
         }
-
-
         $this->print_error($message);
     }
 

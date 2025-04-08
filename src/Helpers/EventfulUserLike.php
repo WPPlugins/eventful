@@ -12,7 +12,7 @@ namespace ThemeAtelier\Eventful\Helpers;
  */
 
 /**
- * User post like helper method.
+ * User event like helper method.
  *
  * @since 2.0.0
  */
@@ -53,7 +53,7 @@ class EventfulUserLike
 		wp_enqueue_script('eventful-likes-public-js');
 	}
 	/**
-	 * Process post likes.
+	 * Process event likes.
 	 *
 	 * @since 1.0.0
 	 * @return void
@@ -185,10 +185,10 @@ class EventfulUserLike
 	}
 
 	/**
-	 * Utility to test if the post is already liked
+	 * Utility to test if the event is already liked
 	 *
-	 * @param integer $post_id The post ID.
-	 * @param boolean $is_comment The post comment(like).
+	 * @param integer $event_id The event ID.
+	 * @param boolean $is_comment The event comment(like).
 	 * @since    2.0.0
 	 */
 	public static function already_liked($post_id, $is_comment)
@@ -218,7 +218,7 @@ class EventfulUserLike
 	/**
 	 * Output the like button
 	 *
-	 * @param  mixed $post_id post id.
+	 * @param  mixed $post_id event id.
 	 * @param  mixed $is_comment comment.
 	 * @return statement
 	 */
@@ -258,7 +258,7 @@ class EventfulUserLike
 		return $output;
 	}
 	/**
-	 * Processes shortcode to manually add the button to posts
+	 * Processes shortcode to manually add the button to events
 	 *
 	 * @since 1.0.0
 	 */
@@ -268,11 +268,11 @@ class EventfulUserLike
 	}
 
 	/**
-	 * Utility retrieves post meta user likes (user id array),
+	 * Utility retrieves event meta user likes (user id array),
 	 * then adds new user id to retrieved array
 	 *
 	 * @param array   $user_id The IDs of users.
-	 * @param integer $post_id The post ID.
+	 * @param integer $event_id The event ID.
 	 * @param boolean $is_comment User comment.
 	 * @return array
 	 */
@@ -293,11 +293,11 @@ class EventfulUserLike
 	}
 
 	/**
-	 * Utility retrieves post meta ip likes (ip array),
+	 * Utility retrieves event meta ip likes (ip array),
 	 * then adds new ip to retrieved array
 	 *
 	 * @param integer $user_ip User IP address.
-	 * @param integer $post_id The post ID.
+	 * @param integer $event_id The event ID.
 	 * @param boolean $is_comment User comment.
 	 * @return array
 	 */
@@ -305,7 +305,7 @@ class EventfulUserLike
 	{
 		$post_users      = '';
 		$post_meta_users = (1 === $is_comment) ? get_comment_meta($post_id, '_user_comment_IP') : get_post_meta($post_id, '_user_IP');
-		// Retrieve post information.
+		// Retrieve event information.
 		if (0 !== count($post_meta_users)) {
 			$post_users = $post_meta_users[0];
 		}
@@ -344,7 +344,7 @@ class EventfulUserLike
 	 */
 	public static function get_liked_icon()
 	{
-		$icon = '<i class="fas fa-heart"></i>';
+		$icon = '<i class="icofont-heart"></i>';
 		return $icon;
 	}
 
@@ -355,7 +355,7 @@ class EventfulUserLike
 	 */
 	public static function get_unliked_icon()
 	{
-		$icon = '<i class="fas fa-heart"></i>';
+		$icon = '<i class="icofont-heart"></i>';
 		return $icon;
 	}
 

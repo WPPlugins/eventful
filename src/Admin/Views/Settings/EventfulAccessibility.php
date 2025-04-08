@@ -26,7 +26,7 @@ class EventfulAccessibility
 			$prefix,
 			array(
 				'title'  => esc_html__('Accessibility', 'eventful'),
-				'icon'   => 'fas fa-braille',
+				'icon'   => 'icofont-font',
 				'fields' => array(
 					array(
 						'id'         => 'accessibility',

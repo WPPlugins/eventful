@@ -28,7 +28,7 @@ if ( ! class_exists( 'EVENTFUL_Field_accordion' ) ) {
 
 				echo '<div class="eventful-accordion-item">';
 
-				$icon = ( ! empty( $accordion['icon'] ) ) ? 'eventful--icon ' . $accordion['icon'] : 'eventful-accordion-icon fas fa-angle-right';
+				$icon = ( ! empty( $accordion['icon'] ) ) ? 'eventful--icon ' . $accordion['icon'] : 'eventful-accordion-icon icofont-rounded-right';
 
 				echo '<h4 class="eventful-accordion-title">';
 				echo '<i class="' . esc_attr( $icon ) . '"></i>';

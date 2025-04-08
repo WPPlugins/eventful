@@ -23,14 +23,14 @@ class EventfulCustomCSS
 			$prefix,
 			array(
 				'title'  => esc_html__('Custom CSS & JS', 'eventful'),
-				'icon'   => 'fas fa-code',
+				'icon'   => 'icofont-file-css',
 				'fields' => array(
 					array(
 						'id'       => 'eventful_custom_css',
 						'type'     => 'code_editor',
 						'title'    => esc_html__('Custom CSS', 'eventful'),
 						'settings' => array(
-							'icon'  => 'fas fa-sliders',
+							'icon'  => 'icofont-edit',
 							'theme' => 'mbo',
 							'mode'  => 'css',
 						),
@@ -40,7 +40,7 @@ class EventfulCustomCSS
 						'type'     => 'code_editor',
 						'title'    => esc_html__('Custom JS', 'eventful'),
 						'settings' => array(
-							'icon'  => 'fas fa-sliders',
+							'icon'  => 'icofont-edit',
 							'theme' => 'monokai',
 							'mode'  => 'javascript',
 						),

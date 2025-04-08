@@ -71,7 +71,7 @@ if ( ! class_exists( 'EVENTFUL_Field_media' ) ) {
 
 				echo '<div class="eventful--preview' . esc_attr( $hidden_auto ) . '">';
 				echo '<div class="eventful-image-preview"' . wp_kses_post($preview_style) . '>';
-				echo '<i class="eventful--remove fas fa-times"></i><span><img src="' . esc_url( $preview_src ) . '" class="eventful--src" /></span>';
+				echo '<i class="eventful--remove icofont-clock-time"></i><span><img src="' . esc_url( $preview_src ) . '" class="eventful--src" /></span>';
 				echo '</div>';
 				echo '</div>';
 

@@ -506,7 +506,7 @@ if ( ! class_exists( 'EVENTFUL_Field_typography' ) ) {
 
 			if ( ! empty( $args['preview'] ) ) {
 				echo '<div class="eventful--block eventful--block-preview' . esc_attr( $always_preview ) . '">';
-				echo '<div class="eventful--toggle fas fa-toggle-off"></div>';
+				echo '<div class="eventful--toggle icofont-toggle-off"></div>';
 				echo '<div class="eventful--preview">' . esc_html( $args['preview_text'] ) . '</div>';
 				echo '</div>';
 			}
