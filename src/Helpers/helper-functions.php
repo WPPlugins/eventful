@@ -11,7 +11,7 @@
 
 // Blocking direct access
 if (!defined('ABSPATH')) {
-	die(esc_html(EVENTFUL_ALERT_MSG));
+	die();
 }
 
 use ThemeAtelier\Eventful\Helpers\EventfulImageResizer;

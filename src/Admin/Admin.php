@@ -48,13 +48,17 @@ class Admin
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
 		add_action('admin_menu', array($this, 'eventful_support_submenu'));
+		add_action( 'after_setup_theme', array( $this, 'initialize_metabox_configs' ) );
+	}
+
+	public function initialize_metabox_configs(){
 		EventfulMetaboxes::eventful_layout_metabox('eventful_layouts');
 		EventfulMetaboxes::eventful_option_metabox('eventful_view_options');
 		EventfulMetaboxes::eventful_shortcode_metabox('eventful_display_shortcode');
 		EventfulSettings::settings('eventful_settings');
 		Help::instance();
-
 		new Preview();
+		
 	}
 
 	public function eventful_support_submenu()
