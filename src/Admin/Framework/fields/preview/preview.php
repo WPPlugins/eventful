@@ -12,7 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
-if ( ! class_exists( 'EVENTFUL_Field_preview' ) ) {
+if ( ! class_exists( 'EventfulField_preview' ) ) {
 	/**
 	 *
 	 * Field: shortcode
@@ -20,7 +20,7 @@ if ( ! class_exists( 'EVENTFUL_Field_preview' ) ) {
 	 * @since 1.0.0
 	 * @version 1.0.0
 	 */
-	class EVENTFUL_Field_preview extends EventfulFields {
+	class EventfulField_preview extends EventfulFields {
 
 		/**
 		 * Shortcode field constructor.

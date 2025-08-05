@@ -9,13 +9,11 @@
  * @subpackage Eventful/admin/views
  */
 
- use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
 
-if ( ! class_exists( 'EVENTFUL_Field_box_shadow' ) ) {
+if ( ! class_exists( 'EventfulField_box_shadow' ) ) {
 	/**
 	 *
 	 * Field: border
@@ -23,7 +21,7 @@ if ( ! class_exists( 'EVENTFUL_Field_box_shadow' ) ) {
 	 * @since 2.0
 	 * @version 2.0
 	 */
-	class EVENTFUL_Field_box_shadow extends EventfulFields {
+	class EventfulField_box_shadow extends EventfulFields {
 		/**
 		 * The class constructor.
 		 *

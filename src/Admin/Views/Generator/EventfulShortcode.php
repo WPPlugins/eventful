@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 

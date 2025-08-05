@@ -16,10 +16,9 @@ if (! defined('ABSPATH')) {
 if (! class_exists('Eventful')) {
   class Eventful
   {
-
     // Default constants
     public static $premium  = true;
-    public static $version  = '2.3.0';
+    public static $version  = EVENTFUL_VERSION;
     public static $dir      = '';
     public static $url      = '';
     public static $css      = '';
@@ -71,9 +70,9 @@ if (! class_exists('Eventful')) {
     // Initalize
     public function __construct()
     {
-
       // Init action
       do_action('eventful_init');
+
       add_action('after_setup_theme', array('ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful', 'setup'));
       add_action('init', array('ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful', 'setup'));
       add_action('switch_theme', array('ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful', 'setup'));
@@ -295,8 +294,8 @@ if (! class_exists('Eventful')) {
       self::include_plugin_file('Classes/fields.class.php');
       self::include_plugin_file('Classes/EventfulOptions.php');
       self::include_plugin_file('Classes/EventfulMetabox.php');
-      self::include_plugin_file('Classes/EventfulCustomizeOptions.php');
-      self::include_plugin_file('Classes/EventfulTaxonomyOptions.php');
+      self::include_plugin_file('Classes/EventfulCustomize_Options.php');
+      self::include_plugin_file('Classes/EventfulTaxonomy_Options.php');
 
       // Include all framework fields
       $fields = apply_filters('eventful_fields', array(
@@ -325,6 +324,7 @@ if (! class_exists('Eventful')) {
         'image_sizes',
         'dimensions_advanced',
         'layout_preset',
+        'license',
         'link',
         'link_color',
         'map',
@@ -335,8 +335,8 @@ if (! class_exists('Eventful')) {
         'palette',
         'radio',
         'repeater',
-        'shortcode',
         'select',
+        'shortcode',
         'slider',
         'sortable',
         'sorter',
@@ -345,18 +345,19 @@ if (! class_exists('Eventful')) {
         'box_shadow',
         'subheading',
         'submessage',
-        'section_tab',
         'switcher',
         'tabbed',
+        'section_tab',
         'text',
         'textarea',
         'typography',
         'upload',
+        'wp_editor',
       ));
 
       if (! empty($fields)) {
         foreach ($fields as $field) {
-          if (! class_exists('EVENTFUL_Field_' . $field) && class_exists('EventfulFields')) {
+          if (! class_exists('EventfulField_' . $field) && class_exists('EventfulFields')) {
             self::include_plugin_file('fields/' . $field . '/' . $field . '.php');
           }
         }
@@ -397,135 +398,127 @@ if (! class_exists('Eventful')) {
     // Enqueue admin and fields styles and scripts
     public static function add_admin_enqueue_scripts()
     {
+      $current_screen        = get_current_screen();
+      $the_current_post_type = $current_screen->post_type;
+      if ('eventful' === $the_current_post_type) {
+        if (! self::$enqueue) {
 
-      if (! self::$enqueue) {
+          // Loads scripts and styles only when needed
+          $wpscreen = get_current_screen();
 
-        // Loads scripts and styles only when needed
-        $wpscreen = get_current_screen();
-
-        if (! empty(self::$args['admin_options'])) {
-          foreach (self::$args['admin_options'] as $argument) {
-            if (substr($wpscreen->id, -strlen($argument['menu_slug'])) === $argument['menu_slug']) {
-              self::$enqueue = true;
-            }
-          }
-        }
-
-        if (! empty(self::$args['metabox_options'])) {
-          foreach (self::$args['metabox_options'] as $argument) {
-            if (in_array($wpscreen->post_type, (array) $argument['post_type'])) {
-              self::$enqueue = true;
-            }
-          }
-        }
-
-        if (! empty(self::$args['taxonomy_options'])) {
-          foreach (self::$args['taxonomy_options'] as $argument) {
-            if (in_array($wpscreen->taxonomy, (array) $argument['taxonomy'])) {
-              self::$enqueue = true;
-            }
-          }
-        }
-
-        if (! empty(self::$shortcode_instances)) {
-          foreach (self::$shortcode_instances as $argument) {
-            if (($argument['show_in_editor'] && $wpscreen->base === 'post') || $argument['show_in_custom']) {
-              self::$enqueue = true;
-            }
-          }
-        }
-
-        if (! empty(self::$args['widget_options']) && ($wpscreen->id === 'widgets' || $wpscreen->id === 'customize')) {
-          self::$enqueue = true;
-        }
-
-        if (! empty(self::$args['customize_options']) && $wpscreen->id === 'customize') {
-          self::$enqueue = true;
-        }
-
-        if (! empty(self::$args['nav_menu_options']) && $wpscreen->id === 'nav-menus') {
-          self::$enqueue = true;
-        }
-
-        if (! empty(self::$args['profile_options']) && ($wpscreen->id === 'profile' || $wpscreen->id === 'user-edit')) {
-          self::$enqueue = true;
-        }
-
-        if (! empty(self::$args['comment_options']) && $wpscreen->id === 'comment') {
-          self::$enqueue = true;
-        }
-
-        if ($wpscreen->id === 'tools_page_eventful-welcome') {
-          self::$enqueue = true;
-        }
-      }
-
-      if (! apply_filters('eventful_enqueue_assets', self::$enqueue)) {
-        return;
-      }
-
-      // Admin utilities
-      wp_enqueue_media();
-
-      // Wp color picker
-      wp_enqueue_style('wp-color-picker');
-      wp_enqueue_script('wp-color-picker');
-
-      // Check for developer mode
-      $min = (self::$premium && SCRIPT_DEBUG) ? '' : '.min';
-
-      // Main style
-      wp_enqueue_style('eventful', self::include_plugin_url('assets/css/style' . $min . '.css'), array(), self::$version, 'all');
-
-      // Main RTL styles
-      if (is_rtl()) {
-        wp_enqueue_style('eventful-rtl', self::include_plugin_url('assets/css/style-rtl' . $min . '.css'), array(), self::$version, 'all');
-      }
-
-      // Main style
-      wp_enqueue_style('taf-custom', self::include_plugin_url('assets/css/taf-custom' . $min . '.css'), array(), self::$version, 'all');
-
-      // Main RTL styles
-      if (is_rtl()) {
-        wp_enqueue_style('taf-custom-rtl', self::include_plugin_url('assets/css/taf-custom' . $min . '.css'), array(), self::$version, 'all');
-      }
-
-      // Main scripts
-      wp_enqueue_script('eventful-plugins', self::include_plugin_url('assets/js/plugins' . $min . '.js'), array(), self::$version, true);
-      wp_enqueue_script('eventful', self::include_plugin_url('assets/js/main' . $min . '.js'), array('eventful-plugins'), self::$version, true);
-      wp_enqueue_script('eventful-custom', self::include_plugin_url('assets/js/taf-custom' . $min . '.js'), array('eventful-plugins'), self::$version, true);
-
-      // Main variables
-      wp_localize_script('eventful', 'eventful_vars', array(
-        'color_palette'     => apply_filters('eventful_color_palette', array()),
-        'previewJS'     => esc_url(EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $min . '.js'),
-        'i18n'              => array(
-          'confirm'         => esc_html__('Are you sure?', 'eventful'),
-          'typing_text'     => esc_html__('Please enter %s or more characters', 'eventful'),
-          'searching_text'  => esc_html__('Searching...', 'eventful'),
-          'no_results_text' => esc_html__('No results found.', 'eventful'),
-        ),
-      ));
-
-      // Enqueue fields scripts and styles
-      $enqueued = array();
-
-      if (! empty(self::$fields)) {
-        foreach (self::$fields as $field) {
-          if (! empty($field['type'])) {
-            $classname = 'EVENTFUL_Field_' . $field['type'];
-            if (class_exists($classname) && method_exists($classname, 'enqueue')) {
-              $instance = new $classname($field);
-              if (method_exists($classname, 'enqueue')) {
-                $instance->enqueue();
+          if (! empty(self::$args['admin_options'])) {
+            foreach (self::$args['admin_options'] as $argument) {
+              if (substr($wpscreen->id, -strlen($argument['menu_slug'])) === $argument['menu_slug']) {
+                self::$enqueue = true;
               }
-              unset($instance);
+            }
+          }
+
+          if (! empty(self::$args['metabox_options'])) {
+            foreach (self::$args['metabox_options'] as $argument) {
+              if (in_array($wpscreen->post_type, (array) $argument['post_type'])) {
+                self::$enqueue = true;
+              }
+            }
+          }
+
+          if (! empty(self::$args['taxonomy_options'])) {
+            foreach (self::$args['taxonomy_options'] as $argument) {
+              if (in_array($wpscreen->taxonomy, (array) $argument['taxonomy'])) {
+                self::$enqueue = true;
+              }
+            }
+          }
+
+          if (! empty(self::$shortcode_instances)) {
+            foreach (self::$shortcode_instances as $argument) {
+              if (($argument['show_in_editor'] && $wpscreen->base === 'post') || $argument['show_in_custom']) {
+                self::$enqueue = true;
+              }
+            }
+          }
+
+          if (! empty(self::$args['widget_options']) && ($wpscreen->id === 'widgets' || $wpscreen->id === 'customize')) {
+            self::$enqueue = true;
+          }
+
+          if (! empty(self::$args['customize_options']) && $wpscreen->id === 'customize') {
+            self::$enqueue = true;
+          }
+
+          if (! empty(self::$args['nav_menu_options']) && $wpscreen->id === 'nav-menus') {
+            self::$enqueue = true;
+          }
+
+          if (! empty(self::$args['profile_options']) && ($wpscreen->id === 'profile' || $wpscreen->id === 'user-edit')) {
+            self::$enqueue = true;
+          }
+
+          if (! empty(self::$args['comment_options']) && $wpscreen->id === 'comment') {
+            self::$enqueue = true;
+          }
+
+          if ($wpscreen->id === 'tools_page_eventful-welcome') {
+            self::$enqueue = true;
+          }
+        }
+
+        if (! apply_filters('eventful_enqueue_assets', self::$enqueue)) {
+          return;
+        }
+
+        // Admin utilities
+        wp_enqueue_media();
+
+        // Wp color picker
+        wp_enqueue_style('wp-color-picker');
+        wp_enqueue_script('wp-color-picker');
+        // Check for developer mode
+        $min = (self::$premium && SCRIPT_DEBUG) ? '' : '.min';
+
+        // Main style
+        wp_enqueue_style('eventful', self::include_plugin_url('assets/css/style' . $min . '.css'), array(), self::$version, 'all');
+
+        // Main RTL styles
+        if (is_rtl()) {
+          wp_enqueue_style('eventful-rtl', self::include_plugin_url('assets/css/style-rtl' . $min . '.css'), array(), self::$version, 'all');
+        }
+        // Main scripts
+        wp_enqueue_script('eventful-plugins', self::include_plugin_url('assets/js/plugins' . $min . '.js'), array(), self::$version, true);
+        wp_enqueue_script('eventful', self::include_plugin_url('assets/js/main' . $min . '.js'), array('eventful-plugins'), self::$version, true);
+
+        // Main variables
+        wp_localize_script('eventful', 'eventful_vars', array(
+          'color_palette'     => apply_filters('eventful_color_palette', array()),
+          'previewJS'     => esc_url(EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $min . '.js'),
+          'i18n'              => array(
+            'confirm'         => esc_html__('Are you sure?', 'eventful'),
+            'typing_text'     => esc_html__('Please enter %s or more characters', 'eventful'),
+            'searching_text'  => esc_html__('Searching...', 'eventful'),
+            'no_results_text' => esc_html__('No results found.', 'eventful'),
+          ),
+        ));
+
+        // Enqueue fields scripts and styles
+        $enqueued = array();
+
+        if (! empty(self::$fields)) {
+          foreach (self::$fields as $field) {
+            if (! empty($field['type'])) {
+              $classname = 'EventfulField_' . $field['type'];
+              if (class_exists($classname) && method_exists($classname, 'enqueue')) {
+                $instance = new $classname($field);
+                if (method_exists($classname, 'enqueue')) {
+                  $instance->enqueue();
+                }
+                unset($instance);
+              }
             }
           }
         }
-      }
 
-      do_action('eventful_enqueue');
+        do_action('eventful_enqueue');
+      }
     }
 
     // Add typography enqueue styles to front page
@@ -564,7 +557,7 @@ if (! class_exists('Eventful')) {
             $fonts[] = $family . ((! empty($styles)) ? ':' . implode(',', $styles) : '');
           }
 
-          wp_enqueue_script('eventful-google-web-fonts', EVENTFUL_URL . 'src/Admin/Framework/assets/js/webfont.js', array(), '1.6.28', null);
+          wp_enqueue_script('eventful-google-web-fonts', esc_url('//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js'), array(), null);
 
           wp_localize_script('eventful-google-web-fonts', 'WebFontConfig', array('google' => array('families' => $fonts)));
         }
@@ -587,7 +580,7 @@ if (! class_exists('Eventful')) {
     {
 
       if (! empty(self::$css)) {
-        echo '<style type="text/css">' . esc_html(wp_strip_all_tags(self::$css)) . '</style>';
+        echo '<style type="text/css">' . wp_strip_all_tags(self::$css) . '</style>';
       }
     }
 
@@ -645,13 +638,25 @@ if (! class_exists('Eventful')) {
       }
 
       // These attributes has been sanitized above.
-      echo '<div class="eventful-field eventful-field-' . esc_attr($field_type) . esc_attr($is_pseudo) . esc_attr($class) . esc_attr($visible) . '"' . wp_kses_post($depend) . '>';
+      echo '<div class="eventful-field eventful-field-' . esc_attr($field_type . $is_pseudo . $class . $visible) . '"' . wp_kses_post($depend) . '>';
 
       if (! empty($field_type)) {
-
         if (! empty($field['title'])) {
+          $title_help = '';
+          if (! empty($field['title_help']) || ! empty($field['title_video'])) {
+            $help_text       = ! empty($field['title_help']) ? $field['title_help'] : '';
+            $icon_type       = ! empty($field['title_video']) ? 'video_info.svg' : 'info.svg';
+            $video_help_attr = ! empty($field['title_video']) ? ' title-video-help' : '';
+            $title_help      = sprintf('<span class="eventful-help eventful-title-help">
+							<span class="eventful-help-text' . esc_attr($video_help_attr) . '">%s</span>
+							<span class="tooltip-icon">
+								<img src="%s">
+							</span>
+						</span>', $help_text . (! empty($field['title_video']) ? $field['title_video'] : ''), self::include_plugin_url('assets/img/' . $icon_type));
+          }
+
           echo '<div class="eventful-title">';
-          echo '<h4>' . esc_html($field['title']) . '</h4>';
+          echo '<h4>' . wp_kses_post($field['title']) . $title_help . '</h4>'; // phpcs:ignore -- Attributes are escaped above.
           echo (! empty($field['subtitle'])) ? '<div class="eventful-subtitle-text">' . wp_kses_post($field['subtitle']) . '</div>' : '';
           echo '</div>';
         }
@@ -661,7 +666,7 @@ if (! class_exists('Eventful')) {
         $value = (! isset($value) && isset($field['default'])) ? $field['default'] : $value;
         $value = (isset($field['value'])) ? $field['value'] : $value;
 
-        $classname = 'EVENTFUL_Field_' . $field_type;
+        $classname = 'EventfulField_' . $field_type;
 
         if (class_exists($classname)) {
           $instance = new $classname($field, $value, $unique, $where, $parent);

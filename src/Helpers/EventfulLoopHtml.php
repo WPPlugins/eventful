@@ -1,6 +1,7 @@
 <?php
 
 namespace ThemeAtelier\Eventful\Helpers;
+
 use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Helpers\EventfulQueryInside;
 
@@ -18,60 +19,36 @@ if (!defined('WPINC')) {
 	die;
 }
 /**
- * Post all html method.
+ * Event all html method.
  *
  * @since 2.0.0
  */
 class EventfulLoopHtml
 {
 	/**
-	 * Post title html.
+	 * Event title html.
 	 *
-	 * @param array  $sorter post content option array.
 	 * @param string $layout layout preset.
 	 * @return void
 	 */
-	public static function eventful_post_title($sorter, $layout, $options, $post, $is_table = false)
+	public static function eventful_event_title($sorter, $layout, $options, $post)
 	{
-
-		$_meta_settings     = EventfulFunctions::eventful_metabox_value('eventful_post_meta', $sorter);
-		$post_meta_fields   = EventfulFunctions::eventful_metabox_value('eventful_post_meta_group', $_meta_settings);
-		$show_post_meta     = EventfulFunctions::eventful_metabox_value('show_post_meta', $_meta_settings, true);
+		$event_title_setting     = EventfulFunctions::eventful_metabox_value('eventful_event_title', $sorter);
+		$show_event_title     = EventfulFunctions::eventful_metabox_value('show_event_title', $event_title_setting);
 		$eventful_page_link_type = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
 		$eventful_link_rel       = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $options);
 		$eventful_link_rel_text  = '1' === $eventful_link_rel ? "rel='nofollow'" : '';
+		$eventful_link_target 	 = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
 
-		$eventful_link_target = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-		if (is_array($post_meta_fields) && 'accordion_layout' !== $layout && $show_post_meta) {
-			foreach ($post_meta_fields as $each_meta) {
-				if ('taxonomy' === $each_meta['select_post_meta']) {
-					$taxonomy      = $each_meta['post_meta_taxonomy'];
-					$meta_position = $each_meta['eventful_meta_position'];
-					if ('above_title' === $meta_position) {
-						$terms = get_the_term_list($post->ID, $taxonomy, '', ' ');
-						if ($terms) {
-							ob_start();
-							include EventfulFunctions::eventful_locate_template('item/meta-over-title.php');
-							$meta_over_title = apply_filters('eventful_meta_over_title', ob_get_clean());
-							echo wp_kses_post($meta_over_title);
-						};
-					}
-				}
-			}
-		}
+		$eventful_event_title = get_the_title($post->ID);
 
-		$post_title_setting = isset($sorter['eventful_post_title']) ? $sorter['eventful_post_title'] : '';
-		$show_post_title    = EventfulFunctions::eventful_metabox_value('show_post_title', $post_title_setting);
-
-		$eventful_post_title = get_the_title($post->ID);
-
-		if ($show_post_title && !empty($eventful_post_title)) {
-			// Post Title Settings.
-			$post_title_tag    = EventfulFunctions::eventful_metabox_value('post_title_tag', $post_title_setting, 'h2');
-			$limit_post_title = EventfulFunctions::eventful_metabox_value('post_title_limit', $post_title_setting);
-			if ($limit_post_title) {
-				$post_title_length = (int) isset($post_title_setting['eventful_title_length']) ? $post_title_setting['eventful_title_length'] : '';
-				$eventful_post_title    = EventfulFunctions::limit_post_title($eventful_post_title, $post_title_length);
+		if ($show_event_title && !empty($eventful_event_title)) {
+			// Event Title Settings.
+			$event_title_tag    = EventfulFunctions::eventful_metabox_value('event_title_tag', $event_title_setting, 'h2');
+			$event_title_limit = EventfulFunctions::eventful_metabox_value('event_title_limit', $event_title_setting);
+			if ($event_title_limit) {
+				$post_title_length     = EventfulFunctions::eventful_metabox_value('eventful_title_length', $event_title_setting);
+				$eventful_event_title    = EventfulFunctions::event_title_limit($eventful_event_title, $post_title_length);
 			}
 
 			$allowed_html_tags = array(
@@ -87,75 +64,51 @@ class EventfulLoopHtml
 					'class' => array(),
 				),
 			);
-			$td                = self::table_td($is_table);
-			$allow_tag         = array('td' => array());
 			ob_start();
-			echo wp_kses($td['start'], $allow_tag);
 			include EventfulFunctions::eventful_locate_template('item/title.php');
-			echo wp_kses($td['end'], $allow_tag);
 			$title = apply_filters('eventful_item_title', ob_get_clean());
 			echo wp_kses_post($title);
 		}
 	}
 
 	/**
-	 * Show Post Content html.
+	 * Show Event Content html.
 	 *
-	 * @param array $sorter The field ID array.
 	 * @param array $options options.
 	 * @return void
 	 */
-	public static function eventful_content_html($sorter, $options, $post, $is_table = false)
+	public static function eventful_content_html($sorter, $options, $post)
 	{
-		$post_content_setting = EventfulFunctions::eventful_metabox_value('eventful_post_content', $sorter);
-		$show_post_content    = EventfulFunctions::eventful_metabox_value('show_post_content', $post_content_setting);
-		$show_read_more                = EventfulFunctions::eventful_metabox_value('show_read_more', $post_content_setting);
-		$eventful_content_type              = EventfulFunctions::eventful_metabox_value('post_content_type', $post_content_setting);
-		$td                            = self::table_td($is_table);
-		$allow_tag                     = array('td' => array());
-		if ($show_post_content || $show_read_more) {
+		$event_content_setting     = EventfulFunctions::eventful_metabox_value('eventful_event_content', $sorter);
+		$show_event_content     = EventfulFunctions::eventful_metabox_value('show_event_content', $event_content_setting);
+
+		$show_read_more                = EventfulFunctions::eventful_metabox_value('show_read_more', $event_content_setting);
+		$eventful_content_type              = EventfulFunctions::eventful_metabox_value('post_content_type', $event_content_setting);
+
+		if ($show_event_content || $show_read_more) {
 			ob_start();
-			echo wp_kses($td['start'], $allow_tag);
 			include EventfulFunctions::eventful_locate_template('item/content.php');
-			echo wp_kses($td['end'], $allow_tag);
 			$description = apply_filters('eventful_item_description', ob_get_clean());
 			echo wp_kses_post($description);
-		}
-	}
-	/**
-	 * Show Post Content html.
-	 *
-	 * @param array $sorter The field ID array.
-	 * @param array $options options.
-	 * @return void
-	 */
-	public static function eventful_read_more_html($sorter, $options, $post, $is_table = false)
-	{
-		$post_content_setting = EventfulFunctions::eventful_metabox_value('eventful_post_content_readmore', $sorter);
-		$show_read_more                = EventfulFunctions::eventful_metabox_value('show_read_more', $post_content_setting);
-		$eventful_content_type              = EventfulFunctions::eventful_metabox_value('post_content_type', $post_content_setting);
-		$td                            = self::table_td($is_table);
-		$allow_tag                     = array('td' => array());
-		if ($show_read_more) {
-			self::eventful_readmore($post_content_setting, $eventful_content_type, $options, $post);
 		}
 	}
 
 	/**
 	 * Read more function
 	 *
-	 * @param array $view_options Read more options array.
 	 * @param array $content_type The content type.
 	 * @param array $options The parent of this field.
 	 */
-	public static function eventful_readmore($view_options, $content_type, $options, $post)
+	public static function eventful_readmore($event_content_setting, $options, $content_type, $post)
 	{
-		$show_read_more = isset($view_options['show_read_more']) ? $view_options['show_read_more'] : '';
+		$eventful_event_content = isset($event_content_setting['eventful_event_content']) ? $event_content_setting['eventful_event_content'] : '';
+		$show_read_more = isset($eventful_event_content['show_read_more']) ? $eventful_event_content['show_read_more'] : '';
+		
 		if (!$show_read_more || 'full_content' === $content_type) {
 			return '';
 		}
-		$read_more_type     = isset($view_options['read_more_type']) ? $view_options['read_more_type'] : '';
-		$eventful_read_label     = isset($view_options['eventful_read_label']) ? $view_options['eventful_read_label'] : '';
+		$read_more_type     = isset($eventful_event_content['read_more_type']) ? $eventful_event_content['read_more_type'] : '';
+		$eventful_read_label     = isset($eventful_event_content['eventful_read_label']) ? $eventful_event_content['eventful_read_label'] : '';
 		$eventful_page_link_type = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
 		$eventful_link_rel       = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $options);
 		$eventful_link_rel_text  = '';
@@ -163,7 +116,7 @@ class EventfulLoopHtml
 			$eventful_link_rel_text = "rel='nofollow'";
 		}
 		$readmore_target = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-
+		
 		ob_start();
 		include EventfulFunctions::eventful_locate_template('item/read-more.php');
 		$read_more_button = apply_filters('eventful_read_more_btn', ob_get_clean(), $link = get_permalink($post));
@@ -171,33 +124,28 @@ class EventfulLoopHtml
 	}
 
 	/**
-	 * Post thumb HTML.
+	 * Event thumb HTML.
 	 *
-	 * @param array $sorter post content option array.
 	 * @param int   $scode_id Shortcode ID.
 	 * @param int   $slide_id The slide/post ID.
 	 * @param array $options The slide/post ID.
 	 * @return void
 	 */
-	public static function eventful_post_thumb_html($sorter, $scode_id, $post, $options, $layout, $is_table = false)
+	public static function eventful_event_thumb_html($sorter, $scode_id, $post, $options, $layout)
 	{
-		$_post_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_post_thumb', $sorter);
+		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
 		$eventful_page_link_type  = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
-		$eventful_link_rel        = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $options);
+		$eventful_link_rel        = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $sorter);
 		$eventful_post_type       = 'tribe_events';
 
-		$post_thumb_meta 	= isset($_post_thumb_setting['post_thumb_meta']) ? $_post_thumb_setting['post_thumb_meta'] : '';
-		$taxonomy_name 	= isset($_post_thumb_setting['post_thumb_meta_taxonomy']) ? $_post_thumb_setting['post_thumb_meta_taxonomy'] : '';
-		$post_thumb_meta_position 	= isset($_post_thumb_setting['post_thumb_meta_position']) ? $_post_thumb_setting['post_thumb_meta_position'] : '';
-		$meta_date_format     = isset($_post_thumb_setting['post_thumb_meta_date_format']) ? $_post_thumb_setting['post_thumb_meta_date_format'] : 'default';
 		$is_attachment       = false;
 		if ('attachment' === $eventful_post_type) {
 			$is_attachment = true;
 		}
 		$eventful_link_rel_text    = '1' === $eventful_link_rel ? "rel='nofollow'" : '';
 		$eventful_link_target      = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-		if (EventfulFunctions::eventful_metabox_value('post_thumb_show', $_post_thumb_setting)) {
-			$eventful_image_attr  = EventfulFunctions::eventful_sized_thumb($_post_thumb_setting, $post->ID, $is_attachment);
+		if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_setting)) {
+			$eventful_image_attr  = EventfulFunctions::eventful_sized_thumb($_event_thumb_setting, $post->ID, $is_attachment);
 
 			$thumb_url       = $eventful_image_attr['src'];
 
@@ -208,130 +156,84 @@ class EventfulLoopHtml
 			}
 
 			$alter_text       = EventfulFunctions::eventful_thumb_alter_text($post->ID);
-			$_meta_settings   = EventfulFunctions::eventful_metabox_value('eventful_post_meta', $sorter);
-			$post_meta_fields = EventfulFunctions::eventful_metabox_value('eventful_post_meta_group', $_meta_settings);
-			$show_post_meta   = EventfulFunctions::eventful_metabox_value('show_post_meta', $_meta_settings, true);
-			$td               = self::table_td($is_table);
-			$allow_tag        = array('td' => array());
 			if (!empty($thumb_url)) {
 				ob_start();
-				echo wp_kses($td['start'], $allow_tag);
 				include EventfulFunctions::eventful_locate_template('item/thumbnail.php');
-				echo wp_kses($td['end'], $allow_tag);
 				$item_thumb = apply_filters('eventful_item_thumbnail', ob_get_clean());
-				echo wp_kses_post($item_thumb); // phpcs:ignore
+				echo $item_thumb; // phpcs:ignore
 			}
 		}
 	}
 
 	/**
-	 * Over Thumb meta taxonomy
+	 * Event Social Html
 	 *
-	 * @param  mixed  $post_meta_fields meta field.
-	 * @param  mixed  $show_post_meta show meta.
-	 * @param  object $post post.
+	 * @param array  $field_id post content option array.
+	 * @param array  $options options.
+	 * @param object $eventful_post post.
 	 * @return void
 	 */
-	public static function over_thumb_meta_taxonomy($post_meta_fields, $show_post_meta, $post)
+	public static function eventful_social_share_html($sorter, $options, $post)
 	{
-		if (is_array($post_meta_fields) && $show_post_meta) {
-			foreach ($post_meta_fields as $each_meta) {
-				if ('taxonomy' === $each_meta['select_post_meta']) {
-					$taxonomy      = $each_meta['post_meta_taxonomy'];
-					$meta_position = $each_meta['eventful_meta_position'];
-					if ('over_thumb' === $meta_position) {
-						$meta_over_thumb_position = isset($each_meta['eventful_meta_over_thump_position']) ? $each_meta['eventful_meta_over_thump_position'] : 'top_left';
-						$terms                    = get_the_term_list($post->ID, $taxonomy, '', ' ');
-						if ($terms) {
-							ob_start();
-							include EventfulFunctions::eventful_locate_template('item/over-thumb-taxonomy.php');
-							$eventful_item_over_thumb_taxonomy = apply_filters('eventful_item_over_thumb_taxonomy', ob_get_clean(), $terms);
-							echo wp_kses_post($eventful_item_over_thumb_taxonomy);
-						}
-					}
-				}
-			}
-		}
-	}
-
-	/**
-	 * Post meta HTML
-	 *
-	 * @param array $sorter post content option array.
-	 * @param int   $visitor_count views count.
-	 * @return void
-	 */
-	public static function eventful_post_meta_html($sorter, $visitor_count, $post, $is_table = false)
-	{
-		$_meta_settings   = EventfulFunctions::eventful_metabox_value('eventful_post_meta', $sorter);
-		$post_meta_fields = EventfulFunctions::eventful_metabox_value('eventful_post_meta_group', $_meta_settings);
-		$show_post_meta   = EventfulFunctions::eventful_metabox_value('show_post_meta', $_meta_settings, true);
-		$_meta_separator  = EventfulFunctions::eventful_metabox_value('meta_separator', $_meta_settings);
-
-		if ($post_meta_fields && $show_post_meta) {
-
+		$eventful_event_social_share   = EventfulFunctions::eventful_metabox_value('eventful_event_social_share', $sorter);
+		$social_share_media   = EventfulFunctions::eventful_metabox_value('social_sharing_media', $eventful_event_social_share);
+		$social_icon_shape    = EventfulFunctions::eventful_metabox_value('social_icon_shape', $eventful_event_social_share);
+		if ($social_share_media) {
 			ob_start();
-			include EventfulFunctions::eventful_locate_template('item/meta.php');
-			$item_meta = apply_filters('eventful_item_meta', ob_get_clean());
-			echo wp_kses_post($item_meta);
+			include EventfulFunctions::eventful_locate_template('item/social-share.php');
+			$social_share = apply_filters('eventful_item_social_share', ob_get_clean());
+			echo wp_kses_post($social_share);
 		}
 	}
+
 	/**
 	 * Event fildes HTML
 	 *
-	 * @param array $sorter post content option array.
-	 * @param int   $visitor_count views count.
 	 * @return void
 	 */
-	public static function eventful_event_fildes_html($sorter, $visitor_count, $post, $is_table = false)
+	public static function eventful_event_meta_html($sorter, $options, $post)
 	{
-		$_meta_settings   = EventfulFunctions::eventful_metabox_value('eventful_event_fildes', $sorter);
-		$event_fildes_fields = EventfulFunctions::eventful_metabox_value('eventful_event_fildes_group', $_meta_settings);
-		$show_event_fildes   = EventfulFunctions::eventful_metabox_value('show_event_fildes', $_meta_settings, true);
-		$_event_meta_separator  = EventfulFunctions::eventful_metabox_value('event_meta_separator', $_meta_settings);
+		$eventful_event_meta 	= EventfulFunctions::eventful_metabox_value('eventful_event_meta', $sorter);
+		$event_fildes_fields 	= EventfulFunctions::eventful_metabox_value('eventful_event_fildes_group', $eventful_event_meta);
+		$show_event_fildes   	= EventfulFunctions::eventful_metabox_value('show_event_fildes', $eventful_event_meta);
+		$event_meta_separator  = EventfulFunctions::eventful_metabox_value('event_meta_separator', $eventful_event_meta);
 
 		if ($event_fildes_fields && $show_event_fildes) {
-
 			ob_start();
-			include EventfulFunctions::eventful_locate_template('item/event-fildes.php');
+			include EventfulFunctions::eventful_locate_template('item/event-meta.php');
 			$item_meta = apply_filters('eventful_item_meta', ob_get_clean());
 			echo wp_kses_post($item_meta);
 		}
 	}
 
-
 	/**
-	 * Post content with thumb.
+	 * Event content with thumb.
 	 *
-	 * @param array  $sorter post sorting option.
 	 * @param string $layout Layout preset.
-	 * @param int    $visitor_count visitor number.
 	 * @param int    $scode_id The Shortcode ID.
-	 * @param object $post The Post object.
+	 * @param object $post The Event object.
 	 * @return void
 	 */
-	public static function eventful_post_content_with_thumb($sorter, $layout, $visitor_count, $scode_id, $post, $options, $is_table = false)
+	public static function eventful_post_content_with_thumb($sorter, $layout, $scode_id, $post, $options)
 	{
+		
 		if ($sorter) {
 			foreach ($sorter as $style_key => $style_value) {
 				switch ($style_key) {
-					case 'eventful_post_thumb':
-						self::eventful_post_thumb_html($sorter, $scode_id, $post, $options, $layout, $is_table);
+					case 'eventful_event_thumb':
+						self::eventful_event_thumb_html($sorter, $scode_id, $post, $options, $layout);
 						break;
-					case 'eventful_post_title':
-						self::eventful_post_title($sorter, $layout, $options, $post, $is_table);
+					case 'eventful_event_title':
+						self::eventful_event_title($sorter, $layout, $options, $post);
 						break;
-					case 'eventful_post_content':
-						self::eventful_content_html($sorter, $options, $post, $is_table);
+					case 'eventful_event_content':
+						self::eventful_content_html($sorter, $options, $post);
 						break;
-					case 'eventful_post_content_readmore':
-						self::eventful_read_more_html($sorter, $options, $post, $is_table);
+					case 'eventful_event_meta':
+						self::eventful_event_meta_html($sorter, $options, $post);
 						break;
-					case 'eventful_post_meta':
-						self::eventful_post_meta_html($sorter, $visitor_count, $post, $is_table);
-						break;
-					case 'eventful_event_fildes':
-						self::eventful_event_fildes_html($sorter, $visitor_count, $post, $is_table);
+					case 'eventful_event_social_share':
+						self::eventful_social_share_html($sorter, $options, $post);
 						break;
 				}
 			}
@@ -339,34 +241,29 @@ class EventfulLoopHtml
 	}
 
 	/**
-	 * Post content without thumb.
+	 * Event content without thumb.
 	 *
-	 * @param array  $sorter post sorting option.
 	 * @param string $layout Layout preset.
-	 * @param int    $visitor_count visitor number.
 	 * @param object $post visitor number.
 	 * @param array  $options Shortcode options.
 	 * @return void
 	 */
-	public static function eventful_post_content_without_thumb($sorter, $layout, $visitor_count, $scode_id, $post, $options, $is_table = false)
+	public static function eventful_post_content_without_thumb($sorter, $layout, $scode_id, $post, $options)
 	{
 		if ($sorter) {
 			foreach ($sorter as $style_key => $style_value) {
 				switch ($style_key) {
-					case 'eventful_post_title':
-						self::eventful_post_title($sorter, $layout, $options, $post, $is_table);
+					case 'eventful_event_title':
+						self::eventful_event_title($sorter, $layout, $options, $post);
 						break;
-					case 'eventful_post_content':
-						self::eventful_content_html($sorter, $options, $post, $is_table);
+					case 'eventful_event_content':
+						self::eventful_content_html($sorter, $options, $post);
 						break;
-					case 'eventful_post_content_readmore':
-						self::eventful_read_more_html($sorter, $options, $post, $is_table);
+					case 'eventful_event_meta':
+						self::eventful_event_meta_html($sorter, $options, $post);
 						break;
-					case 'eventful_post_meta':
-						self::eventful_post_meta_html($sorter, $visitor_count, $post, $is_table);
-						break;
-					case 'eventful_event_fildes':
-						self::eventful_event_fildes_html($sorter, $visitor_count, $post, $is_table);
+					case 'eventful_event_social_share':
+						self::eventful_social_share_html($sorter, $options, $post);
 						break;
 				}
 			}
@@ -374,52 +271,46 @@ class EventfulLoopHtml
 	}
 
 	/**
-	 * HTML classes for Post.
+	 * HTML classes for Event.
 	 *
 	 * @return string
 	 */
 	public static function eventful_alt_post_class($options, $layout_preset)
 	{
 		if ('carousel_layout' === $layout_preset || 'grid_layout' === $layout_preset) {
-			if ('overlay' === EventfulFunctions::eventful_metabox_value('post_content_orientation', $options)) {
-				$eventful_alt_post_class = 'ta-overlay eventful__item';
-			} else {
-				$eventful_alt_post_class = 'eventful__item';
-			}
+			$eventful_alt_post_class = 'eventful__item';
 		} else {
 			$eventful_alt_post_class = 'eventful__item';
 		}
-		return apply_filters('eventful_post_post_class_name', $eventful_alt_post_class);
+		return apply_filters('post_post_class_name', $eventful_alt_post_class);
 	}
 
 	/**
 	 * Pagination function
 	 *
 	 * @param object $loop Query array.
-	 * @param array  $view_options options.
 	 * @param array  $layout layout.
 	 * @param array  $views_id id.
 	 * @param array  $paged paged.
 	 * @param array  $on_screen screen type.
 	 */
-	public static function eventful_pagination_bar($loop, $view_options, $layout, $views_id, $paged = null, $on_screen = null)
+	public static function eventful_pagination_bar($posts_found, $options, $layout, $views_id, $paged = null, $on_screen = null)
 	{
-		$posts_found   = $loop->found_posts;
-		$post_offset   = isset($view_options['eventful_post_offset']) ? $view_options['eventful_post_offset'] : 0;
+		$post_offset   = isset($options['eventful_event_offset']) ? $options['eventful_event_offset'] : 0;
 		$posts_found   = (int) $posts_found - (int) $post_offset;
-		$post_limit    = isset($view_options['eventful_post_limit']) ? $view_options['eventful_post_limit'] : 100000;
+		$post_limit    = isset($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 100000;
 		$post_limit    = ($post_limit > 0 && $posts_found > $post_limit) ? $post_limit : $posts_found;
-		$post_per_page = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
+		$post_per_page = isset($options['post_per_page']) ? $options['post_per_page'] : 12;
 		$post_per_page = ($post_per_page > $post_limit) ? $post_limit : $post_per_page;
 
 		$layout_preset = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
-		// Post display settings.
+		// Event display settings.
 		if ('filter_layout' === $layout_preset) {
-			$pagination_type = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
+			$pagination_type = isset($options['filter_pagination_type']) ? $options['filter_pagination_type'] : '';
 		} else {
-			$pagination_type = isset($view_options['post_pagination_type']) ? $view_options['post_pagination_type'] : 'ajax_load_more';
+			$pagination_type = isset($options['event_pagination_type']) ? $options['event_pagination_type'] : 'ajax_load_more';
 			if ('on_mobile' === $on_screen) {
-				$pagination_type = isset($view_options['post_pagination_type_mobile']) ? $view_options['post_pagination_type_mobile'] : 'infinite_scroll';
+				$pagination_type = isset($options['event_pagination_type_mobile']) ? $options['event_pagination_type_mobile'] : 'infinite_scroll';
 			}
 		}
 		$post_limit = (int) $post_limit;
@@ -431,135 +322,53 @@ class EventfulLoopHtml
 		$big = 999999999; // need an unlikely integer.
 		if ($pages > 1) {
 			$page_current     = max(1, get_query_var('paged'));
-			$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash(sanitize_text_field($_SERVER['QUERY_STRING'])) : '';
+			$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : ''; //phpcs:ignore
 			if (!empty($filter_url_value)) {
-				$shortcode_id = isset($_GET['eventful']) ? wp_unslash(sanitize_text_field($_GET['eventful'])) : '';
+				$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : ''; //phpcs:ignore
 				if ($shortcode_id == $views_id) {
-					$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : '';
+					$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : ''; //phpcs:ignore
 					if (!empty($eventful_page)) {
 						$page_current = $eventful_page;
 					}
 				}
 			}
 
-			if ('ajax_pagination' === $pagination_type) {
-				$page_links = paginate_links(
-					array(
-						'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-						'format'    => '?paged=%#%',
-						'current'   => $page_current,
-						'total'     => $pages,
-						'show_all'  => true,
-						'prev_next' => false,
-						'type'      => 'array',
-						'prev_text' => '<i class="fa fa-angle-left"></i>',
-						'next_text' => '<i class="fa fa-angle-right"></i>',
-					)
-				);
-				$prev_link  = '<a class="next page-numbers" href="#"><i class="fa fa-angle-right"></i></a>';
-				$next_link  = '<a class="prev page-numbers active" href="#"><i class="fa fa-angle-left"></i></a>';
-				array_unshift($page_links, $next_link);
-				$page_links[] = $prev_link;
-				$html         = '';
-				$p_num        = 0;
-				foreach ($page_links as $link) {
-					$class = 'page-numbers ';
-					if (strpos($link, 'current') !== false) {
-						$class .= 'active';
-					}
-					if (strpos($link, 'next') !== false) {
-						$data_page = 'data-page="next"';
-						$class    .= 'eventful_next ';
-					} elseif (strpos($link, 'prev') !== false) {
-						$data_page = 'data-page="prev"';
-						$class    .= 'eventful_prev';
-					} else {
-						$data_page = 'data-page="' . $p_num . '"';
-					}
-					$link  = preg_replace('/<span[^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
-					$link  = preg_replace('/<a [^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
-					$link  = str_replace('</span>', '</a>', $link);
-					$html .= $link;
-					$p_num++;
+			$page_links = paginate_links(
+				array(
+					'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+					'format'    => '?paged=%#%',
+					'current'   => $page_current,
+					'total'     => $pages,
+					'show_all'  => true,
+					'prev_next' => false,
+					'type'      => 'array',
+					'prev_text' => '<i class="icofont-rounded-left"></i>',
+					'next_text' => '<i class="icofont-rounded-right"></i>',
+				)
+			);
+			$html       = '';
+			$p_num      = 1;
+			foreach ($page_links as $link) {
+				$class = 'page-numbers ';
+				if (strpos($link, 'current') !== false) {
+					$class .= 'active';
 				}
-
-				echo wp_kses_post($html);
-			} elseif ('no_ajax' === $pagination_type) {
-
-				$paged_var    = 'paged' . $views_id;
-				$page_current = (!empty($_GET["$paged_var"])) ? sanitize_text_field(wp_unslash($_GET["$paged_var"])) : 1;
-
-				$page_links = paginate_links(
-					array(
-						'format'    => '?' . $paged_var . '=%#%',
-						'current'   => $page_current,
-						'total'     => $pages,
-						'show_all'  => apply_filters('eventful_show_all_normal_pagination', true),
-						'prev_next' => true,
-						'end_size'  => 2,
-						'mid_size'  => 1,
-						'type'      => 'array',
-						'prev_text' => '<i class="fa fa-angle-left"></i>',
-						'next_text' => '<i class="fa fa-angle-right"></i>',
-					)
-				);
-				$allowed_html = array(
-					'nav' => array(
-						'class' => array()
-					),
-					'span' => array(
-						'aria-current' => array(),
-						'class' => array()
-					),
-					'a' => array(
-						'href' => array(),
-						'class' => array()
-					),
-					'i' => array(
-						'class' => array()
-					)
-				);
-
-				// Escape the content using wp_kses
-				echo wp_kses(implode($page_links), $allowed_html);
-			} else {
-				$page_links = paginate_links(
-					array(
-						'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-						'format'    => '?paged=%#%',
-						'current'   => $page_current,
-						'total'     => $pages,
-						'show_all'  => true,
-						'prev_next' => false,
-						'type'      => 'array',
-						'prev_text' => '<i class="fa fa-angle-left"></i>',
-						'next_text' => '<i class="fa fa-angle-right"></i>',
-					)
-				);
-				$html       = '';
-				$p_num      = 1;
-				foreach ($page_links as $link) {
-					$class = 'page-numbers ';
-					if (strpos($link, 'current') !== false) {
-						$class .= 'active';
-					}
-					if (strpos($link, 'next') !== false) {
-						$data_page = 'data-page="next"';
-						$class    .= 'eventful_next ';
-					} elseif (strpos($link, 'prev') !== false) {
-						$data_page = 'data-page="prev"';
-						$class    .= 'eventful_prev active';
-					} else {
-						$data_page = 'data-page="' . $p_num . '"';
-					}
-					$link  = preg_replace('/<span[^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
-					$link  = preg_replace('/<a [^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
-					$link  = str_replace('</span>', '</a>', $link);
-					$html .= $link;
-					$p_num++;
+				if (strpos($link, 'next') !== false) {
+					$data_page = 'data-page="next"';
+					$class    .= 'eventful_next ';
+				} elseif (strpos($link, 'prev') !== false) {
+					$data_page = 'data-page="prev"';
+					$class    .= 'eventful_prev active';
+				} else {
+					$data_page = 'data-page="' . $p_num . '"';
 				}
-				echo wp_kses_post($html);
+				$link  = preg_replace('/<span[^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
+				$link  = preg_replace('/<a [^>]*>/', '<a href="#" class="' . $class . '" ' . $data_page . '>', $link);
+				$link  = str_replace('</span>', '</a>', $link);
+				$html .= $link;
+				$p_num++;
 			}
+			echo wp_kses_post($html); //phpcs:ignore
 		}
 	}
 
@@ -570,9 +379,8 @@ class EventfulLoopHtml
 	 * @return void
 	 */
 
-	public static function eventful_section_title($section_title_text, $show_section_title)
+	public static function eventful_section_title($options, $section_title_text, $show_section_title)
 	{
-
 		if ($show_section_title) {
 			$section_title_text = apply_filters('eventful_section_title_text', $section_title_text);
 			ob_start();
@@ -605,7 +413,6 @@ class EventfulLoopHtml
 	 *
 	 * @param array $options Views options.
 	 * @param array $layout Layout preset.
-	 * @param array $sorter  Post sorting options.
 	 * @param object $eventful_query post query.
 	 * @param int   $view_id Shortcode ID.
 	 * @return void
@@ -613,36 +420,15 @@ class EventfulLoopHtml
 	public static function eventful_get_posts($options, $layout, $sorter, $eventful_query, $view_id)
 	{
 		$eventful_count = 1;
-		$all_posts = $eventful_query->posts;
+		$all_posts = $eventful_query;
 		foreach ($all_posts as $key => $post) {
-			$visitor_count = get_post_meta($post->ID, '_post_views_count', true);
 			self::eventful_post_loop($options, $layout, $sorter, $eventful_count, $view_id, $post);
 			$eventful_count++;
 		}
 	}
 
 	/**
-	 * Table td markup.
-	 *
-	 * @param  mixed $is_table check table layout.
-	 * @return array
-	 */
-	public static function table_td($is_table = false)
-	{
-		$td_before = '';
-		$td_after  = '';
-		if ($is_table) {
-			$td_before = '<td>';
-			$td_after  = '</td>';
-		}
-		return array(
-			'start' => $td_before,
-			'end'   => $td_after,
-		);
-	}
-
-	/**
-	 * Post responsive columns class.
+	 * Event responsive columns class.
 	 *
 	 * @param string $layout Layout preset.
 	 * @param string $columns Columns number.
@@ -650,87 +436,76 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_post_responsive_columns($layout, $columns)
 	{
+		$column_lg_desktop = !empty($columns['lg_desktop']) ? $columns['lg_desktop'] : '3';
+		$column_desktop = !empty($columns['desktop']) ? $columns['desktop'] : '3';
+		$column_tablet = !empty($columns['tablet']) ? $columns['tablet'] : '2';
+		$column_mobile_landscape = !empty($columns['mobile_landscape']) ? $columns['mobile_landscape'] : '1';
+		$column_mobile = !empty($columns['mobile']) ? $columns['mobile'] : '1';
+
 		$eventful_post_columns = '';
 		if ('carousel_layout' === $layout) {
-			$eventful_post_columns .= ' swiper-slide swiper-lazy';
+			$eventful_post_columns .= 'swiper-slide swiper-lazy eventful__carousel_item';
 		} else {
-			$eventful_post_columns .= " ta-col-xs-$columns[mobile] ta-col-sm-$columns[mobile_landscape] ta-col-md-$columns[tablet] ta-col-lg-$columns[desktop] ta-col-xl-$columns[lg_desktop]";
+			$eventful_post_columns .= " ta-col-xs-$column_mobile ta-col-sm-$column_mobile_landscape ta-col-md-$column_tablet ta-col-lg-$column_desktop ta-col-xl-$column_lg_desktop";
 		}
 		return $eventful_post_columns;
 	}
 
 	/**
-	 * Post Loop.
+	 * Event Loop.
 	 *
 	 * @param array  $options Views options.
 	 * @param string $layout Layout preset.
-	 * @param array  $sorter Post sorting options.
 	 * @param int    $scode_id Shortcode ID.
 	 * @return void
 	 */
 	public static function eventful_post_loop($options, $layout, $sorter, $eventful_count, $scode_id, $post)
 	{
 		$number_of_columns = EventfulFunctions::eventful_metabox_value('eventful_number_of_columns', $options);
-		$slide_effect      = EventfulFunctions::eventful_metabox_value('eventful_slide_effect', $options);
-		$visitor_count     = get_post_meta($post->ID, '_post_views_count', true);
-		$lazy_load         = EventfulFunctions::eventful_metabox_value('eventful_lazy_load', $options);
-		if ('cube' === $slide_effect || 'flip' === $slide_effect) {
-			$lazy_load = 'false';
+		$content_template_style         = EventfulFunctions::eventful_metabox_value('content_template_style', $options);
+		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
+		$event_thumb_zoom        = isset($_event_thumb_setting['event_thumb_zoom']) ? $_event_thumb_setting['event_thumb_zoom'] : 'none';
+		$event_thumb_gray_scale        = isset($_event_thumb_setting['event_thumb_gray_scale']) ? $_event_thumb_setting['event_thumb_gray_scale'] : 'none';
+
+		// Items main class
+		$item_wrapper_class = "eventful__item eventful-item-{$post->ID}";
+		$is_featured = get_post_meta($post->ID, '_tribe_featured', true);
+		if ($is_featured) {
+			$item_wrapper_class .= " eventful_featured";
 		}
-		if (('carousel_layout' === $layout || 'grid_layout' === $layout || 'filter_layout' === $layout) && ('default' === EventfulFunctions::eventful_metabox_value('post_content_orientation', $options))) {
-?>
-			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)); ?>">
-				<div class="eventful__item eventful-item-<?php echo esc_attr($post->ID); ?>" data-id="<?php echo esc_attr($post->ID); ?>">
-					<?php
-					self::eventful_post_content_with_thumb($sorter, $layout, $visitor_count, $scode_id, $post, $options);
-					?>
-				</div>
-				<?php if ('carousel_layout' === $layout && $lazy_load && 'ticker' !== EventfulFunctions::eventful_metabox_value('eventful_carousel_mode', $options)) { ?>
-					<!-- <div class="swiper-lazy-preloader swiper-lazy-preloader-black"></div> -->
-				<?php } ?>
-			</div>
-		<?php
-		} else {
-			$animation_class = '';
-			if (('overlay' === EventfulFunctions::eventful_metabox_value('post_content_orientation', $options) || 'overlay-box' === EventfulFunctions::eventful_metabox_value('post_content_orientation', $options))) {
-				$animation_class = ('on_hover' === EventfulFunctions::eventful_metabox_value('post_overlay_content_visibility', $options)) ? EventfulFunctions::eventful_metabox_value('post_animation', $options) . ' animated' : '';
+		if ($event_thumb_zoom != "none") {
+			$item_wrapper_class .= " {$event_thumb_zoom}";
+		}
+		if ($event_thumb_gray_scale != "none") {
+			$item_wrapper_class .= " {$event_thumb_gray_scale}";
+		}
+
+		if (('carousel_layout' === $layout || 'grid_layout' === $layout)) {
+			echo '<div class="' . esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)) . '">';
+			if ('default' === $content_template_style) {
+				echo '<div class="' . esc_attr($item_wrapper_class) . '" data-id="' . esc_attr($post->ID) . '">';
+				self::eventful_post_content_with_thumb($sorter, $layout, $scode_id, $post, $options);
+				echo '</div>';
 			}
-			if ('zigzag_layout' === $layout) {
-				$animation_class = '';
-			}
-		?>
-			<div class="<?php echo esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)); ?>">
-				<div class="<?php echo esc_attr(self::eventful_alt_post_class($options, $layout)); ?> eventful-item-<?php echo esc_attr($post->ID); ?>" data-id="<?php echo esc_attr($post->ID); ?>">
-					<?php
-					self::eventful_post_thumb_html($sorter, $scode_id, $post, $options, $layout);
-					?>
-					<div class="eventful__item__details <?php echo esc_html($animation_class); ?>">
-						<?php
-						self::eventful_post_content_without_thumb($sorter, $layout, $visitor_count, $scode_id, $post, $options);
-						?>
-					</div>
-				</div>
-			</div>
-<?php
+			echo '</div>';
 		}
 	}
 
 	/**
-	 * EVENTFUL shortcode markup wrapper classes.
+	 * EFP shortcode markup wrapper classes.
 	 *
 	 * @param string $layout_preset The selected layout name.
 	 * @param int    $shortcode_id The shortcode ID.
 	 *
 	 */
-	public static function eventful_wrapper_classes($layout_preset, $shortcode_id, $grid_style = null, $item_same_height_class = '')
+	public static function eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class = '')
 	{
-		$wrapper_class = "ta-eventful-section ta-container eventful-wrapper-{$shortcode_id}";
+		$wrapper_class = "ta-eventful-section ta-container eventful-wrapper-{$eventful_gl_id}";
 		switch ($layout_preset) {
 			case 'carousel_layout':
-				$wrapper_class .= " eventful-carousel-wrapper{$item_same_height_class}";
+				$wrapper_class .= " eventful__carousel_wrapper{$item_same_height_class}";
 				break;
 			case 'grid_layout':
-				$wrapper_class .= 'even' === $grid_style ? ' eventful-even' : ' eventful-masonry';
 				$wrapper_class .= $item_same_height_class;
 				break;
 		}
@@ -757,70 +532,208 @@ class EventfulLoopHtml
 		}
 		echo esc_html($wrapper_data);
 	}
-
 	/**
 	 * Full html show.
 	 *
-	 * @param array  $view_options all options.
+	 * @param array  $options all options.
 	 * @param array  $layout show layout.
 	 * @param array  $eventful_gl_id Shortcode ID.
 	 * @param array  $section_title section title.
 	 * @param object $query layout query.
 	 */
-	public static function eventful_html_show($view_options, $layout, $eventful_gl_id, $section_title = '', $query = array())
+	public static function eventful_html_show($options, $layout, $eventful_gl_id, $section_title = '', $query = array())
 	{
-		$options              = $view_options;
 		$layout_preset        = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : 'carousel_layout';
-		$eventful_settings    = get_option('eventful_settings');
-		$grid_style           = isset($view_options['eventful_grid_style']) ? $view_options['eventful_grid_style'] : 'even';
-		$post_content_sorter  = isset($view_options['post_content_sorter']) ? $view_options['post_content_sorter'] : '';
-		$show_section_title   = isset($view_options['section_title']) ? $view_options['section_title'] : false;
-		$eventful_content_position = isset($view_options['post_content_orientation']) ? $view_options['post_content_orientation'] : '';
-		$margin_between_post  = isset($view_options['margin_between_post']['all']) ? $view_options['margin_between_post']['all'] : '';
-		$show_preloader       = isset($view_options['show_preloader']) ? $view_options['show_preloader'] : 0;
+		$eventful_settings         = get_option('eventful_settings');
+		$event_content_sorter  = isset($options['event_content_sorter']) ? $options['event_content_sorter'] : '';
+		$show_section_title   = isset($options['section_title']) ? $options['section_title'] : false;
+		$margin_between_event  = isset($options['margin_between_event']['all']) ? $options['margin_between_event']['all'] : '';
+		$show_preloader       = isset($options['show_preloader']) ? $options['show_preloader'] : 0;
 
-		$item_same_height_class = isset($view_options['item_same_height']) && $view_options['item_same_height'] ? ' eventful_same_height ' : '';
+		$item_same_height_class = isset($options['item_same_height']) && $options['item_same_height'] ? ' eventful_same_height ' : '';
 
 		if (is_object($query) && !empty($query)) {
 			$query_args       = array();
 			$eventful_query        = $query;
-			$total_post_count = $eventful_query->post_count;
+			$posts_found = $eventful_query->post_count;
 		} else {
-			$query_args       = EventfulQueryInside::eventful_get_filtered_content($view_options, $eventful_gl_id, $layout_preset);
-			$eventful_query        = new \WP_Query($query_args);
-			$total_post_count = $eventful_query->post_count;
+			$query_args       = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id, $layout_preset);
+			$eventful_query        = tribe_get_events($query_args);
+			$query_args['posts_per_page'] = -1;
+			$posts_found = count(tribe_get_events($query_args));
 		}
 		// Pagination.
-		$show_pagination = isset($view_options['show_post_pagination']) ? $view_options['show_post_pagination'] : true;
+		$show_pagination = isset($options['show_post_pagination']) ? $options['show_post_pagination'] : true;
 		if ('filter_layout' === $layout_preset) {
-			$pagination_type        = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
-			$pagination_type_mobile = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
+			$pagination_type        = isset($options['filter_pagination_type']) ? $options['filter_pagination_type'] : '';
+			$pagination_type_mobile = isset($options['filter_pagination_type']) ? $options['filter_pagination_type'] : '';
 		} else {
-			$pagination_type        = isset($view_options['post_pagination_type']) ? $view_options['post_pagination_type'] : 'ajax_load_more';
-			$pagination_type_mobile = isset($view_options['post_pagination_type_mobile']) ? $view_options['post_pagination_type_mobile'] : 'infinite_scroll';
+			$pagination_type        = isset($options['event_pagination_type']) ? $options['event_pagination_type'] : 'ajax_load_more';
+			$pagination_type_mobile = isset($options['event_pagination_type_mobile']) ? $options['event_pagination_type_mobile'] : 'infinite_scroll';
 		}
-		$accordion_mode  = isset($view_options['accordion_mode']) ? $view_options['accordion_mode'] : '';
-		$advanced_filter = isset($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : false;
+		$accordion_mode  = isset($options['accordion_mode']) ? $options['accordion_mode'] : '';
+		$advanced_filter = isset($options['eventful_advanced_filter']) ? $options['eventful_advanced_filter'] : false;
 		// Enqueue Settings.
 		$swiper_js   = isset($eventful_settings['eventful_swiper_js']) ? $eventful_settings['eventful_swiper_js'] : true;
-		$bx_js       = isset($eventful_settings['eventful_bx_js']) ? $eventful_settings['eventful_bx_js'] : true;
-		$magnific_js = isset($eventful_settings['eventful_magnific_js']) ? $eventful_settings['eventful_magnific_js'] : true;
-		$isotope_js  = isset($eventful_settings['eventful_isotope_js']) ? $eventful_settings['eventful_isotope_js'] : true;
-		if ($magnific_js) {
-			wp_enqueue_script('eventful_eventfulup');
+
+		$eventful_icofont_css = isset($eventful_settings['eventful_icofont_css']) ? $eventful_settings['eventful_icofont_css'] : true;
+		if ($eventful_icofont_css) {
+			wp_enqueue_style('eventful-icofont');
 		}
-		if ($isotope_js) {
-			wp_enqueue_script('eventful_isotope');
+		wp_enqueue_style('eventful-grid');
+		wp_enqueue_style('eventful-style');
+
+		$eventful_posts       = new \WP_Query(
+			array(
+				'post_type'      => 'eventful',
+				'posts_per_page' => 900,
+			)
+		);
+		$event_ids        = wp_list_pluck($eventful_posts->posts, 'ID');
+		$custom_css      = '';
+		$enqueue_fonts   = array();
+		$setting_options = get_option('eventful_settings');
+		$eventful_custom_css  = isset($setting_options['eventful_custom_css']) ? $setting_options['eventful_custom_css'] : '';
+
+		$eventful_enqueue_google_font = isset($setting_options['eventful_enqueue_google_font']) ? $setting_options['eventful_enqueue_google_font'] : true;
+
+		foreach ($event_ids as $eventful_id) {
+			// Include dynamic style file.
+			if ($eventful_enqueue_google_font) {
+				// Google fonts.
+				$section_title_typography = isset($options['section_title_typography']) ? $options['section_title_typography'] : '';
+				$event_title_typography = isset($options['event_title_typography']) ? $options['event_title_typography'] : '';
+				$event_content_typography = isset($options['event_content_typography']) ? $options['event_content_typography'] : '';
+				$all_fonts        = array();
+				$eventful_typography   = array();
+				$eventful_typography[] = $section_title_typography;
+				$eventful_typography[] = $event_title_typography;
+				$eventful_typography[] = $event_content_typography;
+				$eventful_typography[] = isset($options['read_more_typography']) ? $options['read_more_typography'] : array(
+					'font-family'        => '',
+					'font-weight'        => '600',
+					'subset'             => '',
+					'font-size'          => '12',
+					'tablet-font-size'   => '12',
+					'mobile-font-size'   => '10',
+					'line-height'        => '18',
+					'tablet-line-height' => '18',
+					'mobile-line-height' => '16',
+					'letter-spacing'     => '0',
+					'text-align'         => 'left',
+					'text-transform'     => 'uppercase',
+					'type'               => '',
+					'unit'               => 'px',
+				);
+				if (!empty($eventful_typography)) {
+					foreach ($eventful_typography as $font) {
+						if (isset($font['font-family']) && isset($font['type']) && 'google' === $font['type']) {
+							$variant     = (isset($font['font-weight']) && '' !== $font['font-weight']) ? ':' . $font['font-weight'] : '';
+							$all_fonts[] = $font['font-family'] . $variant;
+						}
+					}
+				}
+				if ($all_fonts) {
+					$enqueue_fonts[] = $all_fonts;
+				}
+			}
 		}
+		// Enqueue Google fonts.
+		if ($eventful_enqueue_google_font && !empty($enqueue_fonts)) {
+			wp_enqueue_style('eventful-google-fonts', esc_url(add_query_arg('family', rawurlencode(implode('|', array_merge(...$enqueue_fonts))), '//fonts.googleapis.com/css')), array(), EVENTFUL_VERSION, false);
+		}
+
+		if (!empty($eventful_custom_css)) {
+			$custom_css .= $eventful_custom_css;
+		}
+		// Add dynamic style.
+		wp_add_inline_style('eventful-style', $custom_css);
+
 		wp_enqueue_script('eventful-script');
 		$eventful_custom_js = isset($eventful_settings['eventful_custom_js']) ? $eventful_settings['eventful_custom_js'] : '';
 		if (!empty($eventful_custom_js)) {
 			wp_add_inline_script('eventful-script', $eventful_custom_js);
 		}
-		$ta_lang = '';
+		$ta_eventful_lang = '';
 		if (function_exists('pll_current_language')) {
-			$ta_lang = pll_current_language();
+			$ta_eventful_lang = pll_current_language();
 		}
+
+		$margin_between_event      = isset($options['margin_between_event']['all']) ? (int) $options['margin_between_event']['all'] : 20;
+		$margin_between_event_half = $margin_between_event / 2;
+
+		$eventful_background_overlay       = EventfulFunctions::eventful_metabox_value('eventful_background_overlay', $options);
+		$event_inner_padding       = EventfulFunctions::eventful_metabox_value('eventful_event_inner_padding', $options);
+		$event_inner_padding_top = isset($event_inner_padding['top']) ? $event_inner_padding['top'] : '0';
+		$event_inner_padding_right = isset($event_inner_padding['right']) ? $event_inner_padding['right'] : '0';
+		$event_inner_padding_bottom = isset($event_inner_padding['bottom']) ? $event_inner_padding['bottom'] : '0';
+		$event_inner_padding_left = isset($event_inner_padding['left']) ? $event_inner_padding['left'] : '0';
+
+		$event_inner_padding = "{$event_inner_padding_top}px {$event_inner_padding_right}px {$event_inner_padding_bottom}px {$event_inner_padding_left}px";
+
+		$content_template_style         = EventfulFunctions::eventful_metabox_value('content_template_style', $options);
+		$eventful_event_background         = isset($options['eventful_event_background']) ? $options['eventful_event_background'] : 'transparent';
+		$eventful_event_background_color         = isset($eventful_event_background['color']) ? $eventful_event_background['color'] : 'transparent';
+		$eventful_event_background_hover_color         = isset($eventful_event_background['hover_color']) ? $eventful_event_background['hover_color'] : 'transparent';
+		$eventful_featured_event_background         = isset($options['eventful_featured_event_background']) ? $options['eventful_featured_event_background'] : '';
+		$eventful_featured_event_background_color = !empty($eventful_featured_event_background['color']) ? $eventful_featured_event_background['color'] : $eventful_event_background_color;
+		$eventful_featured_event_background_hover_color = !empty($eventful_featured_event_background['hover_color']) ? $eventful_featured_event_background['hover_color'] : $eventful_event_background_hover_color;
+		$show_eventful_event_box_shadow = EventfulFunctions::eventful_metabox_value('show_eventful_event_box_shadow', $options, false);
+		$eventful_event_box_shadow_property = '';
+		if ($show_eventful_event_box_shadow) {
+			$eventful_event_box_shadow = EventfulFunctions::eventful_metabox_value(
+				'eventful_event_box_shadow',
+				$options,
+				array(
+					'horizontal' => '0',
+					'vertical'   => '2',
+					'blur'       => '8',
+					'spread'     => '-2',
+					'color'      => 'rgb(187, 187, 187)',
+				)
+			);
+			$box_shadow_h             = EventfulFunctions::eventful_metabox_value('horizontal', $eventful_event_box_shadow);
+			$box_shadow_v             = EventfulFunctions::eventful_metabox_value('vertical', $eventful_event_box_shadow);
+			$box_shadow_blur          = EventfulFunctions::eventful_metabox_value('blur', $eventful_event_box_shadow);
+			$box_shadow_spread        = EventfulFunctions::eventful_metabox_value('spread', $eventful_event_box_shadow);
+			$box_shadow_color         = EventfulFunctions::eventful_metabox_value('color', $eventful_event_box_shadow);
+			$box_shadow_style         = 'outset' === $eventful_event_box_shadow['style'] ? '' : $eventful_event_box_shadow['style'];
+			$box_shadow_margin_top    = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread - $box_shadow_v + 0.5 * $box_shadow_blur);
+			$box_shadow_margin_right  = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread + $box_shadow_h + 0.5 * $box_shadow_blur);
+			$box_shadow_margin_bottom = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread + $box_shadow_v + 0.5 * $box_shadow_blur);
+			$box_shadow_margin_left   = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread - $box_shadow_h + 0.5 * $box_shadow_blur);
+
+			$event_item_box_shadow = "{$box_shadow_h}px {$box_shadow_v}px {$box_shadow_blur}px {$box_shadow_spread}px {$box_shadow_color} {$box_shadow_style}";
+			$event_item_box_margin = "{$box_shadow_margin_top}px {$box_shadow_margin_right}px {$box_shadow_margin_bottom}px {$box_shadow_margin_left}px";
+			$eventful_event_box_shadow_property = "--eventful_box_shadow: $event_item_box_shadow; --eventful_box_margin: $event_item_box_margin;";
+		}
+		$_eventful_event_border_radius         = EventfulFunctions::eventful_metabox_value(
+			'eventful_event_border_radius',
+			$options,
+			array(
+				'all' => '0',
+			)
+		);
+		$eventful_event_border_radius_unit     = EventfulFunctions::eventful_metabox_value('unit', $_eventful_event_border_radius);
+		$eventful_event_border_radius_length   = EventfulFunctions::eventful_metabox_value('all', $_eventful_event_border_radius);
+		$eventful_event_border_radius = $eventful_event_border_radius_length > 0 ? $eventful_event_border_radius_length . $eventful_event_border_radius_unit : '0';
+
+		$eventful_event_border     = EventfulFunctions::eventful_metabox_value(
+			'eventful_event_border',
+			$options,
+			array(
+				'all' => '0',
+				'style' => 'solid',
+				'color' => 'transparent',
+			)
+		);
+		$all     = EventfulFunctions::eventful_metabox_value('all', $eventful_event_border);
+		$style   = EventfulFunctions::eventful_metabox_value('style', $eventful_event_border);
+		$color   = EventfulFunctions::eventful_metabox_value('color', $eventful_event_border);
+		$eventful_event_border = "{$all}px {$style} {$color}";
+		$item_style_var = "--eventful_event_border: $eventful_event_border;--eventful_event_border_radius: $eventful_event_border_radius;--event_inner_padding: $event_inner_padding;$eventful_event_box_shadow_property";
+
+		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;--margin_between_event_half: {$margin_between_event_half}px;";
 
 		if ('carousel_layout' === $layout_preset) {
 			include EventfulFunctions::eventful_locate_template('carousel.php');

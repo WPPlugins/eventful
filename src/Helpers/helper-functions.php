@@ -2,7 +2,7 @@
 
 /**
  * 
- * @package    Eventful - Event Showcase Plugin
+ * @package    iDonate - blood donor management system WordPress Plugin
  * @version    1.0
  * @author     ThemeAtelier
  * @Websites: https://themeatelier.net/
@@ -11,7 +11,7 @@
 
 // Blocking direct access
 if (!defined('ABSPATH')) {
-	die();
+	die(esc_html__('You should not access this file directly.!', 'eventful'));
 }
 
 use ThemeAtelier\Eventful\Helpers\EventfulImageResizer;
@@ -27,7 +27,7 @@ function eventful_dashboard_capability()
 }
 
 
-if (! function_exists('ta_eventful_resize')) {
+if (! function_exists('eventful_resize')) {
 	/**
 	 * This is just a tiny wrapper function for the class above so that there is no
 	 * need to change any code in your own WP themes. Usage is still the same :)
@@ -40,10 +40,10 @@ if (! function_exists('ta_eventful_resize')) {
 	 * @param  mixed $upscale upscale.
 	 * @return statement
 	 */
-	function ta_eventful_resize($url, $width = null, $height = null, $crop = null, $single = true, $upscale = false)
+	function eventful_resize($url, $width = null, $height = null, $crop = null, $single = true, $upscale = false)
 	{
-		$ta_eventful_resize = EventfulImageResizer::getInstance();
-		return $ta_eventful_resize->process($url, $width, $height, $crop, $single, $upscale);
+		$eventful_resize = EventfulImageResizer::getInstance();
+		return $eventful_resize->process($url, $width, $height, $crop, $single, $upscale);
 	}
 }
 

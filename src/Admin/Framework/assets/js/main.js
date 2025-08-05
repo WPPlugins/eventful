@@ -258,7 +258,7 @@
   };
 
   //
-  // Metabox Post Formats Listener
+  // Metabox Event Formats Listener
   //
   $.fn.eventful_post_formats = function () {
     if (this.length) {
@@ -453,10 +453,10 @@
           $icon = $title.find('.eventful-accordion-icon'),
           $content = $title.next();
 
-        if ($icon.hasClass('fa-angle-right')) {
-          $icon.removeClass('fa-angle-right').addClass('fa-angle-down');
+        if ($icon.hasClass('icofont-rounded-right')) {
+          $icon.removeClass('icofont-rounded-right').addClass('icofont-rounded-down');
         } else {
-          $icon.removeClass('fa-angle-down').addClass('fa-angle-right');
+          $icon.removeClass('icofont-rounded-down').addClass('icofont-rounded-right');
         }
 
         if (!$content.data('opened')) {
@@ -595,12 +595,12 @@
 
             var $cssLink = $('<link>');
 
-            $('#eful-codemirror-css').after($cssLink);
+            $('#eventful-codemirror-css').after($cssLink);
 
             $cssLink.attr({
               rel: 'stylesheet',
-              id: 'eful-codemirror-' + data_editor.theme + '-css',
-              href: data_editor.cdnURL + '/css/' + data_editor.theme + '.min.css',
+              id: 'eventful-codemirror-' + data_editor.theme + '-css',
+              href: data_editor.cdnURL + '/theme/' + data_editor.theme + '.min.css',
               type: 'text/css',
               media: 'all'
             });
@@ -609,7 +609,7 @@
 
           }
 
-          CodeMirror.modeURL = data_editor.cdnURL + '/js/%N.min.js';
+          CodeMirror.modeURL = data_editor.cdnURL + '/mode/%N/%N.min.js';
           CodeMirror.autoLoadMode(code_editor, data_editor.mode);
 
           code_editor.on('change', function (editor, event) {
@@ -847,7 +847,7 @@
         heightStyle: 'content',
         icons: {
           'header': 'eventful-cloneable-header-icon icofont-rounded-right',
-          'activeHeader': 'eventful-cloneable-header-icon icofont-simple-down'
+          'activeHeader': 'eventful-cloneable-header-icon icofont-rounded-down'
         },
         activate: function (event, ui) {
 
@@ -1729,7 +1729,7 @@
   //
   // Field: section_tab
   //
-  $.fn.eventful_field_section_tab = function () {
+  $.fn.eventful_field_group_field_section_tab = function () {
     return this.each(function () {
 
       var $this = $(this),
@@ -1737,7 +1737,6 @@
         $contents = $this.find('.eventful-section_tab-content');
 
       $contents.eq(0).eventful_reload_script();
-
       $links.on('click', function (e) {
 
         e.preventDefault();
@@ -2244,7 +2243,7 @@
 
         if ($preview_wrap.length) {
 
-          if ($.inArray($value.split('.').pop().toLowerCase(), ['jpg', 'jpeg', 'gif', 'png', 'svg', 'webp']) !== -1) {
+          if ($.inArray($value.split('.').eventful().toLowerCase(), ['jpg', 'jpeg', 'gif', 'png', 'svg', 'webp']) !== -1) {
             $preview_wrap.removeClass('hidden');
             $preview_src.attr('src', $value);
           } else {
@@ -2935,7 +2934,7 @@
               '<div class="eventful--transparent-slider"></div>' +
               '<div class="eventful--transparent-offset"></div>' +
               '<div class="eventful--transparent-text"></div>' +
-              '<div class="eventful--transparent-button">transparent <i class="icofont-simple-down"></i></div>' +
+              '<div class="eventful--transparent-button">transparent <i class="icofont-toggle-off"></i></div>' +
               '</div>').appendTo($container.find('.wp-picker-holder')),
             $transparent_slider = $transparent_wrap.find('.eventful--transparent-slider'),
             $transparent_text = $transparent_wrap.find('.eventful--transparent-text'),
@@ -3197,7 +3196,7 @@
       var $this = $(this),
         $siblings = $this.find('.eventful--sibling:not(.eventful-pro-only)'),
         multiple = $this.data('multiple') || false;
-      $this.find('.eventful--sibling.eventful-pro-only').find('input').prop('disable', true)
+
       $siblings.on('click', function () {
 
         var $sibling = $(this);
@@ -3230,33 +3229,53 @@
   //
   $.fn.eventful_help = function () {
     return this.each(function () {
-
       var $this = $(this),
         $tooltip,
         offset_left;
 
       $this.on({
         mouseenter: function () {
-
-          $tooltip = $('<div class="eventful-tooltip"></div>').html($this.find('.eventful-help-text').html()).appendTo('body');
-          offset_left = (EVENTFUL.vars.is_rtl) ? ($this.offset().left + 24) : ($this.offset().left - $tooltip.outerWidth());
-
+          $tooltip = $('<div class="eventful-tooltip"></div>')
+            .html($this.find(".eventful-help-text").html())
+            .appendTo("body");
+          offset_left = EVENTFUL.vars.is_rtl
+            ? $this.offset().left - $tooltip.outerWidth()
+            : $this.offset().left + 32;
+          var $top = $this.offset().top - ($tooltip.outerHeight() / 2 - 12);
+          // This block used for support tooltip.
+          if ($this.find(".eventful-tooltip").length > 0) {
+            $top = $this.offset().top + 46;
+            offset_left = $this.offset().left - 249;
+          }
+          $($tooltip).addClass("eventful-tooltip-hover-effect");
           $tooltip.css({
-            top: $this.offset().top - (($tooltip.outerHeight() / 2) - 14),
+            top: $top,
             left: offset_left,
+            textAlign: "left",
           });
-
         },
         mouseleave: function () {
-
-          if ($tooltip !== undefined) {
-            $tooltip.remove();
+          if (!$tooltip.is(":hover")) {
+            $(this).removeClass("eventful-tooltip-hover-effect");
+            $tooltip.addClass("eventful-fade-out");
+            // Wait for the transition to complete, then remove the tooltip
+            $tooltip.on("transitionend", function () {
+              $tooltip.remove();
+            });
           }
-
-        }
-
+        },
       });
-
+      // Event delegation to handle tooltip removal when the cursor leaves the tooltip itself.
+      $("body").on("mouseleave", ".eventful-tooltip", function () {
+        if ($tooltip !== undefined) {
+          $(this).removeClass("eventful-tooltip-hover-effect");
+          $tooltip.addClass("eventful-fade-out");
+          // Wait for the transition to complete, then remove the tooltip
+          $tooltip.on("transitionend", function () {
+            $tooltip.remove();
+          });
+        }
+      });
     });
   };
 
@@ -3474,7 +3493,7 @@
         $this.children('.eventful-field-sorter').eventful_field_sorter();
         $this.children('.eventful-field-spinner').eventful_field_spinner();
         $this.children('.eventful-field-switcher').eventful_field_switcher();
-        $this.children('.eventful-field-section_tab').eventful_field_section_tab();
+        $this.children('.eventful-field-section_tab').eventful_field_group_field_section_tab();
         $this.children('.eventful-field-tabbed').eventful_field_tabbed();
         $this.children('.eventful-field-typography').eventful_field_typography();
         $this.children('.eventful-field-upload').eventful_field_upload();
@@ -3542,6 +3561,69 @@
 
   });
 
+  // 
+  // Post
+  // 
+
+  // Update terms list on the change of post taxonomy.
+  $(document).on('change', '.eventful_post_taxonomy select', function (e) {
+    e.preventDefault();
+
+    var taxSelector = $(this)
+    var data = {
+      action: 'eventful_get_terms', // Callback function.
+      eventful_post_taxonomy: $(this).val(),
+      nonce: $('#eventful_metabox_nonceeventful_view_options').val()
+    }
+    $.ajax({
+      type: "POST",
+      url: ajaxurl,
+      data: data,
+      error: function (response) {
+        console.log(response)
+      },
+      success: function (response) {
+        $(taxSelector)
+          .parent()
+          .parent('.eventful_post_taxonomy')
+          .next('.eventful_taxonomy_terms')
+          .find('select')
+          .html(response)
+        $(taxSelector)
+          .parent()
+          .parent('.eventful_post_taxonomy')
+          .next('.eventful_taxonomy_terms')
+          .find('select')
+          .trigger('chosen:updated')
+      }
+    })
+  })
+
+  /*  Keep the accordion field's first item opened */
+  $(window).on('load', function () {
+    $(".eventful-opened-accordion").each(function () {
+      if (!$(this).hasClass('hidden')) {
+        $(this).addClass('eventful_saved_filter');
+      }
+    });
+  });
+  $('.eventful-field-checkbox.eventful_advanced_filter').on('change', function (event) {
+    $(".eventful-opened-accordion").each(function () {
+      if ($(this).hasClass('hidden')) {
+        $(this).removeClass('eventful_saved_filter');
+      } else {
+        $(this).addClass('eventful_saved_filter');
+      }
+      if (!$(this).hasClass('eventful_saved_filter')) {
+        if ($(this).find('.eventful-accordion-title').siblings('.eventful-accordion-content').hasClass('eventful-accordion-open')) {
+          $(this).find('.eventful-accordion-title');
+        } else {
+          $(this).find('.eventful-accordion-title').trigger('click');
+          $(this).find('.eventful-accordion-content').find('.eventful-cloneable-add').trigger('click');
+        }
+      }
+    });
+  });
 
   // Disable Fields //
   $("select option:contains((Pro))").attr("disabled", true).css("opacity", "1");
@@ -3570,5 +3652,6 @@
       $('.chat_help_type_of_whatsapp input[value="number"]').prop('checked', true).trigger('change');
     }
   });
+
 
 })(jQuery, window, document);

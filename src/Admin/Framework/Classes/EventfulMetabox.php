@@ -1,8 +1,10 @@
-<?php 
+<?php
 
 use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
 
-if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+if (!defined('ABSPATH')) {
+  die;
+} // Cannot access directly.
 /**
  *
  * Metabox Class
@@ -11,8 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
  * @version 1.0.0
  *
  */
-if ( ! class_exists( 'EventfulMetabox' ) ) {
-  class EventfulMetabox extends EventfulAbstract{
+if (!class_exists('EventfulMetabox')) {
+  class EventfulMetabox extends EventfulAbstract
+  {
 
     // constans
     public $unique         = '';
@@ -22,7 +25,7 @@ if ( ! class_exists( 'EventfulMetabox' ) ) {
     public $post_type      = array();
     public $args           = array(
       'title'              => '',
-      'post_type'          => 'post',
+      'post_type'          => 'tribe_events',
       'data_type'          => 'serialize',
       'context'            => 'advanced',
       'priority'           => 'default',
@@ -43,289 +46,281 @@ if ( ! class_exists( 'EventfulMetabox' ) ) {
     protected $post_formats;
 
     // run metabox construct
-    public function __construct( $key, $params = array() ) {
+    public function __construct($key, $params = array())
+    {
 
       $this->unique         = $key;
-      $this->args           = apply_filters( "eventful_{$this->unique}_args", wp_parse_args( $params['args'], $this->args ), $this );
-      $this->sections       = apply_filters( "eventful_{$this->unique}_sections", $params['sections'], $this );
-      $this->post_type      = ( is_array( $this->args['post_type'] ) ) ? $this->args['post_type'] : array_filter( (array) $this->args['post_type'] );
-      $this->post_formats   = ( is_array( $this->args['post_formats'] ) ) ? $this->args['post_formats'] : array_filter( (array) $this->args['post_formats'] );
-      $this->page_templates = ( is_array( $this->args['page_templates'] ) ) ? $this->args['page_templates'] : array_filter( (array) $this->args['page_templates'] );
-      $this->pre_fields     = $this->pre_fields( $this->sections );
+      $this->args           = apply_filters("eventful_{$this->unique}_args", wp_parse_args($params['args'], $this->args), $this);
+      $this->sections       = apply_filters("eventful_{$this->unique}_sections", $params['sections'], $this);
+      $this->post_type      = (is_array($this->args['post_type'])) ? $this->args['post_type'] : array_filter((array) $this->args['post_type']);
+      $this->post_formats   = (is_array($this->args['post_formats'])) ? $this->args['post_formats'] : array_filter((array) $this->args['post_formats']);
+      $this->page_templates = (is_array($this->args['page_templates'])) ? $this->args['page_templates'] : array_filter((array) $this->args['page_templates']);
+      $this->pre_fields     = $this->pre_fields($this->sections);
 
-      add_action( 'add_meta_boxes', array( $this, 'add_meta_box' ) );
-      add_action( 'save_post', array( $this, 'save_meta_box' ) );
-      add_action( 'edit_attachment', array( $this, 'save_meta_box' ) );
+      add_action('add_meta_boxes', array($this, 'add_meta_box'));
+      add_action('save_post', array($this, 'save_meta_box'));
+      add_action('edit_attachment', array($this, 'save_meta_box'));
 
-      if ( ! empty( $this->page_templates ) || ! empty( $this->post_formats ) || ! empty( $this->args['class'] ) ) {
-        foreach ( $this->post_type as $post_type ) {
-          add_filter( 'postbox_classes_'. $post_type .'_'. $this->unique, array( $this, 'add_metabox_classes' ) );
+      if (!empty($this->page_templates) || !empty($this->post_formats) || !empty($this->args['class'])) {
+        foreach ($this->post_type as $post_type) {
+          add_filter('postbox_classes_' . $post_type . '_' . $this->unique, array($this, 'add_metabox_classes'));
         }
       }
 
       // wp enqeueu for typography and output css
       parent::__construct();
-
     }
 
     // instance
-    public static function instance( $key, $params = array() ) {
-      return new self( $key, $params );
+    public static function instance($key, $params = array())
+    {
+      return new self($key, $params);
     }
 
-    public function add_metabox_classes( $classes ) {
+    public function add_metabox_classes($classes)
+    {
 
       global $post;
 
-      if ( ! empty( $this->post_formats ) ) {
+      if (!empty($this->post_formats)) {
 
-        $saved_post_format = ( is_object( $post ) ) ? get_post_format( $post ) : false;
-        $saved_post_format = ( ! empty( $saved_post_format ) ) ? $saved_post_format : 'default';
+        $saved_post_format = (is_object($post)) ? get_post_format($post) : false;
+        $saved_post_format = (!empty($saved_post_format)) ? $saved_post_format : 'default';
 
         $classes[] = 'eventful-post-formats';
 
         // Sanitize post format for standard to default
-        if ( ( $key = array_search( 'standard', $this->post_formats ) ) !== false ) {
+        if (($key = array_search('standard', $this->post_formats)) !== false) {
           $this->post_formats[$key] = 'default';
         }
 
-        foreach ( $this->post_formats as $format ) {
-          $classes[] = 'eventful-post-format-'. $format;
+        foreach ($this->post_formats as $format) {
+          $classes[] = 'eventful-post-format-' . $format;
         }
 
-        if ( ! in_array( $saved_post_format, $this->post_formats ) ) {
+        if (!in_array($saved_post_format, $this->post_formats)) {
           $classes[] = 'eventful-metabox-hide';
         } else {
           $classes[] = 'eventful-metabox-show';
         }
-
       }
 
-      if ( ! empty( $this->page_templates ) ) {
+      if (!empty($this->page_templates)) {
 
-        $saved_template = ( is_object( $post ) && ! empty( $post->page_template ) ) ? $post->page_template : 'default';
+        $saved_template = (is_object($post) && !empty($post->page_template)) ? $post->page_template : 'default';
 
         $classes[] = 'eventful-page-templates';
 
-        foreach ( $this->page_templates as $template ) {
-          $classes[] = 'eventful-page-'. preg_replace( '/[^a-zA-Z0-9]+/', '-', strtolower( $template ) );
+        foreach ($this->page_templates as $template) {
+          $classes[] = 'eventful-page-' . preg_replace('/[^a-zA-Z0-9]+/', '-', strtolower($template));
         }
 
-        if ( ! in_array( $saved_template, $this->page_templates ) ) {
+        if (!in_array($saved_template, $this->page_templates)) {
           $classes[] = 'eventful-metabox-hide';
         } else {
           $classes[] = 'eventful-metabox-show';
         }
-
       }
 
-      if ( ! empty( $this->args['class'] ) ) {
+      if (!empty($this->args['class'])) {
         $classes[] = $this->args['class'];
       }
 
       return $classes;
-
     }
 
     // add metabox
-    public function add_meta_box( $post_type ) {
+    public function add_meta_box($post_type)
+    {
 
-      if ( ! in_array( $post_type, $this->args['exclude_post_types'] ) ) {
-        add_meta_box( $this->unique, $this->args['title'], array( $this, 'add_meta_box_content' ), $this->post_type, $this->args['context'], $this->args['priority'], $this->args );
+      if (!in_array($post_type, $this->args['exclude_post_types'])) {
+        add_meta_box($this->unique, $this->args['title'], array($this, 'add_meta_box_content'), $this->post_type, $this->args['context'], $this->args['priority'], $this->args);
       }
-
     }
 
     // get default value
-    public function get_default( $field ) {
+    public function get_default($field)
+    {
 
-      $default = ( isset( $field['default'] ) ) ? $field['default'] : '';
-      $default = ( isset( $this->args['defaults'][$field['id']] ) ) ? $this->args['defaults'][$field['id']] : $default;
+      $default = (isset($field['default'])) ? $field['default'] : '';
+      $default = (isset($this->args['defaults'][$field['id']])) ? $this->args['defaults'][$field['id']] : $default;
 
       return $default;
-
     }
 
     // get meta value
-    public function get_meta_value( $field ) {
+    public function get_meta_value($field)
+    {
 
       global $post;
 
       $value = null;
 
-      if ( is_object( $post ) && ! empty( $field['id'] ) ) {
+      if (is_object($post) && !empty($field['id'])) {
 
-        if ( $this->args['data_type'] !== 'serialize' ) {
-          $meta  = get_post_meta( $post->ID, $field['id'] );
-          $value = ( isset( $meta[0] ) ) ? $meta[0] : null;
+        if ($this->args['data_type'] !== 'serialize') {
+          $meta  = get_post_meta($post->ID, $field['id']);
+          $value = (isset($meta[0])) ? $meta[0] : null;
         } else {
-          $meta  = get_post_meta( $post->ID, $this->unique, true );
-          $value = ( isset( $meta[$field['id']] ) ) ? $meta[$field['id']] : null;
+          $meta  = get_post_meta($post->ID, $this->unique, true);
+          $value = (isset($meta[$field['id']])) ? $meta[$field['id']] : null;
         }
-
       } elseif ( 'section_tab' === $field['type'] ) {
 				$value = get_post_meta( $post->ID, $this->unique, true );
 			}
 
-      $default = ( isset( $field['id'] ) ) ? $this->get_default( $field ) : '';
-      $value   = ( isset( $value ) ) ? $value : $default;
+      $default = (isset($field['id'])) ? $this->get_default($field) : '';
+      $value   = (isset($value)) ? $value : $default;
 
       return $value;
-
     }
 
     // add metabox content
-    public function add_meta_box_content( $post, $callback ) {
+    public function add_meta_box_content($post, $callback)
+    {
 
       global $post;
 
-      $has_nav   = ( count( $this->sections ) > 1 && $this->args['context'] !== 'side' ) ? true : false;
-      $show_all  = ( ! $has_nav ) ? ' eventful-show-all' : '';
-      $post_type = ( is_object ( $post ) ) ? $post->post_type : '';
-      $errors    = ( is_object ( $post ) ) ? get_post_meta( $post->ID, '_eventful_errors_'. $this->unique, true ) : array();
-      $errors    = ( ! empty( $errors ) ) ? $errors : array();
-      $theme     = ( $this->args['theme'] ) ? ' eventful-theme-'. $this->args['theme'] : '';
-      $nav_type  = ( $this->args['nav'] === 'inline' ) ? 'inline' : 'normal';
+      $has_nav   = (count($this->sections) > 1 && $this->args['context'] !== 'side') ? true : false;
+      $show_all  = (!$has_nav) ? ' eventful-show-all' : '';
+      $post_type = (is_object($post)) ? $post->post_type : '';
+      $errors    = (is_object($post)) ? get_post_meta($post->ID, '_eventful_errors_' . $this->unique, true) : array();
+      $errors    = (!empty($errors)) ? $errors : array();
+      $theme     = ($this->args['theme']) ? ' eventful-theme-' . $this->args['theme'] : '';
+      $nav_type  = ($this->args['nav'] === 'inline') ? 'inline' : 'normal';
 
-      if ( is_object ( $post ) && ! empty( $errors ) ) {
-        delete_post_meta( $post->ID, '_eventful_errors_'. $this->unique );
+      if (is_object($post) && !empty($errors)) {
+        delete_post_meta($post->ID, '_eventful_errors_' . $this->unique);
       }
 
-      wp_nonce_field( 'eventful_metabox_nonce', 'eventful_metabox_nonce'. $this->unique );
+      wp_nonce_field('eventful_metabox_nonce', 'eventful_metabox_nonce' . $this->unique);
 
-      echo '<div class="eventful eventful-metabox'. esc_attr( $theme ) .'">';
+      echo '<div class="eventful-framework eventful-metabox' . esc_attr($theme) . '">';
 
-        echo '<div class="eventful-wrapper'. esc_attr( $show_all ) .'">';
+      echo '<div class="eventful-wrapper' . esc_attr($show_all) . '">';
 
-          if ( $has_nav ) {
+      if ($has_nav) {
 
-            echo '<div class="eventful-nav eventful-nav-'. esc_attr( $nav_type ) .' eventful-nav-metabox">';
+        echo '<div class="eventful-nav eventful-nav-' . esc_attr($nav_type) . ' eventful-nav-metabox">';
 
-              echo '<ul>';
+        echo '<ul>';
 
-              $tab_key = 1;
+        $tab_key = 1;
 
-              foreach ( $this->sections as $section ) {
+        foreach ($this->sections as $section) {
 
-                if ( ! empty( $section['post_type'] ) && ! in_array( $post_type, array_filter( (array) $section['post_type'] ) ) ) {
-                  continue;
-                }
-
-                $tab_error = ( ! empty( $errors['sections'][$tab_key] ) ) ? '<i class="eventful-label-error eventful-error">!</i>' : '';
-                $tab_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="eventful-tab-icon '. esc_attr( $section['icon'] ) .'"></i>' : '';
-
-                echo '<li class="menu-item_' . esc_attr($this->unique) . '_' . esc_attr($tab_key) . '"><a href="#" data-section="' . esc_attr($this->unique) . '_' . esc_attr( $tab_key ) . '">' . wp_kses_post($tab_icon) . esc_html($section['title']) . esc_html($tab_error) . '</a></li>';
-
-                $tab_key++;
-
-              }
-
-              echo '</ul>';
-
-            echo '</div>';
-
+          if (!empty($section['post_type']) && !in_array($post_type, array_filter((array) $section['post_type']))) {
+            continue;
           }
 
-          echo '<div class="eventful-content">';
+          $tab_error = (!empty($errors['sections'][$tab_key])) ? '<i class="eventful-label-error eventful-error">!</i>' : '';
+          $tab_icon  = (!empty($section['icon'])) ? '<i class="eventful-tab-icon ' . esc_attr($section['icon']) . '"></i>' : '';
 
-            echo '<div class="eventful-sections">';
+          echo '<li class="menu-item_' . esc_attr($this->unique) . '_' . esc_attr($tab_key) . '"><a href="#" data-section="' . esc_attr($this->unique) . '_' . esc_attr($tab_key) . '">' . wp_kses_post($tab_icon) . wp_kses_post($section['title']) . wp_kses_post($tab_error) . '</a></li>';
 
-            $section_key = 1;
+          $tab_key++;
+        }
 
-            foreach ( $this->sections as $section ) {
+        echo '</ul>';
 
-              if ( ! empty( $section['post_type'] ) && ! in_array( $post_type, array_filter( (array) $section['post_type'] ) ) ) {
-                continue;
-              }
+        echo '</div>';
+      }
 
-              $section_onload = ( ! $has_nav ) ? ' eventful-onload' : '';
-              $section_class  = ( ! empty( $section['class'] ) ) ? ' '. $section['class'] : '';
-              $section_title  = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
-              $section_icon   = ( ! empty( $section['icon'] ) ) ? '<i class="eventful-section-icon '. esc_attr( $section['icon'] ) .'"></i>' : '';
+      echo '<div class="eventful-content">';
 
-              echo '<div id="eventful-section-' . esc_attr($this->unique) . '_' . esc_attr($section_key) . '" class="eventful-section hidden'. esc_attr( $section_onload . $section_class ) .'">';
+      echo '<div class="eventful-sections">';
 
-              echo ( $section_title || $section_icon ) ? '<div class="eventful-section-title"><h3>'. wp_kses_post($section_icon) . esc_html($section_title) .'</h3></div>' : '';
-              echo ( ! empty( $section['description'] ) ) ? '<div class="eventful-field eventful-section-description">'. wp_kses_post($section['description']) .'</div>' : '';
+      $section_key = 1;
 
-              if ( ! empty( $section['fields'] ) ) {
+      foreach ($this->sections as $section) {
 
-                foreach ( $section['fields'] as $field ) {
+        if (!empty($section['post_type']) && !in_array($post_type, array_filter((array) $section['post_type']))) {
+          continue;
+        }
 
-                  if ( ! empty( $field['id'] ) && ! empty( $errors['fields'][$field['id']] ) ) {
-                    $field['_error'] = $errors['fields'][$field['id']];
-                  }
+        $section_onload = (!$has_nav) ? ' eventful-onload' : '';
+        $section_class  = (!empty($section['class'])) ? ' ' . $section['class'] : '';
+        $section_title  = (!empty($section['title'])) ? $section['title'] : '';
+        $section_icon   = (!empty($section['icon'])) ? '<i class="eventful-section-icon ' . esc_attr($section['icon']) . '"></i>' : '';
 
-                  if ( ! empty( $field['id'] ) ) {
-                    $field['default'] = $this->get_default( $field );
-                  }
+        echo '<div id="eventful-section-' . esc_attr($this->unique) . '_' . esc_attr($section_key) . '" class="eventful-section hidden' . esc_attr($section_onload . $section_class) . '">';
 
-                  Eventful::field( $field, $this->get_meta_value( $field ), $this->unique, 'metabox' );
+        echo ($section_title || $section_icon) ? '<div class="eventful-section-title"><h3>' . wp_kses_post($section_icon) . wp_kses_post($section_title) . '</h3></div>' : '';
+        echo (!empty($section['description'])) ? '<div class="eventful-field eventful-section-description">' . wp_kses_post($section['description']) . '</div>' : '';
 
-                }
+        if (!empty($section['fields'])) {
 
-              } else {
+          foreach ($section['fields'] as $field) {
 
-                echo '<div class="eventful-no-option">'. esc_html__( 'No data available.', 'eventful' ) .'</div>';
-
-              }
-
-              echo '</div>';
-
-              $section_key++;
-
+            if (!empty($field['id']) && !empty($errors['fields'][$field['id']])) {
+              $field['_error'] = $errors['fields'][$field['id']];
             }
 
-            echo '</div>';
-            echo '<button class="eventful_preview_btn" id="eventful-show-preview" data-id="' . esc_attr($post->ID) . '"href=""> <i class="icofont-eye-open" aria-hidden="true"></i>' . esc_html__('Show Preview', 'domain-for-sale-pro')  . '</button>';
-            if ( ! empty( $this->args['show_restore'] ) || ! empty( $this->args['show_reset'] ) ) {
-
-              echo '<div class="eventful-sections-reset">';
-              echo '<label>';
-              echo '<input type="checkbox" name="'. esc_attr( $this->unique ) .'[_reset]" />';
-              echo '<span class="button eventful-button-reset">'. esc_html__( 'Reset', 'eventful' ) .'</span>';
-              echo '<span class="button eventful-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'eventful' ), esc_html__( 'Cancel', 'eventful' ) ) .'</span>';
-              echo '</label>';
-              echo '</div>';
-
+            if (!empty($field['id'])) {
+              $field['default'] = $this->get_default($field);
             }
 
-          echo '</div>';
+            Eventful::field($field, $this->get_meta_value($field), $this->unique, 'metabox');
+          }
+        } else {
 
-          echo ( $has_nav && $nav_type === 'normal' ) ? '<div class="eventful-nav-background"></div>' : '';
-
-          echo '<div class="clear"></div>';
+          echo '<div class="eventful-no-option">' . esc_html__('No data available.', 'eventful') . '</div>';
+        }
 
         echo '</div>';
 
+        $section_key++;
+      }
+
+      echo '</div>';
+      echo '<button class="eventful_preview_btn" id="eventful-show-preview" data-id="' . esc_attr($post->ID) . '"href=""> <i class="icofont-eye-open" aria-hidden="true"></i>' . esc_html__('Show Preview', 'eventful')  . '</button>';
+      if (!empty($this->args['show_restore']) || !empty($this->args['show_reset'])) {
+
+        echo '<div class="eventful-sections-reset">';
+        echo '<label>';
+        echo '<input type="checkbox" name="' . esc_attr($this->unique) . '[_reset]" />';
+        echo '<span class="button eventful-button-reset">' . esc_html__('Reset', 'eventful') . '</span>';
+        echo '<span class="button eventful-button-cancel">' . sprintf('<small>( %s )</small> %s', esc_html__('update event', 'eventful'), esc_html__('Cancel', 'eventful')) . '</span>';
+        echo '</label>';
+        echo '</div>';
+      }
+
       echo '</div>';
 
+      echo ($has_nav && $nav_type === 'normal') ? '<div class="eventful-nav-background"></div>' : '';
+
+      echo '<div class="clear"></div>';
+
+      echo '</div>';
+
+      echo '</div>';
     }
 
     // save metabox
-    public function save_meta_box( $post_id ) {
+    public function save_meta_box($post_id)
+    {
 
       $count    = 1;
       $data     = array();
       $errors   = array();
-      $noncekey = 'eventful_metabox_nonce'. $this->unique;
-      $nonce    = ( ! empty( $_POST[ $noncekey ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ $noncekey ] ) ) : '';
+      $noncekey = 'eventful_metabox_nonce' . $this->unique;
+      $nonce    = (!empty($_POST[$noncekey])) ? sanitize_text_field(wp_unslash($_POST[$noncekey])) : '';
 
-      if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! wp_verify_nonce( $nonce, 'eventful_metabox_nonce' ) ) {
+      if ((defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) || !wp_verify_nonce($nonce, 'eventful_metabox_nonce')) {
         return $post_id;
       }
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
-      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? sanitize_post($_POST[ $this->unique ]) : array();
+      $request = (!empty($_POST[$this->unique])) ? $_POST[$this->unique] : array();
 
-      if ( ! empty( $request ) ) {
+      if (!empty($request)) {
 
-        foreach ( $this->sections as $section ) {
+        foreach ($this->sections as $section) {
 
-          if ( ! empty( $section['fields'] ) ) {
+          if (!empty($section['fields'])) {
 
-            foreach ( $section['fields'] as $field ) {
+            foreach ($section['fields'] as $field) {
 
               if ('section_tab' === $field['type']) {
                 $tabs = $field['tabs'];
@@ -393,53 +388,46 @@ if ( ! class_exists( 'EventfulMetabox' ) ) {
                   }
                 }
               }
-
             }
-
           }
 
           $count++;
-
         }
-
       }
 
-      $data = apply_filters( "eventful_{$this->unique}_save", $data, $post_id, $this );
+      $data = apply_filters("eventful_{$this->unique}_save", $data, $post_id, $this);
 
-      do_action( "eventful_{$this->unique}_save_before", $data, $post_id, $this );
+      do_action("eventful_{$this->unique}_save_before", $data, $post_id, $this);
 
-      if ( empty( $data ) || ! empty( $request['_reset'] ) ) {
+      if (empty($data) || !empty($request['_reset'])) {
 
-        if ( $this->args['data_type'] !== 'serialize' ) {
-          foreach ( $this->pre_fields as $field ) {
-            if ( ! empty( $field['id'] ) ) {
-              delete_post_meta( $post_id, $field['id'] );
+        if ($this->args['data_type'] !== 'serialize') {
+          foreach ($this->pre_fields as $field) {
+            if (!empty($field['id'])) {
+              delete_post_meta($post_id, $field['id']);
             }
           }
         } else {
-          delete_post_meta( $post_id, $this->unique );
+          delete_post_meta($post_id, $this->unique);
         }
-
       } else {
 
-        if ( $this->args['data_type'] !== 'serialize' ) {
-          foreach ( $data as $key => $value ) {
-            update_post_meta( $post_id, $key, $value );
+        if ($this->args['data_type'] !== 'serialize') {
+          foreach ($data as $key => $value) {
+            update_post_meta($post_id, $key, $value);
           }
         } else {
-          update_post_meta( $post_id, $this->unique, $data );
+          update_post_meta($post_id, $this->unique, $data);
         }
 
-        if ( ! empty( $errors ) ) {
-          update_post_meta( $post_id, '_eventful_errors_'. $this->unique, $errors );
+        if (!empty($errors)) {
+          update_post_meta($post_id, '_eventful_errors_' . $this->unique, $errors);
         }
-
       }
 
-      do_action( "eventful_{$this->unique}_saved", $data, $post_id, $this );
+      do_action("eventful_{$this->unique}_saved", $data, $post_id, $this);
 
-      do_action( "eventful_{$this->unique}_save_after", $data, $post_id, $this );
-
+      do_action("eventful_{$this->unique}_save_after", $data, $post_id, $this);
     }
   }
 }

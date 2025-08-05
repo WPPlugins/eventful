@@ -9,8 +9,8 @@
  */
 use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
 
-if ( ! class_exists( 'EVENTFUL_Field_section_tab' ) ) {
-  class EVENTFUL_Field_section_tab extends EVENTFULFields {
+if ( ! class_exists( 'EventfulField_section_tab' ) ) {
+  class EventfulField_section_tab extends EventfulFields {
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
       parent::__construct( $field, $value, $unique, $where, $parent );
@@ -27,7 +27,7 @@ if ( ! class_exists( 'EVENTFUL_Field_section_tab' ) ) {
         $section_tab_icon   = ( ! empty( $tab['icon'] ) ) ? '<i class="eventful--icon '. esc_attr( $tab['icon'] ) .'"></i>' : '';
         $section_tab_active = ( empty( $key ) ) ? 'eventful-section_tab-active' : '';
 
-        echo '<a href="#" class="section_tab_'. esc_attr($key) . ' ' . esc_attr( $section_tab_active ) .'">'. wp_kses_post($section_tab_icon) . esc_attr( $tab['title'] ) .'</a>';
+        echo '<a href="#" class="section_tab_'. esc_attr($key) .' '. esc_attr( $section_tab_active ) .'">'. wp_kses_post($section_tab_icon) . esc_attr( $tab['title'] ) .'</a>';
 
       }
       echo '</div>';

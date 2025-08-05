@@ -1,4 +1,4 @@
-<?php if (!defined('ABSPATH')) {
+<?php if (! defined('ABSPATH')) {
   die;
 } // Cannot access directly.
 /**
@@ -9,7 +9,7 @@
  * @version 1.0.0
  *
  */
-if (!class_exists('EventfulFields')) {
+if (! class_exists('EventfulFields')) {
   /**
    *
    * Fields Class
@@ -53,12 +53,12 @@ if (!class_exists('EventfulFields')) {
     public function field_name($nested_name = '')
     {
 
-      $field_id   = (!empty($this->field['id'])) ? $this->field['id'] : '';
-      $unique_id  = (!empty($this->unique)) ? $this->unique . '[' . $field_id . ']' : $field_id;
-      $field_name = (!empty($this->field['name'])) ? $this->field['name'] : $unique_id;
-      $tag_prefix = (!empty($this->field['tag_prefix'])) ? $this->field['tag_prefix'] : '';
+      $field_id   = (! empty($this->field['id'])) ? $this->field['id'] : '';
+      $unique_id  = (! empty($this->unique)) ? $this->unique . '[' . $field_id . ']' : $field_id;
+      $field_name = (! empty($this->field['name'])) ? $this->field['name'] : $unique_id;
+      $tag_prefix = (! empty($this->field['tag_prefix'])) ? $this->field['tag_prefix'] : '';
 
-      if (!empty($tag_prefix)) {
+      if (! empty($tag_prefix)) {
         $nested_name = str_replace('[', '[' . $tag_prefix, $nested_name);
       }
 
@@ -74,14 +74,14 @@ if (!class_exists('EventfulFields')) {
     public function field_attributes($custom_atts = array())
     {
 
-      $field_id   = (!empty($this->field['id'])) ? $this->field['id'] : '';
-      $attributes = (!empty($this->field['attributes'])) ? $this->field['attributes'] : array();
+      $field_id   = (! empty($this->field['id'])) ? $this->field['id'] : '';
+      $attributes = (! empty($this->field['attributes'])) ? $this->field['attributes'] : array();
 
-      if (!empty($field_id) && empty($attributes['data-depend-id'])) {
+      if (! empty($field_id) && empty($attributes['data-depend-id'])) {
         $attributes['data-depend-id'] = $field_id;
       }
 
-      if (!empty($this->field['placeholder'])) {
+      if (! empty($this->field['placeholder'])) {
         $attributes['placeholder'] = $this->field['placeholder'];
       }
 
@@ -89,7 +89,7 @@ if (!class_exists('EventfulFields')) {
 
       $atts = '';
 
-      if (!empty($attributes)) {
+      if (! empty($attributes)) {
         foreach ($attributes as $key => $value) {
           if ($value === 'only-key') {
             $atts .= ' ' . esc_attr($key);
@@ -109,7 +109,7 @@ if (!class_exists('EventfulFields')) {
      */
     public function field_before()
     {
-      return (!empty($this->field['before'])) ? '<div class="eventful-before-text">' . $this->field['before'] . '</div>' : '';
+      return (! empty($this->field['before'])) ? '<div class="eventful-before-text">' . $this->field['before'] . '</div>' : '';
     }
 
     /**
@@ -120,10 +120,10 @@ if (!class_exists('EventfulFields')) {
     public function field_after()
     {
 
-      $output  = (!empty($this->field['after'])) ? '<div class="eventful-after-text">' . $this->field['after'] . '</div>' : '';
-      $output .= (!empty($this->field['desc'])) ? '<div class="clear"></div><div class="eventful-desc-text">' . $this->field['desc'] . '</div>' : '';
-      $output .= (!empty($this->field['help'])) ? '<div class="eventful-help"><span class="eventful-help-text">' . $this->field['help'] . '</span><i class="icofont-question-circle"></i></div>' : '';
-      $output .= (!empty($this->field['_error'])) ? '<div class="eventful-error-text">' . $this->field['_error'] . '</div>' : '';
+      $output  = (! empty($this->field['after'])) ? '<div class="eventful-after-text">' . $this->field['after'] . '</div>' : '';
+      $output .= (! empty($this->field['desc'])) ? '<div class="clear"></div><div class="eventful-desc-text">' . $this->field['desc'] . '</div>' : '';
+      $output .= (! empty($this->field['help'])) ? '<div class="eventful-help"><span class="eventful-help-text">' . $this->field['help'] . '</span><i class="icofont-question-circle"></i></div>' : '';
+      $output .= (! empty($this->field['_error'])) ? '<div class="eventful-error-text">' . $this->field['_error'] . '</div>' : '';
 
       return $output;
     }
@@ -169,9 +169,9 @@ if (!class_exists('EventfulFields')) {
         case 'posts':
 
           // term query required for ajax select
-          if (!empty($term)) {
+          if (! empty($term)) {
 
-            $query             = new \WP_Query(wp_parse_args($query_args, array(
+            $query             = new WP_Query(wp_parse_args($query_args, array(
               's'              => $term,
               'post_type'      => $option,
               'post_status'    => 'publish',
@@ -179,13 +179,13 @@ if (!class_exists('EventfulFields')) {
             )));
           } else {
 
-            $query          = new \WP_Query(wp_parse_args($query_args, array(
+            $query          = new WP_Query(wp_parse_args($query_args, array(
               'post_type'   => $option,
               'post_status' => 'publish',
             )));
           }
 
-          if (!is_wp_error($query) && !empty($query->posts)) {
+          if (! is_wp_error($query) && ! empty($query->posts)) {
             foreach ($query->posts as $item) {
               $options[$item->ID] = $item->post_title;
             }
@@ -200,7 +200,7 @@ if (!class_exists('EventfulFields')) {
         case 'menu':
         case 'menus':
 
-          if (!empty($term)) {
+          if (! empty($term)) {
 
             $query         = new WP_Term_Query(wp_parse_args($query_args, array(
               'search'     => $term,
@@ -216,7 +216,7 @@ if (!class_exists('EventfulFields')) {
             )));
           }
 
-          if (!is_wp_error($query) && !empty($query->terms)) {
+          if (! is_wp_error($query) && ! empty($query->terms)) {
             foreach ($query->terms as $item) {
               $options[$item->term_id] = $item->name;
             }
@@ -227,7 +227,7 @@ if (!class_exists('EventfulFields')) {
         case 'user':
         case 'users':
 
-          if (!empty($term)) {
+          if (! empty($term)) {
 
             $query      = new WP_User_Query(array(
               'search'  => '*' . $term . '*',
@@ -241,7 +241,7 @@ if (!class_exists('EventfulFields')) {
             $query = new WP_User_Query(array('fields' => array('display_name', 'ID')));
           }
 
-          if (!is_wp_error($query) && !empty($query->get_results())) {
+          if (! is_wp_error($query) && ! empty($query->get_results())) {
             foreach ($query->get_results() as $item) {
               $options[$item->ID] = $item->display_name;
             }
@@ -254,7 +254,7 @@ if (!class_exists('EventfulFields')) {
 
           global $wp_registered_sidebars;
 
-          if (!empty($wp_registered_sidebars)) {
+          if (! empty($wp_registered_sidebars)) {
             foreach ($wp_registered_sidebars as $sidebar) {
               $options[$sidebar['id']] = $sidebar['name'];
             }
@@ -269,8 +269,8 @@ if (!class_exists('EventfulFields')) {
 
           global $wp_roles;
 
-          if (!empty($wp_roles)) {
-            if (!empty($wp_roles->roles)) {
+          if (! empty($wp_roles)) {
+            if (! empty($wp_roles->roles)) {
               foreach ($wp_roles->roles as $role_key => $role_value) {
                 $options[$role_key] = $role_value['name'];
               }
@@ -286,7 +286,7 @@ if (!class_exists('EventfulFields')) {
 
           $post_types = get_post_types(array('show_in_nav_menus' => true), 'objects');
 
-          if (!is_wp_error($post_types) && !empty($post_types)) {
+          if (! is_wp_error($post_types) && ! empty($post_types)) {
             foreach ($post_types as $post_type) {
               $options[$post_type->name] = $post_type->labels->name;
             }
@@ -302,7 +302,7 @@ if (!class_exists('EventfulFields')) {
           $view_options       = get_post_meta($post->ID, 'eventful_view_options', true);
           $eventful_post_types     = 'tribe_events';
           $taxonomy_names = get_object_taxonomies($eventful_post_types, 'names');
-          if (!is_wp_error($taxonomy_names) && !empty($taxonomy_names)) {
+          if (! is_wp_error($taxonomy_names) && ! empty($taxonomy_names)) {
             $options[''] = esc_html__('Select Taxonomy', 'eventful');
             foreach ($taxonomy_names as $taxonomy => $label) {
               $options[$label] = $label;
@@ -315,20 +315,16 @@ if (!class_exists('EventfulFields')) {
           global $post;
           $view_options   = get_post_meta($post->ID, 'eventful_view_options', true);
           $eventful_post_types = 'tribe_events';
-          if ($field_unique !== null) {
-            $field_index = preg_replace('/[^0-9]/', '', $field_unique);
-          } else {
-            $field_index = '';
-          }
 
-          $eventful_taxonomy = isset($view_options['eventful_filter_by_taxonomy']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy']) ? $view_options['eventful_filter_by_taxonomy']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy'] : get_object_taxonomies($eventful_post_types, 'names');
+          $field_index = preg_replace('/[^0-9]/', '', $field_unique ?? '');
+          $eventful_taxonomy = isset($view_options['eventful_filter_options']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy']) ? $view_options['eventful_filter_options']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy'] : get_object_taxonomies($eventful_post_types, 'names');
           if (version_compare(get_bloginfo('version'), '4.5', '>=')) {
             $terms = get_terms(array('taxonomy' => $eventful_taxonomy));
           } else {
             $terms = get_terms(array($eventful_taxonomy));
           }
 
-          if (!is_wp_error($terms) && !empty($terms) && !isset($terms['errors'])) {
+          if (! is_wp_error($terms) && ! empty($terms) && ! isset($terms['errors'])) {
             foreach ($terms as $key => $value) {
               $options[$value->term_id] = $value->name;
             }
@@ -349,7 +345,7 @@ if (!class_exists('EventfulFields')) {
 
           $nav_menus = get_registered_nav_menus();
 
-          if (!is_wp_error($nav_menus) && !empty($nav_menus)) {
+          if (! is_wp_error($nav_menus) && ! empty($nav_menus)) {
             foreach ($nav_menus as $nav_menu_key => $nav_menu_name) {
               $options[$nav_menu_key] = $nav_menu_name;
             }
@@ -362,7 +358,7 @@ if (!class_exists('EventfulFields')) {
         default:
 
           if (is_callable($type)) {
-            if (!empty($term)) {
+            if (! empty($term)) {
               $options = call_user_func($type, $query_args);
             } else {
               $options = call_user_func($type, $term, $query_args);
@@ -373,12 +369,12 @@ if (!class_exists('EventfulFields')) {
       }
 
       // Array search by "term"
-      if (!empty($term) && !empty($options) && !empty($array_search)) {
+      if (! empty($term) && ! empty($options) && ! empty($array_search)) {
         $options = preg_grep('/' . $term . '/i', $options);
       }
 
       // Make multidimensional array for ajax search
-      if (!empty($term) && !empty($options)) {
+      if (! empty($term) && ! empty($options)) {
         $arr = array();
         foreach ($options as $option_key => $option_value) {
           $arr[] = array('value' => $option_key, 'text' => $option_value);
@@ -394,7 +390,7 @@ if (!class_exists('EventfulFields')) {
 
       $options = array();
 
-      if (!empty($values) && is_array($values)) {
+      if (! empty($values) && is_array($values)) {
 
         foreach ($values as $value) {
 
@@ -409,7 +405,7 @@ if (!class_exists('EventfulFields')) {
 
               $title = get_the_title($value);
 
-              if (!is_wp_error($title) && !empty($title)) {
+              if (! is_wp_error($title) && ! empty($title)) {
                 $options[$value] = $title;
               }
 
@@ -424,7 +420,7 @@ if (!class_exists('EventfulFields')) {
 
               $term = get_term($value);
 
-              if (!is_wp_error($term) && !empty($term)) {
+              if (! is_wp_error($term) && ! empty($term)) {
                 $options[$value] = $term->name;
               }
 
@@ -435,7 +431,7 @@ if (!class_exists('EventfulFields')) {
 
               $user = get_user_by('id', $value);
 
-              if (!is_wp_error($user) && !empty($user)) {
+              if (! is_wp_error($user) && ! empty($user)) {
                 $options[$value] = $user->display_name;
               }
 
@@ -446,7 +442,7 @@ if (!class_exists('EventfulFields')) {
 
               global $wp_registered_sidebars;
 
-              if (!empty($wp_registered_sidebars[$value])) {
+              if (! empty($wp_registered_sidebars[$value])) {
                 $options[$value] = $wp_registered_sidebars[$value]['name'];
               }
 
@@ -457,7 +453,7 @@ if (!class_exists('EventfulFields')) {
 
               global $wp_roles;
 
-              if (!empty($wp_roles) && !empty($wp_roles->roles) && !empty($wp_roles->roles[$value])) {
+              if (! empty($wp_roles) && ! empty($wp_roles->roles) && ! empty($wp_roles->roles[$value])) {
                 $options[$value] = $wp_roles->roles[$value]['name'];
               }
 
@@ -468,7 +464,7 @@ if (!class_exists('EventfulFields')) {
 
               $post_types = get_post_types(array('show_in_nav_menus' => true));
 
-              if (!is_wp_error($post_types) && !empty($post_types) && !empty($post_types[$value])) {
+              if (! is_wp_error($post_types) && ! empty($post_types) && ! empty($post_types[$value])) {
                 $options[$value] = ucfirst($value);
               }
 
@@ -479,7 +475,7 @@ if (!class_exists('EventfulFields')) {
 
               $nav_menus = get_registered_nav_menus();
 
-              if (!is_wp_error($nav_menus) && !empty($nav_menus) && !empty($nav_menus[$value])) {
+              if (! is_wp_error($nav_menus) && ! empty($nav_menus) && ! empty($nav_menus[$value])) {
                 $options[$value] = $nav_menus[$value];
               }
 

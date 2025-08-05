@@ -10,9 +10,10 @@
 namespace ThemeAtelier\Eventful\Admin\Views;
 
 use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
-use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulScriptsAndStyles;
+use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAdvanced;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAccessibility;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulCustomCSS;
+use ThemeAtelier\Eventful\Admin\Views\Settings\License;
 
 if (! defined('ABSPATH')) {
 	die;
@@ -39,7 +40,7 @@ class EventfulSettings
 			array(
 				'menu_title'       => esc_html__('Settings', 'eventful'),
 				'menu_type'        => 'submenu', // menu, submenu, options, theme, etc.
-				'menu_slug'        => 'eventful_settings',
+				'menu_slug'        => 'eventful-settings',
 				'theme'            => 'light',
 				'show_all_options' => false,
 				'show_search'      => false,
@@ -50,8 +51,9 @@ class EventfulSettings
 				'menu_capability'  => $capability,
 			)
 		);
-		EventfulScriptsAndStyles::section($prefix);
+		EventfulAdvanced::section($prefix);
 		EventfulAccessibility::section($prefix);
 		EventfulCustomCSS::section($prefix);
+		License::section($prefix);
 	}
 }

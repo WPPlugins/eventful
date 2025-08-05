@@ -2848,20 +2848,20 @@
 // Full source at https://github.com/tristanjahier/chosen-order
 // Copyright (c) 2013 - Tristan Jahier, http://tristan-jahier.fr
 (function() {
-  var $, EventfulAbstractChosenOrder, _ref,
+  var $, EVENTFULAbstractChosenOrder, _ref,
     __indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; },
     __hasProp = {}.hasOwnProperty,
     __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
 
-  EventfulAbstractChosenOrder = (function() {
+  EVENTFULAbstractChosenOrder = (function() {
 
-    function EventfulAbstractChosenOrder() {}
+    function EVENTFULAbstractChosenOrder() {}
 
-    EventfulAbstractChosenOrder.insertAt = function(node, index, parentNode) {
+    EVENTFULAbstractChosenOrder.insertAt = function(node, index, parentNode) {
       return parentNode.insertBefore(node, parentNode.children[index].nextSibling);
     };
 
-    EventfulAbstractChosenOrder.getFlattenedOptionsAndGroups = function(select) {
+    EVENTFULAbstractChosenOrder.getFlattenedOptionsAndGroups = function(select) {
       var flattened_options, opt, options, sub_opt, sub_options, _i, _j, _len, _len1;
       options = Array.prototype.filter.call(select.childNodes, function(o) {
         var _ref;
@@ -2884,11 +2884,11 @@
       return flattened_options;
     };
 
-    EventfulAbstractChosenOrder.isValidMultipleSelectElement = function(element) {
+    EVENTFULAbstractChosenOrder.isValidMultipleSelectElement = function(element) {
       return element !== null && typeof element !== "undefined" && element.nodeName === "SELECT" && element.multiple;
     };
 
-    EventfulAbstractChosenOrder.getChosenUIContainer = function(select) {
+    EVENTFULAbstractChosenOrder.getChosenUIContainer = function(select) {
       if (select.id !== "") {
         return document.getElementById(select.id.replace(/-/g, "_") + "_chosen");
       } else {
@@ -2896,11 +2896,11 @@
       }
     };
 
-    EventfulAbstractChosenOrder.isChosenified = function(select) {
+    EVENTFULAbstractChosenOrder.isChosenified = function(select) {
       return this.getChosenUIContainer(select) != null;
     };
 
-    EventfulAbstractChosenOrder.forceSelection = function(select, selection) {
+    EVENTFULAbstractChosenOrder.forceSelection = function(select, selection) {
       var i, opt, options, _ref;
       options = this.getFlattenedOptionsAndGroups(select);
       i = 0;
@@ -2918,7 +2918,7 @@
       return this.triggerEvent(select, "chosen:updated");
     };
 
-    EventfulAbstractChosenOrder.EVENTFULChosenOrder = function(select, order, force) {
+    EVENTFULAbstractChosenOrder.EVENTFULChosenOrder = function(select, order, force) {
       var chosen_choices, chosen_options, chosen_ui, i, j, opt, opt_val, option, options, rel, relAttributeName, _i, _j, _len, _len1, _results;
       if (this.getDOMElement != null) {
         select = this.getDOMElement(select);
@@ -2963,7 +2963,7 @@
       }
     };
 
-    return EventfulAbstractChosenOrder;
+    return EVENTFULAbstractChosenOrder;
 
   })();
 
@@ -3011,7 +3011,7 @@
 
     return _EVENTFULChosenOrder;
 
-  })(EventfulAbstractChosenOrder);
+  })(EVENTFULAbstractChosenOrder);
 
 }).call(this);
 ;(function() {

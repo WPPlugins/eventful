@@ -210,11 +210,10 @@ if (! class_exists('EventfulOptions')) {
     // set options
     public function set_options($ajax = false)
     {
-      if (!current_user_can('manage_options')) {
-        return;
-      }
 
-      $response = ($ajax && !empty($_POST['data'])) ? json_decode(wp_unslash(trim(sanitize_text_field($_POST['data']))), true) : array();
+      // XSS ok.
+      // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
+      $response  = ($ajax && ! empty($_POST['data'])) ? json_decode(wp_unslash(trim($_POST['data'])), true) : $_POST;
 
       // Set variables.
       $data      = array();
@@ -529,7 +528,7 @@ if (! class_exists('EventfulOptions')) {
       echo '<div class="eventful-header-inner">';
 
       echo '<div class="eventful-header-left">';
-      echo '<h1>' . esc_html($this->args['framework_title']) . '</h1>';
+      echo '<h1>' . wp_kses_post($this->args['framework_title']) . '</h1>';
       echo '</div>';
 
       echo '<div class="eventful-header-right">';
@@ -575,7 +574,7 @@ if (! class_exists('EventfulOptions')) {
 
             echo '<li class="eventful-tab-item">';
 
-            echo '<a href="#tab=' . esc_attr($tab_id) . '" data-tab-id="' . esc_attr($tab_id) . '" class="eventful-arrow">' . wp_kses_post($tab_icon) . esc_html($tab['title']) . esc_html($tab_error) . '</a>';
+            echo '<a href="#tab=' . esc_attr($tab_id) . '" data-tab-id="' . esc_attr($tab_id) . '" class="eventful-arrow">' . wp_kses_post($tab_icon) . wp_kses_post($tab['title']) . wp_kses_post($tab_error) . '</a>';
 
             echo '<ul>';
 
@@ -585,7 +584,7 @@ if (! class_exists('EventfulOptions')) {
               $sub_error = $this->error_check($sub);
               $sub_icon  = (! empty($sub['icon'])) ? '<i class="eventful-tab-icon ' . esc_attr($sub['icon']) . '"></i>' : '';
 
-              echo '<li><a href="#tab=' . esc_attr($sub_id) . '" data-tab-id="' . esc_attr($sub_id) . '">' . wp_kses_post($tab_icon) . esc_html($tab['title']) . esc_html($tab_error) . '</a></li>';
+              echo '<li><a href="#tab=' . esc_attr($sub_id) . '" data-tab-id="' . esc_attr($sub_id) . '">' . wp_kses_post($sub_icon) . wp_kses_post($sub['title']) . wp_kses_post($sub_error) . '</a></li>';
             }
 
             echo '</ul>';
@@ -593,7 +592,7 @@ if (! class_exists('EventfulOptions')) {
             echo '</li>';
           } else {
 
-            echo '<li class="eventful-tab-item"><a href="#tab=' . esc_attr($tab_id) . '" data-tab-id="' . esc_attr($tab_id) . '">' . wp_kses_post($tab_icon) . esc_html($tab['title']) . esc_html($tab_error) . '</a></li>';
+            echo '<li class="eventful-tab-item"><a href="#tab=' . esc_attr($tab_id) . '" data-tab-id="' . esc_attr($tab_id) . '">' . wp_kses_post($tab_icon) . wp_kses_post($tab['title']) . wp_kses_post($tab_error) . '</a></li>';
           }
         }
 
@@ -616,7 +615,7 @@ if (! class_exists('EventfulOptions')) {
         $section_slug   = (! empty($section['title'])) ? sanitize_title($section_title) : '';
 
         echo '<div class="eventful-section hidden' . esc_attr($section_onload . $section_class) . '" data-section-id="' . esc_attr($section_parent . $section_slug) . '">';
-        echo ($has_nav) ? '<div class="eventful-section-title"><h3>' . wp_kses_post($section_icon) . esc_html($section_title) . '</h3></div>' : '';
+        echo ($has_nav) ? '<div class="eventful-section-title"><h3>' . wp_kses_post($section_icon . $section_title) . '</h3></div>' : '';
         echo (! empty($section['description'])) ? '<div class="eventful-field eventful-section-description">' . wp_kses_post($section['description']) . '</div>' : '';
 
         if (! empty($section['fields'])) {
@@ -681,7 +680,7 @@ if (! class_exists('EventfulOptions')) {
 
       echo '<div class="clear"></div>';
 
-      echo (! empty($this->args['footer_after'])) ? wp_kses_post($this->args['footer_after']) : '';
+      echo (! empty($this->args['footer_after'])) ? $this->args['footer_after'] : '';
 
       echo '</div>';
 

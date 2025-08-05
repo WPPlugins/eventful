@@ -55,7 +55,7 @@ class EventfulPostTypes
 	/**
 	 * Eventful post type
 	 */
-	public function eventful_register_post_type()
+	public function register_eventful_post_type()
 	{
 		if (post_type_exists('eventful')) {
 			return;
@@ -71,7 +71,7 @@ class EventfulPostTypes
 				'all_items'          => esc_html__('All Layouts', 'eventful'),
 				'add_new'            => esc_html__('Add Layout', 'eventful'),
 				'add_new_item'       => esc_html__('Add New Layout', 'eventful'),
-				'new_item'           => esc_html__('Generate Shortcode', 'eventful'),
+				'new_item'           => esc_html__('Add New Layout', 'eventful'),
 				'edit_item'          => esc_html__('Edit Generated Shortcode', 'eventful'),
 				'view_item'          => esc_html__('View Generated Shortcode', 'eventful'),
 				'name_admin_bar'     => esc_html__('Eventful Generator', 'eventful'),

@@ -82,7 +82,7 @@ if (! class_exists('EventfulImageResizer')) {
 				}
 				// Caipt'n, ready to hook.
 				if (true === $upscale) {
-					add_filter('image_resize_dimensions', array($this, 'ta_eventful_upscale'), 10, 6);
+					add_filter('image_resize_dimensions', array($this, 'eventful_upscale'), 10, 6);
 				}
 				// Define upload path & dir.
 				$upload_info = wp_upload_dir();
@@ -168,7 +168,7 @@ if (! class_exists('EventfulImageResizer')) {
 				}
 				// Okay, leave the ship.
 				if (true === $upscale) {
-					remove_filter('image_resize_dimensions', array($this, 'ta_eventful_upscale'));
+					remove_filter('image_resize_dimensions', array($this, 'eventful_upscale'));
 				}
 				// Return the output.
 				if ($single) {
@@ -208,7 +208,7 @@ if (! class_exists('EventfulImageResizer')) {
 		 * @param  mixed $crop crop size.
 		 * @return statement
 		 */
-		public function ta_eventful_upscale($default, $orig_w, $orig_h, $dest_w, $dest_h, $crop)
+		public function eventful_upscale($default, $orig_w, $orig_h, $dest_w, $dest_h, $crop)
 		{
 			if (! $crop) {
 				return null; // Let the WordPress default function handle this.

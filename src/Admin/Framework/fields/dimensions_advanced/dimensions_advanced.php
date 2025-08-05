@@ -12,14 +12,14 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	die; } // Cannot access directly.
 
-if ( ! class_exists( 'EVENTFUL_Field_dimensions_advanced' ) ) {
+if ( ! class_exists( 'EventfulField_dimensions_advanced' ) ) {
 
 	/**
 	 * The Advanced Dimensions field class.
 	 *
 	 * @since 3.5
 	 */
-	class EVENTFUL_Field_dimensions_advanced extends EventfulFields {
+	class EventfulField_dimensions_advanced extends EventfulFields {
 
 		/**
 		 * Advanced Dimensions field constructor.

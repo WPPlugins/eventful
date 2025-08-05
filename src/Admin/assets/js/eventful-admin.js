@@ -10,22 +10,62 @@
 		/* Preloader */
 		$("#eventful_view_options .eventful-metabox").css("visibility", "hidden");
 
-		var PCP_layout_type = $(
+
+		// Initial setup
+		var layoutValue = $('.eventful-layout-preset .eventful--sibling.eventful--active').find('input').val();
+
+		// Event listener for layout change
+		$('.eventful-layout-preset .eventful--sibling').on('change', 'input', function (event) {
+			layoutValue = $(this).val();
+		});
+
+		// Get the last activated or selected layout.
+		var lastSelectedOption = $('input[name="eventful_layouts[eventful_layout_preset]"]:checked').val();
+		$('input[name="eventful_layouts[eventful_layout_preset]"]').on('change', function () {
+			if (!$(this).is(':disabled')) {
+				lastSelectedOption = $(this).val();
+			}
+		});
+		// Get the last activated or selected layout.
+		var lastSelectedContentOrientation = 'default';
+		$('input[name="eventful_view_options[content_template_style]"]').on('change', function () {
+			if (!$(this).is(':disabled')) {
+				lastSelectedContentOrientation = $(this).val();
+			}
+		});
+
+		// Revert the selection to the last valid activated option that was selected before if the disabled/pro option is chosen.
+		$('#publishing-action').on('click', '#publish', function (e) {
+			if ($('input[name="eventful_layouts[eventful_layout_preset]"]:checked').is(':disabled')) {
+				$('input[name="eventful_layouts[eventful_layout_preset]"][value="' + lastSelectedOption + '"]').prop('checked', true);
+			}
+			if ($('input[name="eventful_view_options[content_template_style]"]:checked').is(':disabled')) {
+				$('input[name="eventful_view_options[content_template_style]"][value="' + lastSelectedContentOrientation + '"]').prop('checked', true);
+			}
+		});
+		// Disable specific select options by their values
+		var valuesToDisable = ['1', '2', '3', '4', '5'];
+
+		valuesToDisable.forEach(function (value) {
+			$('.pro-overlay-options-select').find('select option[value="' + value + '"]').attr('disabled', 'disabled').addClass('eventful_pro_only');
+		});
+
+		var eventful_layout_type = $(
 			'#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling'
 		)
-		var PCP_get_layout_value = $(
+		var eventful_get_layout_value = $(
 			'#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling.eventful--active'
 		)
 			.find('input')
 			.val()
 
 		// Carousel Layout.
-		if (PCP_get_layout_value !== 'carousel_layout') {
+		if (eventful_get_layout_value !== 'carousel_layout') {
 			$(
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 			).hide()
 			$(
-				'.display_options .eventful-field-section_tab a.section_tab_2'
+				'.display_options .eventful-field-section_tab a.section_tab_3'
 			).show()
 			$(
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a'
@@ -35,7 +75,7 @@
 				'.display_options .eventful-field-section_tab a.section_tab_0'
 			).trigger('click');
 			$(
-				'.display_options .eventful-field-section_tab a.section_tab_2'
+				'.display_options .eventful-field-section_tab a.section_tab_3'
 			).hide()
 			$(
 				'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
@@ -45,16 +85,16 @@
 		/**
 		 * Show/Hide tabs on changing of layout.
 		 */
-		$(PCP_layout_type).on('change', 'input', function (event) {
-			var PCP_get_layout_value = $(this).val();
+		$(eventful_layout_type).on('change', 'input', function (event) {
+			var eventful_get_layout_value = $(this).val();
 
 			// Carousel Layout.
-			if (PCP_get_layout_value !== 'carousel_layout') {
+			if (eventful_get_layout_value !== 'carousel_layout') {
 				$(
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 				).hide()
 				$(
-					'.display_options .eventful-field-section_tab a.section_tab_2'
+					'.display_options .eventful-field-section_tab a.section_tab_3'
 				).show()
 				$(
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a'
@@ -67,7 +107,7 @@
 					'#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3'
 				).show()
 				$(
-					'.display_options .eventful-field-section_tab a.section_tab_2'
+					'.display_options .eventful-field-section_tab a.section_tab_3'
 				).hide()
 			}
 		})
@@ -130,6 +170,7 @@
 			sel.removeAllRanges();
 			sel.addRange(r);
 		}
+
 		/**
 		 * Live Preview script.
 		 */
@@ -139,7 +180,7 @@
 
 		if (is_manage_preview) {
 			var preview_display = $('#eventful_live_preview').hide();
-			var action = 'eventful_preview_meta_box';
+			var action = 'eventful_admin_preview';
 			var nonce = $('#eventful_metabox_nonceeventful_layouts').val();
 		}
 

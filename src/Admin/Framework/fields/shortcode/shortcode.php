@@ -4,11 +4,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die; 
 } // Cannot access directly.
 
-if ( ! class_exists( 'EVENTFUL_Field_shortcode' ) ) {	
+if ( ! class_exists( 'EventfulField_shortcode' ) ) {	
 	/**
-	 * EVENTFUL_Field_shortcode
+	 * EventfulField_shortcode
 	 */
-	class EVENTFUL_Field_shortcode extends EventfulFields {
+	class EventfulField_shortcode extends EventfulFields {
 		/**
 		 * Field constructor.
 		 *
@@ -27,9 +27,9 @@ if ( ! class_exists( 'EVENTFUL_Field_shortcode' ) ) {
 		 * @return void
 		 */
 		public function render() {
-			// Get the Post ID.
+			// Get the Event ID.
 			$post_id = get_the_ID();
-			echo ( ! empty( $post_id ) ) ? '<div class="eventful-scode-wrap-side"><p>'. esc_html('To display your show, add the following shortcode into your post, custom post types, page, widget or block editor. If adding the show to your theme files, additionally include the surrounding PHP code.‎', 'eventful') .'</p><span class="eventful-shortcode-selectable">[eventful id="' . esc_attr( $post_id ) . '"]</span></div><div class="eventful-after-copy-text"><i class="far fa-check-circle"></i> '. esc_html('Shortcode Copied to Clipboard!', 'eventful') .' </div>' : '';
+			echo ( ! empty( $post_id ) ) ? '<div class="eventful-scode-wrap-side"><p>To display your show, add the following shortcode into your event, custom event types, page, widget or block editor. If adding the show to your theme files, additionally include the surrounding PHP code.‎</p><span class="eventful-shortcode-selectable">[eventful id="' . esc_attr( $post_id ) . '"]</span></div><div class="eventful-after-copy-text"><i class="icofont-check-circled"></i> Shortcode Copied to Clipboard! </div>' : '';
 		}
 
 	}

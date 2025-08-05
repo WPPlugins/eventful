@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 } // Cannot access directly.
 
-if ( ! class_exists( 'EVENTFUL_Field_image_sizes' ) ) {
+if ( ! class_exists( 'EventfulField_image_sizes' ) ) {
 	/**
 	 *
 	 * Field: Image sizes.
@@ -21,7 +21,7 @@ if ( ! class_exists( 'EVENTFUL_Field_image_sizes' ) ) {
 	 * @since 1.0.0
 	 * @version 1.0.0
 	 */
-	class EVENTFUL_Field_image_sizes extends EventfulFields {
+	class EventfulField_image_sizes extends EventfulFields {
 		/**
 		 * The class constructor.
 		 *

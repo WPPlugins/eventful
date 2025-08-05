@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
@@ -11,7 +11,8 @@ if (!defined('ABSPATH')) {
 /**
  * The Popup settings class.
  */
-class EventfulDetailSettings {
+class EventfulDetailsettings
+{
 
 	/**
 	 * Popup settings section metabox.
@@ -19,63 +20,67 @@ class EventfulDetailSettings {
 	 * @param string $prefix The metabox key.
 	 * @return void
 	 */
-	public static function section( $prefix ) {
+	public static function section($prefix)
+	{
 		Eventful::createSection(
 			$prefix,
 			array(
-				'title'  => esc_html__( 'Detail page Settings', 'eventful' ),
+				'title'  => esc_html__('Detail page Settings', 'eventful'),
 				'icon'   => 'icofont-external-link',
 				'fields' => array(
 					array(
 						'id'       => 'eventful_page_link_type',
-						'class'    => 'eventful_page_link_type',
 						'type'     => 'radio',
-						'title'    => esc_html__( 'Detail Page Link Type', 'eventful' ),
-						'subtitle' => esc_html__( 'Choose a link type for the events detail page.', 'eventful' ),
+						'title'    => esc_html__('Detail Page Link Type', 'eventful'),
+						'subtitle' => esc_html__('Choose a link type for the (item) detail page.', 'eventful'),
 						'options'  => array(
-							'popup' => esc_html__( 'Popup (Pro)', 'eventful' ),
-							'single_page' => esc_html__( 'Single Page', 'eventful' ),
-							'none'        => esc_html__( 'None (no link action)', 'eventful' ),
+							'popup' 	  => esc_html__('Popup (Pro)', 'eventful'),
+							'single_page' => esc_html__('Single Page', 'eventful'),
+							'none'        => esc_html__('None (no link action)', 'eventful'),
 						),
 						'default'  => 'single_page',
 					),
 					array(
 						'id'         => 'eventful_link_target',
 						'type'       => 'radio',
-						'title'      => esc_html__( 'Target', 'eventful' ),
-						'subtitle'   => esc_html__( 'Set a target for the item link.', 'eventful' ),
+						'title'      => esc_html__('Target', 'eventful'),
+						'subtitle'   => esc_html__('Set a target for the item link.', 'eventful'),
 						'options'    => array(
-							'_self'   => esc_html__( 'Current Tab', 'eventful' ),
-							'_blank'  => esc_html__( 'New Tab', 'eventful' ),
-							'_parent' => esc_html__( 'Parent', 'eventful' ),
-							'_top'    => esc_html__( 'Top', 'eventful' ),
+							'_self'   => esc_html__('Current Tab', 'eventful'),
+							'_blank'  => esc_html__('New Tab', 'eventful'),
+							'_parent' => esc_html__('Parent', 'eventful'),
+							'_top'    => esc_html__('Top', 'eventful'),
 						),
 						'default'    => '_self',
-						'dependency' => array( 'eventful_page_link_type', '==', 'single_page' ),
+						'dependency' => array('eventful_page_link_type', '==', 'single_page'),
 					),
 					array(
 						'id'      => 'eventful_link_rel',
 						'type'    => 'checkbox',
-						'title'   => esc_html__( 'Add rel="nofollow" to item links', 'eventful' ),
+						'title'   => esc_html__('Add rel="nofollow" to item links', 'eventful'),
 						'default' => 'false',
+						'dependency' => array('eventful_page_link_type', '==', 'single_page'),
 					),
 					array(
 						'id'         => 'eventful_popup_type',
 						'type'       => 'layout_preset',
-						'title'      => __( 'Popup Type', 'eventful' ),
-						'subtitle'   => __( 'Choose a popup type.', 'eventful' ),
+						'title'      => __('Popup Type', 'eventful'),
+						'class'      => 'content_template_style',
+						'subtitle'   => __('Choose a popup type.', 'eventful'),
 						'options'  => array(
-									'single_popup' => array(
-										'image'    => EVENTFUL_URL . 'src/Admin/assets/img/single_popup.svg',
-										'text'     => __( 'Single Popup', 'post-carousel' ),
-										'pro_only' => true,
-									),
-									'multi_popup'  => array(
-										'image'    => EVENTFUL_URL . 'src/Admin/assets/img/multi_popup.svg',
-										'text'     => __( 'Multi Popup', 'post-carousel' ),
-										'pro_only' => true,
-									),
-								),
+							'single_popup' => array(
+								'image'    => EVENTFUL_URL . 'src/Admin/Framework/assets/img/single_popup.svg',
+								'text'     => __('Single Popup', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'event-details-in-popup/#single-popup',
+								'pro_only' => true,
+							),
+							'multi_popup'  => array(
+								'image'    => EVENTFUL_URL . 'src/Admin/Framework/assets/img/multi_popup.svg',
+								'text'     => __('Multi Popup', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'event-details-in-popup/#multi-popup',
+								'pro_only' => true,
+							),
+						),
 						'default'    => 'single_popup',
 					),
 					array(
@@ -90,7 +95,6 @@ class EventfulDetailSettings {
 							'popup_show_post_meta' => true,
 							'popup_show_post_content' => true,
 							'popup_show_social_share' => true,
-							'popup_show_custom_fields' => false,
 						),
 						'fields'   => array(
 							array(
@@ -138,16 +142,6 @@ class EventfulDetailSettings {
 								'text_width' => 80,
 								'class'    => 'switcher_pro_only',
 							),
-							array(
-								'id'         => 'popup_show_custom_fields',
-								'type'       => 'switcher',
-								'title'      => esc_html__('Custom Fields', 'eventful'),
-								'text_on'    => esc_html__('Show', 'eventful'),
-								'text_off'   => esc_html__('Hide', 'eventful'),
-								'text_width' => 80,
-								'class'    => 'switcher_pro_only',
-							),
-
 						),
 					),
 					array(
@@ -209,8 +203,8 @@ class EventfulDetailSettings {
 							'hover-color' => esc_html__('Hover Color', 'eventful'),
 						),
 						'default'  => array(
-							'color'       => '#fc0c0c',
-							'hover-color' => '#e1624b',
+							'color'       => '#111',
+							'hover-color' => '#111',
 						),
 					),
 					array(
@@ -230,7 +224,7 @@ class EventfulDetailSettings {
 							'color'       => '#aaa',
 							'hover-color' => '#fff',
 							'bg'          => 'rgba(0,0,0,0.5)',
-							'hover-bg'    => '#e1624b',
+							'hover-bg'    => 'rgba(0,0,0,0.5)',
 						),
 					),
 					array(
@@ -244,7 +238,7 @@ class EventfulDetailSettings {
 						'only_pro' => true,
 						'min'      => 0,
 						'max'      => 3000,
-						'all_icon' => '<i class="fa fa-arrows-h"></i>',
+						'all_icon' => '<i class="icofont-long-arrow-up"></i><i class="icofont-long-arrow-down"></i>',
 						'units'    => array('px', '%'),
 						'default'  => array(
 							'all' => '1024',
@@ -261,7 +255,7 @@ class EventfulDetailSettings {
 						'only_pro' => true,
 						'min'      => 0,
 						'max'      => 3000,
-						'all_icon' => '<i class="fa fa-arrows-v"></i>',
+						'all_icon' => '<i class="icofont-long-arrow-left"></i><i class="icofont-long-arrow-right"></i>',
 						'units'    => array('vh', 'px', '%'),
 						'default'  => array(
 							'all' => '700',

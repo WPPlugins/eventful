@@ -11,9 +11,9 @@ if (!defined('ABSPATH')) {
 /**
  * The Carousel building class.
  */
+
 class EventfulCarousel
 {
-
 	/**
 	 * Carousel section metabox.
 	 *
@@ -25,9 +25,8 @@ class EventfulCarousel
 		Eventful::createSection(
 			$prefix,
 			array(
-				'title'  => esc_html__('Carousel Settings', 'eventful'),
+				'title'  => esc_html__('Carousel Controls', 'eventful'),
 				'icon'   => 'icofont-settings',
-				'class'   => 'carousel_settings',
 				'fields' => array(
 					array(
 						'type' => 'section_tab',
@@ -37,29 +36,6 @@ class EventfulCarousel
 								'title' => esc_html__('Carousel Control', 'eventful'),
 								'icon'  => 'icofont-settings',
 								'fields' => array(
-									array(
-										'id'       => 'eventful_carousel_mode',
-										'type'     => 'layout_preset',
-										'title'    => esc_html__('Carousel Mode', 'eventful'),
-										'subtitle' => esc_html__('Choose a mode for the carousel.', 'eventful'),
-										'options' => array(
-											'standard'      => array(
-												'image' => EVENTFUL_URL . 'src/Admin/assets/img/standard.svg',
-												'text'  => esc_html__('Standard', 'eventful'),
-											),
-											'center'  => array(
-												'image' => EVENTFUL_URL . 'src/Admin/assets/img/center.svg',
-												'text'  => esc_html__('Center', 'eventful'),
-												'pro_only'        => true,
-											),
-											'ticker'  => array(
-												'image' => EVENTFUL_URL . 'src/Admin/assets/img/ticker.svg',
-												'text'  => esc_html__('Ticker', 'eventful'),
-												'pro_only'        => true,
-											),
-										),
-										'default'  => 'standard',
-									),
 									array(
 										'id'         => 'eventful_ticker_speed',
 										'type'       => 'spinner',
@@ -71,7 +47,7 @@ class EventfulCarousel
 										'max'        => 50000,
 										'step'       => 100,
 										'unit'       => 'ms',
-										'dependency' => array('eventful_carousel_mode', '==', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '==', 'ticker', 'any'),
 									),
 
 									array(
@@ -85,7 +61,7 @@ class EventfulCarousel
 										'max'        => 1000,
 										'step'       => 10,
 										'unit'       => 'px',
-										'dependency' => array('eventful_carousel_mode', '==', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '==', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_autoplay',
@@ -96,7 +72,7 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => true,
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_autoplay_speed',
@@ -109,7 +85,7 @@ class EventfulCarousel
 										'max'        => 10000,
 										'step'       => 100,
 										'unit'       => 'ms',
-										'dependency' => array('eventful_autoplay|eventful_carousel_mode', '==|!=', 'true|ticker', 'any'),
+										'dependency' => array('eventful_autoplay|eventful_layout_preset', '==|!=', 'true|ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_carousel_speed',
@@ -122,7 +98,7 @@ class EventfulCarousel
 										'max'        => 20000,
 										'step'       => 100,
 										'unit'       => 'ms',
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_pause_hover',
@@ -144,7 +120,7 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => true,
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_lazy_load',
@@ -155,7 +131,14 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => true,
-										'dependency' => array('eventful_carousel_mode|eventful_slide_effect', '!=|not-any', 'ticker|cube,flip', 'any'),
+										'dependency' => array('eventful_layout_preset|eventful_slide_effect', '!=|not-any', 'ticker|cube,flip', 'any'),
+									),
+									array(
+										'id'         => 'preloader_color',
+										'type'       => 'color',
+										'title'      => esc_html__('Preloader Color', 'eventful'),
+										'default'    => '#263ad0',
+										'dependency' => array('eventful_layout_preset|eventful_slide_effect|eventful_lazy_load', '!=|not-any|==', 'ticker|cube,flip|true', 'any'),
 									),
 									array(
 										'id'       => 'eventful_carousel_direction',
@@ -173,7 +156,7 @@ class EventfulCarousel
 										'type'       => 'select',
 										'title'      => esc_html__('Transition Effect', 'eventful'),
 										'subtitle'   => esc_html__('Select a slide transition effect.', 'eventful'),
-										'help'       => esc_html__('Fade, cube, and flip transition effects work only for the single column view.', 'eventful'),
+										'title_help'       => esc_html__('Fade, cube, and flip transition effects work only for the single column view.', 'eventful'),
 										'options'    => array(
 											'slide'     => esc_html__('Slide', 'eventful'),
 											'fade'      => esc_html__('Fade (Pro)', 'eventful'),
@@ -182,29 +165,32 @@ class EventfulCarousel
 											'flip'      => esc_html__('Flip (Pro)', 'eventful'),
 										),
 										'default'    => 'slide',
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'attributes' => array(
+											'style' => 'width: 200px;',
+										),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
-										'id'         => 'eventful_number_of_row',
+										'id'         => 'eventful_slides_to_scroll',
 										'type'       => 'column',
-										'title'      => esc_html__('Row', 'eventful'),
-										'subtitle'   => esc_html__('Set number of row in different devices for responsive view.', 'eventful'),
+										'title'      => esc_html__('Slide To Scroll', 'eventful'),
+										'subtitle'   => esc_html__('Number of event(s) to scroll at a time.', 'eventful'),
+										'unit'       => false,
 										'default'    => array(
-											'lg_desktop'       => '1',
-											'desktop'          => '1',
-											'tablet'           => '1',
-											'mobile_landscape' => '1',
-											'mobile'           => '1',
+											'lg_desktop' => '1',
+											'desktop'    => '1',
+											'laptop'     => '1',
+											'tablet'     => '1',
+											'mobile'     => '1',
 										),
-										'min'        => '1',
-										'dependency' => array('eventful_carousel_mode', '==', 'standard', true, 'any'),
-										'help'       => esc_html__('When multiple <b>Row</b> is set, the above two options <b>Infinite Loop</b> and <b>Auto Height</b> won\'t work properly.', 'eventful'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
+										'title_help'       => __('<i class="icofont-imac"></i> <b> Large Desktop </b> - is larger than 1200px,<br><i class="icofont-monitor"></i> <b>Desktop</b> - size is larger than 992px,<br> <i class="icofont-laptop-alt"></i> <b>Tablet</b> - Size is larger than 768,<br> <i class="icofont-ipad"></i> <b> Mobile Landscape </b> - size is larger than 576px.,<br> <i class="icofont-android-tablet"></i> <b> Mobile </b> - size is smaller than 576px.', 'eventful'),
 									),
 								),
 							),
 							array(
 								'title' => esc_html__('Navigation', 'eventful'),
-								'icon'  => 'icofont-settings',
+								'icon'  => 'icofont-rounded-double-right',
 								'fields' => array(
 									// Navigation Settings.
 									array(
@@ -218,7 +204,7 @@ class EventfulCarousel
 											'hide_on_mobile' => esc_html__('Hide on Mobile', 'eventful'),
 										),
 										'default'    => 'show',
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_carousel_nav_position',
@@ -237,7 +223,10 @@ class EventfulCarousel
 											'vertical_center_inner_hover' => esc_html__('Vertically center inner on hover (Pro)', 'eventful'),
 										),
 										'default'    => 'top_right',
-										'dependency' => array('eventful_navigation|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'attributes' => array(
+											'style' => 'width: 300px;',
+										),
+										'dependency' => array('eventful_navigation|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'navigation_icons',
@@ -245,14 +234,36 @@ class EventfulCarousel
 										'title'      => esc_html__('Choose an Icon', 'eventful'),
 										'subtitle'   => esc_html__('Choose a carousel navigation icon.', 'eventful'),
 										'options'    => array(
-											'fa-angle'        => '<i class="icofont-rounded-right"></i>',
-											'fa-angle-double' => '<i class="icofont-double-right"></i>',
-											'fa-arrow'        => '<i class="icofont-arrow-right"></i>',
-											'fa-caret'        => '<i class="icofont-caret-right"></i>',
-											'fa-chevron'      => '<i class="icofont-thin-right"></i>',
+											'icofont-rounded'     	=> array (
+												'text' => '<i class="icofont-rounded-right"></i>',
+											),
+											'icofont-double'     	=> array (
+												'text' => '<i class="icofont-double-right"></i>',
+												'pro_only'	=> true,
+											),
+											'icofont-bubble'     	=> array (
+												'text' => '<i class="icofont-bubble-right"></i>',
+												'pro_only'	=> true,
+											),
+											'icofont-long-arrow'     	=> array (
+												'text' => '<i class="icofont-long-arrow-right"></i>',
+												'pro_only'	=> true,
+											),
+											'icofont-arrow'     	=> array (
+												'text' => '<i class="icofont-arrow-right"></i>',
+												'pro_only'	=> true,
+											),
+											'icofont-caret'     	=> array (
+												'text' => '<i class="icofont-caret-right"></i>',
+												'pro_only'	=> true,
+											),
+											'icofont-thin'     	=> array (
+												'text' => '<i class="icofont-thin-right"></i>',
+												'pro_only'	=> true,
+											),
 										),
-										'default'    => 'fa-angle',
-										'dependency' => array('eventful_navigation|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'default'    => 'icofont-rounded',
+										'dependency' => array('eventful_navigation|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_nav_icon_size',
@@ -264,7 +275,7 @@ class EventfulCarousel
 										'min'        => 0,
 										'max'        => 100,
 										'unit'       => 'px',
-										'dependency' => array('eventful_navigation|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'dependency' => array('eventful_navigation|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'navigation_icons_border_radius',
@@ -279,7 +290,7 @@ class EventfulCarousel
 										'default'    => array(
 											'all' => '0',
 										),
-										'dependency' => array('eventful_navigation|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'dependency' => array('eventful_navigation|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_nav_colors',
@@ -302,14 +313,15 @@ class EventfulCarousel
 											'border-color'       => '#aaa',
 											'hover-border-color' => '#263ad0',
 										),
-										'dependency' => array('eventful_navigation|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'dependency' => array('eventful_navigation|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 								),
 							),
 							array(
 								'title' => esc_html__('Pagination', 'eventful'),
-								'icon'  => 'icofont-rounded-double-right',
+								'icon'  => 'icofont-flikr',
 								'fields' => array(
+									// Pagination Settings.
 									array(
 										'id'         => 'eventful_pagination',
 										'type'       => 'button_set',
@@ -321,7 +333,7 @@ class EventfulCarousel
 											'hide_on_mobile' => esc_html__('Hide on Mobile', 'eventful'),
 										),
 										'default'    => 'show',
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'bullet_types',
@@ -338,7 +350,7 @@ class EventfulCarousel
 											),
 										),
 										'default'    => 'dots',
-										'dependency' => array('eventful_pagination|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'dependency' => array('eventful_pagination|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_pagination_color_set',
@@ -355,10 +367,10 @@ class EventfulCarousel
 													'active-color' => esc_html__('Active Color', 'eventful'),
 												),
 												'default'    => array(
-													'color'        => '#cccccc',
+													'color'        => '#444444',
 													'active-color' => '#263ad0',
 												),
-												'dependency' => array('bullet_types', '==', 'dots', true, 'any'),
+												'dependency' => array('bullet_types', '==', 'dots', 'any'),
 											),
 											array(
 												'id'         => 'eventful_pagination_number_color',
@@ -375,10 +387,10 @@ class EventfulCarousel
 													'bg'          => '#444444',
 													'hover-bg'    => '#263ad0',
 												),
-												'dependency' => array('bullet_types', '==', 'number', true, 'any'),
+												'dependency' => array('bullet_types', '==', 'number', 'any'),
 											),
 										),
-										'dependency' => array('eventful_pagination|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
+										'dependency' => array('eventful_pagination|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 									array(
 										'id'         => 'eventful_dynamicBullets',
@@ -386,29 +398,13 @@ class EventfulCarousel
 										'title'      => esc_html__('Dynamic Pagination', 'eventful'),
 										'subtitle'   => esc_html__('Check to show dynamic pagination.', 'eventful'),
 										'default'    => false,
-										'dependency' => array('eventful_pagination|eventful_carousel_mode', '!=|!=', 'hide|ticker', 'any'),
-									),
-									array(
-										'id'         => 'eventful_slides_to_scroll',
-										'type'       => 'column',
-										'title'      => esc_html__('Slide To Scroll', 'eventful'),
-										'subtitle'   => esc_html__('Number of event(s) to scroll at a time.', 'eventful'),
-										'unit'       => false,
-										'default'    => array(
-											'lg_desktop' => '1',
-											'desktop'    => '1',
-											'laptop'     => '1',
-											'tablet'     => '1',
-											'mobile'     => '1',
-										),
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
-										'help'       => wp_kses(esc_html__('<i class=""icofont-imac"></i> <b> Large Desktop </b> - is larger than 1200px,<br><i class="icofont-monitor"></i> <b>Desktop</b> - size is larger than 992px,<br> <i class="icofont-laptop"></i> <b>Tablet</b> - Size is larger than 768,<br> <i class="icofont-ipad"></i> <b> Mobile Landscape </b> - size is larger than 576px.,<br> <i class="icofont-android-tablet"></i> <b> Mobile </b> - size is smaller than 576px.', 'eventful'), array('i' => array('class' => array()), 'br' => array())),
+										'dependency' => array('eventful_pagination|eventful_layout_preset', '!=|!=', 'hide|ticker', 'any'),
 									),
 								),
 							),
 							array(
 								'title' => esc_html__('Miscellaneous', 'eventful'),
-								'icon'  => 'icofont-gears',
+								'icon'  => 'icofont-listine-dots',
 								'fields' => array(
 									// Miscellaneous Settings.
 									array(
@@ -420,7 +416,7 @@ class EventfulCarousel
 										'text_on'    => esc_html__('Enabled', 'eventful'),
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
-										'dependency' => array('eventful_carousel_mode|eventful_slide_effect', '!=|not-any', 'ticker|flip,cube', 'any'),
+										'dependency' => array('eventful_layout_preset|eventful_slide_effect', '!=|not-any', 'ticker|flip,cube', 'any'),
 									),
 									array(
 										'id'         => 'eventful_accessibility',
@@ -432,7 +428,7 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'touch_swipe',
@@ -443,7 +439,7 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => true,
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'slider_draggable',
@@ -454,7 +450,7 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => true,
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
 										'id'         => 'slider_mouse_wheel',
@@ -465,13 +461,13 @@ class EventfulCarousel
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'    => false,
-										'dependency' => array('eventful_carousel_mode', '!=', 'ticker', 'any'),
+										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
-								),
+								), // End of fields array.
 							),
 						),
 					),
-				), // End of fields array.
+				),
 			)
 		); // Carousel Controls section end.
 	}

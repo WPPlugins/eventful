@@ -151,7 +151,7 @@ if (! class_exists('EventfulCustomizeOptions')) {
     public function add_customize_options($wp_customize)
     {
 
-      if (! class_exists('EventfulCustomizePanel')) {
+      if (! class_exists('WP_Customize_Panel_EVENTFUL')) {
         Eventful::include_plugin_file('functions/customize.php');
       }
 
@@ -161,7 +161,7 @@ if (! class_exists('EventfulCustomizeOptions')) {
 
           $panel_id = (isset($section['id'])) ? $section['id'] : $this->unique . '-panel-' . $this->priority;
 
-          $wp_customize->add_panel(new EventfulCustomizePanel($wp_customize, $panel_id, array(
+          $wp_customize->add_panel(new WP_Customize_Panel_EVENTFUL($wp_customize, $panel_id, array(
             'title'       => (isset($section['title'])) ? $section['title'] : null,
             'description' => (isset($section['description'])) ? $section['description'] : null,
             'priority'    => (isset($section['priority'])) ? $section['priority'] : null,
@@ -197,7 +197,7 @@ if (! class_exists('EventfulCustomizeOptions')) {
         $section_id = $section_args['assign'];
       } else {
 
-        $wp_customize->add_section(new EventfulCustomizeSection($wp_customize, $section_id, array(
+        $wp_customize->add_section(new WP_Customize_Section_EVENTFUL($wp_customize, $section_id, array(
           'title'       => (isset($section_args['title'])) ? $section_args['title'] : '',
           'description' => (isset($section_args['description'])) ? $section_args['description'] : '',
           'priority'    => (isset($section_args['priority'])) ? $section_args['priority'] : '',
@@ -240,7 +240,7 @@ if (! class_exists('EventfulCustomizeOptions')) {
             ))
           );
 
-          $wp_customize->add_control(new EventfulCustomizeControl(
+          $wp_customize->add_control(new WP_Customize_Control_EVENTFUL(
             $wp_customize,
             $setting_id,
             wp_parse_args($control_args, array(

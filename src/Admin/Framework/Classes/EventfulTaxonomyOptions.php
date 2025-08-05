@@ -1,8 +1,4 @@
-<?php 
-
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
-
-if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
+<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
 /**
  *
  * Taxonomy Options Class
@@ -11,6 +7,8 @@ if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
  * @version 1.0.0
  *
  */
+use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+
 if ( ! class_exists( 'EVENTFUL_Taxonomy_Options' ) ) {
   class EVENTFUL_Taxonomy_Options extends EventfulAbstract{
 
@@ -128,7 +126,7 @@ if ( ! class_exists( 'EVENTFUL_Taxonomy_Options' ) ) {
           $section_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="eventful-section-icon '. esc_attr( $section['icon'] ) .'"></i>' : '';
           $section_title = ( ! empty( $section['title'] ) ) ? $section['title'] : '';
 
-          echo ( $section_title || $section_icon ) ? '<div class="eventful-section-title"><h3>'. wp_kses_post($section_icon) . esc_html($section_title) .'</h3></div>' : '';
+          echo ( $section_title || $section_icon ) ? '<div class="eventful-section-title"><h3>'. wp_kses_post($section_icon) . wp_kses_post($section_title) .'</h3></div>' : '';
           echo ( ! empty( $section['description'] ) ) ? '<div class="eventful-field eventful-section-description">'. wp_kses_post($section['description']) .'</div>' : '';
 
           if ( ! empty( $section['fields'] ) ) {
@@ -170,7 +168,7 @@ if ( ! class_exists( 'EVENTFUL_Taxonomy_Options' ) ) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
-      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? sanitize_post($_POST[ $this->unique ]) : array();
+      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
 
       if ( ! empty( $request ) ) {
 

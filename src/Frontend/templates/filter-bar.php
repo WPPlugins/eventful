@@ -1,5 +1,7 @@
 <?php
 
+use ThemeAtelier\Eventful\Helpers\EventfulLiveFilter;
+
 /**
  *  Shuffle filter bar file
  *
@@ -8,81 +10,69 @@
  * @package    Eventful
  * @subpackage Eventful/public/template
  */
-use ThemeAtelier\Eventful\Helpers\EventfulLiveFilter;
 
-if (!defined('ABSPATH')) exit; // Exit if accessed directly
-
-if (is_array($advanced_filter) && !$eventful_query->is_main_query()) {
+if (is_array($advanced_filter)) {
 	ob_start();
-	EventfulLiveFilter::eventful_live_filter($view_options, $query_args, $eventful_gl_id);
-	EventfulLiveFilter::eventful_author_filter($view_options, $query_args);
+	EventfulLiveFilter::eventful_live_filter_options($options, $query_args, $eventful_gl_id);
 	$filter_bar = ob_get_clean();
 
 	ob_start();
-	EventfulLiveFilter::eventful_orderby_filter_bar($view_options, $eventful_query, $eventful_gl_id);
-	EventfulLiveFilter::eventful_order_filter_bar($view_options, $eventful_gl_id);
-	EventfulLiveFilter::eventful_live_search_bar($view_options, $eventful_gl_id);
+	EventfulLiveFilter::eventful_live_search_bar($options, $eventful_gl_id);
 	$ex_filter_bar = ob_get_clean();
 
+	$eventful_advanced_filter = isset($options['eventful_advanced_filter']) ? $options['eventful_advanced_filter'] : '';
+	$show_hide_filter_button = isset($options['show_hide_filter_button']) ? $options['show_hide_filter_button'] : '';
+	$eventful_filter_by_keyword = isset($options['eventful_filter_by_keyword']) ? $options['eventful_filter_by_keyword'] : '';
+	$add_search_filter_post = isset($eventful_filter_by_keyword['add_search_filter_post']) ? $eventful_filter_by_keyword['add_search_filter_post'] : '';
+	$advance_filter_wrapper_margin = isset($options['advance_filter_wrapper_margin']) ? $options['advance_filter_wrapper_margin'] : '';
+	$margin_bottom = isset($advance_filter_wrapper_margin['bottom']) ? $advance_filter_wrapper_margin['bottom'] : '';
+	$margin_unit = isset($advance_filter_wrapper_margin['unit']) ? $advance_filter_wrapper_margin['unit'] : '';
+	$wrapper_margin = $margin_bottom . $margin_unit;
 
-	if (!empty($filter_bar)) { ?>
-		<div class="eventful-filter-bar">
-			<?php
-			$allowed_tags = array(
-				'form'  => array(
-					'class' => array(),
-					'style' => array(),
-				),
-				'p'     => array(),
-				'div'   => array(
-					'style' => array(),
-					'class' => array(),
-				),
-				'label' => array(),
-				'input' => array(
-					'checked'       => array(),
-					'type'          => array(),
-					'name'          => array(),
-					'data-taxonomy' => array(),
-					'value'         => array(),
-				),
-			);
+	$eventful_filter_by_keyword = isset($options['eventful_filter_by_keyword']) ? $options['eventful_filter_by_keyword'] : '';
+	$add_filter_post       = isset($eventful_filter_by_keyword['add_search_filter_post']) ? $eventful_filter_by_keyword['add_search_filter_post'] : '';
 
-			echo wp_kses(
-				$filter_bar,
-				$allowed_tags
-			);
-			?>
-		</div>
-	<?php }
-	if (!empty($ex_filter_bar)) { ?>
-		<div class="eventful_ex_filter_bar">
-			<?php
-			$allowed_tags = array(
-				'form'  => array(
-					'class' => array(),
-					'style' => array(),
-				),
-				'p'     => array(),
-				'div'   => array(
-					'style' => array(),
-					'class' => array(),
-				),
-				'label' => array(),
-				'input' => array(
-					'checked'       => array(),
-					'type'          => array(),
-					'name'          => array(),
-					'data-taxonomy' => array(),
-					'value'         => array(),
-				),
-			);
+	$ajax_filter_options   = isset($eventful_filter_by_keyword['ajax_filter_options']) ? $eventful_filter_by_keyword['ajax_filter_options'] : '';
+	$search_bar_width   = !empty($ajax_filter_options['search_bar_width']['width']) ? $ajax_filter_options['search_bar_width']['width'] : '';
+	$search_br_unit   = isset($ajax_filter_options['search_bar_width']['unit']) ? $ajax_filter_options['search_bar_width']['unit'] : '';
+	if ($search_bar_width  == '') {
+		$search_bar_width = '100%';
+	} else {
+		$search_bar_width = $search_bar_width . $search_br_unit;
+	}
 
-			echo wp_kses(
-				$ex_filter_bar,
-				$allowed_tags
-			);
-			?>
-		</div>
+	$keyword = isset($eventful_advanced_filter[0]) ? $eventful_advanced_filter[0] : '';
+	$filter_option = isset($eventful_advanced_filter[1]) ? $eventful_advanced_filter[1] : '';
+
+	$show_hide_button = '';
+	if ($keyword && $filter_option && $show_hide_filter_button && $add_filter_post) {
+		if ($add_search_filter_post) {
+			$show_hide_button = 'activate_show_hide_button';
+		}
+	}
+
+	$advance_filter_reset_button = isset($options['advance_filter_reset_button']) ? $options['advance_filter_reset_button'] : true;
+	if (! empty($ex_filter_bar) || ! empty($filter_bar)) {
+		echo '<div class="eventful_filter_wrapper ' . esc_attr($show_hide_button) . '" style="--wrapper_margin: ' . esc_attr($wrapper_margin) . ';--search_bar_width: '. esc_attr($search_bar_width) .';">';
+
+		if (! empty($ex_filter_bar)) { ?>
+			<div class="eventful_ex_filter_bar">
+				<?php echo $ex_filter_bar; ?>
+
+			</div>
+		<?php }
+		if (! empty($filter_bar)) {
+			$eventful_filter_options = isset($options['eventful_filter_options']) ? $options['eventful_filter_options'] : '';
+			$margin_between_filter = isset($eventful_filter_options['margin_between_filter']['all']) ? $eventful_filter_options['margin_between_filter']['all'] : 20;
+			$margin_between_filter_half = $margin_between_filter / 2;
+		?>
+			<div class="eventful__filter_bar ta-row" style="--margin_between_event: <?= esc_attr($margin_between_filter) ?>px;--margin_between_event_half: <?= esc_attr($margin_between_filter_half) ?>px;">
+				<?php echo $filter_bar; ?>
+			</div>
 <?php }
+		if ($advance_filter_reset_button) {
+			echo '<div class="search_filter"><button class="reset_search_filter"><i class="icofont-ui-reply"></i> Reset</button></div>';
+		}
+		echo '</div>';
+	}
 } ?>

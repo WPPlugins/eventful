@@ -9,7 +9,7 @@ use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDisplay;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulCarousel;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulTypography;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulShortcode;
-use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDetailSettings;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDetailsettings;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -23,7 +23,7 @@ class EventfulMetaboxes
 	 * @param string $prefix The meta-key for this metabox.
 	 * @return void
 	 */
-	public static function eventful_layout_metabox($prefix)
+	public static function layout_metabox($prefix)
 	{
 		/**
 		 * Preview metabox.
@@ -34,11 +34,11 @@ class EventfulMetaboxes
 		Eventful::createMetabox(
 			'eventful_live_preview',
 			array(
-				'title'             	=> __('Live Preview', 'eventful'),
-				'post_type'         	=> 'eventful',
-				'show_restore'      	=> false,
-				'eventful_shortcode' 	=> false,
-				'context'           	=> 'normal',
+				'title'             => __('Live Preview', 'eventful'),
+				'post_type'         => 'eventful',
+				'show_restore'      => false,
+				'eventful_shortcode' => false,
+				'context'           => 'normal',
 			)
 		);
 		Eventful::createSection(
@@ -58,6 +58,7 @@ class EventfulMetaboxes
 				'post_type'    => 'eventful',
 				'show_restore' => false,
 				'context'      => 'normal',
+				'theme'      => 'light',
 			)
 		);
 
@@ -70,23 +71,23 @@ class EventfulMetaboxes
 	 * @param string $prefix The metabox key.
 	 * @return void
 	 */
-	public static function eventful_option_metabox($prefix)
+	public static function option_metabox($prefix)
 	{
 		Eventful::createMetabox(
 			$prefix,
 			array(
-				'title'        => esc_html__('View Options', 'eventful'),
-				'post_type'    => 'eventful',
-				'show_restore' => false,
-				'nav'        => 'inline',
-				'theme'        => 'light',
+				'title'        	=> esc_html__('View Options', 'eventful'),
+				'post_type'    	=> 'eventful',
+				'show_restore' 	=> false,
+				'nav'        	=> 'inline',
+				'theme'        	=> 'light',
 			)
 		);
 
 		EventfulFilterPost::section($prefix);
 		EventfulDisplay::section($prefix);
 		EventfulCarousel::section($prefix);
-		EventfulDetailSettings::section($prefix);
+		EventfulDetailsettings::section($prefix);
 		EventfulTypography::section($prefix);
 	}
 	/**
@@ -95,7 +96,7 @@ class EventfulMetaboxes
 	 * @param string $prefix The metabox key.
 	 * @return void
 	 */
-	public static function eventful_shortcode_metabox($prefix)
+	public static function shortcode_metabox($prefix)
 	{
 		Eventful::createMetabox(
 			$prefix,

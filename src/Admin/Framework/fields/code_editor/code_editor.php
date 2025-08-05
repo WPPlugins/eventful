@@ -1,62 +1,58 @@
-<?php if (!defined('ABSPATH')) {
-	die;
-} // Cannot access directly.
+<?php if ( ! defined( 'ABSPATH' ) ) { die; } // Cannot access directly.
 /**
  *
  * Field: code_editor
  *
  * @since 1.0.0
  * @version 1.0.0
+ *
  */
-if (!class_exists('EVENTFUL_Field_code_editor')) {
-	class EVENTFUL_Field_code_editor extends EventfulFields
-	{
+if ( ! class_exists( 'EventfulField_code_editor' ) ) {
+  class EventfulField_code_editor extends EventfulFields {
 
-		public $version = '1.0.0';
-		public $cdn_url = EVENTFUL_URL . 'src/Admin/Framework/assets';
+    public $version = '6.65.7';
+    public $cdn_url = 'https://cdn.jsdelivr.net/npm/codemirror@';
 
-		public function __construct($field, $value = '', $unique = '', $where = '', $parent = '')
-		{
-			parent::__construct($field, $value, $unique, $where, $parent);
-		}
+    public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
+      parent::__construct( $field, $value, $unique, $where, $parent );
+    }
 
-		public function render()
-		{
+    public function render() {
 
-			$default_settings = array(
-				'tabSize'     => 2,
-				'lineNumbers' => true,
-				'theme'       => 'default',
-				'mode'        => 'htmlmixed',
-				'cdnURL'        => $this->cdn_url,
-			);
+      $default_settings = array(
+        'tabSize'       => 2,
+        'lineNumbers'   => true,
+        'theme'         => 'default',
+        'mode'          => 'htmlmixed',
+        'cdnURL'        => $this->cdn_url . $this->version,
+      );
 
-			$settings = (!empty($this->field['settings'])) ? $this->field['settings'] : array();
-			$settings = wp_parse_args($settings, $default_settings);
+      $settings = ( ! empty( $this->field['settings'] ) ) ? $this->field['settings'] : array();
+      $settings = wp_parse_args( $settings, $default_settings );
 
-			echo wp_kses_post($this->field_before());
-			echo '<textarea name="' . esc_attr($this->field_name()) . '"' . wp_kses_post($this->field_attributes()) . ' data-editor="' . esc_attr(wp_json_encode($settings)) . '">' . wp_kses_post($this->value) . '</textarea>';
-			echo wp_kses_post($this->field_after());
-		}
+      echo wp_kses_post( $this->field_before() );
+      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. wp_kses_post($this->field_attributes()) .' data-editor="'. esc_attr( wp_json_encode( $settings ) ) .'">'. $this->value .'</textarea>';
+      echo wp_kses_post( $this->field_after() );
 
-		public function enqueue()
-		{
+    }
 
-			$page = (!empty($_GET['page'])) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
+    public function enqueue() {
 
-			// Do not loads CodeMirror in revslider page.
-			if (in_array($page, array('revslider'))) {
-				return;
-			}
-			if(!wp_enqueue_script('eful-codemirror')) {
-				wp_enqueue_script('eful-codemirror', EVENTFUL_URL . 'src/Admin/Framework/assets/js/codemirror.min.js', array('eventful'), $this->version, true);
-				wp_enqueue_script('eful-codemirror-loadmode', EVENTFUL_URL . 'src/Admin/Framework/assets/js/loadmode.min.js', array('wp-codemirror'), $this->version, true);
-			}
+      $page = ( ! empty( $_GET[ 'page' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) ) : '';
 
-			// Enqueue Codemirror style if it's not already enqueued
-			if (!wp_style_is('eful-codemirror')) {
-				wp_enqueue_style('eful-codemirror', EVENTFUL_URL . 'src/Admin/Framework/assets/css/codemirror.min.css', array(), $this->version);
-			}
-		}
-	}
+      // Do not loads CodeMirror in revslider page.
+      if ( in_array( $page, array( 'revslider' ) ) ) { return; }
+
+      if ( ! wp_script_is( 'eventful-codemirror' ) ) {
+        wp_enqueue_script( 'eventful-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.js' ), array( 'eventful' ), $this->version, true );
+        wp_enqueue_script( 'eventful-codemirror-loadmode', esc_url( $this->cdn_url . $this->version .'/addon/mode/loadmode.min.js' ), array( 'eventful-codemirror' ), $this->version, true );
+      }
+
+      if ( ! wp_style_is( 'eventful-codemirror' ) ) {
+        wp_enqueue_style( 'eventful-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.css' ), array(), $this->version );
+      }
+
+    }
+
+  }
 }

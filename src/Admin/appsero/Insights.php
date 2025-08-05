@@ -442,9 +442,9 @@ class Insights {
     }
 
     /**
-     * Get the number of post counts
+     * Get the number of event counts
      *
-     * @param  string  $post_type
+     * @param  string  $event_type
      *
      * @return integer
      */

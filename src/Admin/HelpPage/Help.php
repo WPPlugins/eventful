@@ -33,7 +33,7 @@ class Help
         'bizreview'                 => 'bizreview.php',
         'booklet-booking-system'    => 'booklet.php',
         'skype-chat'                => 'skype-chat.php',
-        'chat-help'                 => 'eventful.php',
+        'chat-help'                 => 'chat-whatsapp.php',
         'chat-telegram'             => 'telegram-chat.php',
         'chat-viber'                => 'chat-viber-lite.php',
         'click-to-dial'             => 'click-to-dial.php',
@@ -58,7 +58,7 @@ class Help
      *
      * @var array
      */
-    protected static $not_show_plugin_list = array('eventful','better-chat-support','chat-viber','chat-telegram','click-to-dial','chat-skype','click-to-mail','ask-faq,','attentive-security','booklet-booking-system','postify','ask-faq');
+    protected static $not_show_plugin_list = array('eventful', 'chat-viber', 'chat-telegram', 'click-to-dial', 'chat-skype', 'click-to-mail', 'ask-faq,', 'attentive-security', 'booklet-booking-system', 'postify', 'ask-faq');
 
     /**
      * Help page construct function.
@@ -71,7 +71,7 @@ class Help
         if ('eventful' !== $page) {
             return;
         }
-        add_action( 'admin_print_scripts', array( $this, 'disable_admin_notices' ) );
+        add_action('admin_print_scripts', array($this, 'disable_admin_notices'));
         add_action('admin_enqueue_scripts', array($this, 'help_page_enqueue_scripts'));
     }
 
@@ -215,9 +215,8 @@ class Help
                     case 'postify':
                         $image_type = 'jpg';
                         break;
-                    case 'chat-help':
                     case 'darkify':
-                        $image_type = 'gif';
+                        $image_type = 'gif?rev=3301202';
                         break;
                 }
 
@@ -376,25 +375,26 @@ class Help
 
 
     /**
-	 * Making page as clean as possible
-	 */
-	public function disable_admin_notices() {
+     * Making page as clean as possible
+     */
+    public function disable_admin_notices()
+    {
 
-		global $wp_filter;
+        global $wp_filter;
 
-		if ( isset( $_GET['post_type'] ) && isset( $_GET['page'] ) && 'eventful' === wp_unslash( $_GET['post_type'] ) && in_array( wp_unslash( $_GET['page'] ), $this->pages ) ) { // @codingStandardsIgnoreLine
+        if (isset($_GET['post_type']) && isset($_GET['page']) && 'eventful' === wp_unslash($_GET['post_type']) && in_array(wp_unslash($_GET['page']), $this->pages)) { // @codingStandardsIgnoreLine
 
-			if ( isset( $wp_filter['user_admin_notices'] ) ) {
-				unset( $wp_filter['user_admin_notices'] );
-			}
-			if ( isset( $wp_filter['admin_notices'] ) ) {
-				unset( $wp_filter['admin_notices'] );
-			}
-			if ( isset( $wp_filter['all_admin_notices'] ) ) {
-				unset( $wp_filter['all_admin_notices'] );
-			}
-		}
-	}
+            if (isset($wp_filter['user_admin_notices'])) {
+                unset($wp_filter['user_admin_notices']);
+            }
+            if (isset($wp_filter['admin_notices'])) {
+                unset($wp_filter['admin_notices']);
+            }
+            if (isset($wp_filter['all_admin_notices'])) {
+                unset($wp_filter['all_admin_notices']);
+            }
+        }
+    }
     /**
      * The Eventful Help Callback.
      *
@@ -437,7 +437,7 @@ class Help
                                         </a>
                                     </li>
                                     <li>
-                                    
+
                                         <a href="<?php echo esc_url(home_url('') . '/wp-admin/edit.php?post_type=eventful&page=eventful#recommended'); ?>" data-id="recommended-tab">
                                             <i class="icofont-thumbs-up"></i>
                                             <?php echo esc_html__('Recommended', 'eventful') ?>
@@ -509,7 +509,7 @@ class Help
                         <ul class="section_buttons">
                             <li>
                                 <a class="chat_btn_primary"
-                                    href="<?php echo esc_url(admin_url('/edit.php?post_type=eventful') ); ?>"><?php echo esc_html__('Create Layout', 'eventful') ?></a>
+                                    href="<?php echo esc_url(admin_url('/edit.php?post_type=eventful')); ?>"><?php echo esc_html__('Create Layout', 'eventful') ?></a>
                             </li>
                             <li>
                                 <a target="_blank" class="chat_btn_secondary"
@@ -573,8 +573,8 @@ class Help
             <!-- Lite To Pro Page -->
             <section class="themeatelier__help lite_vs_pro_page tab-content" id="lite-to-pro-tab">
                 <div class="themeatelier-container">
-                <h2 class="help_page_title">Lite Vs Pro Comparison</h2>
-                    
+                    <h2 class="help_page_title">Lite Vs Pro Comparison</h2>
+
                     <div class="lite_vs_pro_page_wrap">
                         <div class="themeatelier-features">
                             <ul>
@@ -590,24 +590,236 @@ class Help
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Layouts', 'eventful'); ?>
+                                        <?php echo esc_html__('Layouts Preset (Carousel, Grid, Ticker, Center Carousel, Multi-row Carousel, List)', 'eventful'); ?>
                                     </span>
                                     <span class="themeatelier-free"><b>2</b></span>
-                                    <span class="themeatelier-pro"><b>3</b></span>
+                                    <span class="themeatelier-pro"><b>6</b></span>
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Event Type Filters', 'eventful'); ?>
+                                        <?php echo esc_html__('Filter By Event types (Latest, Feature, Specific)', 'eventful'); ?>
                                         <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Events View by (Upcoming, Past, All)', 'eventful'); ?>
+                                        <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free">Upcoming Only</span>
+                                    <span class="themeatelier-pro">All options</span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Filter Order By (ID, Title, Event Start Date, Event Slug, Random, ASC, DESC etc.)', 'eventful'); ?>
+                                        <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+
+
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Live Search & Sort By Keyword', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-check-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Live Filter By Category & Tags ', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-check-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Live Filter By Venue & Organizer ', 'eventful'); ?>
+                                        <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free themeatelier-close-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Ajax Live Filter Type (Button, Dropdown, Radio, Checkbox)', 'eventful'); ?>
+                                        <i class="themeatelier-new"><?php echo esc_html__('New', 'eventful'); ?></i>
+                                        <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free"><b>1</b></span>
+                                    <span class="themeatelier-pro"><b>4</b></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Filter by - Event Date & Time', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-close-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Item Same Height', 'eventful'); ?>
                                     </span>
                                     <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
                                     <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
                                 </li>
 
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Item Border, Radius, BoxShadow, Background, Inner Padding, etc.', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Content Position (Default, Overlay)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><b>1</b></span>
+                                    <span class="themeatelier-pro"><b>2</b></span>
+                                </li>
+
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Image Custom Dimensions and Retina Ready Supported', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Replace default/featured event image with first resource (Image, Video, Audio)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Enable Event Image Lazy Load', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Zoom In, Zoom Out, and Grayscale Modes for Event Images', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Title (HTML Tag, Limit Character, Margin)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Meta (Venue, Price, Event Time, Organizer, Taxonomy)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><b>3</b></span>
+                                    <span class="themeatelier-pro"><b>5</b></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Meta Icon', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Meta Styles (Separator, Margin, Meta Between Margin)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Content (Display Type, Margin, HTML Tags)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Event Read More Button (Type, Label, Color, Border, Padding)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
                                         <?php echo esc_html__('Social Share', 'eventful'); ?>
                                         <i class="themeatelier-new"><?php echo esc_html__('New', 'eventful'); ?></i>
+                                        <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                    </span>
+                                    <span class="themeatelier-free"><b>5</b></span>
+                                    <span class="themeatelier-pro"><b>13</b></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Social Share (Icon Shape, Alignment, Margin)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Sharing Media Custom Color', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Pagination Type (Load More, Ajax Number, Infinite, No Ajax)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><b>1</b></span>
+                                    <span class="themeatelier-pro"><b>4</b></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Pagination Settings (Color, Alignment, Items Per Page, ect.)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Carousel Mode (Standard, Center, Ticker, Multi Rows.)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free">1</span>
+                                    <span class="themeatelier-pro">4</span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Powerful Carousel Settings (AutoPlay, AutoPlay Speed, Carousel Speed, Pause on Hover, Infinite Loop, Carousel Direction, etc.)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Carousel Transition Effect (Slide, Fade, Coverflow, Cube, Flip.)', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free">1</span>
+                                    <span class="themeatelier-pro">5</span>
+                                </li>
+
+
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Number Type Pagination', 'eventful'); ?>
                                     </span>
                                     <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
                                     <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
@@ -615,25 +827,52 @@ class Help
 
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Custom Fields', 'eventful'); ?>
-                                        <i class="themeatelier-new">New</i><i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
+                                        <?php echo esc_html__('Navigation Arrows Positions', 'eventful'); ?>
                                     </span>
-                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
-                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                    <span class="themeatelier-free">3</span>
+                                    <span class="themeatelier-pro">9</span>
                                 </li>
-                                
 
                                 <li class="themeatelier-body">
-                                    <span class="themeatelier-title"><?php echo esc_html__('Category Filters', 'eventful'); ?></span>
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Navigation Arrows Icons Variants', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free">1</span>
+                                    <span class="themeatelier-pro">7</span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Adaptive Carousel Height, Tab and Key Navigation, Touch Swipe, Mouse Draggable, Mouse Wheel for carousel.', 'eventful'); ?>
+                                    </span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>
                                 </li>
 
                                 <li class="themeatelier-body">
-                                    <span class="themeatelier-title"><?php echo esc_html__('Ajax Live Filters', 'eventful'); ?></span>
+                                    <span class="themeatelier-title"><?php echo esc_html__('Detail Page Link Type (Popup, Single Page, None)', 'eventful'); ?></span>
+                                    <span class="themeatelier-free">Single Page, None</span>
+                                    <span class="themeatelier-pro">All</span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Customize Details Page Popup Type, Maximum Width, Maximum Height, Color, Background, Close button, etc.', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-close-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+
+                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Content Field Drag and Drop Sorting for the Detail Page.', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-close-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+
+                                 <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Typography for Each Elements.', 'eventful'); ?></span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>
                                 </li>
+
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title"><?php echo esc_html__('Shortcode', 'eventful'); ?></span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
@@ -651,14 +890,14 @@ class Help
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>
                                 </li>
-                            
+
 
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title"><?php echo esc_html__('Gutenberg Blocks', 'eventful'); ?></span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>
                                 </li>
-                               
+
                             </ul>
                         </div>
 
@@ -688,7 +927,7 @@ class Help
                             <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Eventful Pro!', 'eventful'); ?></h2>
                         </div>
                         <div class="chat_testimonial_wrap">
-                            
+
                             <div class="chat_testimonial_area">
                                 <div class="chat_testimonial_content">
                                     <p><?php echo esc_html__('Great plugin with clean codes. Its codebase demonstrates a high standard of cleanliness and efficiency, reflecting thoughtful development practices geared towards performance and user accessibility.', 'eventful'); ?></p>
@@ -749,43 +988,43 @@ class Help
             <!-- About Page -->
             <section id="pro-plugins-tab" class="themeatelier__help about-page tab-content">
                 <div class="themeatelier-container">
-                <h2 class="help_page_title">Upgrade your Website with our High-quality Plugins!</h2>
-                <div class="themeatelier-our-plugin-list">
-                        
+                    <h2 class="help_page_title">Upgrade your Website with our High-quality Plugins!</h2>
+                    <div class="themeatelier-our-plugin-list">
+
                         <div class="themeatelier-our-plugin-list-wrap">
-                        <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful/">
                                 <div class="box_btn">
-                                View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
-                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.png') ?>" alt="logo">
+                                <img src="https://ps.w.org/eventful/assets/icon-256x256.png?rev=3088585" alt="Eventful - Events Showcase">
                                 <h4>Eventful - Events Showcase for The "The Events Calendar</h4>
                                 <p>With "Eventful," you can effortlessly create intelligent layouts for "The Events Calendar" plugin, effectively addressing and resolving compatibility issues that may arise.</p>
                             </a>
 
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/whatsapp-chat-help/">
                                 <div class="box_btn">
-                                    View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
-                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/thumbnail-1.jpg') ?>" alt="logo">
+                                <img src="https://ps.w.org/chat-help/assets/icon-256x256.png?rev=3270129" alt="WhatsApp Chat Help">
                                 <h4>WhatsApp Chat Help</h4>
                                 <p>Whatsapp chat support is a WordPress plugin that allows website owners to easily add a WhatsApp chat button to their website.</p>
                             </a>
 
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/darkify/">
                                 <div class="box_btn">
-                                    View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
-                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/darkify.gif') ?>" alt="logo">
+                                <img src="https://ps.w.org/darkify/assets/icon-256x256.gif?rev=3301202" alt="Darkify - WordPress Dark Mode Plugin">
                                 <h4>Darkfiy - WordPress Dark Mode Plugin</h4>
                                 <p>Darkify – is an extremely advanced dark mode plugin for any WordPress website. The plugin has the option to enable a dark mode switcher for the front end and also WordPress admin.</p>
                             </a>
 
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/greet-bubble/">
                                 <div class="box_btn">
-                                    View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
                                 <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/greet-logo.png') ?>" alt="logo">
@@ -794,7 +1033,7 @@ class Help
                             </a>
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful-for-elementor/">
                                 <div class="box_btn">
-                                    View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
                                 <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful-for-elementor.png') ?>" alt="logo">
@@ -803,14 +1042,14 @@ class Help
                             </a>
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/domain-for-sale/">
                                 <div class="box_btn">
-                                View Details 
+                                    View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
                                 <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/thumbnail-2.png') ?>" alt="logo">
                                 <h4>Domain For Sale</h4>
                                 <p>The ultimate WordPress plugin for domain sales, appraisals, auctions, and marketplace management.</p>
                             </a>
-                            
+
                         </div>
                     </div>
                 </div>

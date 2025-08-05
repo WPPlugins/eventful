@@ -16,7 +16,7 @@
  * Plugin Name:       Eventful
  * Plugin URI:        https://wp-plugins.themeatelier.net/eventful
  * Description:       Professional Event Post Layouts Addon For WordPress
- * Version:           2.0.6
+ * Version:           2.1.0
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -24,9 +24,9 @@
  * Text Domain:       eventful
  * Domain Path:       /languages
  */
- 
+
 // If this file is called directly, abort.
-if ( ! defined( 'WPINC' ) ) {
+if (! defined('WPINC')) {
 	die;
 }
 
@@ -39,7 +39,7 @@ use ThemeAtelier\Eventful\Eventful;
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'EVENTFUL_VERSION', '2.0.6' );
+define('EVENTFUL_VERSION', '2.1.0');
 define('EVENTFUL_FILE', __FILE__);
 define('EVENTFUL_BASENAME', plugin_basename(__FILE__));
 define('EVENTFUL_DIR_PATH', plugin_dir_path(__FILE__));
@@ -48,7 +48,8 @@ define('EVENTFUL_FILE_SRC', EVENTFUL_FILE . 'src/');
 define('EVENTFUL_DIR_URL_ADMIN', EVENTFUL_DIR_URL . 'src/Admin/');
 define('EVENTFUL_PATH', dirname(EVENTFUL_FILE));
 define('EVENTFUL_DIR_NAME', dirname(__FILE__));
-define( 'EVENTFUL_PLUGINS_URL', plugins_url( '', __FILE__ ) );
+define('EVENTFUL_PLUGINS_URL', plugins_url('', __FILE__));
+define('EVENTFUL_DEMO_URL', 'https://wpeventful.com/');
 
 /**
  * Begins execution of the plugin.
@@ -59,13 +60,23 @@ define( 'EVENTFUL_PLUGINS_URL', plugins_url( '', __FILE__ ) );
  *
  * @since    1.0.0
  */
-function eventful_run() {
+function eventful_run()
+{
 	$plugin = new Eventful();
 	$plugin->run();
 }
 include_once ABSPATH . 'wp-admin/includes/plugin.php';
-if ( ! ( is_plugin_active( 'eventful-pro/eventful-pro.php' ) || is_plugin_active_for_network( 'eventful-pro/eventful-pro.php' ) ) ) {
-	eventful_run();
+if (! (is_plugin_active('eventful-pro/eventful-pro.php') || is_plugin_active_for_network('eventful-pro/eventful-pro.php'))) {
+	add_action('after_setup_theme', 'eventful_run');
+}
+
+add_action('activated_plugin', 'eventful_redirect_to');
+function eventful_redirect_to($plugin)
+{
+	if (EVENTFUL_BASENAME === $plugin) {
+            $redirect_url = admin_url('edit.php?post_type=eventful&page=eventful#get-start');
+            exit(wp_kses_post(wp_safe_redirect($redirect_url)));
+        }
 }
 
 // Appsero init

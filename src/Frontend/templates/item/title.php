@@ -8,15 +8,68 @@
  * @package    Eventful
  * @subpackage Eventful/public
  */
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
-?>
 
-<<?php echo esc_attr($post_title_tag); ?> class="eventful__item--title">
+use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
 
-	<?php if ('none' === $eventful_page_link_type) { ?>
-		<?php echo sprintf('<a %2$s>%1$s</a>', wp_kses(trim($eventful_post_title), $allowed_html_tags), esc_attr($eventful_link_rel_text)); ?>
-	<?php } else { ?>
-		<?php echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($post)), wp_kses(trim($eventful_post_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target)); ?>
-	<?php } ?>
+$event_title_margin = EventfulFunctions::eventful_metabox_value('event_title_margin', $event_title_setting);
+$event_title_margin_top = EventfulFunctions::eventful_metabox_value('top', $event_title_margin);
+$event_title_margin_right = EventfulFunctions::eventful_metabox_value('right', $event_title_margin);
+$event_title_margin_bottom = EventfulFunctions::eventful_metabox_value('bottom', $event_title_margin);
+$event_title_margin_left = EventfulFunctions::eventful_metabox_value('left', $event_title_margin);
+$event_title_margin = "{$event_title_margin_top}px {$event_title_margin_right}px {$event_title_margin_bottom}px {$event_title_margin_left}px;";
 
-</<?php echo esc_attr($post_title_tag); ?>>
+$_event_title_typography = EventfulFunctions::eventful_metabox_value('event_title_typography', $options);
+$event_title_color = EventfulFunctions::eventful_metabox_value('color', $_event_title_typography);
+$event_title_hover_color = EventfulFunctions::eventful_metabox_value('hover_color', $_event_title_typography);
+$event_title_font_family = EventfulFunctions::eventful_metabox_value('font-family', $_event_title_typography);
+
+$event_title_font_weight = ! empty($_event_title_typography['font-weight']) ? $_event_title_typography['font-weight'] : '400';
+$event_title_font_style  = ! empty($_event_title_typography['font-style']) ? $_event_title_typography['font-style'] : 'normal';
+
+$event_title_subset = EventfulFunctions::eventful_metabox_value('subset', $_event_title_typography);
+$event_title_font_size = EventfulFunctions::eventful_metabox_value('font-size', $_event_title_typography);
+$event_title_tablet_font_size = EventfulFunctions::eventful_metabox_value('tablet-font-size', $_event_title_typography);
+$event_title_mobile_font_size = EventfulFunctions::eventful_metabox_value('mobile-font-size', $_event_title_typography);
+$event_title_line_height = EventfulFunctions::eventful_metabox_value('line-height', $_event_title_typography);
+$event_title_tablet_line_height = EventfulFunctions::eventful_metabox_value('tablet-line-height', $_event_title_typography);
+$event_title_mobile_line_height = EventfulFunctions::eventful_metabox_value('mobile-line-height', $_event_title_typography);
+$event_title_letter_spacing = EventfulFunctions::eventful_metabox_value('letter-spacing', $_event_title_typography);
+$event_title_text_align = EventfulFunctions::eventful_metabox_value('text-align', $_event_title_typography);
+$event_title_text_transform = EventfulFunctions::eventful_metabox_value('text-transform', $_event_title_typography);
+
+
+$title_typography = '';
+if ($event_title_font_family) {
+    $title_typography = "--event_title_font_family: " . esc_attr($event_title_font_family) . ";
+        --event_title_font_weight: " . esc_attr($event_title_font_weight) . ";
+        --event_title_font_style: " . esc_attr($event_title_font_style) . ";";
+} else {
+    $title_typography = '';
+}
+
+echo '<' . esc_attr($event_title_tag) . ' class="eventful__item--title"
+style="
+--event_title_margin: ' . esc_attr($event_title_margin) . ';
+--event_title_color: ' . esc_attr($event_title_color) . '; 
+--event_title_hover_color: ' . esc_attr($event_title_hover_color) . '; 
+' . $title_typography . '
+--event_title_subset: ' . esc_attr($event_title_subset) . '; 
+--event_title_font_size: ' . esc_attr($event_title_font_size) . 'px; 
+--event_title_tablet_font_size: ' . esc_attr($event_title_tablet_font_size) . 'px; 
+--event_title_mobile_font_size: ' . esc_attr($event_title_mobile_font_size) . 'px; 
+--event_title_line_height: ' . esc_attr($event_title_line_height) . 'px; 
+--event_title_tablet_line_height: ' . esc_attr($event_title_tablet_line_height) . 'px; 
+--event_title_mobile_line_height: ' . esc_attr($event_title_mobile_line_height) . 'px; 
+--event_title_letter_spacing: ' . esc_attr($event_title_letter_spacing) . 'px; 
+--event_title_text_align: ' . esc_attr($event_title_text_align) . '; 
+--event_title_text_transform: ' . esc_attr($event_title_text_transform) . '; 
+"
+>';
+
+
+if ('none' === $eventful_page_link_type) {
+	echo sprintf('<a %2$s>%1$s</a>', wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text));
+} else {
+	echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($post)), wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target));
+}
+echo '</' . esc_attr($event_title_tag) . '>';

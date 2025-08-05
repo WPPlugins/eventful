@@ -13,7 +13,6 @@ if (!defined('ABSPATH')) {
  */
 class EventfulAccessibility
 {
-
 	/**
 	 * Accessibility setting section.
 	 *
@@ -26,7 +25,7 @@ class EventfulAccessibility
 			$prefix,
 			array(
 				'title'  => esc_html__('Accessibility', 'eventful'),
-				'icon'   => 'icofont-font',
+				'icon'   => 'icofont-transparent',
 				'fields' => array(
 					array(
 						'id'         => 'accessibility',

@@ -1,10 +1,13 @@
 <?php
+
 namespace ThemeAtelier\Eventful;
+
+use ThemeAtelier\Eventful\Helpers\ReviewNotice;
 use ThemeAtelier\Eventful\Loader;
 use ThemeAtelier\Eventful\Helpers\EventfulPostTypes;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
-use ThemeAtelier\Eventful\Helpers\ReviewNotice;
+
 /**
  * The file that defines the core plugin class
  *
@@ -91,33 +94,31 @@ class Eventful
         $this->define_admin_hooks();
         $this->define_public_hooks();
         $this->define_common_hooks();
-        add_action('init', [$this, 'eventful_load_textdomain']);
+        add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
         add_action('plugins_loaded', [$this, 'init']);
-        add_action('activated_plugin', [$this, 'redirect_to']);
+
         new ReviewNotice();
     }
 
     public function eventful_load_textdomain()
     {
-        load_textdomain( 'eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters( 'plugin_locale', get_locale(), 'eventful' ) . '.mo' );
+        load_textdomain('eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters('plugin_locale', get_locale(), 'eventful') . '.mo');
         load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
     }
-
     public function init()
     {
         if (!class_exists('Tribe__Events__Main')) {
             add_action('admin_notices', [$this, 'tribe_event_main_fail_load']);
+
             return;
         }
     }
-
     function print_error($message)
     {
         if (!$message) {
             return;
         }
-        // PHPCS - $message should not be escaped
-        echo '<div class="error">' . $message . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        echo '<div class="error">' . $message . '</div>';
     }
 
     function tribe_event_main_fail_load()
@@ -150,6 +151,8 @@ class Eventful
             $message .= '<p>' . esc_html__('Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features.', 'eventful') . '</p>';
             $message .= '<p>' . sprintf('<a href="%s" class="button-primary">%s</a>', $install_url, esc_html__('Install Now', 'eventful')) . '</p>';
         }
+
+
         $this->print_error($message);
     }
 
@@ -177,8 +180,8 @@ class Eventful
     {
         $this->define('EVENTFUL_PLUGIN_NAME', $this->plugin_name);
         $this->define('EVENTFUL_PATH', plugin_dir_path(dirname(__FILE__)));
+        $this->define('EVENTFUL_TEMPLATE_PATH', plugin_dir_path(dirname(__FILE__)) . 'public/templates/');
         $this->define('EVENTFUL_URL', plugin_dir_url(dirname(__FILE__)));
-        $this->define('EVENTFUL_URL_ASSETS', plugin_dir_url(dirname(__FILE__)) . '/src/assets/');
     }
 
     /**
@@ -216,7 +219,7 @@ class Eventful
     private function define_common_hooks()
     {
         $common_hooks = new EventfulPostTypes(EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION);
-        $this->loader->add_action('init', $common_hooks, 'eventful_register_post_type', 10);
+        $this->loader->add_action('init', $common_hooks, 'register_eventful_post_type', 10);
     }
 
     /**
@@ -264,18 +267,6 @@ class Eventful
     }
 
     /**
-     * The name of the plugin used to uniquely identify it within the context of
-     * WordPress and to define internationalization functionality.
-     *
-     * @since     1.0.0
-     * @return    string    The name of the plugin.
-     */
-    public function get_plugin_name()
-    {
-        return $this->plugin_name;
-    }
-
-    /**
      * The reference to the class that orchestrates the hooks with the plugin.
      *
      * @since     1.0.0
@@ -295,13 +286,5 @@ class Eventful
     public function get_version()
     {
         return $this->version;
-    }
-
-    public function redirect_to($plugin)
-    {
-        if (EVENTFUL_BASENAME === $plugin) {
-            $redirect_url = admin_url('edit.php?post_type=eventful');
-            exit(wp_kses_post(wp_safe_redirect($redirect_url)));
-        }
     }
 }

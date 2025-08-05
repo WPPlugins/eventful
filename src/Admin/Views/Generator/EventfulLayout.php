@@ -28,9 +28,9 @@ class EventfulLayout
 				'fields' => array(
 					array(
 						'type'  => 'metabox_branding',
-						'image' => EVENTFUL_URL . 'src/Admin/assets/img/eventful-logo.svg',
+						'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/eventful-logo.svg',
 						'after' => '<i class="icofont-life-ring"></i> Support',
-						'link'  => 'https://themeatelier.net/',
+						'link'  => 'https://themeatelier.net/contact',
 						'class' => 'eventful-admin-header',
 					),
 					array(
@@ -39,21 +39,42 @@ class EventfulLayout
 						'title'   => esc_html__('Layout Preset', 'eventful'),
 						'class'   => 'eventful-layout-preset',
 						'options' => array(
-							'grid_layout'      => array(
-								'image' => EVENTFUL_URL . 'src/Admin/assets/img/grid.png',
-								'text'  => esc_html__('Grid', 'eventful'),
-							),
 							'carousel_layout'  => array(
-								'image' => EVENTFUL_URL . 'src/Admin/assets/img/carousel.png',
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/carousel.svg',
 								'text'  => esc_html__('Carousel', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/',
+							),
+							'grid_layout'      => array(
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/grid.svg',
+								'text'  => esc_html__('Grid', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-grid/',
+							),
+							'ticker'  => array(
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/ticker.svg',
+								'text'  => esc_html__('Ticker', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-ticker-carousel/',
+								'pro_only'        => true,
+							),
+							'center'  => array(
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/centered.svg',
+								'text'  => esc_html__('Center Carousel', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/',
+								'pro_only'        => true,
+							),
+							'multi-rows'  => array(
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/multi-row.svg',
+								'text'  => esc_html__('Multi Row Carousel', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'multi-row-carousel/',
+								'pro_only'        => true,
 							),
 							'list_layout'  => array(
-								'image' => EVENTFUL_URL . 'src/Admin/assets/img/list.png',
+								'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/list.svg',
 								'text'  => esc_html__('List', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/',
 								'pro_only'        => true,
 							),
 						),
-						'default' => 'grid_layout',
+						'default' => 'carousel_layout',
 					),
 				), // End of fields array.
 			)
