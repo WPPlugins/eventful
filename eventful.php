@@ -14,13 +14,16 @@
  *
  * @wordpress-plugin
  * Plugin Name:       Eventful
- * Plugin URI:        https://wp-plugins.themeatelier.net/eventful
- * Description:       Professional Event Post Layouts Addon For WordPress
- * Version:           2.1.0
+ * Plugin URI:        https://wpeventful.com/
+ * Description:       Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.
+ * Version:           2.1.1
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
+ * Requires Plugins: the-events-calendar
+ * Requires at least: 5.7
+ * Tested up to:      6.8
  * Text Domain:       eventful
  * Domain Path:       /languages
  */

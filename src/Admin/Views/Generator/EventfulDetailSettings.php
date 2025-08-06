@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
 /**
  * The Popup settings class.
  */
-class EventfulDetailsettings
+class EventfulDetailSettings
 {
 
 	/**

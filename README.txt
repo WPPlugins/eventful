@@ -1,57 +1,88 @@
-===  Event Carousel, Event Slider, Event Grid, and Event List for The Events Calendar - Eventful ===
+===  Event Carousel, Event Slider, Event Grid, and Event List for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier
-Donate link: https://themeatelier.net/downloads/eventful
-Tags: Calendar, Events, Layout, Shortcode, The Events Calendar
+Donate link: https://wpeventful.com/pricing/
+Tags: calendar, events, events slider, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Easily display events from The Events Calendar plugin in various layouts on any page or post.
+Create stunning event sliders, grids, carousels, and tickers for The Events Calendar plugin—fully customizable and page builder friendly.
 == Description ==
 
-Unlock the full potential of “The Events Calendar” plugin, already trusted by a community of over 700,000 active users, with our innovative addon, “Eventful.” Designed to seamlessly enhance your event management experience, “Eventful” offers a range of powerful features and tools that empower you to take your event showcasing to the next level.
+**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://docs.themeatelier.net/docs/eventful-pro/overview/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
 
-**👁️[Plugin Demo](https://wp-plugins.themeatelier.net/eventful) | 🚀[Pro Version](https://themeatelier.net/downloads/eventful) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate this plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
+**Eventful** is a powerful and user-friendly addon for the popular The Events Calendar plugin, built to elevate your event listings with visually engaging sliders, carousels, grids, lists, and tickers.
 
+With Eventful, you can easily create modern, responsive event displays that fit perfectly into your website—no coding needed. Enjoy advanced layout and styling options, along with full compatibility with page builders like Elementor and Gutenberg.
 
-== HERE’S WHAT USERS SAY ABOUT "Events Showcase For The Events Calendar" ==
+Seamlessly integrated with The Events Calendar (by The Events Calendar team), Eventful gives you the tools and flexibility to showcase your events in a way that matches your brand and boosts user engagement.
 
->😻 __for Code Quality__
+Whether you're highlighting webinars, workshops, concerts, or community meetups, Eventful helps you capture attention and drive more attendance with beautifully crafted, mobile-friendly layouts and smart filtering features.
 
->Great plugin with clean codes. Its codebase demonstrates a high standard of cleanliness and efficiency, reflecting thoughtful development practices geared towards performance and user accessibility.
-- By @Prexius
+NOTE: Eventful works perfectly with the free version of The Events Calendar. The Pro version of The Events Calendar is not required.
 
+== Key Features ==
+* **Multiple Layouts** : Create Unlimited Event Sliders & Grids across your website
+* **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
+* Equalize event box height for uniform display
+* Set custom margins between events
+* Fully responsive and mobile-friendly design
+* Works seamlessly with any theme and The Events Calendar plugin
 
->😻 __for Flexibility__
+* **Display events by** : 
+ - Latest, Featured or Specific Event
+ - Exclude Specific Event
+ - Category or Tag
+ - Keyword
+* Filter by Categories, Tags.
+* Sort events by: Title, Event Start Date, ID, Slug, Random
+* Ascending / Descending order option
+* Advanced Shortcode Generator with 300+ visual customization options
+* Effortless shortcode copy-paste for posts, pages, and builders
+* Show / Hide elements:
+ - Title, image, description, excerpt
+ - Venue, organizer, time, date, category
+ - Read More button, meta fields, social sharing
+* Drag-and-drop content order: image, title, meta, buttons, etc.
+* 5 meta separator styles
+* Display full content, excerpt with limit, or short content
+* Read More button: custom text, style, and color
+* Content alignment: Left, Center, Right
+* Full typography control: 840+ Google Fonts, font size, spacing, color, and weight
+* Unlimited color customization for all elements
+* Event image control:
+ - Set dimensions (width/height)
+ - Hard crop and adaptive height
+ - Retina-ready support
+* 30+ slider/carousel settings including:
+ - Speed control
+ - Autoplay on/off
+ - Stop on hover
+ - Loop mode (endless)
+ - Multiple items to scroll
+ - Touch swipe and mouse drag control
+* 1 arrow style and 3 position options
+* Pagination color, speed, and style options
+* Page Builder support: Elementor, Gutenberg, Divi, WPBakery, Brizy, and others
+* Multilingual ready: WPML, Polylang
+* RTL support
+* Multisite compatible
+* Accessibility-ready
+* SEO optimized and speed-friendly
+* Supports all major browsers: Chrome, Firefox, Safari, Edge
+* Clean and intuitive admin panel
+* No coding required — easy for non-tech users
+* Extensive documentation and step-by-step video tutorials
+* Friendly and fast developer support
 
->The plug in works very well. It solved our previous issue of not being able to feature past events. Developer was very responsive.
-- By @Thulanid
+== Why Choose Eventful? ==
 
->😻 __for Feature Availability__
+Unlike basic event shortcode plugins, Eventful gives you complete design control with rich layout styles, advanced filters, flexible display options, and full builder compatibility—so you can create **event showcases that match your brand and boost engagement.**
 
->Great plugin at a killer price. It does the basic job easily and customization features go deep. Really fast customer support also noteworthy.Thanks!
-- By @albertmargeli
-
-
-== CORE FEATURES ==
-
-* **Versatile Layout Options**: Choose from multiple layout styles including List, Grid, and Carousel, allowing you to showcase events in a format that suits your website’s aesthetic.
-
-* **Advanced Carousel Display**: Elevate your event presentation with an advanced carousel featuring Ticker, Centred, and Standard modes for an eye-catching display.
-
-* **Precision Event Filtering**: Use advanced filter options to selectively display events, ensuring your audience sees precisely what they’re looking for.
-
-* **Effortless Shortcode Generation**: Generate and use short-codes with ease, simplifying the process of embedding events wherever you need them on your website.
-
-* **Responsive & Modern Design**: “Eventful” boasts a responsive and modern design, ensuring your events look great on all devices and screens.
-
-* **Flexible Date Formatting**: Tailor your event date format to suit your specific requirements, accommodating various date presentation styles.
-
-* **User-Friendly Interface**: Enjoy a user-friendly UI that makes event management a breeze, and easily sort event blocks for seamless organization.
-
+Whether you're running a nonprofit, school, church, conference, or local community calendar—Eventful helps you present your events in a way that **looks professional, feels intuitive**, and helps your visitors take action.
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
@@ -66,33 +97,49 @@ Unlock the full potential of “The Events Calendar” plugin, already trusted b
 ➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - Transform your unused domain names into cash with this easy-to-use plugin that provides a professional template, customizable options, and a contact form for effortless selling.
 
 == Installation ==
-
-1. Upload `eventful.zip` to the `/wp-content/plugins/` directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Access 'Eventful' menu from the menu option
+1. Install and activate [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
+2. Upload the `eventful` plugin folder to the `/wp-content/plugins/` directory or install it via Plugins > Add New
+3. Activate the plugin through the 'Plugins' menu in WordPress
+4. Go to **Eventful > Add New Layout** to create your first event showcase
+5. Use the generated shortcode or Gutenberg block to display it on your site
 
 == Frequently Asked Questions ==
+= Does this plugin work without The Events Calendar? =
+No. Eventful is an addon that requires the free [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) plugin to function.
 
 = Can I use this inside Elementor or Gutenberg editor? =
-Yes, this addon is compatible with the Gutenberg and Elementor  editor. Currently you need to find shortcode block at gutenberg or code widget at elementor and insert your created shortcode to use it with Getenberg and Elementor.
+Yes! Eventful works seamlessly with Elementor and Gutenberg. Use the shortcode or block to embed your layout anywhere.
 
-= Can I use it for commercial purposes? =
-Yes. The plugin is totally free to use for personal or commercial purposes.
+= Is it mobile responsive? =  
+Absolutely. All Eventful layouts are 100% responsive and mobile-friendly.
+
+= Can I choose which events to show? =  
+Yes. Filter events by category, tag, date, venue, organizer, and more.
+
+= Do you offer a Pro version? =  
+Yes. Eventful Pro unlocks advanced layouts, design templates, extended filtering, and premium support. [Compare Free vs Pro →](https://wpeventful.com/compare-free-vs-pro/)
 
 = How can I obtain support? =
 Submit your query in plugin [Support Forum](https://wordpress.org/support/plugin/eventful/)
 
-= I have some suggestions for improving this plugin. How can I communicate them to you? =
+= I have some suggestions for improving this plugin. How can I communicate with you? =
 You can create a topic in our [Support Forum](https://wordpress.org/support/plugin/eventful/) or send me a direct mail at [themeatelierbd@gmail.com](mailto:themeatelierbd@gmail.com)
 
 == Screenshots ==
-1. Event grid with category filter and ajax number pagination
-2. Event grid with advanced filtering option 
-3. Event grid with different theme
-4. Event default carousel
-5. Event carousel centered
+1. Event Carousel With Category Filter
+2. Event Grid With Load More Pagination
+3. Specefic Events With Inner Padding
+4. Admin: Filter Events
+5. Admin: Display Options
+6. Admin: Carousel Controls
+7. Admin: Detail Page
+8. Admin: Typography
+9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.1 - Aug 06, 2025 =
+* Added: Marked The Events Calendar as required plugin
+
 = 2.1.0 - Aug 05, 2025 =
 * Added: Clean-up Data on Deletion
 * Fixed: Navigation positioning issue for improved layout consistency.
@@ -120,7 +167,7 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 * Added: Help and video tutorials tabs.
 * Tested: WordPress 6.7.2 compatibility.
 
-= 2.0.1  – Des 15, 2024 =
+= 2.0.1  – Dec 15, 2024 =
 * Tested: WordPress 6.7.1 compatibility.
 
 = 2.0.0  – Nov 16, 2024 =

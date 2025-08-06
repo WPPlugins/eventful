@@ -22,8 +22,8 @@ function eventful_get_terms() {
 		$capability = apply_filters( 'eventful_dashboard_capability', 'manage_options' );
 		if ( current_user_can( $capability ) ) {
 			$the_eventful_taxonomy = ( ! empty( $_POST['eventful_post_taxonomy'] ) ) ? sanitize_text_field( wp_unslash( $_POST['eventful_post_taxonomy'] ) ) : '';
-			$sp_post_types    = get_post_types( array(), 'names' );
-			$eventful_taxonomy     = $the_eventful_taxonomy ? $the_eventful_taxonomy : get_object_taxonomies( $sp_post_types, 'names' );
+			$ta_post_types    = get_post_types( array(), 'names' );
+			$eventful_taxonomy     = $the_eventful_taxonomy ? $the_eventful_taxonomy : get_object_taxonomies( $ta_post_types, 'names' );
 			if ( version_compare( get_bloginfo( 'version' ), '4.5', '>=' ) ) {
 				$terms = get_terms( array( 'taxonomy' => $eventful_taxonomy ) );
 			} else {
