@@ -460,7 +460,7 @@ class Help
                         </div>
                         <div class="header_nav_right">
                             <div class="header_nav_right_menu">
-                                <a target="_blank" href="https://themeatelier.net/downloads/eventful/#pricing"><?php echo esc_html__('🚀 Upgrading To Pro!', 'eventful') ?></a>
+                                <a target="_blank" href="https://wpeventful.com/pricing/"><?php echo esc_html__('🚀 Upgrading To Pro!', 'eventful') ?></a>
                             </div>
                         </div>
                     </div>
@@ -513,11 +513,11 @@ class Help
                             </li>
                             <li>
                                 <a target="_blank" class="chat_btn_secondary"
-                                    href="https://demo.themeatelier.net/eventful"><?php echo esc_html__('Live Demo', 'eventful') ?></a>
+                                    href="https://wpeventful.com/#demo"><?php echo esc_html__('Live Demo', 'eventful') ?></a>
                             </li>
                             <li>
                                 <a target="_blank" class="chat_btn_secondary arrow-btn"
-                                    href="https://themeatelier.net/downloads/eventful/"><?php echo esc_html__('Upgrade To Pro', 'eventful') ?>
+                                    href="https://wpeventful.com/pricing/"><?php echo esc_html__('Upgrade To Pro', 'eventful') ?>
                                 </a>
                             </li>
                         </ul>
@@ -908,15 +908,15 @@ class Help
                             </span>
                             <div class="themeatelier-upgrade-to-pro-btn">
                                 <div class="themeatelier-action-btn">
-                                    <a target="_blank" href="https://themeatelier.net/downloads/eventful/#pricing" class="chat_btn_primary">
+                                    <a target="_blank" href="http://wpeventful.com/pricing/" class="chat_btn_primary">
                                         <?php echo esc_html__('Upgrade to Pro Now!', 'eventful'); ?>
                                     </a>
                                     <span class="themeatelier-small-paragraph">
                                         <?php echo sprintf(esc_html__('14-Day No-Questions-Asked %s', 'eventful'), '<a target="_blank" href="https://themeatelier.net/refund-policy/">' . esc_html__('Refund Policy', 'eventful') . '</a>'); ?>
                                     </span>
                                 </div>
-                                <a target="_blank" class="chat_btn_secondary" href="https://themeatelier.net/downloads/eventful/#features"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
-                                <a target="_blank" class="chat_btn_secondary" href="https://demo.themeatelier.net/eventful/."><?php echo esc_html__('Pro Live Demo', 'eventful'); ?></a>
+                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/features"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
+                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/#demo"><?php echo esc_html__('Pro Live Demo', 'eventful'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -992,7 +992,7 @@ class Help
                     <div class="themeatelier-our-plugin-list">
 
                         <div class="themeatelier-our-plugin-list-wrap">
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://wpeventful.com/pricing/">
                                 <div class="box_btn">
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>
@@ -1002,7 +1002,7 @@ class Help
                                 <p>With "Eventful," you can effortlessly create intelligent layouts for "The Events Calendar" plugin, effectively addressing and resolving compatibility issues that may arise.</p>
                             </a>
 
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/whatsapp-chat-help/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://chathelp.themeatelier.net/pricing/">
                                 <div class="box_btn">
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>
@@ -1012,7 +1012,7 @@ class Help
                                 <p>Whatsapp chat support is a WordPress plugin that allows website owners to easily add a WhatsApp chat button to their website.</p>
                             </a>
 
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/darkify/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://darkifywp.com/pricing/">
                                 <div class="box_btn">
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>

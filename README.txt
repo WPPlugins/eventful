@@ -1,11 +1,11 @@
 ===  Event Carousel, Event Slider, Event Grid, and Event List for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier
 Donate link: https://wpeventful.com/pricing/
-Tags: calendar, events, events slider, events grid, the events calendar
+Tags: calendar, events, events carousel, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,15 +86,15 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
-➡️ **[Better WhatsApp Chat Support](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
+➡️ **[WhatsApp Chat Help](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
 
 ➡️ **[Darkify Dark Mode](https://wordpress.org/plugins/darkify/)** -  Lightweight, customizable WordPress dark mode plugin for a sleek, accessible, and eye-friendly experience on both frontend and admin dashboard.
+
+➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - Transform your unused domain names into cash with this easy-to-use plugin that provides a professional template, customizable options, and a contact form for effortless selling.
 
 ➡️ **[Eventful for Elementor – Events Showcase For The Events Calendar and Elementor](https://wordpress.org/plugins/eventful-for-elementor/)** -  Elevate your event management with this dynamic addon, enhancing ‘The Events Calendar’ with versatile layouts, advanced filtering, and user-friendly features for superior event showcasing.
 
 ➡️ **[Greet – Video Bubble Warm Welcome Plugin](https://wordpress.org/plugins/greet-bubble/)** - A powerful and user-friendly video bubble plugin for WordPress that provides website owners with the opportunity to create a dynamic and engaging welcome experience for their visitors.
-	
-➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - Transform your unused domain names into cash with this easy-to-use plugin that provides a professional template, customizable options, and a contact form for effortless selling.
 
 == Installation ==
 1. Install and activate [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
@@ -137,6 +137,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.2 - Aug 11, 2025 =
+* Fixed: Featured events filter.
+
 = 2.1.1 - Aug 06, 2025 =
 * Added: Marked The Events Calendar as required plugin
 

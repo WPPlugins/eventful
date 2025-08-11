@@ -50,7 +50,7 @@ if ( ! class_exists( 'EventfulField_license' ) ) {
 			echo '<h3>' . esc_html__('You\'re using Eventful Lite - No License Needed. Enjoy! 🙂', 'eventful') . '</h3>';
 
 			echo '<p>'. esc_html__('Upgrade to Eventful Pro and unlock all the features.', 'eventful') . '</p>';
-			echo '<a href="https://themeatelier.net/downloads/eventful/" target="_blank" class="button-secondary">'. esc_html__('Upgrade To Pro Now', 'eventful') . '</a>';
+			echo '<a href="https://wpeventful.com/pricing/" target="_blank" class="button-secondary">'. esc_html__('Upgrade To Pro Now', 'eventful') . '</a>';
 
 			echo '</div>';
 			echo wp_kses_post($this->field_after());

@@ -16,7 +16,7 @@
  * Plugin Name:       Eventful
  * Plugin URI:        https://wpeventful.com/
  * Description:       Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.
- * Version:           2.1.1
+ * Version:           2.1.2
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -42,7 +42,7 @@ use ThemeAtelier\Eventful\Eventful;
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define('EVENTFUL_VERSION', '2.1.0');
+define('EVENTFUL_VERSION', '2.1.2');
 define('EVENTFUL_FILE', __FILE__);
 define('EVENTFUL_BASENAME', plugin_basename(__FILE__));
 define('EVENTFUL_DIR_PATH', plugin_dir_path(__FILE__));

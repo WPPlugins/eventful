@@ -184,6 +184,16 @@ class Frontend
 			}
 		}
 		$query_args['paged'] = $paged;
+		$event_filter = isset($options['event_filter']) ? $options['event_filter'] : 'latest';
+		if ($event_filter === 'feature') {
+			if (!isset($query_args['meta_query']) || !is_array($query_args['meta_query'])) {
+				$query_args['meta_query'] = array();
+			}
+			$query_args['meta_query'][] = array(
+				'key'   => '_tribe_featured',
+				'value' => '1',
+			);
+		}
 		$eventful_query           = new \WP_Query($query_args);
 
 		EventfulLoopHtml::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id);

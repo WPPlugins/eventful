@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-06 10:37+0000\n"
+"POT-Creation-Date: 2025-08-11 02:54+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -1873,7 +1873,7 @@ msgid "Choose a pagination type."
 msgstr ""
 
 #: src/Admin/Views/Generator/EventfulDisplay.php:1054
-msgid "More amazing Ajax Pagination Settings are available in <a href=\"https://themeatelier.net/downloads/eventful/\" target=\"_blank\"><strong>Pro</strong></a>!"
+msgid "More amazing Ajax Pagination Settings are available in <a href=\"https://wpeventful.com/pricing/\" target=\"_blank\"><strong>Pro</strong></a>!"
 msgstr ""
 
 #: src/Admin/Views/Generator/EventfulDisplay.php:1056, src/Admin/Views/Generator/EventfulDisplay.php:1070, src/Admin/Views/Generator/EventfulDisplay.php:1082

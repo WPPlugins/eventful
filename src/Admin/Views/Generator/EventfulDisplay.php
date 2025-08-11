@@ -1051,7 +1051,7 @@ class EventfulDisplay
 										'type'       => 'radio',
 										'title'      => esc_html__('Pagination Type', 'eventful'),
 										'subtitle'   => esc_html__('Choose a pagination type.', 'eventful'),
-										'desc'   => __('More amazing Ajax Pagination Settings are available in <a href="https://themeatelier.net/downloads/eventful/" target="_blank"><strong>Pro</strong></a>!', 'eventful'),
+										'desc'   => __('More amazing Ajax Pagination Settings are available in <a href="https://wpeventful.com/pricing/" target="_blank"><strong>Pro</strong></a>!', 'eventful'),
 										'options'    => array(
 											'ajax_load_more'  => esc_html__('Load More Button (Ajax)', 'eventful'),
 											'ajax_pagination' => esc_html__('Ajax Number Pagination (Pro)', 'eventful'),
