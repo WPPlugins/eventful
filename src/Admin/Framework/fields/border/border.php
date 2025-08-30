@@ -162,10 +162,12 @@ if (! class_exists('EventfulField_border')) {
 				if ( $args['show_units'] && ( $units ) > 1 ) {
 					echo '<div class="eventful--input eventful--border-select">';
 					echo '<select name="' . esc_attr( $this->field_name( '[unit]' ) ) . '">';
-					foreach ( $units as $unit ) {
-						$selected = ( $value['unit'] === $unit ) ? ' selected' : '';
-						echo '<option value="' . esc_attr( $unit ) . '"' . esc_attr( $selected ) . '>' . esc_attr( $unit ) . '</option>';
-					}
+          if(is_array($units)) { 
+            foreach ( $units as $unit ) {
+              $selected = ( $value['unit'] === $unit ) ? ' selected' : '';
+              echo '<option value="' . esc_attr( $unit ) . '"' . esc_attr( $selected ) . '>' . esc_attr( $unit ) . '</option>';
+            }
+          }
 					echo '</select>';
 					echo '</div>';
 				} else {

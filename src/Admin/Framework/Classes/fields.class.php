@@ -316,7 +316,7 @@ if (! class_exists('EventfulFields')) {
           $view_options   = get_post_meta($post->ID, 'eventful_view_options', true);
           $eventful_post_types = 'tribe_events';
 
-          $field_index = preg_replace('/[^0-9]/', '', $field_unique ?? '');
+          $field_index = preg_replace('/[^0-9]/', '', isset($field_unique) ? $field_unique : '');
           $eventful_taxonomy = isset($view_options['eventful_filter_options']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy']) ? $view_options['eventful_filter_options']['eventful_taxonomy_and_terms'][$field_index]['eventful_select_taxonomy'] : get_object_taxonomies($eventful_post_types, 'names');
           if (version_compare(get_bloginfo('version'), '4.5', '>=')) {
             $terms = get_terms(array('taxonomy' => $eventful_taxonomy));

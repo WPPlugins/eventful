@@ -113,7 +113,7 @@ class Help
             __('Recommended', 'eventful'),
             __('Recommended', 'eventful'),
             'manage_options',
-            'edit.php?post_type=eventful&page=eventful#recommended',
+            'edit.php?post_type=eventful&page=eventful#recommended'
         );
         add_submenu_page(
             'edit.php?post_type=eventful',

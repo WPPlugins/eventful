@@ -5,7 +5,7 @@ Tags: calendar, events, events carousel, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.0
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,13 +137,16 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.3 - August 30, 2025 =
+* Fixed: PHP Compatibility Issue.
+
 = 2.1.2 - Aug 11, 2025 =
 * Fixed: Featured events filter.
 
-= 2.1.1 - Aug 06, 2025 =
+= 2.1.1 - August 06, 2025 =
 * Added: Marked The Events Calendar as required plugin
 
-= 2.1.0 - Aug 05, 2025 =
+= 2.1.0 - August 05, 2025 =
 * Added: Clean-up Data on Deletion
 * Fixed: Navigation positioning issue for improved layout consistency.
 * Improved: Advanced filter options for greater flexibility.

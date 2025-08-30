@@ -80,7 +80,7 @@ class Admin
             esc_html__('Settings', 'eventful'),
             'manage_options', // More permissive for testing
             'eventful-settings',
-            array($this, 'eventful_settings'),
+            array($this, 'eventful_settings')
         );
 
         do_action('eventful_recommended_page_menu');
