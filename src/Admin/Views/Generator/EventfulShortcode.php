@@ -29,6 +29,7 @@ class EventfulShortcode
 					'fields' => array(
 						array(
 							'type'  => 'shortcode',
+							'shortcode' => 'manage_view',
 							'class' => 'eventful-admin-sidebar',
 						),
 					),

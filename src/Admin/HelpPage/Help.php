@@ -524,7 +524,7 @@ class Help
                     </div>
                     <div class="section_quick_help">
                         <div class="quick_help_wrapper">
-                            <a target="_blank" href="https://docs.themeatelier.net/docs/eventful-pro/overview" class="quick_help_item">
+                            <a target="_blank" href="https://wpeventful.com/docs/" class="quick_help_item">
                                 <div class="quick_help_item_icon"><i class="icofont-file-alt"></i></div>
                                 <div class="quick_help_item_content">
                                     <h4 class="quick_help_item_title">
@@ -1002,7 +1002,7 @@ class Help
                                 <p>With "Eventful," you can effortlessly create intelligent layouts for "The Events Calendar" plugin, effectively addressing and resolving compatibility issues that may arise.</p>
                             </a>
 
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://chathelp.themeatelier.net/pricing/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://wpchathelp.com/pricing/">
                                 <div class="box_btn">
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>
@@ -1020,6 +1020,16 @@ class Help
                                 <img src="https://ps.w.org/darkify/assets/icon-256x256.gif?rev=3301202" alt="Darkify - WordPress Dark Mode Plugin">
                                 <h4>Darkfiy - WordPress Dark Mode Plugin</h4>
                                 <p>Darkify – is an extremely advanced dark mode plugin for any WordPress website. The plugin has the option to enable a dark mode switcher for the front end and also WordPress admin.</p>
+                            </a>
+
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://wpdomainforsale.com/pricing/">
+                                <div class="box_btn">
+                                    View Details
+                                    <i class="icofont-long-arrow-right"></i>
+                                </div>
+                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/domain-for-sale-icon.png') ?>" alt="Domain For Sale">
+                                <h4>Domain For Sale</h4>
+                                <p>The ultimate WordPress plugin for domain sales, appraisals, auctions, and marketplace management.</p>
                             </a>
 
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/greet-bubble/">
@@ -1040,15 +1050,7 @@ class Help
                                 <h4>Eventful for Elementor - Events Showcase for The "The Events Calendar"</h4>
                                 <p>Easily display events from The Events Calendar plugin with Elementor widgets, offering seamless customization and powerful layout options.</p>
                             </a>
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/domain-for-sale/">
-                                <div class="box_btn">
-                                    View Details
-                                    <i class="icofont-long-arrow-right"></i>
-                                </div>
-                                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/thumbnail-2.png') ?>" alt="logo">
-                                <h4>Domain For Sale</h4>
-                                <p>The ultimate WordPress plugin for domain sales, appraisals, auctions, and marketplace management.</p>
-                            </a>
+                            
 
                         </div>
                     </div>

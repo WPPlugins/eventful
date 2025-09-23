@@ -101,7 +101,7 @@ class EventfulMetaboxes
 		Eventful::createMetabox(
 			$prefix,
 			array(
-				'title'        => esc_html__('Eventful', 'eventful'),
+				'title'        => esc_html__('How to use', 'eventful'),
 				'post_type'    => 'eventful',
 				'context'      => 'side',
 				'show_restore' => false,
@@ -110,4 +110,67 @@ class EventfulMetaboxes
 
 		EventfulShortcode::section($prefix);
 	}
+
+	/**
+	 * Page Builder Metabox function
+	 *
+	 * @param string $prefix The metabox key.
+	 * @return void
+	 */
+	public static function page_builders_metabox( $prefix ) {
+		Eventful::createMetabox(
+			$prefix,
+			array(
+				'title'        => __( 'Page Builders', 'eventful' ),
+				'post_type'    => 'eventful',
+				'context'      => 'side',
+				'show_restore' => false,
+			)
+		);
+
+		Eventful::createSection(
+			$prefix,
+			array(
+				'fields' => array(
+					array(
+						'type'      => 'shortcode',
+						'shortcode' => false,
+						'class'     => 'eventful-admin-sidebar',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Shortcode Metabox function
+	 *
+	 * @param string $prefix The metabox key.
+	 * @return void
+	 */
+	public static function promotional_metabox( $prefix ) {
+		Eventful::createMetabox(
+			$prefix,
+			array(
+				'title'        => __( 'Additional Features in Pro', 'eventful' ),
+				'post_type'    => 'eventful',
+				'context'      => 'side',
+				'show_restore' => false,
+			)
+		);
+
+		Eventful::createSection(
+			$prefix,
+			array(
+				'fields' => array(
+					array(
+						'type'      => 'shortcode',
+						'shortcode' => 'pro_notice',
+						'class'     => 'eventful-admin-sidebar',
+					),
+				),
+			)
+		);
+	}
+
 }

@@ -49,6 +49,8 @@ class Admin
         EventfulMetaboxes::layout_metabox('eventful_layouts');
         EventfulMetaboxes::option_metabox('eventful_view_options');
         EventfulMetaboxes::shortcode_metabox('eventful_display_shortcode');
+        EventfulMetaboxes::page_builders_metabox('eventful_page_builders_metabox');
+        EventfulMetaboxes::promotional_metabox('eventful_promotional_metabox');
         EventfulSettings::settings('eventful_settings');
         Help::instance();
         new DBUpdates();

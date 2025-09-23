@@ -158,7 +158,7 @@ if (! class_exists('EventfulField_border')) {
 				echo '<div class="eventful--input">';
 				echo ( ! empty( $args['all_icon'] ) ) ? '<span class="eventful--label eventful--icon"><i class="icofont-surface-tablet"></i></span>' : '';
 				echo '<input type="number" name="' . esc_attr( $this->field_name( '[border_radius]' ) ) . '" value="' . esc_attr( $value['border_radius'] ) . '" placeholder="' . esc_attr( $placeholder ) . '" class="eventful-input-number eventful--is-unit" step="any" />';
-        $units = isset($args['units']) ? $args['units'] : array('px', 'em', 'rem', '%');
+        $units = !empty($args['units']) ? $args['units'] : array('px', 'em', 'rem', '%');
 				if ( $args['show_units'] && ( $units ) > 1 ) {
 					echo '<div class="eventful--input eventful--border-select">';
 					echo '<select name="' . esc_attr( $this->field_name( '[unit]' ) ) . '">';
