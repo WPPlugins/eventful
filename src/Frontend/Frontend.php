@@ -72,6 +72,33 @@ class Frontend
 		add_shortcode('eventful', array($this, 'eventful_shortcode_render'));
 
 		$this->suffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || (defined('WP_DEBUG') && WP_DEBUG) ? '' : '.min';
+
+		add_action('wp_footer', function () {
+			global $eventful_google_fonts;
+
+			if (empty($eventful_google_fonts)) {
+				return;
+			}
+
+			// Remove duplicates.
+			$fonts = array_unique($eventful_google_fonts);
+
+			// Build the Google Fonts URL.
+			$google_fonts_url = add_query_arg(
+				array(
+					'family'  => implode('|', $fonts),
+					'display' => 'swap', // optional, but recommended.
+				),
+				'https://fonts.googleapis.com/css'
+			);
+
+			wp_enqueue_style(
+				'eventful-google-fonts',
+				esc_url($google_fonts_url),
+				array(),
+				EVENTFUL_VERSION
+			);
+		});
 	}
 
 	/**
@@ -92,7 +119,7 @@ class Frontend
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		
+
 		wp_register_style('eventful-icofont', EVENTFUL_URL . 'src/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
 		wp_register_style('swiper-bundle', EVENTFUL_URL . 'src/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 		wp_register_style('eventful-grid', EVENTFUL_URL . 'src/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
@@ -294,7 +321,7 @@ class Frontend
 		$query_event_ids                   = get_posts($new_query_args);
 		$relation                         = isset($options['eventful_filter_options']['eventful_taxonomies_relation']) ? $options['eventful_filter_options']['eventful_taxonomies_relation'] : 'AND';
 		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $post_offset, $relation, $query_event_ids, $eventful_lang);
-		
+
 		$eventful_query                        = new \WP_Query($query_args);
 		EventfulLoopHtml::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id);
 		die();

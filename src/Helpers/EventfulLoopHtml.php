@@ -103,7 +103,7 @@ class EventfulLoopHtml
 	{
 		$eventful_event_content = isset($event_content_setting['eventful_event_content']) ? $event_content_setting['eventful_event_content'] : '';
 		$show_read_more = isset($eventful_event_content['show_read_more']) ? $eventful_event_content['show_read_more'] : '';
-		
+
 		if (!$show_read_more || 'full_content' === $content_type) {
 			return '';
 		}
@@ -116,7 +116,7 @@ class EventfulLoopHtml
 			$eventful_link_rel_text = "rel='nofollow'";
 		}
 		$readmore_target = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-		
+
 		ob_start();
 		include EventfulFunctions::eventful_locate_template('item/read-more.php');
 		$read_more_button = apply_filters('eventful_read_more_btn', ob_get_clean(), $link = get_permalink($post));
@@ -216,7 +216,7 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_post_content_with_thumb($sorter, $layout, $scode_id, $post, $options)
 	{
-		
+
 		if ($sorter) {
 			foreach ($sorter as $style_key => $style_value) {
 				switch ($style_key) {
@@ -583,64 +583,36 @@ class EventfulLoopHtml
 		wp_enqueue_style('eventful-grid');
 		wp_enqueue_style('eventful-style');
 
-		$eventful_posts       = new \WP_Query(
-			array(
-				'post_type'      => 'eventful',
-				'posts_per_page' => 900,
-			)
-		);
-		$event_ids        = wp_list_pluck($eventful_posts->posts, 'ID');
 		$custom_css      = '';
-		$enqueue_fonts   = array();
 		$setting_options = get_option('eventful_settings');
 		$eventful_custom_css  = isset($setting_options['eventful_custom_css']) ? $setting_options['eventful_custom_css'] : '';
 
-		$eventful_enqueue_google_font = isset($setting_options['eventful_enqueue_google_font']) ? $setting_options['eventful_enqueue_google_font'] : true;
+		// Make sure you pull the layout options for the current shortcode:
+		$test_layout_options = get_post_meta($eventful_gl_id, 'eventful_view_options', true);
 
-		foreach ($event_ids as $eventful_id) {
-			// Include dynamic style file.
-			if ($eventful_enqueue_google_font) {
-				// Google fonts.
-				$section_title_typography = isset($options['section_title_typography']) ? $options['section_title_typography'] : '';
-				$event_title_typography = isset($options['event_title_typography']) ? $options['event_title_typography'] : '';
-				$event_content_typography = isset($options['event_content_typography']) ? $options['event_content_typography'] : '';
-				$all_fonts        = array();
-				$eventful_typography   = array();
-				$eventful_typography[] = $section_title_typography;
-				$eventful_typography[] = $event_title_typography;
-				$eventful_typography[] = $event_content_typography;
-				$eventful_typography[] = isset($options['read_more_typography']) ? $options['read_more_typography'] : array(
-					'font-family'        => '',
-					'font-weight'        => '600',
-					'subset'             => '',
-					'font-size'          => '12',
-					'tablet-font-size'   => '12',
-					'mobile-font-size'   => '10',
-					'line-height'        => '18',
-					'tablet-line-height' => '18',
-					'mobile-line-height' => '16',
-					'letter-spacing'     => '0',
-					'text-align'         => 'left',
-					'text-transform'     => 'uppercase',
-					'type'               => '',
-					'unit'               => 'px',
-				);
-				if (!empty($eventful_typography)) {
-					foreach ($eventful_typography as $font) {
-						if (isset($font['font-family']) && isset($font['type']) && 'google' === $font['type']) {
-							$variant     = (isset($font['font-weight']) && '' !== $font['font-weight']) ? ':' . $font['font-weight'] : '';
-							$all_fonts[] = $font['font-family'] . $variant;
-						}
-					}
-				}
-				if ($all_fonts) {
-					$enqueue_fonts[] = $all_fonts;
-				}
-			}
+		global $eventful_google_fonts;
+		if (! isset($eventful_google_fonts)) {
+			$eventful_google_fonts = array();
 		}
-		// Enqueue Google fonts.
-		if ($eventful_enqueue_google_font && !empty($enqueue_fonts)) {
-			wp_enqueue_style('eventful-google-fonts', esc_url(add_query_arg('family', rawurlencode(implode('|', array_merge(...$enqueue_fonts))), '//fonts.googleapis.com/css')), array(), EVENTFUL_VERSION, false);
+
+		$section_title_typography = isset($test_layout_options['section_title_typography']) ? $test_layout_options['section_title_typography'] : array();
+		$event_title_typography   = isset($test_layout_options['event_title_typography']) ? $test_layout_options['event_title_typography'] : array();
+		$event_content_typography = isset($test_layout_options['event_content_typography']) ? $test_layout_options['event_content_typography'] : array();
+		$read_more_typography     = isset($test_layout_options['read_more_typography']) ? $test_layout_options['read_more_typography'] : array();
+
+		$eventful_typography = array(
+			$section_title_typography,
+			$event_title_typography,
+			$event_content_typography,
+			$read_more_typography,
+		);
+
+		foreach ($eventful_typography as $font) {
+			if (isset($font['font-family'], $font['type']) && 'google' === $font['type'] && ! empty($font['font-family'])) {
+				$family  = str_replace(' ', '+', $font['font-family']);
+				$variant = ! empty($font['font-weight']) ? ':' . $font['font-weight'] : '';
+				$eventful_google_fonts[] = $family . $variant;
+			}
 		}
 
 		if (!empty($eventful_custom_css)) {

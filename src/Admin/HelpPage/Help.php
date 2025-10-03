@@ -778,6 +778,13 @@ class Help
                                     <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
                                     <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
                                 </li>
+                                                                <li class="themeatelier-body">
+                                    <span class="themeatelier-title">
+                                        <?php echo esc_html__('Custom Fields as Content Fields', 'eventful'); ?>
+                                    </span>
+                                    <span class="themeatelier-free"><span class="themeatelier-free themeatelier-close-icon"></span></span>
+                                    <span class="themeatelier-pro"><span class="themeatelier-free themeatelier-check-icon"></span></span>
+                                </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
                                         <?php echo esc_html__('Pagination Type (Load More, Ajax Number, Infinite, No Ajax)', 'eventful'); ?>

@@ -5,7 +5,7 @@ Tags: calendar, events, events carousel, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8.2
 Requires PHP: 7.0
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -138,7 +138,7 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
-= 2.1.5 - September 20, 2025 =
+= 2.1.5 - October 03, 2025 =
 * Fixed: Google Fonts loading issue.
 
 = 2.1.4 - September 17, 2025 =

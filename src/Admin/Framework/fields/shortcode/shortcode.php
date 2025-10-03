@@ -54,6 +54,7 @@ if ( ! class_exists( 'EventfulField_shortcode' ) ) {
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Ajax Live Filtering & Search', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Filter Events By Date & Time', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( '13+ Social Share Platforms', 'eventful' ) . '</li>';
+					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Custom Fields support', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Ajax Load More & Infinite Scroll', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Customize Details Page in Popup', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( '100+ Customizations & More', 'eventful' ) . '</li>';

@@ -1025,6 +1025,104 @@ class EventfulDisplay
 													),
 												),
 											),
+											array(
+												'id'         => 'eventful_custom_fields',
+												'type'       => 'accordion',
+												'class'       => 'pro_only',
+												'accordions' => array(
+													array(
+														'title'  => esc_html__('Custom Fields (Pro)', 'eventful'),
+														'fields' => array(
+															// The Group Fields.
+															array(
+																'id'     => 'eventful_custom_fields_group',
+																'type'   => 'group',
+																'accordion_title_auto' => true,
+																'accordion_title_number' => true,
+																'button_title' => esc_html__('Add New Custom Field', 'eventful'),
+																'fields' => array(
+																	array(
+																		'id'   => 'eventful_select_custom_field_key',
+																		'type' => 'select',
+																		'title' => esc_html__('Custom Fields', 'eventful'),
+																		'options' => 'custom_fields',
+																		'chosen' => true,
+																		'attributes' => array(
+																			'style' => 'width: 200px;',
+																		),
+																		'empty_message' => esc_html__('No custom field found.', 'eventful'),
+																	),
+																	array(
+																		'id'   => 'eventful_custom_meta_icon',
+																		'type' => 'icon',
+																		'title' => esc_html__('Icon Before Name', 'eventful'),
+																		'default' => 'icofont-calendar',
+																	),
+																	array(
+																		'id'   => 'show_custom_field_name',
+																		'type' => 'switcher',
+																		'title'    => esc_html__('Custom Field Name', 'eventful'),
+																		'text_on' => esc_html__('Show', 'eventful'),
+																		'text_off' => esc_html__('Hide', 'eventful'),
+																		'default' => false,
+																		'text_width' => 80,
+																	),
+																	array(
+																		'id'   => 'customize_custom_field_name',
+																		'type' => 'text',
+																		'title' => esc_html__('Customize Field Name', 'eventful'),
+																		'dependency' => array('show_custom_field_name', '==', 'true'),
+																	),
+																	array(
+																		'id'   => 'colon_after_custom_field_name',
+																		'type' => 'switcher',
+																		'title' => esc_html__('Show Colon \':\'', 'eventful'),
+																		'title_help' => esc_html__('Show colon after field name.', 'eventful'),
+																		'text_on' => esc_html__('Show', 'eventful'),
+																		'text_off' => esc_html__('Hide', 'eventful'),
+																		'text_width' => 80,
+																		'default' => false,
+																		'dependency' => array('show_custom_field_name', '==', 'true'),
+																	),
+																),
+															), // Group field end.
+															array(
+																'id'      => 'which_plugin_used',
+																'type'    => 'button_set',
+																'title'   => esc_html__('Select Plugin', 'eventful'),
+																'title_help' => esc_html__('Select plugin which is used to make the above custom fields.', 'eventful'),
+																'options' => array(
+																	'auto' => esc_html__('Auto Detect', 'eventful'),
+																	'_acf' => esc_html__('Advanced Custom Fields', 'eventful'),
+																	'_pods' => esc_html__('Pods', 'eventful'),
+																	'_toolset' => esc_html__('Toolset', 'eventful'),
+																),
+																'default' => 'auto',
+															),
+															array(
+																'id'    => 'eventful_embed_cf_content',
+																'type'  => 'checkbox',
+																'title' => esc_html__('Embed Audio, Video or Image etc.', 'eventful'),
+																'label' =>  __('Embed the content if it is audio, video, or tweets etc. <a target="_blank" href="https://wordpress.org/support/article/embeds/#okay-so-what-sites-can-i-embed-from">See embed supported content list.</a>', 'eventful'),
+															),
+															array(
+																'id'       => 'eventful_custom_fields_margin',
+																'type'     => 'spacing',
+																'title'    => esc_html__('Margin', 'eventful'),
+																'sanitize' => 'eventful_sanitize_number_array_field',
+																'min'      => -100,
+																'units'    => array('px'),
+																'default'  => array(
+																	'top'  => '0',
+																	'right' => '15',
+																	'bottom' => '15',
+																	'left' => '15',
+																),
+															),
+														), // End Fields array.
+													),
+												), // Accordion.
+											), // Custom fields end.
 										),
 									),
 								)
