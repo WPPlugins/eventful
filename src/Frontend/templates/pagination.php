@@ -66,11 +66,11 @@ if ($show_pagination) {
 	<span class="ta-eventful-pagination-data" style="display:none;" data-loadmoretext="<?php echo esc_attr($load_more_button_text); ?>" data-endingtext="<?php echo esc_attr($load_more_ending_message); ?>"></span>
 
 	<nav class="eventful__event_pagination eventful-on-desktop <?php echo esc_attr($pagination_type); ?>">
-		<?php EventfulLoopHtml::eventful_pagination_bar($posts_found, $options, $layout, $eventful_gl_id, $eventful_paged); ?>
+		<?php EventfulLoopHtml::eventful_pagination_bar($events_found, $options, $layout, $eventful_gl_id, $eventful_paged); ?>
 	</nav>
 	<?php if ('filter_layout' !== $layout_preset) { ?>
 		<nav class="eventful__event_pagination eventful-on-mobile <?php echo esc_attr($pagination_type_mobile); ?>">
-			<?php EventfulLoopHtml::eventful_pagination_bar($posts_found, $options, $layout, $eventful_gl_id, $eventful_paged, 'on_mobile'); ?>
+			<?php EventfulLoopHtml::eventful_pagination_bar($events_found, $options, $layout, $eventful_gl_id, $eventful_paged, 'on_mobile'); ?>
 		</nav>
 <?php
 	}

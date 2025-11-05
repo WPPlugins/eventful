@@ -44,7 +44,7 @@ echo '<div class="eventful__item__content"
 style="
 --event_content_margin: ' . esc_attr($event_content_margin) . ';
 --event_content_color: ' . esc_attr($event_content_color) . ';
-' . $content_typography . '
+' . wp_kses_post($content_typography) . '
 --event_content_subset: ' . esc_attr($event_content_subset) . ';
 --event_content_font_size: ' . esc_attr($event_content_font_size) . 'px;
 --event_content_tablet_font_size: ' . esc_attr($event_content_tablet_font_size) . 'px;
@@ -58,12 +58,12 @@ style="
 ">';
 
 if ($show_event_content) {
-	echo wp_kses(EventfulFunctions::eventful_content($event_content_setting, $options, $eventful_content_type, $post), apply_filters('ta_wp_eventful_allowed_tags', EventfulFunctions::allowed_tags()));
+	echo wp_kses(EventfulFunctions::eventful_content($event_content_setting, $options, $eventful_content_type, $event), apply_filters('ta_wp_eventful_allowed_tags', EventfulFunctions::allowed_tags()));
 }
 if ('text_link' === $read_more_type && $show_read_more) {
-	self::eventful_readmore($sorter, $options, $eventful_content_type, $post);
+	self::eventful_readmore($sorter, $options, $eventful_content_type, $event);
 }
 echo '</div>';
 if ('button' === $read_more_type && $show_read_more) {
-	self::eventful_readmore($sorter, $options, $eventful_content_type, $post);
+	self::eventful_readmore($sorter, $options, $eventful_content_type, $event);
 }

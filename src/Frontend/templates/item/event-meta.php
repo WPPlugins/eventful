@@ -54,7 +54,7 @@ style="
 --event_meta_between_margin: ' . esc_attr($event_meta_between_margin) . ';
 --event_meta_color: ' . esc_attr($event_meta_color) . '; 
 --event_meta_hover_color: ' . esc_attr($event_meta_hover_color) . '; 
-' . $readmore_typography . '
+' . wp_kses_post($readmore_typography) . '
 --event_meta_subset: ' . esc_attr($event_meta_subset) . '; 
 --event_meta_font_size: ' . esc_attr($event_meta_font_size) . 'px;
 --event_meta_tablet_font_size: ' . esc_attr($event_meta_tablet_font_size) . 'px;
@@ -68,6 +68,6 @@ style="
 "
 >';
 
-EventfulFunctions::eventful_get_event_fildes($post, $event_fildes_fields, $event_meta_separator);
+EventfulFunctions::eventful_get_event_fildes($event, $event_fildes_fields, $event_meta_separator);
 
 echo '</div>';

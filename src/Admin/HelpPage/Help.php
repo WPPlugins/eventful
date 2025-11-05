@@ -636,7 +636,7 @@ class Help
                                 </li>
 
                                 <li class="themeatelier-body">
-                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Live Filter By Venue & Organizer ', 'eventful'); ?>
+                                    <span class="themeatelier-title"><?php echo esc_html__('Advanced Live Filter By Venue, Organizer & Event Type (Time Based)', 'eventful'); ?>
                                         <i class="themeatelier-hot"><?php echo esc_html__('Hot', 'eventful'); ?></i>
                                     </span>
                                     <span class="themeatelier-free themeatelier-close-icon"></span>
@@ -887,7 +887,7 @@ class Help
                                 </li>
 
                                 <li class="themeatelier-body">
-                                    <span class="themeatelier-title"><?php echo esc_html__('Events Schema Seo Support', 'eventful'); ?></span>
+                                    <span class="themeatelier-title"><?php echo esc_html__('Events Schema SEO Support', 'eventful'); ?></span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>
                                 </li>
@@ -911,7 +911,9 @@ class Help
                         <div class="themeatelier-upgrade-to-pro">
                             <h2 class="themeatelier-section-title"><?php echo esc_html__('Upgrade To PRO & Enjoy Advanced Features!', 'eventful'); ?></h2>
                             <span class="themeatelier-section-subtitle">
-                                <?php echo sprintf(esc_html__('Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!', 'eventful'), '<b>1300+</b>'); ?>
+                                <?php
+                                // translators: %s: Number of people using Eventful (e.g., 1300+).
+                                echo sprintf(esc_html__('Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!', 'eventful'), '<b>1300+</b>'); ?>
                             </span>
                             <div class="themeatelier-upgrade-to-pro-btn">
                                 <div class="themeatelier-action-btn">
@@ -919,7 +921,9 @@ class Help
                                         <?php echo esc_html__('Upgrade to Pro Now!', 'eventful'); ?>
                                     </a>
                                     <span class="themeatelier-small-paragraph">
-                                        <?php echo sprintf(esc_html__('14-Day No-Questions-Asked %s', 'eventful'), '<a target="_blank" href="https://themeatelier.net/refund-policy/">' . esc_html__('Refund Policy', 'eventful') . '</a>'); ?>
+                                        <?php
+                                        // translators: %s: Refund Policy link.
+                                        echo sprintf(esc_html__('14-Day No-Questions-Asked %s', 'eventful'), '<a target="_blank" href="https://themeatelier.net/refund-policy/">' . esc_html__('Refund Policy', 'eventful') . '</a>'); ?>
                                     </span>
                                 </div>
                                 <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/features"><?php echo esc_html__('See All Features', 'eventful'); ?></a>

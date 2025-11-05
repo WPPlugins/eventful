@@ -66,7 +66,7 @@ if ('carousel_layout' !== $layout && $lazy_load && !is_admin()) {
 	<?php if ('none' === $eventful_page_link_type) { ?>
 		<a class="ta-eventful-thumb" <?php echo esc_attr($eventful_link_rel_text); ?>>
 		<?php } else { ?>
-			<a class="ta-eventful-thumb" href="<?php the_permalink($post); ?>" target="<?php echo esc_attr($eventful_link_target); ?>" <?php echo esc_attr($eventful_link_rel_text); ?>>
+			<a class="ta-eventful-thumb" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($eventful_link_target); ?>" <?php echo esc_attr($eventful_link_rel_text); ?>>
 			<?php
 		}
 		echo wp_kses_post($image);

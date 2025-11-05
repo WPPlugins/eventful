@@ -1,11 +1,11 @@
 ===  Eventful – Event Showcase Addon for The Events Calendar ===
 Contributors: ThemeAtelier
 Donate link: https://wpeventful.com/pricing/
-Tags: calendar, events, events carousel, events grid, the events calendar
+Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8.2
 Requires PHP: 7.0
-Stable tag: 2.1.5
+Stable tag: 2.1.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,6 +67,7 @@ With support for popular page builders like Elementor and Gutenberg, Eventful ma
  - Touch swipe and mouse drag control
 * 1 arrow style and 3 position options
 * Pagination color, speed, and style options
+* Events Schema SEO Support
 * Page Builder support: Elementor, Gutenberg, Divi, WPBakery, Brizy, and others
 * Multilingual ready: WPML, Polylang
 * RTL support
@@ -138,6 +139,13 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.6 - November 05, 2025 =
+* Added: JSON-LD event schema markup for improved SEO.
+* Fixed: Missing composer.json file while using Composer.
+* Updated: Code improvements and compliance with latest WordPress Plugin Review Guidelines.
+* Security: Ensured all data is properly sanitized, validated, and escaped.
+* Security: Escaped all variables and options before output.
+
 = 2.1.5 - October 03, 2025 =
 * Fixed: Google Fonts loading issue.
 

@@ -34,7 +34,7 @@ if (! class_exists('EventfulField_layout_preset')) {
 
 			if (! empty($args['options'])) {
 
-				echo '<div class="eventful-siblings eventful--image-group" data-multiple="' . $args['multiple'] . '">';
+				echo '<div class="eventful-siblings eventful--image-group" data-multiple="' . esc_attr($args['multiple']) . '">';
 
 				$num = 1;
 
@@ -47,9 +47,9 @@ if (! class_exists('EventfulField_layout_preset')) {
 					$pro_only           = isset($option['pro_only']) ? ' disabled' : '';
 					$eventful_only_class = isset( $option['pro_only'] ) ? ' eventful-pro-only' : '';
 
-					echo '<div class="eventful--sibling eventful--image' . $active . $eventful_only_class . '">';
-					echo '<img src="' . esc_url($option['image']) . '" alt="' . $option['text'] . '" />';
-					echo '<input ' . esc_attr($pro_only) . ' type="' . $type . '" name="' . esc_attr($this->field_name($extra)) . '" value="' . esc_attr($key) . '"' . wp_kses_post($this->field_attributes()) . esc_attr($checked) . '/>';
+					echo '<div class="eventful--sibling eventful--image' . esc_attr($active) . esc_attr($eventful_only_class) . '">';
+					echo '<img src="' . esc_url($option['image']) . '" alt="' . esc_attr($option['text']) . '" />';
+					echo '<input ' . esc_attr($pro_only) . ' type="' . esc_attr($type) . '" name="' . esc_attr($this->field_name($extra)) . '" value="' . esc_attr($key) . '"' . wp_kses_post($this->field_attributes()) . esc_attr($checked) . '/>';
 					echo '<span class="ta-carousel-type">' . esc_html($option['text']);
 					if (! empty($option['option_demo_url'])) {
 						echo ' <a href="' . esc_url($option['option_demo_url']) . '" tooltip="' . esc_attr__('Demo', 'eventful') . '" class="eventful-live-demo-icon" target="_blank"><i class="icofont-external-link"></i></a>';

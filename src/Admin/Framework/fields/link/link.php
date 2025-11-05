@@ -38,15 +38,15 @@ if ( ! class_exists( 'EventfulField_link' ) ) {
 
       echo '<textarea readonly="readonly" class="eventful--link hidden"></textarea>';
 
-      echo '<div class="'. esc_attr( $maybe_hidden ) .'"><div class="eventful--result">'. sprintf( '{url:"%s", text:"%s", target:"%s"}', $value['url'], $value['text'], $value['target'] ) .'</div></div>';
+      echo '<div class="'. esc_attr( $maybe_hidden ) .'"><div class="eventful--result">'. sprintf( '{url:"%s", text:"%s", target:"%s"}', wp_kses_post($value['url']), wp_kses_post($value['text']), wp_kses_post($value['target']) ) .'</div></div>';
 
-      echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[url]' ) ) .'" value="'. esc_attr( $value['url'] ) .'"'. $this->field_attributes( array( 'class' => 'eventful--url' ) ) .' />';
+      echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[url]' ) ) .'" value="'. esc_attr( $value['url'] ) .'"'. wp_kses_post($this->field_attributes( array( 'class' => 'eventful--url' ) )) .' />';
       echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[text]' ) ) .'" value="'. esc_attr( $value['text'] ) .'" class="eventful--text" />';
       echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[target]' ) ) .'" value="'. esc_attr( $value['target'] ) .'" class="eventful--target" />';
 
-      echo '<a href="#" class="button button-primary eventful--add'. esc_attr( $hidden ) .'">'. $args['add_title'] .'</a> ';
-      echo '<a href="#" class="button eventful--edit'. esc_attr( $maybe_hidden ) .'">'. $args['edit_title'] .'</a> ';
-      echo '<a href="#" class="button eventful-warning-primary eventful--remove'. esc_attr( $maybe_hidden ) .'">'. $args['remove_title'] .'</a>';
+      echo '<a href="#" class="button button-primary eventful--add'. esc_attr( $hidden ) .'">'. wp_kses_post($args['add_title']) .'</a> ';
+      echo '<a href="#" class="button eventful--edit'. esc_attr( $maybe_hidden ) .'">'. wp_kses_post($args['edit_title']) .'</a> ';
+      echo '<a href="#" class="button eventful-warning-primary eventful--remove'. esc_attr( $maybe_hidden ) .'">'. wp_kses_post($args['remove_title']) .'</a>';
 
       echo wp_kses_post( $this->field_after() );
 

@@ -13,6 +13,7 @@
 
 namespace ThemeAtelier\Eventful\Admin;
 
+use ThemeAtelier\Eventful\Admin\TADiscountPage\TADiscountPage;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
 use ThemeAtelier\Eventful\Admin\Preview\Preview;
@@ -55,6 +56,7 @@ class Admin
         Help::instance();
         new DBUpdates();
         new Preview();
+        new TADiscountPage();
 
         $active_plugins = get_option('active_plugins');
         foreach ($active_plugins as $active_plugin) {

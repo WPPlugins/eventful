@@ -52,7 +52,7 @@ style="
 --event_title_margin: ' . esc_attr($event_title_margin) . ';
 --event_title_color: ' . esc_attr($event_title_color) . '; 
 --event_title_hover_color: ' . esc_attr($event_title_hover_color) . '; 
-' . $title_typography . '
+' . wp_kses_post($title_typography) . '
 --event_title_subset: ' . esc_attr($event_title_subset) . '; 
 --event_title_font_size: ' . esc_attr($event_title_font_size) . 'px; 
 --event_title_tablet_font_size: ' . esc_attr($event_title_tablet_font_size) . 'px; 
@@ -70,6 +70,6 @@ style="
 if ('none' === $eventful_page_link_type) {
 	echo sprintf('<a %2$s>%1$s</a>', wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text));
 } else {
-	echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($post)), wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target));
+	echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($event)), wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target));
 }
 echo '</' . esc_attr($event_title_tag) . '>';

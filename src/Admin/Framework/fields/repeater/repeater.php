@@ -90,7 +90,7 @@ if ( ! class_exists( 'EventfulField_repeater' ) ) {
 
         echo '<div class="eventful-repeater-alert eventful-repeater-max">'. esc_html__( 'You cannot add more.', 'eventful' ) .'</div>';
         echo '<div class="eventful-repeater-alert eventful-repeater-min">'. esc_html__( 'You cannot remove more.', 'eventful' ) .'</div>';
-        echo '<a href="#" class="button button-primary eventful-repeater-add">'. $args['button_title'] .'</a>';
+        echo '<a href="#" class="button button-primary eventful-repeater-add">'. wp_kses_post($args['button_title']) .'</a>';
 
         echo wp_kses_post( $this->field_after() );
 

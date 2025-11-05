@@ -29,8 +29,8 @@ if ( ! class_exists( 'EventfulField_icon' ) ) {
 
       echo '<div class="eventful-icon-select">';
       echo '<span class="eventful-icon-preview'. esc_attr( $hidden ) .'"><i class="'. esc_attr( $this->value ) .'"></i></span>';
-      echo '<a href="#" class="button button-primary eventful-icon-add" data-nonce="'. esc_attr( $nonce ) .'">'. $args['button_title'] .'</a>';
-      echo '<a href="#" class="button eventful-warning-primary eventful-icon-remove'. esc_attr( $hidden ) .'">'. $args['remove_title'] .'</a>';
+      echo '<a href="#" class="button button-primary eventful-icon-add" data-nonce="'. esc_attr( $nonce ) .'">'. wp_kses_post($args['button_title']) .'</a>';
+      echo '<a href="#" class="button eventful-warning-primary eventful-icon-remove'. esc_attr( $hidden ) .'">'. wp_kses_post($args['remove_title']) .'</a>';
       echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'" class="eventful-icon-value"'. wp_kses_post($this->field_attributes()) .' />';
       echo '</div>';
 

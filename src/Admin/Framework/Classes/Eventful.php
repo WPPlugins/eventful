@@ -493,6 +493,8 @@ if (! class_exists('Eventful')) {
           'previewJS'     => esc_url(EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $min . '.js'),
           'i18n'              => array(
             'confirm'         => esc_html__('Are you sure?', 'eventful'),
+
+            // translators: %s: Minimum number of characters required.
             'typing_text'     => esc_html__('Please enter %s or more characters', 'eventful'),
             'searching_text'  => esc_html__('Searching...', 'eventful'),
             'no_results_text' => esc_html__('No results found.', 'eventful'),
@@ -580,7 +582,7 @@ if (! class_exists('Eventful')) {
     {
 
       if (! empty(self::$css)) {
-        echo '<style type="text/css">' . wp_strip_all_tags(self::$css) . '</style>';
+        echo '<style type="text/css">' . esc_html(wp_strip_all_tags(self::$css)) . '</style>';
       }
     }
 

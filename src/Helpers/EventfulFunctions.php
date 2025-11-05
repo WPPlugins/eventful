@@ -112,16 +112,16 @@ class EventfulFunctions
 	 *
 	 * @param array  $options Read more options array.
 	 * @param string $type Content type.
-	 * @param  mixed  $post post.
+	 * @param  mixed  $event post.
 	 * @return content
 	 */
-	public static function eventful_content($event_content_setting, $options, $type, $post)
+	public static function eventful_content($event_content_setting, $options, $type, $event)
 	{
 		$eventful_content_length_type      = isset($event_content_setting['eventful_content_length_type']) ? $event_content_setting['eventful_content_length_type'] : 'words';
-		$post_content_length          = isset($event_content_setting['eventful_content_limit']) ? $event_content_setting['eventful_content_limit'] : '';
+		$event_content_length          = isset($event_content_setting['eventful_content_limit']) ? $event_content_setting['eventful_content_limit'] : '';
 		$eventful_content_characters_limit = isset($event_content_setting['eventful_content_characters_limit']) ? $event_content_setting['eventful_content_characters_limit'] : '';
 
-		$post_content_ellipsis        = isset($event_content_setting['post_content_ellipsis']) ? $event_content_setting['post_content_ellipsis'] : '';
+		$event_content_ellipsis        = isset($event_content_setting['post_content_ellipsis']) ? $event_content_setting['post_content_ellipsis'] : '';
 		$eventful_strip_tags               = isset($event_content_setting['eventful_strip_tags']) ? $event_content_setting['eventful_strip_tags'] : '';
 		$eventful_allow_tag_name           = isset($event_content_setting['eventful_allow_tag_name']) ? $event_content_setting['eventful_allow_tag_name'] : '';
 		$allowed_tags                 = explode(',', $eventful_allow_tag_name);
@@ -132,32 +132,32 @@ class EventfulFunctions
 
 		global $wp_embed;
 		if ('excerpt' === $type) {
-			$eventful_post_content = get_the_excerpt($post);
+			$eventful_post_content = get_the_excerpt($event);
 		} elseif ('full_content' === $type) {
 
 
 			if ($is_page_content) {
-				$post_content = apply_filters('eventful_the_content', strip_shortcodes($post->post_content));
+				$event_content = apply_filters('eventful_the_content', strip_shortcodes($event->post_content));
 			} else {
-				$post_content = apply_filters('eventful_the_content', $post->post_content);
+				$event_content = apply_filters('eventful_the_content', $event->post_content);
 			}
 			if ('allow_some' === $eventful_strip_tags) {
-				$eventful_post_content = strip_tags($post_content, self::short_tag_to_html($allowed_tags));
+				$eventful_post_content = strip_tags($event_content, self::short_tag_to_html($allowed_tags));
 			} elseif ('strip_all' === $eventful_strip_tags) {
-				$eventful_post_content = wp_strip_all_tags($post_content);
+				$eventful_post_content = wp_strip_all_tags($event_content);
 			} else {
-				$eventful_post_content = $post_content;
+				$eventful_post_content = $event_content;
 			}
 		} else {
 			if ($is_page_content) {
-				$post_content = apply_filters('eventful_the_content', strip_shortcodes($post->post_content));
+				$event_content = apply_filters('eventful_the_content', strip_shortcodes($event->post_content));
 			} else {
-				$post_content = apply_filters('eventful_the_content', $post->post_content);
+				$event_content = apply_filters('eventful_the_content', $event->post_content);
 			}
 			if ('characters' === $eventful_content_length_type) {
-				$_trimmed_content = ('strip_all' === $eventful_strip_tags) ? wp_html_excerpt($post_content, $eventful_content_characters_limit, $post_content_ellipsis) : self::limit_content_chr($post_content, $eventful_content_characters_limit, $post_content_ellipsis);
+				$_trimmed_content = ('strip_all' === $eventful_strip_tags) ? wp_html_excerpt($event_content, $eventful_content_characters_limit, $event_content_ellipsis) : self::limit_content_chr($event_content, $eventful_content_characters_limit, $event_content_ellipsis);
 			} else {
-				$_trimmed_content = self::eventful_limit_text($post_content, $post_content_length, $post_content_ellipsis);
+				$_trimmed_content = self::eventful_limit_text($event_content, $event_content_length, $event_content_ellipsis);
 			}
 			if ('allow_some' === $eventful_strip_tags) {
 				$eventful_post_content = strip_tags($_trimmed_content, self::short_tag_to_html($allowed_tags));
@@ -193,24 +193,23 @@ class EventfulFunctions
 	 * @param  string $keyword keyword.
 	 * @param  int    $author_id author id.
 	 * @param  array  $selected_term_list term_list.
-	 * @param  int    $post_offset offset.
-	 * @param  string $relation relation operator.
-	 * @param  array  $post_in post in.
+	 * @param  int    $event_offset offset.
+	 * @param  array  $event_in post in.
 	 * @param  string $lang current lang.
 	 * @return array
 	 */
-	public static function modify_query_params($query_args, $keyword, $selected_term_list, $post_offset, $relation, $post_in = array(), $lang = '')
+	public static function modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $event_in = array(), $lang = '')
 	{
 		
 		if (!empty($keyword)) {
 			$query_args['s'] = $keyword;
-			$post_offset     = 0;
+			$event_offset     = 0;
 		}
 		if (!empty($lang)) {
 			$query_args['lang'] = $lang;
 		}
 
-		$query_args['post__in'] = $post_in;
+		$query_args['post__in'] = $event_in;
 		if (!empty($order)) {
 			$query_args['order'] = $order;
 		}
@@ -219,8 +218,8 @@ class EventfulFunctions
 		$meta_settings = array();
 		if (!empty($selected_term_list)) {
 			if (count($selected_term_list) > 1) {
-				$tax_settings['relation'] = $relation;
-				$meta_settings['relation'] = $relation;
+				$tax_settings['relation'] = 'AND';
+				$meta_settings['relation'] = 'AND';
 			}
 			if (is_array($selected_term_list)) {
 				foreach ($selected_term_list as $key => $tax_type) {
@@ -246,26 +245,26 @@ class EventfulFunctions
 				$query_args['tax_query'] = $tax_settings;
 				$query_args['meta_query'] = $meta_settings;
 			}
-			$post_offset = 0;
+			$event_offset = 0;
 		}
-		$query_args['offset'] = $post_offset;
+		$query_args['offset'] = $event_offset;
 		return $query_args;
 	}
 
 	/**
 	 * Thumb Sized function
 	 *
-	 * @param array   $post_thumb_setting Thumbnails options array.
+	 * @param array   $event_thumb_setting Thumbnails options array.
 	 * @param integer $slide_id The slide/post ID.
 	 * @param  bool    $is_attachment type attachment.
 	 *
 	 * @return string
 	 */
-	public static function eventful_sized_thumb($post_thumb_setting, $slide_id, $is_attachment = false)
+	public static function eventful_sized_thumb($event_thumb_setting, $slide_id, $is_attachment = false)
 	{
 		$thumb_id                  = '';
 		$image                     = '';
-		$show_2x_image             = isset($post_thumb_setting['load_2x_image']) ? $post_thumb_setting['load_2x_image'] : false;
+		$show_2x_image             = isset($event_thumb_setting['load_2x_image']) ? $event_thumb_setting['load_2x_image'] : false;
 		$image_resize_2x_url       = '';
 		if (has_post_thumbnail($slide_id)) {
 			$thumb_id = get_post_thumbnail_id($slide_id);
@@ -281,26 +280,26 @@ class EventfulFunctions
 			$thumb_id = $slide_id;
 		}
 		if (!empty($thumb_id)) {
-			$image_sizes       = isset($post_thumb_setting['eventful_thumb_sizes']) ? $post_thumb_setting['eventful_thumb_sizes'] : 'large';
-			$post_image_width  = isset($post_thumb_setting['eventful_image_crop_size']['top']) ? $post_thumb_setting['eventful_image_crop_size']['top'] : '';
-			$post_image_height = isset($post_thumb_setting['eventful_image_crop_size']['right']) ? $post_thumb_setting['eventful_image_crop_size']['right'] : '';
-			$post_image_crop   = isset($post_thumb_setting['eventful_image_crop_size']['style']) ? $post_thumb_setting['eventful_image_crop_size']['style'] : '';
+			$image_sizes       = isset($event_thumb_setting['eventful_thumb_sizes']) ? $event_thumb_setting['eventful_thumb_sizes'] : 'large';
+			$event_image_width  = isset($event_thumb_setting['eventful_image_crop_size']['top']) ? $event_thumb_setting['eventful_image_crop_size']['top'] : '';
+			$event_image_height = isset($event_thumb_setting['eventful_image_crop_size']['right']) ? $event_thumb_setting['eventful_image_crop_size']['right'] : '';
+			$event_image_crop   = isset($event_thumb_setting['eventful_image_crop_size']['style']) ? $event_thumb_setting['eventful_image_crop_size']['style'] : '';
 			$thumb_full_src    = wp_get_attachment_image_src($thumb_id, 'full');
 			$thumb_full_src    = is_array($thumb_full_src) ? $thumb_full_src : array('', '', '');
 			$image_src         = wp_get_attachment_image_src($thumb_id, $image_sizes);
 			$image_src         = is_array($image_src) ? $image_src : array('', '', '');
 
-			if (('custom' === $image_sizes) && (!empty($post_image_width) && $thumb_full_src[1] >= $post_image_width) && (!empty($post_image_height) && $thumb_full_src[2] >= $post_image_height)) {
-				$hard_crop = 'Hard-crop' === $post_image_crop ? true : false;
+			if (('custom' === $image_sizes) && (!empty($event_image_width) && $thumb_full_src[1] >= $event_image_width) && (!empty($event_image_height) && $thumb_full_src[2] >= $event_image_height)) {
+				$hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
 
-				$image = eventful_resize($thumb_full_src[0], $post_image_width, $post_image_height, $hard_crop);
-				if ($show_2x_image && ($thumb_full_src[1] >= ($post_image_width * 2)) && $thumb_full_src[2] >= ($post_image_height * 2)) {
-					$image_resize_2x_url = eventful_resize($thumb_full_src[0], $post_image_width * 2, $post_image_height * 2, $hard_crop);
-				} elseif ($show_2x_image && (($post_image_width * 2) === $thumb_full_src[1]) && ($post_image_height * 2) === $thumb_full_src[2]) {
+				$image = eventful_resize($thumb_full_src[0], $event_image_width, $event_image_height, $hard_crop);
+				if ($show_2x_image && ($thumb_full_src[1] >= ($event_image_width * 2)) && $thumb_full_src[2] >= ($event_image_height * 2)) {
+					$image_resize_2x_url = eventful_resize($thumb_full_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
+				} elseif ($show_2x_image && (($event_image_width * 2) === $thumb_full_src[1]) && ($event_image_height * 2) === $thumb_full_src[2]) {
 					$image_resize_2x_url = $thumb_full_src[0];
 				}
-				$image_width  = $post_image_width;
-				$image_height = $post_image_height;
+				$image_width  = $event_image_width;
+				$image_height = $event_image_height;
 			} else {
 				$image        = !empty($image_src[0]) ? $image_src[0] : $placeholder_img;
 				$image_width  = !empty($image_src[1]) ? $image_src[1] : 600;
@@ -329,7 +328,7 @@ class EventfulFunctions
 	 * @param string $fildes_separator The event fildes separator.
 	 * @return void
 	 */
-	public static function eventful_get_event_fildes($post, $event_fildes_fields, $event_meta_separator)
+	public static function eventful_get_event_fildes($event, $event_fildes_fields, $event_meta_separator)
 	{
 		$meta_wrapper_start_tag =  apply_filters('eventful_event_fildes_wrapper_start', '<span class="event_meta_wrapper">');
 		$meta_wrapper_end_tag   = apply_filters('eventful_event_fildes_wrapper_end', '</span>');
@@ -374,9 +373,9 @@ class EventfulFunctions
 						echo wp_kses_post($event_meta_separator);
 					}
 					$meta_venue_settings = isset($each_meta['meta_venue_settings']) ? $each_meta['meta_venue_settings'] : "";
-					$google_map_link = tribe_get_map_link($post->ID); // Google Map Link
+					$google_map_link = tribe_get_map_link($event->ID); // Google Map Link
 
-					if (tribe_get_venue($post->ID, true)) {
+					if (tribe_get_venue($event->ID, true)) {
 						if ($meta_venue_settings) {
 							echo wp_kses_post($meta_tag_start);
 							echo wp_kses($meta_icon, $allowed_html);
@@ -390,25 +389,25 @@ class EventfulFunctions
 								switch ($venue_setting) {
 
 									case 'venue_name':
-										$venue_name = tribe_get_venue($post->ID); // Venue name
+										$venue_name = tribe_get_venue($event->ID); // Venue name
 										break;
 									case 'address':
-										$venue_address = tribe_get_address($post->ID); // Address
+										$venue_address = tribe_get_address($event->ID); // Address
 										break;
 									case 'city':
-										$venue_city = tribe_get_city($post->ID); // City
+										$venue_city = tribe_get_city($event->ID); // City
 										break;
 									case 'country':
-										$venue_country = tribe_get_country($post->ID); // Country
+										$venue_country = tribe_get_country($event->ID); // Country
 										break;
 									case 'state':
-										$venue_state = tribe_get_stateprovince($post->ID); // State
+										$venue_state = tribe_get_stateprovince($event->ID); // State
 										break;
 									case 'postal_code':
-										$venue_zip = tribe_get_zip($post->ID); // ZIP/Postal Code
+										$venue_zip = tribe_get_zip($event->ID); // ZIP/Postal Code
 										break;
 									case 'phone':
-										$phone = tribe_get_phone($post->ID, true);
+										$phone = tribe_get_phone($event->ID, true);
 
 										if ($phone) {
 											echo '<span>' . esc_html($phone) . '</span>';
@@ -417,7 +416,7 @@ class EventfulFunctions
 								}
 							}
 
-							$venue_link = tribe_get_venue_link($post->ID);
+							$venue_link = tribe_get_venue_link($event->ID);
 
 							// Make venue name a clickable link
 							if (!empty($venue_name) && !empty($venue_link)) {
@@ -441,21 +440,21 @@ class EventfulFunctions
 					if (0 < $i) {
 						echo wp_kses_post($event_meta_separator);
 					}
-					if (tribe_get_organizer($post->ID, true)) {
+					if (tribe_get_organizer($event->ID, true)) {
 						echo wp_kses_post($meta_tag_start);
 						echo wp_kses($meta_icon, $allowed_html);
 ?>
-						<a href="<?php echo esc_url(tribe_get_organizer_website_url($post->ID)); ?>"><?php echo tribe_get_organizer($post->ID, true);  ?></a>
+						<a href="<?php echo esc_url(tribe_get_organizer_website_url($event->ID)); ?>"><?php echo esc_html(tribe_get_organizer($event->ID, true));  ?></a>
 					<?php
 						echo wp_kses_post($meta_tag_end);
 					}
 					break;
 				case 'price':
-					if (tribe_get_cost($post->ID)) {
+					if (tribe_get_cost($event->ID)) {
 						echo wp_kses_post($meta_tag_start);
 						echo wp_kses($meta_icon, $allowed_html);
 					?>
-						<span><?php echo tribe_get_cost($post->ID, true) ?></span>
+						<span><?php echo esc_html(tribe_get_cost($event->ID, true)) ?></span>
 					<?php
 						echo wp_kses_post($meta_tag_end);
 					}
@@ -467,25 +466,25 @@ class EventfulFunctions
 					echo wp_kses_post($meta_tag_start);
 					if ('start_date' === $event_date_style) {
 						if ('custom' === $meta_date_format) {
-							$post_date = tribe_get_start_date($post->ID, false, $custom_date_format);
+							$event_date = tribe_get_start_date($event->ID, false, $custom_date_format);
 						} else {
-							$post_date = tribe_get_start_date($post->ID, false, $meta_date_format);
+							$event_date = tribe_get_start_date($event->ID, false, $meta_date_format);
 						}
 					} elseif ('end_date' === $event_date_style) {
 						if ('custom' === $meta_date_format) {
-							$post_date = tribe_get_end_date($post->ID, false, $custom_date_format);
+							$event_date = tribe_get_end_date($event->ID, false, $custom_date_format);
 						} else {
-							$post_date = tribe_get_end_date($post->ID, false, $meta_date_format);
+							$event_date = tribe_get_end_date($event->ID, false, $meta_date_format);
 						}
 					} else {
 						if ('custom' === $meta_date_format) {
-							$post_date = tribe_get_start_date($post->ID, true, $custom_date_format) . ' - ' . tribe_get_end_date($post->ID, true, $custom_date_format);
+							$event_date = tribe_get_start_date($event->ID, true, $custom_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $custom_date_format);
 						} else {
-							$post_date = tribe_get_start_date($post->ID, true, $meta_date_format) . ' - ' . tribe_get_end_date($post->ID, true, $meta_date_format);
+							$event_date = tribe_get_start_date($event->ID, true, $meta_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $meta_date_format);
 						}
 					}
 					echo wp_kses($meta_icon, $allowed_html); ?>
-					<time class="entry-date published updated"><?php echo wp_kses_post($post_date); ?></time>
+					<time class="entry-date published updated"><?php echo wp_kses_post($event_date); ?></time>
 <?php
 					echo wp_kses_post($meta_tag_end);
 					break;
@@ -499,16 +498,16 @@ class EventfulFunctions
 	 * Maximum pages.
 	 *
 	 * @param int $total_post Number of total posts.
-	 * @param int $post_per_page Events per page.
+	 * @param int $event_per_page Events per page.
 	 *
 	 * @return void
 	 */
-	public static function eventful_max_pages($total_post, $post_per_page)
+	public static function eventful_max_pages($total_post, $event_per_page)
 	{
 		if (!$total_post) {
 			return;
 		}
-		$max_num_pages = ceil($total_post / $post_per_page);
+		$max_num_pages = ceil($total_post / $event_per_page);
 		return (int) $max_num_pages;
 	}
 
@@ -516,17 +515,17 @@ class EventfulFunctions
 	 * Event per page.
 	 *
 	 * @param int $limit Event Limit.
-	 * @param int $post_per_page post per page.
+	 * @param int $event_per_page post per page.
 	 * @param int $page paged number.
 	 *
 	 * @return int
 	 */
-	public static function eventful_post_per_page($limit, $post_per_page, $page)
+	public static function eventful_post_per_page($limit, $event_per_page, $page)
 	{
 		$limit               = (empty($limit) || '-1' === $limit) ? 10000000 : $limit;
-		$offset              = (int) $post_per_page * ($page - 1);
-		$final_post_per_page = $post_per_page;
-		if (intval($post_per_page) > $limit - $offset) {
+		$offset              = (int) $event_per_page * ($page - 1);
+		$final_post_per_page = $event_per_page;
+		if (intval($event_per_page) > $limit - $offset) {
 			$final_post_per_page = $limit - $offset;
 		}
 		return $final_post_per_page;
@@ -536,15 +535,15 @@ class EventfulFunctions
 	 * Pagination last page post
 	 *
 	 * @param [type] $limit total post limit.
-	 * @param [type] $post_per_page post per page.
+	 * @param [type] $event_per_page post per page.
 	 * @param [type] $total_page last post page.
 	 *
 	 * @return int.
 	 */
-	public static function eventful_last_page_post($limit, $post_per_page, $total_page)
+	public static function eventful_last_page_post($limit, $event_per_page, $total_page)
 	{
 		$limit              = (empty($limit) || '-1' === $limit) ? 10000000 : $limit;
-		$offset             = $post_per_page * ($total_page - 1);
+		$offset             = $event_per_page * ($total_page - 1);
 		$eventful_last_page_post = $limit - $offset;
 		return $eventful_last_page_post;
 	}

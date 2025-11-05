@@ -37,13 +37,13 @@ class EventfulQueryInside
 	{
 		$eventful_post_type   = 'tribe_events';
 
-		$post_limit      = isset($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
-		$post_per_page   = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
-		$post_offset     = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
+		$event_limit      = isset($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
+		$event_per_page   = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
+		$event_offset     = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
 		$eventful_sticky_post = isset($view_options['eventful_sticky_post']) ? $view_options['eventful_sticky_post'] : 0;
 		$show_pagination = isset($view_options['show_post_pagination']) ? $view_options['show_post_pagination'] : false;
-		$post_per_page   = ($post_per_page > $post_limit) ? $post_limit : $post_per_page;
-		$post_per_page   = (!$show_pagination) ? $post_limit : $post_per_page;
+		$event_per_page   = ($event_per_page > $event_limit) ? $event_limit : $event_per_page;
+		$event_per_page   = (!$show_pagination) ? $event_limit : $event_per_page;
 
 		if ('filter_layout' === $layout_preset) {
 			$pagination_type = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
@@ -70,29 +70,29 @@ class EventfulQueryInside
 				}
 			}
 		}
-		$post_per_page = EventfulFunctions::eventful_post_per_page($post_limit, $post_per_page, $paged);
-		if ($post_per_page < 1) {
-			$post_per_page = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
+		$event_per_page = EventfulFunctions::eventful_post_per_page($event_limit, $event_per_page, $paged);
+		if ($event_per_page < 1) {
+			$event_per_page = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
 		}
-		$offset               = (int) $post_per_page * ($paged - 1);
+		$offset               = (int) $event_per_page * ($paged - 1);
 		$sticky_post_position = 'top_list' === $eventful_sticky_post ? 0 : 1;
 		if ('carousel_layout' === $layout_preset) {
-			$post_per_page = ($post_limit > 0) ? $post_limit : 999999;
+			$event_per_page = ($event_limit > 0) ? $event_limit : 999999;
 			$args          = array(
 				'post_type'           => $eventful_post_type,
 				'suppress_filters'    => false,
 				'ignore_sticky_posts' => $sticky_post_position,
-				'posts_per_page'      => $post_per_page,
-				'offset'              => (int) $post_offset,
+				'posts_per_page'      => $event_per_page,
+				'offset'              => (int) $event_offset,
 			);
 		} else {
 			$args = array(
 				'post_type'           => $eventful_post_type,
 				'suppress_filters'    => false,
 				'ignore_sticky_posts' => $sticky_post_position,
-				'posts_per_page'      => $post_per_page,
+				'posts_per_page'      => $event_per_page,
 				'paged'               => $paged,
-				'offset'              => (int) $offset + (int) $post_offset,
+				'offset'              => (int) $offset + (int) $event_offset,
 			);
 		}
 		$event_filter = isset($view_options['event_filter']) ? $view_options['event_filter'] : 'latest';
@@ -144,40 +144,15 @@ class EventfulQueryInside
 		if ($event_filter === 'feature') {
 			$args['featured'] = true;
 		}
-
-		if (empty($view_options['eventful_include_only_posts']) && empty($view_options['eventful_exclude_posts'])) {
-			$eventful_event_type = isset($view_options['eventful_event_type']) ? $view_options['eventful_event_type'] : '';
-			$args['meta_key']    = '_EventStartDate';
-			$meta_date_compare = '>=';
-			$attribute['key']       = '_EventStartDate';
-			$attribute['meta_date'] = '';
-			$meta_date_date         = '';
-			if ($meta_date_compare != '') {
-				$meta_date_date         = current_time('Y-m-d H:i:s');
-				$attribute['key']       = '_EventStartDate';
-				$attribute['meta_date'] = array(
-					array(
-						'key'     => '_EventEndDate',
-						'value'   => $meta_date_date,
-						'compare' => $meta_date_compare,
-						'type'    => 'DATETIME',
-					),
-				);
-			}
-			$ect_args = apply_filters(
-				'eventful_event_args_filter',
-				array(
-					'meta_key'       => $attribute['key'],
-					'meta_query'     => $attribute['meta_date'],
-				),
-				$attribute,
-				$meta_date_date,
-				$meta_date_compare
-			);
-			$args                      = array_merge($args, $ect_args);
-		} else {
-			$args['meta_key']    = '_EventStartDate';
-		}
+		$args['meta_key']    = '_EventStartDate';
+		$args['meta_query']    = array(
+			array(
+				'key'     => '_EventEndDate',
+				'value'   => current_time('Y-m-d H:i:s'),
+				'compare' => '>=',
+				'type'    => 'DATETIME',
+			),
+		);
 
 		$advanced_filters    = isset($view_options['eventful_advanced_filter']) && !empty($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : '';
 		if ($advanced_filters) {
@@ -217,7 +192,7 @@ class EventfulQueryInside
 									if ('AND' === $operator && 1 == count($terms)) {
 										$operator = 'IN';
 									}
-									
+
 									$tax_settings[] = array(
 										'taxonomy'         => $filter_option,
 										'field'            => 'term_id',
@@ -230,7 +205,7 @@ class EventfulQueryInside
 						}
 
 						if (count($tax_settings) > 1) {
-							$tax_settings['relation'] = isset($view_options['eventful_filter_options']['eventful_taxonomies_relation']) ? $view_options['eventful_filter_options']['eventful_taxonomies_relation'] : 'AND';
+							$tax_settings['relation'] = 'AND';
 						}
 						$args = array_merge($args, array('tax_query' => $tax_settings));
 						break;
@@ -255,7 +230,7 @@ class EventfulQueryInside
 			if ($shortcode_id == $id) {
 				$url_args           = $args;
 				$url_args['fields'] = 'ids';
-				$relation           = isset($view_options['eventful_filter_options']['eventful_taxonomies_relation']) ? $view_options['eventful_filter_options']['eventful_taxonomies_relation'] : 'AND';
+				$relation           = 'AND';
 
 				$taxonomies          = get_object_taxonomies($eventful_post_type);
 				$tax_settings_by_url = array();

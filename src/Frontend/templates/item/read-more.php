@@ -81,39 +81,39 @@ if ('text_link' === $read_more_type) {
     <?php } elseif ('none' === $eventful_page_link_type) { ?>
         <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
     <?php } else { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" ta rel="<?php echo esc_attr($eventful_link_rel); ?>" href="<?php the_permalink($post); ?>" <?php echo esc_html($eventful_link_rel_text); ?>>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" ta rel="<?php echo esc_attr($eventful_link_rel); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>>
             <?php echo esc_html($eventful_read_label); ?> </a>
     <?php }
 } else {
     echo '<div class="eventful__item__readmore"
-            style="
-            --read_more_btn_border: ' . $read_more_btn_border . ';
-            --border_hover_color: ' . $border_hover_color . ';
-            --border_radius: ' . $border_radius . 'px' . ';
-            --readmore_padding: ' . $readmore_padding . ';
-            --event_readmore_margin: ' . $event_readmore_margin . ';
-            --event_readmore_color: ' . $event_readmore_color . '; 
-            ' . $readmore_typography . ';
-            --event_readmore_subset: ' . $event_readmore_subset . '; 
-            --event_readmore_font_size: ' . $event_readmore_font_size . 'px' . '; 
-            --event_readmore_tablet_font_size: ' . $event_readmore_tablet_font_size . 'px' . '; 
-            --event_readmore_mobile_font_size: ' . $event_readmore_mobile_font_size . 'px' . '; 
-            --event_readmore_line_height: ' . $event_readmore_line_height . 'px' . '; 
-            --event_readmore_tablet_line_height: ' . $event_readmore_tablet_line_height . 'px' . '; 
-            --event_readmore_mobile_line_height: ' . $event_readmore_mobile_line_height . 'px' . '; 
-            --event_readmore_letter_spacing: ' . $event_readmore_letter_spacing . 'px' . '; 
-            --event_readmore_text_align: ' . $event_readmore_text_align . '; 
-            --event_readmore_text_transform: ' . $event_readmore_text_transform . ';
-            --event_content_margin: ' . $event_content_margin . ';
-            ' . $read_more_color . ';
-            "
-            >';
+    style="
+    --read_more_btn_border: ' . esc_attr($read_more_btn_border) . ';
+    --border_hover_color: ' . esc_attr($border_hover_color) . ';
+    --border_radius: ' . esc_attr($border_radius) . 'px;
+    --readmore_padding: ' . esc_attr($readmore_padding) . ';
+    --event_readmore_margin: ' . esc_attr($event_readmore_margin) . ';
+    --event_readmore_color: ' . esc_attr($event_readmore_color) . ';
+    ' . wp_kses_post($readmore_typography) . '
+    --event_readmore_subset: ' . esc_attr($event_readmore_subset) . ';
+    --event_readmore_font_size: ' . esc_attr($event_readmore_font_size) . 'px;
+    --event_readmore_tablet_font_size: ' . esc_attr($event_readmore_tablet_font_size) . 'px;
+    --event_readmore_mobile_font_size: ' . esc_attr($event_readmore_mobile_font_size) . 'px;
+    --event_readmore_line_height: ' . esc_attr($event_readmore_line_height) . 'px;
+    --event_readmore_tablet_line_height: ' . esc_attr($event_readmore_tablet_line_height) . 'px;
+    --event_readmore_mobile_line_height: ' . esc_attr($event_readmore_mobile_line_height) . 'px;
+    --event_readmore_letter_spacing: ' . esc_attr($event_readmore_letter_spacing) . 'px;
+    --event_readmore_text_align: ' . esc_attr($event_readmore_text_align) . ';
+    --event_readmore_text_transform: ' . esc_attr($event_readmore_text_transform) . ';
+    --event_content_margin: ' . esc_attr($event_content_margin) . ';
+    ' . wp_kses_post($read_more_color) . '
+    "
+>';
     if ('popup' === $eventful_page_link_type) { ?>
-        <a class="popup-modal eventful__item__btn" href="<?php the_permalink($post); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <a class="popup-modal eventful__item__btn" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
     <?php } elseif ('none' === $eventful_page_link_type) { ?>
         <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
     <?php } else { ?>
-        <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php the_permalink($post); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
 <?php }
     echo '</div>';
 }

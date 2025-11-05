@@ -43,7 +43,7 @@ if ( ! class_exists( 'EventfulField_wp_editor' ) ) {
 
       echo ( eventful_wp_editor_api() ) ? '<div class="eventful-wp-editor" data-editor-settings="'. esc_attr( wp_json_encode( $editor_settings ) ) .'">' : '';
 
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. $this->field_attributes( $attributes ) . $editor_height .'>'. $this->value .'</textarea>';
+      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. wp_kses_post($this->field_attributes( $attributes )) . wp_kses_post($editor_height) .'>'. wp_kses_post($this->value) .'</textarea>';
 
       echo ( eventful_wp_editor_api() ) ? '</div>' : '';
 

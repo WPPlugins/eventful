@@ -105,27 +105,6 @@ class EventfulFilterPost
 						'dependency'  => array('event_filter', 'any', 'specific'),
 					),
 					array(
-						'id'       => 'eventful_event_type',
-						'type'     => 'button_set',
-						'title'    => esc_html__('Events View by', 'eventful'),
-						'subtitle'		=> esc_html__('View events by time period.', 'eventful'),
-						'options'   => array(
-							'future' => array(
-								'text' => __('Upcoming', 'eventful'),
-							),
-							'past'   => array(
-								'text'	=> __('Past', 'eventful'),
-								'pro_only' => true,
-							),
-							'all'    => array(
-								'text'	=> __('All (Upcoming + Past)', 'eventful'),
-								'pro_only' => true,
-							),
-						),
-						'default'  => 'future',
-						'dependency'  => array('eventful_include_only_posts|eventful_exclude_posts', '==|==', '' | '', true),
-					),
-					array(
 						'id'      => 'filter_order_by',
 						'type'    => 'select',
 						'title'   => esc_html__('Order by', 'eventful'),
@@ -274,9 +253,10 @@ class EventfulFilterPost
 													'event_tag'	=> esc_html__('Event Tags', 'eventful'),
 													'venue'	=> esc_html__('Venue (Pro)', 'eventful'),
 													'organizer'	=> esc_html__('Organizer (Pro)', 'eventful'),
+													'event_type_time'	=> esc_html__('Event Type (Time-Based) (Pro)', 'eventful'),
 												),
 												'attributes' => array(
-													'style' => 'width: 200px;',
+													'style' => 'width: 220px;',
 												),
 											),
 											array(
@@ -328,7 +308,7 @@ class EventfulFilterPost
 												),
 												'default' => 'IN',
 												'title_help' => esc_html__('IN - Show events which associate with one or more terms<br>AND - Show events which match all terms<br>NOT IN - Show events which don\'t match the terms', 'eventful'),
-												'dependency' => array('filter_option', '!=', ''),
+												'dependency' => array('filter_option', 'not-any', 'event_type_time,venue,organizer'),
 											),
 											array(
 												'id'    => 'add_filter_option_event',
@@ -477,19 +457,7 @@ class EventfulFilterPost
 											),
 
 										),
-									), // Group field end.
-									array(
-										'id'         => 'eventful_taxonomies_relation',
-										'type'       => 'select',
-										'title'      => esc_html__('Relation', 'eventful'),
-										'options'    => array(
-											'AND' => esc_html__('AND', 'eventful'),
-											'OR'  => esc_html__('OR', 'eventful'),
-										),
-										'default'    => 'AND',
-										'title_help' => esc_html__('The logical relationship between/among above taxonomies.', 'eventful'),
 									),
-
 									array(
 										'id'       => 'filter_option_columns',
 										'type'     => 'column',

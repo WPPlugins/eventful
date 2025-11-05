@@ -142,7 +142,7 @@ if ( ! class_exists( 'EventfulField_group' ) ) {
 
         echo '<div class="eventful-cloneable-alert eventful-cloneable-max">'. esc_html__( 'You cannot add more.', 'eventful' ) .'</div>';
         echo '<div class="eventful-cloneable-alert eventful-cloneable-min">'. esc_html__( 'You cannot remove more.', 'eventful' ) .'</div>';
-        echo '<a href="#" class="button button-primary eventful-cloneable-add">'. $args['button_title'] .'</a>';
+        echo '<a href="#" class="button button-primary eventful-cloneable-add">'. wp_kses_post($args['button_title']) .'</a>';
 
         echo wp_kses_post( $this->field_after() );
 

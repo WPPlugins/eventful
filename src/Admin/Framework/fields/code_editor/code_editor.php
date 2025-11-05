@@ -31,7 +31,7 @@ if ( ! class_exists( 'EventfulField_code_editor' ) ) {
       $settings = wp_parse_args( $settings, $default_settings );
 
       echo wp_kses_post( $this->field_before() );
-      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. wp_kses_post($this->field_attributes()) .' data-editor="'. esc_attr( wp_json_encode( $settings ) ) .'">'. $this->value .'</textarea>';
+      echo '<textarea name="'. esc_attr( $this->field_name() ) .'"'. wp_kses_post($this->field_attributes()) .' data-editor="'. esc_attr( wp_json_encode( $settings ) ) .'">'. wp_kses_post($this->value) .'</textarea>';
       echo wp_kses_post( $this->field_after() );
 
     }

@@ -57,7 +57,19 @@ if (is_array($advanced_filter)) {
 
 		if (! empty($ex_filter_bar)) { ?>
 			<div class="eventful_ex_filter_bar">
-				<?php echo $ex_filter_bar; ?>
+				<?php $allowed_tags = array(
+					'div'   => array('class' => array()),
+					'i'     => array('class' => array()),
+					'input' => array(
+						'id'          => array(),
+						'type'        => array(),
+						'value'       => array(),
+						'class'       => array(),
+						'placeholder' => array(),
+					),
+					'button' => array('class' => array(),'style' => array(),'data-show_button' => array(),'data-hide_button' => array(),'type' => array(),),
+				);
+				echo wp_kses($ex_filter_bar, $allowed_tags); ?>
 
 			</div>
 		<?php }
@@ -67,7 +79,25 @@ if (is_array($advanced_filter)) {
 			$margin_between_filter_half = $margin_between_filter / 2;
 		?>
 			<div class="eventful__filter_bar ta-row" style="--margin_between_event: <?= esc_attr($margin_between_filter) ?>px;--margin_between_event_half: <?= esc_attr($margin_between_filter_half) ?>px;">
-				<?php echo $filter_bar; ?>
+				<?php $allowed_tags = array(
+					'div'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
+					'i'     => array('class' => array()),
+					'form'  => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
+					'select' => array('id' => array(), 'data-taxonomy' => array()),
+					'option' => array('value' => array(), 'data-taxonomy' => array()),
+					'input' => array(
+						'type' => array(),
+						'name' => array(),
+						'value' => array(),
+						'checked' => array(),
+						'data-taxonomy' => array(),
+					),
+					'label' => array(),
+					'span'  => array('class' => array()),
+					'p'     => array(),
+				);
+
+				echo wp_kses($filter_bar, $allowed_tags); ?>
 			</div>
 <?php }
 		if ($advance_filter_reset_button) {

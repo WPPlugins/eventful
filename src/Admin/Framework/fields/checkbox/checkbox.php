@@ -20,7 +20,7 @@ if ( ! class_exists( 'EventfulField_checkbox' ) ) {
         'inline'         => false,
         'query_args'     => array(),
         'check_all'      => false,
-        'check_all_text' => esc_html__( 'Check/Uncheck All' ),
+        'check_all_text' => esc_html__( 'Check/Uncheck All', 'eventful' ),
       ) );
 
       $inline_class = ( $args['inline'] ) ? ' class="eventful--inline-list"' : '';
@@ -35,7 +35,7 @@ if ( ! class_exists( 'EventfulField_checkbox' ) ) {
 
         if ( is_array( $options ) && ! empty( $options ) ) {
 
-          echo '<ul'. $inline_class .'>';
+          echo '<ul'. wp_kses_post($inline_class) .'>';
 
           foreach ( $options as $option_key => $option_value ) {
 
@@ -86,11 +86,11 @@ if ( ! class_exists( 'EventfulField_checkbox' ) ) {
       } else {
 
         echo '<label class="eventful-checkbox">';
-        echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. $this->value .'" class="eventful--input"'. wp_kses_post($this->field_attributes()) .'/>';
+        echo '<input type="hidden" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr($this->value) .'" class="eventful--input"'. wp_kses_post($this->field_attributes()) .'/>';
         echo '<input type="checkbox" name="_pseudo" class="eventful--checkbox"'. esc_attr( checked( $this->value, 1, false ) ) . wp_kses_post($this->field_attributes()) .'/>';
         echo ( ! empty( $this->field['label'] ) ) ? '<span class="eventful--text">'. wp_kses_post( $this->field['label'] ) .'</span>' : '';
         echo '</label>';
-        echo '<span class="hide-taxonomy-name" style="display:none;">Hide Taxonomy Name</span>';
+        echo '<span class="hide-taxonomy-name" style="display:none;">'. esc_html__('Hide Taxonomy Name', 'eventful') .'</span>';
       }
 
       echo wp_kses_post( $this->field_after() );

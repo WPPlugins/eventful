@@ -67,7 +67,7 @@ if ( ! class_exists( 'EventfulField_media' ) ) {
         $preview_style  = ( ! empty( $preview_width ) || ! empty( $preview_height ) ) ? ' style="'. esc_attr( $preview_width . $preview_height ) .'"': '';
 
         echo '<div class="eventful--preview'. esc_attr( $hidden_auto ) .'">';
-        echo '<div class="eventful-image-preview"'. $preview_style .'>';
+        echo '<div class="eventful-image-preview"'. wp_kses_post($preview_style) .'>';
         echo '<i class="eventful--remove icofont-close"></i><span><img src="'. esc_url( $preview_src ) .'" class="eventful--src" /></span>';
         echo '</div>';
         echo '</div>';
@@ -75,9 +75,9 @@ if ( ! class_exists( 'EventfulField_media' ) ) {
       }
 
       echo '<div class="eventful--placeholder">';
-      echo '<input type="text" name="'. esc_attr( $this->field_name( '[url]' ) ) .'" value="'. esc_attr( $this->value['url'] ) .'" class="eventful--url'. esc_attr( $hidden_url ) .'" readonly="readonly"'. wp_kses_post($this->field_attributes()) . $placeholder .' />';
-      echo '<a href="#" class="button button-primary eventful--button" data-library="'. esc_attr( $library ) .'" data-preview-size="'. esc_attr( $args['preview_size'] ) .'">'. $args['button_title'] .'</a>';
-      echo ( empty( $args['preview'] ) ) ? '<a href="#" class="button button-secondary eventful-warning-primary eventful--remove'. esc_attr( $hidden_auto ) .'">'. $args['remove_title'] .'</a>' : '';
+      echo '<input type="text" name="'. esc_attr( $this->field_name( '[url]' ) ) .'" value="'. esc_attr( $this->value['url'] ) .'" class="eventful--url'. esc_attr( $hidden_url ) .'" readonly="readonly"'. wp_kses_post($this->field_attributes()) . wp_kses_post($placeholder) .' />';
+      echo '<a href="#" class="button button-primary eventful--button" data-library="'. esc_attr( $library ) .'" data-preview-size="'. esc_attr( $args['preview_size'] ) .'">'. wp_kses_post($args['button_title'] ) .'</a>';
+      echo ( empty( $args['preview'] ) ) ? '<a href="#" class="button button-secondary eventful-warning-primary eventful--remove'. esc_attr( $hidden_auto ) .'">'. wp_kses_post($args['remove_title']) .'</a>' : '';
       echo '</div>';
 
       echo '<input type="hidden" name="'. esc_attr( $this->field_name( '[id]' ) ) .'" value="'. esc_attr( $this->value['id'] ) .'" class="eventful--id"/>';

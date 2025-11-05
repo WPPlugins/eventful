@@ -680,7 +680,7 @@ if (! class_exists('EventfulOptions')) {
 
       echo '<div class="clear"></div>';
 
-      echo (! empty($this->args['footer_after'])) ? $this->args['footer_after'] : '';
+      echo (! empty($this->args['footer_after'])) ? wp_kses_post($this->args['footer_after']) : '';
 
       echo '</div>';
 

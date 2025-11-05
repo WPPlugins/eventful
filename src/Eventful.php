@@ -118,7 +118,7 @@ class Eventful
         if (!$message) {
             return;
         }
-        echo '<div class="error">' . $message . '</div>';
+        echo '<div class="error">' . wp_kses_post($message) . '</div>';
     }
 
     function tribe_event_main_fail_load()

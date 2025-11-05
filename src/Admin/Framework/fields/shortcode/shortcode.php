@@ -50,7 +50,7 @@ if ( ! class_exists( 'EventfulField_shortcode' ) ) {
 
 					echo '<ul>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( '6+ Beautiful Layouts', 'eventful' ) . '</li>';
-					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Events View By All Types', 'eventful' ) . '</li>';
+					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Events View & Filter All Types', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Ajax Live Filtering & Search', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( 'Filter Events By Date & Time', 'eventful' ) . '</li>';
 					echo '<li><i class="icofont-verification-check"></i> ' . esc_html__( '13+ Social Share Platforms', 'eventful' ) . '</li>';

@@ -32,7 +32,7 @@ if ( ! class_exists( 'EventfulField_radio' ) ) {
 
         if ( is_array( $options ) && ! empty( $options ) ) {
 
-          echo '<ul'. $inline_class .'>';
+          echo '<ul'. wp_kses_post($inline_class) .'>';
 
           foreach ( $options as $option_key => $option_value ) {
 

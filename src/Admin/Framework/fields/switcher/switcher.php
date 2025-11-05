@@ -23,7 +23,7 @@ if ( ! class_exists( 'EventfulField_switcher' ) ) {
 
       echo wp_kses_post( $this->field_before() );
 
-      echo '<div class="eventful--switcher'. esc_attr( $active ) .'"'. $text_width .'>';
+      echo '<div class="eventful--switcher'. esc_attr( $active ) .'"'. wp_kses_post($text_width) .'>';
       echo '<span class="eventful--on">'. esc_attr( $text_on ) .'</span>';
       echo '<span class="eventful--off">'. esc_attr( $text_off ) .'</span>';
       echo '<span class="eventful--ball"></span>';
