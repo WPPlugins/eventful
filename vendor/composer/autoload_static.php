@@ -6,10 +6,6 @@ namespace Composer\Autoload;
 
 class ComposerStaticInit2cb7eabb9a9a74b718b642414806e6b3
 {
-    public static $files = array (
-        '4148187eb8bebfd4c4183cf6ff5e3c78' => __DIR__ . '/../..' . '/src/Helpers/helper-functions.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
         'T' => 
         array (

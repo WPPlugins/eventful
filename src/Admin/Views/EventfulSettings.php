@@ -14,6 +14,7 @@ use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAdvanced;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAccessibility;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulCustomCSS;
 use ThemeAtelier\Eventful\Admin\Views\Settings\License;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 if (! defined('ABSPATH')) {
 	die;
@@ -34,7 +35,7 @@ class EventfulSettings
 	public static function settings($prefix)
 	{
 
-		$capability = eventful_dashboard_capability(); // TODO: filter is not working.
+		$capability = EventfulFunctions::eventful_dashboard_capability(); // TODO: filter is not working.
 		Eventful::createOptions(
 			$prefix,
 			array(
@@ -46,7 +47,7 @@ class EventfulSettings
 				'show_search'      => false,
 				'show_footer'      => false,
 				'show_bar_menu'    => false,
-				'class'            => 'ta-pc-settings',
+				'class'            => 'eventful-settings',
 				'framework_title'  => esc_html__('Eventful', 'eventful'),
 				'menu_capability'  => $capability,
 			)

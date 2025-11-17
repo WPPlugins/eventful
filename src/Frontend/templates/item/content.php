@@ -1,6 +1,6 @@
 <?php
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 /**
  * Content

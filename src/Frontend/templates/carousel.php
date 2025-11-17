@@ -1,7 +1,7 @@
 <?php
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
-use ThemeAtelier\Eventful\Helpers\EventfulLoopHtml;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
 
 /**
  *  Carousel view
@@ -116,7 +116,6 @@ if ('hide' !== $_navigation && 'hide_on_mobile' !== $_navigation && 'ticker' !==
 	}
 }
 
-
 if ('hide_on_mobile' == $_navigation && 'ticker' !== $carousel_mode) {
 	if ($carousel_nav_position === 'top_right' || $carousel_nav_position === 'top_center' || $carousel_nav_position === 'top_left') {
 		$ta_eventful_class .= ' pt_md_60';
@@ -210,7 +209,6 @@ $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('even
 ?>
 <!-- Markup Starts -->
 <div id="eventful_<?php echo esc_html($eventful_gl_id); ?>" class="<?php self::eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class); ?> <?php echo esc_html($carousel_mode); ?>" <?php self::wrapper_data($pagination_type, $pagination_type_mobile, $eventful_gl_id); ?> data-sid="<?php echo esc_html($eventful_gl_id); ?>">
-
 	<?php
 	EventfulLoopHtml::eventful_section_title($options, $section_title, $show_section_title);
 	EventfulLoopHtml::eventful_preloader($show_preloader);

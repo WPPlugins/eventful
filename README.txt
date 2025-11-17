@@ -5,7 +5,7 @@ Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8.2
 Requires PHP: 7.0
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,13 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.7 - November 17, 2025 =
+* Added: Tools Export/Import option.
+* Update: Enhanced SEO schema implementation.
+* Update: Styling for settings panel.
+* Fixed: Issue with the default event type (time-based).
+* Security: Ensured all data is properly sanitized, validated, and escaped.
+
 = 2.1.6 - November 05, 2025 =
 * Added: JSON-LD event schema markup for improved SEO.
 * Fixed: Missing composer.json file while using Composer.

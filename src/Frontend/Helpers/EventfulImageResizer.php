@@ -1,5 +1,5 @@
 <?php
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 /**
  * The image resize Class for the eventful pro.

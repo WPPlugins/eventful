@@ -14,7 +14,7 @@
  * @author     ThemeAtelier<themeatelierbd@gmail.com>
  */
 
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Admin\Helpers;
 
 /**
  * The Helpers class to manage all public facing stuffs.
@@ -60,18 +60,17 @@ class ReviewNotice
 ?>
         <div id="eventful-review-notice" class="eventful-review-notice">
             <div class="eventful-plugin-icon">
-                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.png'); ?>" alt="Eventful">
+                <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.png'); ?>" alt="<?php echo esc_html__('Eventful', 'eventful') ?>">
             </div>
             <div class="eventful-notice-text">
-                <h3>Enjoying <strong>Eventful</strong>?</h3>
-                <p>We hope you had a wonderful experience using <strong>Eventful</strong>. Please take a moment to leave a review on <a href="https://wordpress.org/support/plugin/eventful/reviews/?filter=5#new-post" target="_blank"><strong>WordPress.org</strong></a>.
-                    Your positive review will help us improve. Thank you! 😊</p>
+                <h3><?php echo esc_html__('Enjoying', 'eventful') ?> <strong><?php echo esc_html__('Eventful', 'eventful') ?></strong>?</h3>
+                <p><?php echo esc_html__('We hope you had a wonderful experience using', 'eventful') ?> <strong><?php echo esc_html__('Eventful', 'eventful') ?></strong>. <?php echo esc_html__('Please take a moment to leave a review on', 'eventful') ?> <a href="https://wordpress.org/support/plugin/eventful/reviews/?filter=5#new-post" target="_blank"><strong><?php echo esc_html__('WordPress.org', 'eventful') ?></strong></a>. <?php echo esc_html__('Your positive review will help us improve. Thank you!', 'eventful') ?> 😊</p>
 
                 <p class="eventful-review-actions">
-                    <a href="https://wordpress.org/support/plugin/eventful/reviews/?filter=5#new-post" target="_blank" class="button button-primary notice-dismissed rate-eventful">Ok, you deserve ★★★★★</a>
-                    <a href="#" class="notice-dismissed remind-me-later"><span class="dashicons dashicons-clock"></span>Nope, maybe later
+                    <a href="https://wordpress.org/support/plugin/eventful/reviews/?filter=5#new-post" target="_blank" class="button button-primary notice-dismissed rate-eventful"><?php echo esc_html__('Ok, you deserve', 'eventful') ?> ★★★★★</a>
+                    <a href="#" class="notice-dismissed remind-me-later"><span class="dashicons dashicons-clock"></span><?php echo esc_html__('Nope, maybe later', 'eventful') ?>
                     </a>
-                    <a href="#" class="notice-dismissed never-show-again"><span class="dashicons dashicons-dismiss"></span>Never show again</a>
+                    <a href="#" class="notice-dismissed never-show-again"><span class="dashicons dashicons-dismiss"></span><?php echo esc_html__('Never show again', 'eventful') ?></a>
                 </p>
             </div>
         </div>

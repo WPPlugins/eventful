@@ -1,6 +1,6 @@
 <?php
 
-use ThemeAtelier\Eventful\Helpers\EventfulLoopHtml;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
 
 /**
  * Pagination display provider

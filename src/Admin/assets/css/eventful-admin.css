@@ -21,7 +21,7 @@
   z-index: 9999999;
   position: fixed;
   width: 230px;
-  left: 180px;
+  left: 45%;
   text-align: center;
   padding: 15px 15px;
   line-height: 15px;
@@ -30,7 +30,7 @@
   background: #32373c;
   border: 1px solid #32373c;
 }
-.eventful-after-copy-text .fa-check-circle {
+.eventful-after-copy-text .icofont-check-circled {
   font-size: 14px;
   margin-right: 2px;
   color: #5db62e;
@@ -48,7 +48,7 @@ span.eventful-shortcode-selectable {
   width: 80%;
 }
 span.eventful-shortcode-selectable::after {
-  content: url(../img/copy.svg);
+  content: url(../../Framework/assets/img/copy.svg);
   width: 16px;
   left: 10px;
   top: 50%;

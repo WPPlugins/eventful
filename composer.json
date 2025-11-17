@@ -6,8 +6,7 @@
     "autoload": {
         "psr-4": {
             "ThemeAtelier\\Eventful\\": "src/"
-        },
-        "files": [ "src/Helpers/helper-functions.php" ]
+        }
     },
     "authors": [
         {

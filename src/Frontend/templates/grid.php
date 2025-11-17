@@ -7,8 +7,8 @@
  * @subpackage Eventful/public/template
  */
 
-use ThemeAtelier\Eventful\Helpers\EventfulLoopHtml;
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 if (!defined('ABSPATH')) {
 	exit;

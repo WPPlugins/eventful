@@ -758,11 +758,6 @@
   background-color: #f5f5f5;
   background: linear-gradient(#fefefe, #f5f5f5);
 }
-.ta-eventful-settings.eventful-theme-light .eventful-header-inner {
-  border-bottom: 1px solid #cecece;
-  background-color: #f2f2f2;
-  background: linear-gradient(#fefefe, #f2f2f2);
-}
 
 .eventful-theme-light .eventful-header-inner h1 small {
   color: #999;
@@ -814,34 +809,6 @@
   background-color: #fff;
   color: #111;
   border-bottom-color: #fff;
-}
-.ta-eventful-settings.eventful-theme-light .eventful-nav ul li a {
-  padding: 14px 15px;
-  font-size: 12px;
-  background: #efefef;
-  color: #000;
-  border-bottom: 1px solid #cecece;
-  border-top: 1px solid #cecece;
-  border-right: 0;
-}
-.ta-eventful-settings.eventful-theme-light
-  .eventful-nav
-  ul
-  li
-  a:first-child {
-  border-top: 0 solid transparent;
-}
-.ta-eventful-settings.eventful-theme-light
-  .eventful-nav
-  ul
-  li
-  .eventful-section-active {
-  background-color: #fff;
-  color: #0015b5;
-  border-right: 1px solid #fff;
-  border-bottom: 1px solid #cecece;
-  border-top: 1px solid #fff;
-  box-shadow: 3px 0 0 0 #0015b5 inset;
 }
 .eventful-theme-light .eventful-nav ul li .eventful-section-active {
   background-color: #fff;
@@ -6108,6 +6075,80 @@ span.flatpickr-weekday {
   box-shadow: none;
 }
 
+/* Import export css */
+.eventful-field-button_set.eventful_export .eventful--button:hover,
+.eventful-field.eventful-field-custom_import.eventful_import button:hover {
+	background: #135e96;
+	border-color: #135e96;
+	color: #fff;
+}
+
+.eventful-field.eventful-field-custom_import.eventful_import button,
+.eventful-field-button_set.eventful_export .eventful--button {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+	text-decoration: none;
+	text-shadow: none;
+	display: inline-block;
+	text-decoration: none;
+	font-size: 13px;
+	line-height: 2.15384615;
+	min-height: 30px;
+	margin: 0;
+	padding: 0 10px;
+	cursor: pointer;
+	border-width: 1px;
+	border-style: solid;
+	-webkit-appearance: none;
+	border-radius: 3px;
+	white-space: nowrap;
+	box-sizing: border-box;
+}
+
+
+.sp-lcp-options .eventful-field-select .eventful-fieldset,
+.eventful-field.eventful-field-custom_import.eventful_import .eventful-fieldset {
+	position: relative;
+}
+
+.eventful-field.eventful-field-custom_import.eventful_import p {
+	padding-bottom: 0;
+	margin-bottom: 1px;
+}
+
+.eventful-field.eventful-field-custom_import.eventful_import button {
+	margin-top: 10px;
+	padding-bottom: 0px;
+}
+
+.eventful-field.eventful-field-custom_import.eventful_import .eventful-help {
+	cursor: help;
+	position: absolute;
+	top: 80%;
+	transform: translateY(-50%);
+	padding: 5px;
+	font-size: 14px;
+	color: #aaa;
+	width: 15px;
+	left: 64px;
+	text-align: left;
+}
+
+.eventful-field.eventful-field-select.eventful_post_forms_id .chosen-container .chosen-drop,
+.eventful-field.eventful-field-select.eventful_post_id .chosen-container .chosen-drop,
+.eventful-field.eventful-field-select.eventful_post_forms_id .chosen-container,
+.eventful-field.eventful-field-select.eventful_post_id .chosen-container {
+	max-width: 600px;
+}
+
+.eventful-main-class.eventful-theme-light.eventful_tools .eventful-nav-options ul li a {
+	padding: 15px 30px;
+	background-size: 14px;
+	background-position: 10px center;
+	background-repeat: no-repeat;
+}
+
 /*Custom CSS*/
 .eventful-field-checkbox.hide_taxonomy_name .hide-taxonomy-name {
   display: inline-block !important;
@@ -6115,6 +6156,16 @@ span.flatpickr-weekday {
   vertical-align: middle;
   font-size: 14px;
   font-weight: 500;
+}
+.eventful-settings.eventful-theme-light .eventful-nav ul li a {
+  background-color: #f3f9fb;
+  color: #000;
+  border-bottom-color: #d2e6ed;
+  border-top-color: #d2e6ed;
+}
+.eventful-settings.eventful-theme-light .eventful-nav ul li a.eventful-active {
+  box-shadow: 3px 0 0 0 #0015B5 inset;
+  background-color: #ffffff;
 }
 
 /**** PRO CSS ****/

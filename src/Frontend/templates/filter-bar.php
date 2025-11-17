@@ -1,6 +1,6 @@
 <?php
 
-use ThemeAtelier\Eventful\Helpers\EventfulLiveFilter;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLiveFilter;
 
 /**
  *  Shuffle filter bar file

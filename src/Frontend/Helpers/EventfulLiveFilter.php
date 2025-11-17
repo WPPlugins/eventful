@@ -1,9 +1,9 @@
 <?php
 
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
-use ThemeAtelier\Eventful\Helpers\EventfulQueryInside;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 
 /**
  * The file of live filter.

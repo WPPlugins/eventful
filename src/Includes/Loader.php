@@ -9,7 +9,7 @@
  * @subpackage eventful/includes
  */
 
-namespace ThemeAtelier\Eventful;
+namespace ThemeAtelier\Eventful\Includes;
 
 /**
  * Register all actions and filters for the plugin.

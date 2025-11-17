@@ -15,10 +15,13 @@ namespace ThemeAtelier\Eventful\Admin;
 
 use ThemeAtelier\Eventful\Admin\TADiscountPage\TADiscountPage;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
+use ThemeAtelier\Eventful\Admin\Helpers\ReviewNotice;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
 use ThemeAtelier\Eventful\Admin\Preview\Preview;
 use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulSettings;
+use ThemeAtelier\Eventful\Admin\Views\EventfulTools;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 class Admin
 {
@@ -42,7 +45,9 @@ class Admin
         // $this->eventful_support_submenu();
 
         add_action('admin_menu', array($this, 'eventful_support_submenu'));
+        add_filter( 'init', array( $this, 'register_eventful_post_type' ) );
         // add_action('after_setup_theme', array($this, 'initialize_metabox_configs'));
+        new ReviewNotice();
     }
 
     public function initialize_metabox_configs()
@@ -53,6 +58,7 @@ class Admin
         EventfulMetaboxes::page_builders_metabox('eventful_page_builders_metabox');
         EventfulMetaboxes::promotional_metabox('eventful_promotional_metabox');
         EventfulSettings::settings('eventful_settings');
+        EventfulTools::settings('eventful_tools');
         Help::instance();
         new DBUpdates();
         new Preview();
@@ -86,11 +92,20 @@ class Admin
             'eventful-settings',
             array($this, 'eventful_settings')
         );
+        add_submenu_page(
+            'edit.php?post_type=eventful',
+            esc_html__('Tools', 'eventful'),
+            esc_html__('Tools', 'eventful'),
+            'manage_options', // More permissive for testing
+            'eventful-tools',
+            array($this, 'eventful_tools')
+        );
 
         do_action('eventful_recommended_page_menu');
     }
 
     public function eventful_settings() {}
+    public function eventful_tools() {}
 
     /**
      * Register the stylesheets for the admin area.
@@ -99,7 +114,6 @@ class Admin
      */
     public function enqueue_styles()
     {
-
         /**
          * This function is provided for demonstration purposes only.
          *
@@ -112,15 +126,15 @@ class Admin
          * class.
          */
         $current_screen        = get_current_screen();
-        wp_enqueue_style('eventful-review-notice', EVENTFUL_URL . 'src/Admin/assets/css/review-notice' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+        wp_enqueue_style('eventful-review-notice', EVENTFUL_DIR_URL . 'src/Admin/assets/css/review-notice' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 
         $the_current_post_type = $current_screen->post_type;
         if ('eventful' == $the_current_post_type) {
-            wp_enqueue_style('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), $this->version, 'all');
-            wp_enqueue_style('eventful-icofont', EVENTFUL_URL . 'src/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
-            wp_enqueue_style('swiper-bundle', EVENTFUL_URL . 'src/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-            wp_enqueue_style('eventful-grid', EVENTFUL_URL . 'src/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-            wp_enqueue_style('eventful-style', EVENTFUL_URL . 'src/assets/css/eventful' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), $this->version, 'all');
+            wp_enqueue_style('eventful-icofont', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('eventful-grid', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+            wp_enqueue_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
         }
     }
 
@@ -146,10 +160,10 @@ class Admin
         $current_screen        = get_current_screen();
         $the_current_post_type = $current_screen->post_type;
         if ('eventful' == $the_current_post_type) {
-            wp_enqueue_script('swiper-bundle', EVENTFUL_URL . 'src/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
-            wp_enqueue_script('eventful-lazy', EVENTFUL_URL . 'src/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
-            wp_enqueue_script('eventful-script', EVENTFUL_URL . 'src/Admin/assets/js/preview' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
-            wp_enqueue_script('eventful-admin', EVENTFUL_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-lazy', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-script', EVENTFUL_DIR_URL . 'src/Admin/assets/js/preview' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
+            wp_enqueue_script('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 
             wp_localize_script(
                 'eventful-admin',
@@ -222,14 +236,67 @@ class Admin
         } // end switch.
     }
 
+
     /**
-     * If it is the plugins page.
-     *
-     * @since 2.2.0
-     * @access private
-     */
-    private function is_plugins_screen()
-    {
-        return in_array(get_current_screen()->id, ['plugins', 'plugins-network']);
-    }
+	 * Eventful post type
+	 */
+	public function register_eventful_post_type()
+	{
+		if (post_type_exists('eventful')) {
+			return;
+		}
+		$capability = EventfulFunctions::eventful_dashboard_capability();
+		// Set the Eventful post type labels.
+		$labels = apply_filters(
+			'eventful_post_type_labels',
+			array(
+				'name'               => esc_html__('Eventful Layout', 'eventful'),
+				'singular_name'      => esc_html__('Shortcode', 'eventful'),
+				'menu_name'          => esc_html__('Eventful', 'eventful'),
+				'all_items'          => esc_html__('All Layouts', 'eventful'),
+				'add_new'            => esc_html__('Add Layout', 'eventful'),
+				'add_new_item'       => esc_html__('Add New Layout', 'eventful'),
+				'new_item'           => esc_html__('Add New Layout', 'eventful'),
+				'edit_item'          => esc_html__('Edit Generated Shortcode', 'eventful'),
+				'view_item'          => esc_html__('View Generated Shortcode', 'eventful'),
+				'name_admin_bar'     => esc_html__('Eventful Generator', 'eventful'),
+				'search_items'       => esc_html__('Search Generated Shortcode', 'eventful'),
+				'parent_item_colon'  => esc_html__('Parent Generated Shortcode:', 'eventful'),
+				'not_found'          => esc_html__('No Shortcode found.', 'eventful'),
+				'not_found_in_trash' => esc_html__('No Shortcode found in Trash.', 'eventful')
+			)
+		);
+
+		$args      = apply_filters(
+			'eventful_post_type_args',
+			array(
+				'label'           => esc_html__('Eventful Shortcode', 'eventful'),
+				'description'     => esc_html__('Eventful Shortcode', 'eventful'),
+				'public'          => false,
+				'show_ui'         => true,
+				'show_in_menu'    => true,
+				'menu_icon'       => 'dashicons-calendar',
+				'hierarchical'    => false,
+				'query_var'       => false,
+				'menu_position'   => 5,
+				'supports'        => array('title'),
+				'capabilities'    => array(
+					'publish_posts'       => $capability,
+					'edit_posts'          => $capability,
+					'edit_others_posts'   => $capability,
+					'delete_posts'        => $capability,
+					'delete_others_posts' => $capability,
+					'read_private_posts'  => $capability,
+					'edit_post'           => $capability,
+					'delete_post'         => $capability,
+					'read_post'           => $capability,
+				),
+				'capability_type' => 'post',
+				// 'rewrite'         => true,
+				'labels'          => $labels,
+			)
+		);
+
+		register_post_type('eventful', $args);
+	}
 }

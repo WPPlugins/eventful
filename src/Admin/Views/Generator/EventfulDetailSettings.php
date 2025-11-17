@@ -69,13 +69,13 @@ class EventfulDetailSettings
 						'subtitle'   => __('Choose a popup type.', 'eventful'),
 						'options'  => array(
 							'single_popup' => array(
-								'image'    => EVENTFUL_URL . 'src/Admin/Framework/assets/img/single_popup.svg',
+								'image'    => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/single_popup.svg',
 								'text'     => __('Single Popup', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'event-details-in-popup/#single-popup',
 								'pro_only' => true,
 							),
 							'multi_popup'  => array(
-								'image'    => EVENTFUL_URL . 'src/Admin/Framework/assets/img/multi_popup.svg',
+								'image'    => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/multi_popup.svg',
 								'text'     => __('Multi Popup', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'event-details-in-popup/#multi-popup',
 								'pro_only' => true,
@@ -137,6 +137,15 @@ class EventfulDetailSettings
 								'id'         => 'popup_show_social_share',
 								'type'       => 'switcher',
 								'title'      => esc_html__('Social Share', 'eventful'),
+								'text_on'    => esc_html__('Show', 'eventful'),
+								'text_off'   => esc_html__('Hide', 'eventful'),
+								'text_width' => 80,
+								'class'    => 'switcher_pro_only',
+							),
+							array(
+								'id'         => 'popup_show_custom_fields',
+								'type'       => 'switcher',
+								'title'      => esc_html__('Custom Fields', 'eventful'),
 								'text_on'    => esc_html__('Show', 'eventful'),
 								'text_off'   => esc_html__('Hide', 'eventful'),
 								'text_width' => 80,

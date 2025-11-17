@@ -1,8 +1,8 @@
 <?php
 
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 /**
  * The file of query insides.
@@ -39,34 +39,20 @@ class EventfulQueryInside
 
 		$event_limit      = isset($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
 		$event_per_page   = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
-		$event_offset     = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
+		$event_offset     = 0;
 		$eventful_sticky_post = isset($view_options['eventful_sticky_post']) ? $view_options['eventful_sticky_post'] : 0;
 		$show_pagination = isset($view_options['show_post_pagination']) ? $view_options['show_post_pagination'] : false;
 		$event_per_page   = ($event_per_page > $event_limit) ? $event_limit : $event_per_page;
 		$event_per_page   = (!$show_pagination) ? $event_limit : $event_per_page;
 
-		if ('filter_layout' === $layout_preset) {
-			$pagination_type = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
-		} else {
-			$pagination_type = isset($view_options['event_pagination_type']) ? $view_options['event_pagination_type'] : '';
-			if ('on_mobile' === $on_screen) {
-				$pagination_type = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
-			}
-		}
-
-		if ('no_ajax' === $pagination_type) {
-			$paged_var = 'paged' . $id;
-			$paged     = isset($_GET["$paged_var"]) ? sanitize_text_field(wp_unslash($_GET["$paged_var"])) : 1;
-		} else {
-			$paged            = (get_query_var('paged')) ? get_query_var('paged') : 1;
-			$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
-			if (!empty($filter_url_value)) {
-				$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
-				if ($shortcode_id == $id) {
-					$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : '1';
-					if (!empty($eventful_page)) {
-						$paged = $eventful_page;
-					}
+		$paged            = (get_query_var('paged')) ? get_query_var('paged') : 1;
+		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
+		if (!empty($filter_url_value)) {
+			$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
+			if ($shortcode_id == $id) {
+				$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : '1';
+				if (!empty($eventful_page)) {
+					$paged = $eventful_page;
 				}
 			}
 		}
@@ -168,8 +154,6 @@ class EventfulQueryInside
 							$filter_option = isset($tax_type['filter_option']) ? $tax_type['filter_option'] : '';
 							$category = isset($tax_type['eventful_select_categories']) ? $tax_type['eventful_select_categories'] : '';
 							$tags = isset($tax_type['eventful_select_tags']) ? $tax_type['eventful_select_tags'] : '';
-							$venue = isset($tax_type['eventful_select_venue']) ? $tax_type['eventful_select_venue'] : '';
-							$organizer = isset($tax_type['eventful_select_organizer']) ? $tax_type['eventful_select_organizer'] : '';
 
 							$terms = array();
 							if ($filter_option === 'category') {

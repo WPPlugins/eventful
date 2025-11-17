@@ -1,25 +1,11 @@
 <?php
 
-namespace ThemeAtelier\Eventful;
+namespace ThemeAtelier\Eventful\Includes;
 
-use ThemeAtelier\Eventful\Helpers\ReviewNotice;
-use ThemeAtelier\Eventful\Loader;
-use ThemeAtelier\Eventful\Helpers\EventfulPostTypes;
+use ThemeAtelier\Eventful\Includes\Loader;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
-
-/**
- * The file that defines the core plugin class
- *
- * A class definition that includes attributes and functions used across both the
- * public-facing side of the site and the admin area.
- *
- * @link       https://https://https://themeatelier.net
- * @since      1.0.0
- *
- * @package    Eventful
- * @subpackage Eventful/includes
- */
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 /**
  * The core plugin class.
@@ -37,33 +23,6 @@ use ThemeAtelier\Eventful\Frontend\Frontend;
  */
 class Eventful
 {
-    /**
-     * The unique identifier of this plugin.
-     *
-     * @since    1.0.0
-     * @access   protected
-     * @var      string    $plugin_name    The string used to uniquely identify this plugin.
-     */
-    protected $plugin_name = EVENTFUL_BASENAME;
-
-    /**
-     * The current version of the plugin.
-     *
-     * @since    1.0.0
-     * @access   protected
-     * @var      string    $version    The current version of the plugin.
-     */
-    protected $version;
-
-    /**
-     * Plugin slug
-     *
-     * @since    1.0.0
-     * @access   protected
-     * @var string
-     */
-    protected $plugin_slug;
-
     /**
      * Main Loader.
      *
@@ -87,17 +46,11 @@ class Eventful
      */
     public function __construct()
     {
-        $this->version     = EVENTFUL_VERSION;
-        $this->plugin_slug = 'eventful';
         $this->load_dependencies();
-        $this->define_constants();
         $this->define_admin_hooks();
         $this->define_public_hooks();
-        $this->define_common_hooks();
         add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
         add_action('plugins_loaded', [$this, 'init']);
-
-        new ReviewNotice();
     }
 
     public function eventful_load_textdomain()
@@ -130,7 +83,7 @@ class Eventful
 
         $plugin = 'the-events-calendar/the-events-calendar.php';
 
-        if (_is_the_events_calendar_installed()) {
+        if (EventfulFunctions::is_the_events_calendar_installed()) {
             if (!current_user_can('activate_plugins')) {
                 return;
             }
@@ -172,19 +125,6 @@ class Eventful
     }
 
     /**
-     * Define constants
-     *
-     * @since 2.2.0
-     */
-    public function define_constants()
-    {
-        $this->define('EVENTFUL_PLUGIN_NAME', $this->plugin_name);
-        $this->define('EVENTFUL_PATH', plugin_dir_path(dirname(__FILE__)));
-        $this->define('EVENTFUL_TEMPLATE_PATH', plugin_dir_path(dirname(__FILE__)) . 'public/templates/');
-        $this->define('EVENTFUL_URL', plugin_dir_url(dirname(__FILE__)));
-    }
-
-    /**
      * Load the required dependencies for this plugin.
      *
      * Include the following files that make up the plugin:
@@ -202,24 +142,11 @@ class Eventful
      */
     private function load_dependencies()
     {
-
         /**
          * The class responsible for orchestrating the actions and filters of the
          * core plugin.
          */
         $this->loader = new Loader();
-    }
-
-    /**
-     * Register common hooks.
-     *
-     * @since 1.0.0
-     * @access private
-     */
-    private function define_common_hooks()
-    {
-        $common_hooks = new EventfulPostTypes(EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION);
-        $this->loader->add_action('init', $common_hooks, 'register_eventful_post_type', 10);
     }
 
     /**
@@ -238,6 +165,12 @@ class Eventful
 
         $this->loader->add_filter('manage_eventful_posts_columns', $plugin_admin, 'filter_eventful_admin_column');
         $this->loader->add_action('manage_eventful_posts_custom_column', $plugin_admin, 'display_eventful_admin_fields', 10, 2);
+
+        // Import Export.
+		$import_export = new Import_Export( EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION );
+
+		add_action( 'wp_ajax_eventful_export_shortcodes', array( $import_export, 'export_shortcodes' ) );
+		add_action( 'wp_ajax_eventful_import_shortcodes', array( $import_export, 'import_shortcodes' ) );
     }
 
     /**
@@ -264,27 +197,5 @@ class Eventful
     public function run()
     {
         $this->loader->run();
-    }
-
-    /**
-     * The reference to the class that orchestrates the hooks with the plugin.
-     *
-     * @since     1.0.0
-     * @return    Eventful_Loader    Orchestrates the hooks of the plugin.
-     */
-    public function get_loader()
-    {
-        return $this->loader;
-    }
-
-    /**
-     * Retrieve the version number of the plugin.
-     *
-     * @since     1.0.0
-     * @return    string    The version number of the plugin.
-     */
-    public function get_version()
-    {
-        return $this->version;
     }
 }

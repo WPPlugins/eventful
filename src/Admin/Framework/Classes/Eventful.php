@@ -311,6 +311,7 @@ if (! class_exists('Eventful')) {
         'color_group',
         'column',
         'content',
+        'custom_import',
         'date',
         'datetime',
         'dimensions',

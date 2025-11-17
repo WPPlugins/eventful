@@ -12,9 +12,9 @@
 
 namespace ThemeAtelier\Eventful\Admin\Preview;
 
-use ThemeAtelier\Eventful\Helpers\EventfulQueryInside;
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
-use ThemeAtelier\Eventful\Helpers\EventfulLoopHtml;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
 
 /**
  * The admin preview.
@@ -88,33 +88,19 @@ class Preview
 		$view_options       = $settings['eventful_view_options'];
 		$layout         	= $settings['eventful_layouts'];
 		$layout_preset 		= isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
-		// Event display settings.
-		if ('filter_layout' === $layout_preset) {
-			$pagination_type        = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
-			$pagination_type_mobile = isset($view_options['filter_pagination_type']) ? $view_options['filter_pagination_type'] : '';
-		} else {
-			$pagination_type        = isset($view_options['event_pagination_type']) ? $view_options['event_pagination_type'] : '';
-			$pagination_type_mobile = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
-		}
-
-		if ('ajax_number' === $pagination_type) {
-			if (empty($paged)) {
-				$paged = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-			}
-		}
 		$event_content_sorter              = isset($view_options['event_content_sorter']) ? $view_options['event_content_sorter'] : '';
 		$query_args                       = EventfulQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
 		$event_limit                       = isset($view_options['eventful_event_limit']) && !empty($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
-		$event_offset                      = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$new_query_args['posts_per_page'] = $event_limit;
 		$query_event_ids                   = get_posts($new_query_args);
-		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $query_event_ids, $eventful_lang);
+		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$new_query_args['posts_per_page'] = $event_limit;
 		$total_posts                      = count(tribe_get_events($new_query_args));
+		$event_offset   = 0;
 
 		$event_limit                       = $total_posts;
 		if ($event_limit > 0) {
@@ -176,13 +162,12 @@ class Preview
 		$pagination_type     = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
 		$query_args          = EventfulQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
 
-		$event_offset                      = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$event_limit                       = isset($view_options['eventful_event_limit']) && !empty($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
 		$new_query_args['posts_per_page'] = $event_limit;
 		$query_event_ids                   = get_posts($new_query_args);
-		$query_args         = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $query_event_ids, $eventful_lang);
+		$query_args         = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['lang'] = '';
 		$query_args['posts_per_page'] = -1;
 		$events_found          = count(tribe_get_events($query_args));
@@ -214,15 +199,13 @@ class Preview
 		$pagination_type     = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
 		$query_args          = EventfulQueryInside::get_filtered_content($view_options, $views_id, $layout_preset, 'on_mobile');
 		$tax_settings        = array();
-		$event_offset         = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
-
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$event_limit                       = isset($view_options['eventful_event_limit']) && !empty($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
 		$new_query_args['posts_per_page'] = $event_limit;
 		$query_event_ids                   = get_posts($new_query_args);
 		$query_event_ids                   = array('');
-		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $query_event_ids, $eventful_lang);
+		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['posts_per_page'] = -1;
 		$events_found  = count(tribe_get_events($query_args));
 		EventfulLoopHtml::eventful_pagination_bar($events_found, $view_options, $layout, $views_id, $paged, 'on_mobile');
@@ -253,14 +236,13 @@ class Preview
 		$pagination_type_mobile = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
 		$event_content_sorter    = isset($view_options['event_content_sorter']) ? $view_options['event_content_sorter'] : '';
 		$query_args             = EventfulQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
-		$event_offset            = isset($view_options['eventful_event_offset']) ? $view_options['eventful_event_offset'] : 0;
 
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$event_limit                       = isset($view_options['eventful_event_limit']) && !empty($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
 		$new_query_args['posts_per_page'] = $event_limit;
 		$query_event_ids                   = get_posts($new_query_args);
-		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $query_event_ids, $eventful_lang);
+		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$eventful_query                        = new \WP_Query($query_args);
 
 		EventfulLoopHtml::eventful_get_posts($view_options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id);

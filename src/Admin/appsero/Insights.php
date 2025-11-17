@@ -784,7 +784,31 @@ class Insights
                             <li data-placeholder="<?php echo esc_attr($reason['placeholder']); ?>">
                                 <label>
                                     <input type="radio" name="selected-reason" value="<?php echo esc_attr($reason['id']); ?>">
-                                    <div class="wd-de-reason-icon"><?php echo wp_kses_post($reason['icon']); ?></div>
+                                    <div class="wd-de-reason-icon">
+                                        <?php
+                                            $allowed_svg_tags = [
+                                                'svg' => [
+                                                    'xmlns' => true,
+                                                    'width' => true,
+                                                    'height' => true,
+                                                    'viewBox' => true,
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                                'g' => [
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                                'path' => [
+                                                    'd' => true,
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                            ];
+
+                                            echo wp_kses($reason['icon'], $allowed_svg_tags);
+                                            ?>
+                                    </div>
                                     <div class="wd-de-reason-text"><?php echo wp_kses_post($reason['text']); ?></div>
                                 </label>
                             </li>
@@ -796,7 +820,31 @@ class Insights
                                 <li data-placeholder="<?php echo esc_attr($reason['placeholder']); ?>" data-customreason="true">
                                     <label>
                                         <input type="radio" name="selected-reason" value="<?php echo esc_attr($reason['id']); ?>">
-                                        <div class="wd-de-reason-icon"><?php echo wp_kses_post($reason['icon']); ?></div>
+                                        <div class="wd-de-reason-icon">
+                                            <?php
+                                            $allowed_svg_tags = [
+                                                'svg' => [
+                                                    'xmlns' => true,
+                                                    'width' => true,
+                                                    'height' => true,
+                                                    'viewBox' => true,
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                                'g' => [
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                                'path' => [
+                                                    'd' => true,
+                                                    'fill' => true,
+                                                    'stroke' => true,
+                                                ],
+                                            ];
+
+                                            echo wp_kses($reason['icon'], $allowed_svg_tags);
+                                            ?>
+                                        </div>
                                         <div class="wd-de-reason-text"><?php echo wp_kses_post($reason['text']); ?></div>
                                     </label>
                                 </li>

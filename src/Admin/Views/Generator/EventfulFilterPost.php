@@ -105,6 +105,26 @@ class EventfulFilterPost
 						'dependency'  => array('event_filter', 'any', 'specific'),
 					),
 					array(
+						'id'       => 'eventful_event_type',
+						'type'     => 'button_set',
+						'title'    => esc_html__('Type of Event', 'eventful'),
+						'options'   => array(
+							'future' => array(
+								'text' => esc_html__('Upcoming', 'eventful'),
+							),
+							'past'   => array(
+								'text'	=> esc_html__('Past', 'eventful'),
+								'pro_only' => true,
+							),
+							'all'    => array(
+								'text'	=> esc_html__('All (Upcoming + Past)', 'eventful'),
+								'pro_only' => true,
+							),
+						),
+						'default'  => 'future',
+						'dependency'  => array('eventful_include_only_posts|eventful_exclude_posts', '==|==', '' | '', true),
+					),
+					array(
 						'id'      => 'filter_order_by',
 						'type'    => 'select',
 						'title'   => esc_html__('Order by', 'eventful'),
@@ -137,14 +157,6 @@ class EventfulFilterPost
 						'sanitize' => 'eventful_sanitize_number_field',
 						'default'  => 15,
 						'min'      => 1,
-					),
-					array(
-						'id'       => 'eventful_event_offset',
-						'type'     => 'spinner',
-						'title'    => esc_html__('Offset', 'eventful'),
-						'subtitle' => esc_html__('Number of items to skip.', 'eventful'),
-						'sanitize' => 'eventful_sanitize_number_field',
-						'default'  => 0,
 					),
 					array(
 						'type'    => 'subheading',
@@ -332,24 +344,24 @@ class EventfulFilterPost
 														'title_help' => esc_html__('Select a type for live filter.', 'eventful'),
 														'options' => array(
 															'fl_btn'  => array(
-																'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/filter-type/button.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/button.svg',
 																'text'  => esc_html__('Button', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#button',
 															),
 															'fl_dropdown'      => array(
-																'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/filter-type/dropdown.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/dropdown.svg',
 																'text'  => esc_html__('Dropdown', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'ajax-live-filter/',
 																'pro_only'        => true,
 															),
 															'fl_radio'  => array(
-																'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
 																'text'  => esc_html__('Radio', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/',
 																'pro_only'        => true,
 															),
 															'fl_checkbox'  => array(
-																'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
 																'text'  => esc_html__('Checkbox', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/#checkbox',
 																'pro_only'        => true,
@@ -528,7 +540,7 @@ class EventfulFilterPost
 						'text_on'    => esc_html__('Show', 'eventful'),
 						'text_off'   => esc_html__('Hide', 'eventful'),
 						'text_width' => 75,
-						'dependency' => array( 'add_search_filter_post|eventful_advanced_filter', '==|any', 'true|filter_option' ),
+						'dependency' => array('add_search_filter_post|eventful_advanced_filter', '==|any', 'true|filter_option'),
 					),
 					array(
 						'id'       => 'show_button_text',

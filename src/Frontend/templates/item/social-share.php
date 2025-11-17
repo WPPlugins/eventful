@@ -9,7 +9,7 @@
  * @subpackage Eventful/public
  */
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 $event_social_share_margin = EventfulFunctions::eventful_metabox_value('social_margin', $eventful_event_social_share);
 $event_social_share_margin_top = EventfulFunctions::eventful_metabox_value('top', $event_social_share_margin);

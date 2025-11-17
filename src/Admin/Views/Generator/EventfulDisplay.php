@@ -200,12 +200,12 @@ class EventfulDisplay
 										'class'       => 'content_template_style',
 										'options'  => array(
 											'default'     => array(
-												'image' => EVENTFUL_URL . 'src/Admin/Framework/assets/img/default.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/default.svg',
 												'text'  => esc_html__('Default', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#default',
 											),
 											'overlay'     => array(
-												'image'    => EVENTFUL_URL . 'src/Admin/Framework/assets/img/overlay.svg',
+												'image'    => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/overlay.svg',
 												'text'     => esc_html__('Overlay', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/#overlay',
 												'pro_only' => true,
@@ -924,14 +924,22 @@ class EventfulDisplay
 														'title'  => esc_html__('Event Social Share', 'eventful'),
 														'fields' => array(
 															array(
+																'id'       => 'show_social_media',
+																'type'     => 'switcher',
+																'title'    => esc_html__('Sharing Media', 'eventful'),
+																'text_on'  => esc_html__('Show', 'eventful'),
+																'text_off' => esc_html__('Hide', 'eventful'),
+																'default'  => true,
+																'text_width' => 80,
+															),
+															array(
 																'id'       => 'social_sharing_media',
 																'type'     => 'select',
-																'title'    => esc_html__('Sharing Media', 'eventful'),
+																'title'    => esc_html__('Select Sharing Media', 'eventful'),
 																'chosen'   => true,
 																'sortable' => true,
 																'multiple' => true,
 																'placeholder' => esc_html__('Choose an option', 'eventful'),
-										
 																'options'  => array(
 																	'facebook' => esc_html__('Facebook', 'eventful'),
 																	'twitter' => esc_html__('Twitter', 'eventful'),
@@ -947,6 +955,7 @@ class EventfulDisplay
 																	'pocket' => esc_html__('Pocket (Pro)', 'eventful'),
 																	'xing' => esc_html__('Xing (Pro)', 'eventful'),
 																),
+																'dependency' => array('show_social_media', '==', 'true'),
 															),
 															array(
 																'id'      => 'social_icon_shape',
@@ -955,28 +964,28 @@ class EventfulDisplay
 																'title'   => esc_html__('Icon Shape', 'eventful'),
 																'options' => array(
 																	'efp_circle'    => array(
-																		'image'       => EVENTFUL_URL . 'src/Admin/Framework/assets/img/circle-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/circle-icon.png',
 																		'text' => esc_html__('Circle', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'efp_rounded'   => array(
-																		'image'       => EVENTFUL_URL . 'src/Admin/Framework/assets/img/round-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/round-icon.png',
 																		'text' => esc_html__('Rounded', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'efp_square'    => array(
-																		'image'       => EVENTFUL_URL . 'src/Admin/Framework/assets/img/square-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/square-icon.png',
 																		'text' => esc_html__('Square', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'icon_only' => array(
-																		'image'       => EVENTFUL_URL . 'src/Admin/Framework/assets/img/only-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/only-icon.png',
 																		'text' => esc_html__('Icon only', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																),
 																'default' => 'efp_circle',
-																'dependency' => array('social_sharing_media', '!=', ''),
+																'dependency' => array('show_social_media|social_sharing_media', '==|!=', 'true|'),
 															),
 															array(
 																'id'      => 'social_icon_custom_color',
@@ -992,7 +1001,7 @@ class EventfulDisplay
 																	),
 																),
 																'default' => 'original',
-																'dependency' => array('social_sharing_media', '!=', ''),
+																'dependency' => array('show_social_media|social_sharing_media', '==|!=', 'true|'),
 															),
 															array(
 																'id'      => 'social_position',
@@ -1004,7 +1013,7 @@ class EventfulDisplay
 																	'right'  => wp_kses(__('<i class="icofont-align-right" title="Right"></i>', 'eventful'), array('i' => array('class' => array()))),
 																),
 																'default' => 'left',
-																'dependency' => array('social_sharing_media', '!=', ''),
+																'dependency' => array('show_social_media|social_sharing_media', '==|!=', 'true|'),
 															),
 															array(
 																'id'       => 'social_margin',
@@ -1019,7 +1028,7 @@ class EventfulDisplay
 																	'bottom' => '15',
 																	'left' => '15',
 																),
-																'dependency' => array('social_sharing_media', '!=', ''),
+																'dependency' => array('show_social_media|social_sharing_media', '==|!=', 'true|'),
 															),
 														),
 													),
@@ -1182,7 +1191,7 @@ class EventfulDisplay
 											'infinite_scroll' => esc_html__('Infinite Scroll (Ajax) (Pro)', 'eventful'),
 											'no_ajax'         => esc_html__('No Ajax (Normal Pagination) (Pro)', 'eventful'),
 										),
-										'default'    => 'infinite_scroll',
+										'default'    => 'ajax_load_more',
 										'dependency' => array('eventful_layout_preset|show_post_pagination', 'not-any|==', 'carousel_layout,filter_layout|true', true),
 									),
 									array(

@@ -1,6 +1,6 @@
 <?php
 
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 /**
  * The file functions.
@@ -193,17 +193,15 @@ class EventfulFunctions
 	 * @param  string $keyword keyword.
 	 * @param  int    $author_id author id.
 	 * @param  array  $selected_term_list term_list.
-	 * @param  int    $event_offset offset.
 	 * @param  array  $event_in post in.
 	 * @param  string $lang current lang.
 	 * @return array
 	 */
-	public static function modify_query_params($query_args, $keyword, $selected_term_list, $event_offset, $event_in = array(), $lang = '')
+	public static function modify_query_params($query_args, $keyword, $selected_term_list, $event_in = array(), $lang = '')
 	{
-		
+
 		if (!empty($keyword)) {
 			$query_args['s'] = $keyword;
-			$event_offset     = 0;
 		}
 		if (!empty($lang)) {
 			$query_args['lang'] = $lang;
@@ -247,7 +245,7 @@ class EventfulFunctions
 			}
 			$event_offset = 0;
 		}
-		$query_args['offset'] = $event_offset;
+		$query_args['offset'] = 0;
 		return $query_args;
 	}
 
@@ -270,7 +268,7 @@ class EventfulFunctions
 			$thumb_id = get_post_thumbnail_id($slide_id);
 		}
 
-		$placeholder_img = EVENTFUL_URL . 'src/assets/img/placeholder.png';
+		$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
 		$placeholder_img = apply_filters('eventful_no_thumb_placeholder', $placeholder_img);
 
 		if (empty($thumb_id) && !empty($placeholder_img)) {
@@ -292,9 +290,9 @@ class EventfulFunctions
 			if (('custom' === $image_sizes) && (!empty($event_image_width) && $thumb_full_src[1] >= $event_image_width) && (!empty($event_image_height) && $thumb_full_src[2] >= $event_image_height)) {
 				$hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
 
-				$image = eventful_resize($thumb_full_src[0], $event_image_width, $event_image_height, $hard_crop);
+				$image = self::eventful_resize($thumb_full_src[0], $event_image_width, $event_image_height, $hard_crop);
 				if ($show_2x_image && ($thumb_full_src[1] >= ($event_image_width * 2)) && $thumb_full_src[2] >= ($event_image_height * 2)) {
-					$image_resize_2x_url = eventful_resize($thumb_full_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
+					$image_resize_2x_url = self::eventful_resize($thumb_full_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
 				} elseif ($show_2x_image && (($event_image_width * 2) === $thumb_full_src[1]) && ($event_image_height * 2) === $thumb_full_src[2]) {
 					$image_resize_2x_url = $thumb_full_src[0];
 				}
@@ -604,5 +602,41 @@ class EventfulFunctions
 		}
 		// Return what we found.
 		return $template;
+	}
+
+	/**
+	 * Eventful dashboard capability.
+	 *
+	 * @return string
+	 */
+	public static function eventful_dashboard_capability()
+	{
+		return apply_filters('eventful_dashboard_capability', 'manage_options');
+	}
+
+	/**
+	 * This is just a tiny wrapper function for the class above so that there is no
+	 * need to change any code in your own WP themes. Usage is still the same :)
+	 *
+	 * @param  mixed $url image url.
+	 * @param  mixed $width image width.
+	 * @param  mixed $height height.
+	 * @param  mixed $crop crop.
+	 * @param  mixed $single single.
+	 * @param  mixed $upscale upscale.
+	 * @return statement
+	 */
+	public static function eventful_resize($url, $width = null, $height = null, $crop = null, $single = true, $upscale = false)
+	{
+		$eventful_resize = EventfulImageResizer::getInstance();
+		return $eventful_resize->process($url, $width, $height, $crop, $single, $upscale);
+	}
+
+	public static function is_the_events_calendar_installed()
+	{
+		$file_path = 'the-events-calendar/the-events-calendar.php';
+		$installed_plugins = get_plugins();
+
+		return isset($installed_plugins[$file_path]);
 	}
 }

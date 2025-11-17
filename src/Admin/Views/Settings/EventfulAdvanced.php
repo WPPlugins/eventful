@@ -31,6 +31,15 @@ class EventfulAdvanced {
 				'icon'   => 'icofont-code-alt',
 				'fields' => array(
 					array(
+						'id'         => 'seo_schema',
+						'type'       => 'switcher',
+						'title'      => esc_html__( 'SEO Schema Markup', 'eventful' ),
+						'text_on'    => esc_html__( 'Enabled', 'eventful' ),
+						'text_off'   => esc_html__( 'Disabled', 'eventful' ),
+						'text_width' => 100,
+						'default'    => true,
+					),
+					array(
 						'id'         => 'clean_up_data',
 						'type'       => 'checkbox',
 						'title'      => esc_html__('Clean-up Data on Deletion', 'eventful'),

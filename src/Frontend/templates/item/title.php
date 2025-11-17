@@ -9,7 +9,7 @@
  * @subpackage Eventful/public
  */
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 $event_title_margin = EventfulFunctions::eventful_metabox_value('event_title_margin', $event_title_setting);
 $event_title_margin_top = EventfulFunctions::eventful_metabox_value('top', $event_title_margin);

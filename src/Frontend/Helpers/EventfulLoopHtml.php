@@ -1,9 +1,9 @@
 <?php
 
-namespace ThemeAtelier\Eventful\Helpers;
+namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
-use ThemeAtelier\Eventful\Helpers\EventfulFunctions;
-use ThemeAtelier\Eventful\Helpers\EventfulQueryInside;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 
 /**
  * The file of query insides.
@@ -216,7 +216,11 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_post_content_with_thumb($sorter, $layout, $scode_id, $event, $options)
 	{
-
+		$eventful_event_meta 	= EventfulFunctions::eventful_metabox_value('eventful_event_meta', $sorter);
+		$event_fildes_fields 	= EventfulFunctions::eventful_metabox_value('eventful_event_fildes_group', $eventful_event_meta);
+		$show_event_fildes   	= EventfulFunctions::eventful_metabox_value('show_event_fildes', $eventful_event_meta);
+		$eventful_event_social_share   = EventfulFunctions::eventful_metabox_value('eventful_event_social_share', $sorter);
+		$show_social_media    = EventfulFunctions::eventful_metabox_value('show_social_media', $eventful_event_social_share);
 		if ($sorter) {
 			foreach ($sorter as $style_key => $style_value) {
 				switch ($style_key) {
@@ -230,59 +234,18 @@ class EventfulLoopHtml
 						self::eventful_content_html($sorter, $options, $event);
 						break;
 					case 'eventful_event_meta':
-						self::eventful_event_meta_html($sorter, $options, $event);
+						if ($event_fildes_fields && $show_event_fildes) {
+							self::eventful_event_meta_html($sorter, $options, $event);
+						}
 						break;
 					case 'eventful_event_social_share':
-						self::eventful_social_share_html($sorter, $options, $event);
+						if ($show_social_media) {
+							self::eventful_social_share_html($sorter, $options, $event);
+						}
 						break;
 				}
 			}
 		}
-	}
-
-	/**
-	 * Event content without thumb.
-	 *
-	 * @param string $layout Layout preset.
-	 * @param object $event visitor number.
-	 * @param array  $options Shortcode options.
-	 * @return void
-	 */
-	public static function eventful_post_content_without_thumb($sorter, $layout, $scode_id, $event, $options)
-	{
-		if ($sorter) {
-			foreach ($sorter as $style_key => $style_value) {
-				switch ($style_key) {
-					case 'eventful_event_title':
-						self::eventful_event_title($sorter, $layout, $options, $event);
-						break;
-					case 'eventful_event_content':
-						self::eventful_content_html($sorter, $options, $event);
-						break;
-					case 'eventful_event_meta':
-						self::eventful_event_meta_html($sorter, $options, $event);
-						break;
-					case 'eventful_event_social_share':
-						self::eventful_social_share_html($sorter, $options, $event);
-						break;
-				}
-			}
-		}
-	}
-
-	/**
-	 * HTML classes for Event.
-	 *
-	 * @return string
-	 */
-	public static function eventful_alt_post_class($options, $layout_preset)
-	{
-		if ('carousel_layout' === $layout_preset || 'grid_layout' === $layout_preset) {
-			$eventful_alt_post_class = 'eventful__item';
-		} else {
-			$eventful_alt_post_class = 'eventful__item';
-		}
-		return apply_filters('post_post_class_name', $eventful_alt_post_class);
 	}
 
 	/**
@@ -296,7 +259,7 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_pagination_bar($events_found, $options, $layout, $views_id, $paged = null, $on_screen = null)
 	{
-		$event_offset   = isset($options['eventful_event_offset']) ? $options['eventful_event_offset'] : 0;
+		$event_offset   = 0;
 		$events_found   = (int) $events_found - (int) $event_offset;
 		$event_limit    = isset($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 100000;
 		$event_limit    = ($event_limit > 0 && $events_found > $event_limit) ? $event_limit : $events_found;
@@ -419,6 +382,8 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_get_posts($options, $layout, $sorter, $eventful_query, $view_id)
 	{
+		$eventful_settings = get_option('eventful_settings');
+		$seo_schema     = isset($eventful_settings['seo_schema']) ? $eventful_settings['seo_schema'] : true;
 		$eventful_count = 1;
 		foreach ($eventful_query as $key => $event) {
 			self::eventful_post_loop($options, $layout, $sorter, $eventful_count, $view_id, $event);
@@ -436,24 +401,44 @@ class EventfulLoopHtml
 			$venue_name     = $event_location ? get_the_title($event_location) : '';
 			$venue_address  = $event_location ? get_post_meta($event_location, '_VenueAddress', true) : '';
 
-			// Build schema array
-			$event_schema = [
+			if ($seo_schema) {
+				// Add event schema to collector array
+				$schema_events[] = [
+					'@type' => 'Event',
+					'name'  => $event_title,
+					'description' => $event_desc,
+					'url'   => $event_url,
+					'startDate' => $event_start,
+					'endDate'   => $event_end,
+					'location'  => [
+						'@type'   => 'Place',
+						'name'    => $venue_name,
+						'address' => $venue_address
+					]
+				];
+			}
+		}
+
+		// Only output schema if we have events
+		if (!empty($schema_events) && $seo_schema) {
+			$schema_output = [
 				'@context' => 'https://schema.org',
-				'@type'    => 'Event',
-				'name'     => $event_title,
-				'description' => $event_desc,
-				'url'      => $event_url,
-				'startDate' => $event_start,
-				'endDate'   => $event_end,
-				'location'  => [
-					'@type'  => 'Place',
-					'name'   => $venue_name,
-					'address' => $venue_address
-				],
+				'@type'    => 'ItemList',
+				'itemListElement' => []
 			];
 
-			// Output JSON-LD schema
-			echo '<script type="application/ld+json">' . wp_json_encode($event_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>';
+			// Convert event array into an ItemList format
+			foreach ($schema_events as $index => $item) {
+				$schema_output['itemListElement'][] = [
+					'@type'    => 'ListItem',
+					'position' => $index + 1,
+					'item'     => $item
+				];
+			}
+
+			echo '<script type="application/ld+json">'
+				. wp_json_encode($schema_output, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+				. '</script>';
 		}
 	}
 
@@ -601,11 +586,7 @@ class EventfulLoopHtml
 			$pagination_type        = isset($options['event_pagination_type']) ? $options['event_pagination_type'] : 'ajax_load_more';
 			$pagination_type_mobile = isset($options['event_pagination_type_mobile']) ? $options['event_pagination_type_mobile'] : 'infinite_scroll';
 		}
-		$accordion_mode  = isset($options['accordion_mode']) ? $options['accordion_mode'] : '';
 		$advanced_filter = isset($options['eventful_advanced_filter']) ? $options['eventful_advanced_filter'] : false;
-		// Enqueue Settings.
-		$swiper_js   = isset($eventful_settings['eventful_swiper_js']) ? $eventful_settings['eventful_swiper_js'] : true;
-
 		$eventful_icofont_css = isset($eventful_settings['eventful_icofont_css']) ? $eventful_settings['eventful_icofont_css'] : true;
 		if ($eventful_icofont_css) {
 			wp_enqueue_style('eventful-icofont');
@@ -664,7 +645,6 @@ class EventfulLoopHtml
 		$margin_between_event      = isset($options['margin_between_event']['all']) ? (int) $options['margin_between_event']['all'] : 20;
 		$margin_between_event_half = $margin_between_event / 2;
 
-		$eventful_background_overlay       = EventfulFunctions::eventful_metabox_value('eventful_background_overlay', $options);
 		$event_inner_padding       = EventfulFunctions::eventful_metabox_value('eventful_event_inner_padding', $options);
 		$event_inner_padding_top = isset($event_inner_padding['top']) ? $event_inner_padding['top'] : '0';
 		$event_inner_padding_right = isset($event_inner_padding['right']) ? $event_inner_padding['right'] : '0';
