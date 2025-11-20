@@ -16,7 +16,7 @@
  * Plugin Name:       Eventful
  * Plugin URI:        https://wpeventful.com/
  * Description:       Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.
- * Version:           2.1.7
+ * Version:           2.1.8
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
@@ -43,7 +43,7 @@ use ThemeAtelier\Eventful\Includes\Eventful;
  * Rename this for your plugin and update it as you release new versions.
  */
 if (! defined('EVENTFUL_VERSION')) {
-	define('EVENTFUL_VERSION', '2.1.7');
+	define('EVENTFUL_VERSION', '2.1.8');
 }
 if (! defined('EVENTFUL_PLUGIN_NAME')) {
 	define('EVENTFUL_PLUGIN_NAME', 'eventful');
@@ -59,9 +59,6 @@ if (!defined('EVENTFUL_DIR_PATH')) {
 }
 if (!defined('EVENTFUL_DIR_URL')) {
 	define('EVENTFUL_DIR_URL', plugin_dir_url(__FILE__));
-}
-if (!defined('EVENTFUL_FILE_SRC')) {
-	define('EVENTFUL_FILE_SRC', EVENTFUL_FILE . 'src/');
 }
 if (!defined('EVENTFUL_DIR_URL_ADMIN')) {
 	define('EVENTFUL_DIR_URL_ADMIN', EVENTFUL_DIR_URL . 'src/Admin/');
@@ -96,17 +93,7 @@ function eventful_run()
 
 include_once ABSPATH . 'wp-admin/includes/plugin.php';
 if (! (is_plugin_active('eventful-pro/eventful-pro.php') || is_plugin_active_for_network('eventful-pro/eventful-pro.php'))) {
-	add_action('after_setup_theme', 'eventful_run');
-}
-
-add_action('activated_plugin', 'eventful_redirect_to');
-function eventful_redirect_to($plugin)
-{
-	if (EVENTFUL_BASENAME === $plugin) {
-		$redirect_url = admin_url('edit.php?post_type=eventful&page=eventful#get-start');
-		wp_safe_redirect($redirect_url);
-		exit();
-	}
+	eventful_run();
 }
 
 // Appsero init

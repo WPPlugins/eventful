@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-11-17 13:37+0000\n"
+"POT-Creation-Date: 2025-11-20 14:49+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,107 +14,107 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Admin/Admin.php:79, src/Admin/Framework/fields/group/group.php:25
+#: src/Admin/Admin.php:78, src/Admin/Framework/fields/group/group.php:25
 msgid "Add New"
 msgstr ""
 
-#: src/Admin/Admin.php:80, src/Admin/Admin.php:89, src/Admin/Admin.php:90, src/Admin/Views/EventfulSettings.php:42
+#: src/Admin/Admin.php:79, src/Admin/Admin.php:88, src/Admin/Admin.php:89, src/Admin/Views/EventfulSettings.php:42
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:97, src/Admin/Admin.php:98, src/Admin/Views/EventfulTools.php:33
+#: src/Admin/Admin.php:96, src/Admin/Admin.php:97, src/Admin/Views/EventfulTools.php:33
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/Admin.php:189, src/Admin/Views/Generator/EventfulDetailSettings.php:112, src/Admin/Views/Generator/EventfulDisplay.php:447, src/Admin/Views/Generator/EventfulFilterPost.php:134, src/Admin/Views/Generator/EventfulTypography.php:85
+#: src/Admin/Admin.php:188, src/Admin/Views/Generator/EventfulDetailSettings.php:112, src/Admin/Views/Generator/EventfulDisplay.php:447, src/Admin/Views/Generator/EventfulFilterPost.php:134, src/Admin/Views/Generator/EventfulTypography.php:85
 msgid "Title"
 msgstr ""
 
-#: src/Admin/Admin.php:190, src/Admin/Admin.php:254, src/Admin/HelpPage/Help.php:884
+#: src/Admin/Admin.php:189, src/Admin/Admin.php:253, src/Admin/HelpPage/Help.php:884
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:191
+#: src/Admin/Admin.php:190
 msgid "Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:192
+#: src/Admin/Admin.php:191
 msgid "Date"
 msgstr ""
 
-#: src/Admin/Admin.php:253
+#: src/Admin/Admin.php:252
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:255, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51, src/Admin/Views/EventfulTools.php:42
+#: src/Admin/Admin.php:254, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51, src/Admin/Views/EventfulTools.php:42
 msgid "Eventful"
 msgstr ""
 
-#: src/Admin/Admin.php:256
+#: src/Admin/Admin.php:255
 msgid "All Layouts"
 msgstr ""
 
-#: src/Admin/Admin.php:257
+#: src/Admin/Admin.php:256
 msgid "Add Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:258, src/Admin/Admin.php:259
+#: src/Admin/Admin.php:257, src/Admin/Admin.php:258
 msgid "Add New Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:260
+#: src/Admin/Admin.php:259
 msgid "Edit Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:261
+#: src/Admin/Admin.php:260
 msgid "View Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:262
+#: src/Admin/Admin.php:261
 msgid "Eventful Generator"
 msgstr ""
 
-#: src/Admin/Admin.php:263
+#: src/Admin/Admin.php:262
 msgid "Search Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:264
+#: src/Admin/Admin.php:263
 msgid "Parent Generated Shortcode:"
 msgstr ""
 
-#: src/Admin/Admin.php:265
+#: src/Admin/Admin.php:264
 msgid "No Shortcode found."
 msgstr ""
 
-#: src/Admin/Admin.php:266
+#: src/Admin/Admin.php:265
 msgid "No Shortcode found in Trash."
 msgstr ""
 
-#: src/Admin/Admin.php:273, src/Admin/Admin.php:274
+#: src/Admin/Admin.php:272, src/Admin/Admin.php:273
 msgid "Eventful Shortcode"
 msgstr ""
 
-#: src/Includes/Eventful.php:103
+#: src/Includes/Eventful.php:131
 msgid "Eventful plugin requires installing The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:104
+#: src/Includes/Eventful.php:132
 msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:105, src/Admin/HelpPage/Help.php:258
+#: src/Includes/Eventful.php:133, src/Admin/HelpPage/Help.php:258
 msgid "Install Now"
 msgstr ""
 
-#: src/Includes/Eventful.php:93
+#: src/Includes/Eventful.php:121
 msgid "Eventful plugin requires activate The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:94
+#: src/Includes/Eventful.php:122
 msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:95
+#: src/Includes/Eventful.php:123
 msgid "Activate Now"
 msgstr ""
 
@@ -445,76 +445,80 @@ msgid "Advanced Typography for Each Elements."
 msgstr ""
 
 #: src/Admin/HelpPage/Help.php:890
+msgid "Tools (Export/Import)"
+msgstr ""
+
+#: src/Admin/HelpPage/Help.php:895
 msgid "Events Schema SEO Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:896
+#: src/Admin/HelpPage/Help.php:901
 msgid "Compatible With Elementor"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:903
+#: src/Admin/HelpPage/Help.php:908
 msgid "Gutenberg Blocks"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:912
+#: src/Admin/HelpPage/Help.php:917
 msgid "Upgrade To PRO & Enjoy Advanced Features!"
 msgstr ""
 
 #. translators: %s: Number of people using Eventful (e.g., 1300+).
-#: src/Admin/HelpPage/Help.php:916
+#: src/Admin/HelpPage/Help.php:921
 msgid "Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:921
+#: src/Admin/HelpPage/Help.php:926
 msgid "Upgrade to Pro Now!"
 msgstr ""
 
 #. translators: %s: Refund Policy link.
-#: src/Admin/HelpPage/Help.php:926
+#: src/Admin/HelpPage/Help.php:931
 msgid "14-Day No-Questions-Asked %s"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:926
+#: src/Admin/HelpPage/Help.php:931
 msgid "Refund Policy"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:929
+#: src/Admin/HelpPage/Help.php:934
 msgid "See All Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:930
+#: src/Admin/HelpPage/Help.php:935
 msgid "Pro Live Demo"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:937
+#: src/Admin/HelpPage/Help.php:942
 msgid "NO NEED TO TAKE OUR WORD FOR IT"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:938
+#: src/Admin/HelpPage/Help.php:943
 msgid "Our Users Love Eventful Pro!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:944
+#: src/Admin/HelpPage/Help.php:949
 msgid "Great plugin with clean codes. Its codebase demonstrates a high standard of cleanliness and efficiency, reflecting thoughtful development practices geared towards performance and user accessibility."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:949, src/Admin/HelpPage/Help.php:952
+#: src/Admin/HelpPage/Help.php:954, src/Admin/HelpPage/Help.php:957
 msgid "Prexius"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:961
+#: src/Admin/HelpPage/Help.php:966
 msgid "I had an issue and Foysal helped me very efficiently and fast. 10/10"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:966, src/Admin/HelpPage/Help.php:969
+#: src/Admin/HelpPage/Help.php:971, src/Admin/HelpPage/Help.php:974
 msgid "Ivanmvian"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:978
+#: src/Admin/HelpPage/Help.php:983
 msgid "Great plugin at a killer price. It does the basic job easily and customization features go deep. Really fast customer support also noteworthy.Thanks!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:983, src/Admin/HelpPage/Help.php:986
+#: src/Admin/HelpPage/Help.php:988, src/Admin/HelpPage/Help.php:991
 msgid "Albertmargeli"
 msgstr ""
 

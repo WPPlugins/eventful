@@ -23,6 +23,23 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
  */
 class Eventful
 {
+      /**
+     * The unique identifier of this plugin.
+     *
+     * @since    1.0.0
+     * @access   protected
+     * @var      string    $plugin_name    The string used to uniquely identify this plugin.
+     */
+    protected $plugin_name = EVENTFUL_BASENAME;
+
+    /**
+     * The current version of the plugin.
+     *
+     * @since    1.0.0
+     * @access   protected
+     * @var      string    $version    The current version of the plugin.
+     */
+    protected $version;
     /**
      * Main Loader.
      *
@@ -46,10 +63,12 @@ class Eventful
      */
     public function __construct()
     {
+        
         $this->load_dependencies();
         $this->define_admin_hooks();
         $this->define_public_hooks();
         add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
+        add_action('activated_plugin', [$this, 'eventful_redirect_to']);
         add_action('plugins_loaded', [$this, 'init']);
     }
 
@@ -58,6 +77,15 @@ class Eventful
         load_textdomain('eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters('plugin_locale', get_locale(), 'eventful') . '.mo');
         load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
     }
+
+    public function eventful_redirect_to($plugin)
+    {
+        if (EVENTFUL_BASENAME === $plugin) {
+            $redirect_url = admin_url('edit.php?post_type=eventful&page=eventful#get-start');
+            exit(wp_kses_post(wp_safe_redirect($redirect_url)));
+        }
+    }
+
     public function init()
     {
         if (!class_exists('Tribe__Events__Main')) {
@@ -158,7 +186,7 @@ class Eventful
      */
     private function define_admin_hooks()
     {
-        $plugin_admin = new Admin(EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION);
+        $plugin_admin = new Admin($this->get_plugin_name(), $this->get_version());
 
         $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
         $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
@@ -167,10 +195,10 @@ class Eventful
         $this->loader->add_action('manage_eventful_posts_custom_column', $plugin_admin, 'display_eventful_admin_fields', 10, 2);
 
         // Import Export.
-		$import_export = new Import_Export( EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION );
+        $import_export = new Import_Export($this->get_plugin_name(), $this->get_version());
 
-		add_action( 'wp_ajax_eventful_export_shortcodes', array( $import_export, 'export_shortcodes' ) );
-		add_action( 'wp_ajax_eventful_import_shortcodes', array( $import_export, 'import_shortcodes' ) );
+        add_action('wp_ajax_eventful_export_shortcodes', array($import_export, 'export_shortcodes'));
+        add_action('wp_ajax_eventful_import_shortcodes', array($import_export, 'import_shortcodes'));
     }
 
     /**
@@ -183,7 +211,7 @@ class Eventful
     private function define_public_hooks()
     {
 
-        $plugin_public = new Frontend(EVENTFUL_PLUGIN_NAME, EVENTFUL_VERSION);
+        $plugin_public = new Frontend($this->get_plugin_name(), $this->get_version());
 
         $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
         $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
@@ -197,5 +225,29 @@ class Eventful
     public function run()
     {
         $this->loader->run();
+    }
+
+
+    	/**
+	 * The name of the plugin used to uniquely identify it within the context of
+	 * WordPress and to define internationalization functionality.
+	 *
+	 * @since     1.0.0
+	 * @return    string    The name of the plugin.
+	 */
+	public function get_plugin_name()
+	{
+		return $this->plugin_name;
+	}
+
+        /**
+     * Retrieve the version number of the plugin.
+     *
+     * @since     1.0.0
+     * @return    string    The version number of the plugin.
+     */
+    public function get_version()
+    {
+        return $this->version;
     }
 }

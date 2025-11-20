@@ -887,6 +887,11 @@ class Help
                                 </li>
 
                                 <li class="themeatelier-body">
+                                    <span class="themeatelier-title"><?php echo esc_html__('Tools (Export/Import)', 'eventful'); ?></span>
+                                    <span class="themeatelier-free themeatelier-check-icon"></span>
+                                    <span class="themeatelier-pro themeatelier-check-icon"></span>
+                                </li>
+                                <li class="themeatelier-body">
                                     <span class="themeatelier-title"><?php echo esc_html__('Events Schema SEO Support', 'eventful'); ?></span>
                                     <span class="themeatelier-free themeatelier-check-icon"></span>
                                     <span class="themeatelier-pro themeatelier-check-icon"></span>

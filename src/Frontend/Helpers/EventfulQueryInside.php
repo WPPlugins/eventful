@@ -145,7 +145,7 @@ class EventfulQueryInside
 			foreach ($advanced_filters as $advanced_filter) {
 				switch ($advanced_filter) {
 					case 'filter_option':
-						$taxonomy_types = isset($view_options['eventful_filter_options']['eventful_taxonomy_and_terms']) && !empty($view_options['eventful_filter_options']['eventful_taxonomy_and_terms']) ? $view_options['eventful_filter_options']['eventful_taxonomy_and_terms'] : '';
+						$taxonomy_types = isset($view_options['eventful_filter_options']['filter_options_group']) && !empty($view_options['eventful_filter_options']['filter_options_group']) ? $view_options['eventful_filter_options']['filter_options_group'] : '';
 						if (!$taxonomy_types) {
 							break;
 						}

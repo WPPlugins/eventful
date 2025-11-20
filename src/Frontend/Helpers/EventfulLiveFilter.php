@@ -175,7 +175,7 @@ class EventfulLiveFilter
 		$query_post_ids               = get_posts($query_args);
 		$is_term_intersect            = true;
 
-		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, 0, $query_post_ids, $eventful_lang);
+		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_post_ids, $eventful_lang, $options);
 
 		$eventful_query  = array();
 		self::eventful_live_filter_options($options, $query_args, $eventful_gl_id, $is_term_intersect, $selected_term_list, $last_filter);
@@ -317,7 +317,6 @@ class EventfulLiveFilter
 												$count_post_ids = get_posts($count_query);
 												$term_post_count = count(array_intersect($count_post_ids, $all_post_ids));
 											}
-
 											if (!$hide_empty || ($hide_empty && $term_post_count > 0)) {
 												$push_item = self::eventful_filter_style($filter_option_columns, $item, $btn_style, $ajax_filter_icon, $filter_option, $label, $all_text, $align, $show_count, $term, $p_term->name, $term_post_count, $id, $selected, $checked)['push_item'];
 												array_push($newterm_array[$index], $push_item);
@@ -370,7 +369,7 @@ class EventfulLiveFilter
 		$query_post_ids               = get_posts($query_args);
 		$is_term_intersect = true;
 
-		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, 0, $query_post_ids, $eventful_lang);
+		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_post_ids, $eventful_lang, $options);
 		self::eventful_live_filter_options($options, $query_args, $eventful_gl_id, $is_term_intersect, $selected_term_list, $last_filter);
 		wp_die();
 	}
