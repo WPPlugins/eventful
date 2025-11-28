@@ -69,7 +69,6 @@ class EventfulQueryInside
 				'suppress_filters'    => false,
 				'ignore_sticky_posts' => $sticky_post_position,
 				'posts_per_page'      => $event_per_page,
-				'offset'              => (int) $event_offset,
 			);
 		} else {
 			$args = array(
@@ -78,7 +77,6 @@ class EventfulQueryInside
 				'ignore_sticky_posts' => $sticky_post_position,
 				'posts_per_page'      => $event_per_page,
 				'paged'               => $paged,
-				'offset'              => (int) $offset + (int) $event_offset,
 			);
 		}
 		$event_filter = isset($view_options['event_filter']) ? $view_options['event_filter'] : 'latest';

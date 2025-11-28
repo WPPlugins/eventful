@@ -15,6 +15,7 @@ namespace ThemeAtelier\Eventful\Admin;
 
 use ThemeAtelier\Eventful\Admin\TADiscountPage\TADiscountPage;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
+use ThemeAtelier\Eventful\Admin\Eventful_Duplicator;
 use ThemeAtelier\Eventful\Admin\Helpers\ReviewNotice;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
 use ThemeAtelier\Eventful\Admin\Preview\Preview;
@@ -50,6 +51,7 @@ class Admin
         Help::instance();
         new DBUpdates();
         new Preview();
+        new Eventful_Duplicator();
         new TADiscountPage();
     }
 

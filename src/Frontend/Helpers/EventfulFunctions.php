@@ -2,6 +2,8 @@
 
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
+use TEC\Events_Pro\Custom_Tables\V1\Models\Series_Relationship;
+
 /**
  * The file functions.
  *
@@ -243,9 +245,7 @@ class EventfulFunctions
 				$query_args['tax_query'] = $tax_settings;
 				$query_args['meta_query'] = $meta_settings;
 			}
-			$event_offset = 0;
 		}
-		$query_args['offset'] = 0;
 		return $query_args;
 	}
 
@@ -336,10 +336,9 @@ class EventfulFunctions
 			$selected_meta        = isset($each_meta['select_event_fildes']) ? $each_meta['select_event_fildes'] : '';
 			$meta_venue_map_link        = isset($each_meta['meta_venue_map_link']) ? $each_meta['meta_venue_map_link'] : '';
 			$venue_phone_icon        = isset($each_meta['venue_phone_icon']) ? $each_meta['venue_phone_icon'] : '';
-			$meta_date_format     = isset($each_meta['event_meta_fildes_date_format']) ? $each_meta['event_meta_fildes_date_format'] : 'j F, Y g:i A';
-			$event_date_style   = isset($each_meta['event_meta_fildes_date_type']) ? $each_meta['event_meta_fildes_date_type'] : 'start_date';
+			$meta_date_format     = isset($each_meta['event_meta_fildes_date_format']) ? $each_meta['event_meta_fildes_date_format'] : 'j F, Y';
+			$event_date_style   = isset($each_meta['event_meta_fildes_date_type']) ? $each_meta['event_meta_fildes_date_type'] : 'start_date_time_with_end_date_time';
 			$custom_date_format   = isset($each_meta['event_meta_fildes_custom_date_format']) ? $each_meta['event_meta_fildes_custom_date_format'] : 'j F, Y g:i A';
-
 
 			$meta_icon      = !empty($each_meta['select_event_fildes_icon']) ? sprintf('<i class="' . $each_meta['select_event_fildes_icon'] . '"></i>') : '';
 			$start_tag      =  	'<span class="event_meta_address">';
@@ -483,7 +482,7 @@ class EventfulFunctions
 					}
 					echo wp_kses($meta_icon, $allowed_html); ?>
 					<time class="entry-date published updated"><?php echo wp_kses_post($event_date); ?></time>
-<?php
+		<?php
 					echo wp_kses_post($meta_tag_end);
 					break;
 			}
@@ -638,5 +637,170 @@ class EventfulFunctions
 		$installed_plugins = get_plugins();
 
 		return isset($installed_plugins[$file_path]);
+	}
+
+	public static function eventful_seo_schema_script($eventful_query)
+	{
+		$eventful_settings = get_option('eventful_settings');
+		$seo_schema     = isset($eventful_settings['seo_schema']) ? $eventful_settings['seo_schema'] : true;
+		$schema_events = []; // ← collect all event schema here
+
+		foreach ($eventful_query as $key => $event) {
+			// Collect event data
+			$event_id       = $event->ID;
+			$event_title    = get_the_title($event_id);
+			$event_desc     = get_the_excerpt($event_id);
+			$event_url      = get_permalink($event_id);
+			$event_start    = tribe_get_start_date($event_id, true, 'Y-m-d H:i:s');
+			$event_end      = tribe_get_end_date($event_id, true, 'Y-m-d H:i:s');
+			$event_location = get_post_meta($event_id, '_EventVenueID', true);
+
+			$venue_name     = $event_location ? get_the_title($event_location) : '';
+			$venue_address  = $event_location ? get_post_meta($event_location, '_VenueAddress', true) : '';
+
+			if ($seo_schema) {
+				// Add event schema to collector array
+				$schema_events[] = [
+					'@type' => 'Event',
+					'name'  => $event_title,
+					'description' => $event_desc,
+					'url'   => $event_url,
+					'startDate' => $event_start,
+					'endDate'   => $event_end,
+					'location'  => [
+						'@type'   => 'Place',
+						'name'    => $venue_name,
+						'address' => $venue_address
+					]
+				];
+			}
+		}
+
+		// Only output schema if we have events
+		if (!empty($schema_events) && $seo_schema) {
+			$formatted_events = [];
+			foreach ($schema_events as $event_schema) {
+				$formatted_events[] = array_merge([
+					'@context' => 'https://schema.org',
+				], $event_schema);
+			}
+
+			echo '<script type="application/ld+json">'
+				. wp_json_encode($formatted_events, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+				. '</script>';
+		}
+	}
+
+	/**
+	 * Show event thumb category.
+	 *
+	 * @param integer $event_id The event ID.
+	 * @return statement.
+	 */
+	public static function eventful_thumb_meta(
+		$event,
+		$type, // 'taxonomy' or 'date'
+		$position,
+		$color,
+		$bg_color,
+		$taxonomy = '',
+		$side = '',
+		$background_color = '',
+		$background_gradient_color = '',
+		$background_gradient_direction = '',
+		$gradient = false,
+		$theme_style = '',
+		$meta_alignment = '',
+		$options = '',
+	) {
+		// Gradient styles
+		$gradient_style = '';
+		if ($gradient) {
+			$gradient_style = '--gradient_bg_start: ' . esc_attr($background_color) . ';  --gradient_bg_end: ' . esc_attr($background_gradient_color) . '; --gradient_direction: ' . esc_attr($background_gradient_direction) . '; --meta_alignment: ' . esc_attr($meta_alignment) . ';';
+		}
+
+		// Base icon markup
+		$icon = '';
+		if ($type === 'taxonomy') {
+			if ($taxonomy === 'tribe_events_cat') {
+				$icon = '<i class="icofont-ui-folder"></i>';
+			} else {
+				$icon = '<i class="icofont-tags"></i>';
+			}
+		} elseif ($type === 'date') {
+			$icon = '<i class="icofont-clock-time"></i>';
+		}
+
+		// ========== CONTENT GENERATION ==========
+		$content = '';
+
+		// ---- 1. TAXONOMY MODE ----
+		if ($type === 'taxonomy' && !empty($taxonomy)) {
+
+			$terms = get_the_terms($event->ID, $taxonomy);
+
+			if (!empty($terms) && !is_wp_error($terms)) {
+				$first = reset($terms);
+
+				if ($first) {
+					$content = '<a href="' . esc_url(get_tag_link($first->term_id)) . '"><li>' .
+						$icon . esc_html($first->name) .
+						'</li></a>';
+				}
+			}
+		}
+
+		// ---- 2. DATE MODE ----
+		elseif ($type === 'date') {
+			if ($theme_style === 'theme_three') {
+				$event_date_style    = EventfulFunctions::eventful_metabox_value('event_thumb_meta_date_type', $options);
+				$meta_date_format  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_date_format', $options);
+				$custom_date_format  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_custom_date_format', $options);
+
+				if ('start_date' === $event_date_style) {
+					if ('custom' === $meta_date_format) {
+						$event_date = tribe_get_start_date($event->ID, false, $custom_date_format);
+					} else {
+						$event_date = tribe_get_start_date($event->ID, false, $meta_date_format);
+					}
+				} elseif ('end_date' === $event_date_style) {
+					if ('custom' === $meta_date_format) {
+						$event_date = tribe_get_end_date($event->ID, false, $custom_date_format);
+					} else {
+						$event_date = tribe_get_end_date($event->ID, false, $meta_date_format);
+					}
+				} else {
+					if ('custom' === $meta_date_format) {
+						$event_date = tribe_get_start_date($event->ID, true, $custom_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $custom_date_format);
+					} else {
+						$event_date = tribe_get_start_date($event->ID, true, $meta_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $meta_date_format);
+					}
+				}
+
+				$content = '<li>' . $icon . '
+	            <span class="date">' . esc_html($event_date) . '</span></li>
+	        ';
+			} else {
+				$day = tribe_get_start_date($event->ID, false, 'd');
+				$month = tribe_get_start_date($event->ID, false, 'M');
+
+				$content = '<li>
+				<span class="day">' . esc_html($day) . '</span><br>
+				<span class="month">' . esc_html($month) . '</span>
+				</li>';
+			}
+		}
+
+		// ========== OUTPUT WRAPPER ==========
+		?>
+		<div class="eventful__item--archive <?php echo esc_attr($position . ' ' . $side); ?>"
+			style="--text_color: <?php echo esc_attr($color); ?>; 
+                --bg_color: <?php echo esc_attr($bg_color); ?>;
+                <?php echo wp_kses_post($gradient_style); ?>">
+			<?php if (!empty($content)) : ?>
+				<?php echo wp_kses_post($content); ?>
+			<?php endif; ?>
+		</div>
+<?php
 	}
 }

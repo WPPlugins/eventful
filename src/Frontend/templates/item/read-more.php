@@ -63,11 +63,11 @@ $readmore_color_button = isset($eventful_event_content['readmore_color_button'])
 $read_more_color_text = isset($readmore_color_button['text']) ? $readmore_color_button['text'] : '#111111';
 $read_more_color_hover_text = isset($readmore_color_button['hover_text']) ? $readmore_color_button['hover_text'] : '#ffffff';
 $read_more_color_bg = isset($readmore_color_button['bg']) ? $readmore_color_button['bg'] : 'transparent';
-$read_more_color_hover_bg = isset($readmore_color_button['hover_bg']) ? $readmore_color_button['hover_bg'] : '#0015b5';
+$read_more_color_hover_bg = isset($readmore_color_button['hover_bg']) ? $readmore_color_button['hover_bg'] : '#222222';
 
 $readmore_color_text = isset($eventful_event_content['readmore_color_text']) ? $eventful_event_content['readmore_color_text'] : '';
 $readmore_color_text_color = isset($readmore_color_text['color']) ? $readmore_color_text['color'] : '#111111';
-$read_more_color_text_hover_color = isset($readmore_color_text['hover_color']) ? $readmore_color_text['hover_color'] : '#0015b5';
+$read_more_color_text_hover_color = isset($readmore_color_text['hover_color']) ? $readmore_color_text['hover_color'] : '#222222';
 
 if ($read_more_type === 'button') {
     $read_more_color = "--read_more_color_text: $read_more_color_text; --read_more_color_hover_text: $read_more_color_hover_text; --read_more_color_bg: $read_more_color_bg; --read_more_color_hover_bg: $read_more_color_hover_bg;";

@@ -87,15 +87,8 @@ if ( ! class_exists( 'EventfulField_select' ) ) {
               echo '<option value="">'. esc_attr( $args['placeholder'] ) .'</option>';
             }
           }
-          // if ( $multiple_type ) {
-					// 	$options = array_merge(
-					// 		$options,
-					// 		array(
-					// 			'multiple_post_type' => esc_html__( 'Multiple Event Types', 'eventful' ),
-					// 		)
-					// 	);
-					// }
           
+          $selected_value = '';
           foreach ( $options as $option_key => $option ) {
 
             if ( is_array( $option ) && ! empty( $option ) ) {
@@ -111,12 +104,18 @@ if ( ! class_exists( 'EventfulField_select' ) ) {
 
             } else {
               $selected = ( in_array( $option_key, $this->value ) ) ? ' selected' : '';
+              if ( in_array( $option_key, $this->value ) ) {
+								$selected_value = $option_key;
+							}
               echo '<option value="'. esc_attr( $option_key ) .'" '. esc_attr( $selected ) .'>'. esc_attr( $option ) .'</option>';
             }
 
           }
 
           echo '</select>';
+          if ( isset( $args['preview'] ) && $args['preview'] ) {
+						echo '<img src="' . esc_url( EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/theme/' . $selected_value . '.webp' ) . '" class="theme_preview">';
+					}
 
         } else {
 

@@ -19,7 +19,7 @@ $event_content_margin_left = !empty($event_content_margin['left']) ? $event_cont
 $event_content_margin = "{$event_content_margin_top}px {$event_content_margin_right}px {$event_content_margin_bottom}px {$event_content_margin_left}px;";
 
 $_event_content_typography   = isset($options['event_content_typography']) ? $options['event_content_typography'] : array();
-$event_content_color = isset($_event_content_typography['color']) ? $_event_content_typography['color'] : '#444444';
+$event_content_color = isset($_event_content_typography['color']) ? $_event_content_typography['color'] : '#cccccc';
 $event_content_font_family = isset($_event_content_typography['font-family']) ? $_event_content_typography['font-family'] : '';
 $event_content_font_weight = !empty($_event_content_typography['font-weight']) ? $_event_content_typography['font-weight'] : '400';
 $event_content_font_style = !empty($_event_content_typography['font-style']) ? $_event_content_typography['font-style'] : 'normal';

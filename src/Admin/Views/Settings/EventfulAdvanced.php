@@ -31,6 +31,12 @@ class EventfulAdvanced {
 				'icon'   => 'icofont-code-alt',
 				'fields' => array(
 					array(
+						'id'         => 'clean_up_data',
+						'type'       => 'checkbox',
+						'title'      => esc_html__('Clean-up Data on Deletion', 'eventful'),
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Delete all Eventful data from the database on plugin uninstalling and deletion.', 'eventful') . '</div>',
+					),
+					array(
 						'id'         => 'seo_schema',
 						'type'       => 'switcher',
 						'title'      => esc_html__( 'SEO Schema Markup', 'eventful' ),
@@ -38,12 +44,6 @@ class EventfulAdvanced {
 						'text_off'   => esc_html__( 'Disabled', 'eventful' ),
 						'text_width' => 100,
 						'default'    => true,
-					),
-					array(
-						'id'         => 'clean_up_data',
-						'type'       => 'checkbox',
-						'title'      => esc_html__('Clean-up Data on Deletion', 'eventful'),
-						'title_help' => __('Delete all Eventful data from the database on plugin uninstalling and deletion.', 'eventful'),
 					),
 					array(
 						'type'    => 'subheading',

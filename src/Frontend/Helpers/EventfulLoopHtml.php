@@ -134,8 +134,9 @@ class EventfulLoopHtml
 	public static function eventful_event_thumb_html($sorter, $scode_id, $event, $options, $layout)
 	{
 		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
-		$eventful_page_link_type  = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
 		$eventful_link_rel        = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $sorter);
+		$eventful_page_link_type  = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
+		$event_thumb_meta  = EventfulFunctions::eventful_metabox_value('event_thumb_meta', $options);
 		$eventful_post_type       = 'tribe_events';
 
 		$is_attachment       = false;
@@ -202,7 +203,7 @@ class EventfulLoopHtml
 			ob_start();
 			include EventfulFunctions::eventful_locate_template('item/event-meta.php');
 			$item_meta = apply_filters('eventful_item_meta', ob_get_clean());
-			echo wp_kses_post($item_meta);
+			echo $item_meta;
 		}
 	}
 
@@ -382,63 +383,10 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_get_posts($options, $layout, $sorter, $eventful_query, $view_id)
 	{
-		$eventful_settings = get_option('eventful_settings');
-		$seo_schema     = isset($eventful_settings['seo_schema']) ? $eventful_settings['seo_schema'] : true;
 		$eventful_count = 1;
 		foreach ($eventful_query as $key => $event) {
 			self::eventful_post_loop($options, $layout, $sorter, $eventful_count, $view_id, $event);
 			$eventful_count++;
-
-			// Collect event data
-			$event_id       = $event->ID;
-			$event_title    = get_the_title($event_id);
-			$event_desc     = get_the_excerpt($event_id);
-			$event_url      = get_permalink($event_id);
-			$event_start    = get_post_meta($event_id, '_EventStartDate', true);
-			$event_end      = get_post_meta($event_id, '_EventEndDate', true);
-			$event_location = get_post_meta($event_id, '_EventVenueID', true);
-
-			$venue_name     = $event_location ? get_the_title($event_location) : '';
-			$venue_address  = $event_location ? get_post_meta($event_location, '_VenueAddress', true) : '';
-
-			if ($seo_schema) {
-				// Add event schema to collector array
-				$schema_events[] = [
-					'@type' => 'Event',
-					'name'  => $event_title,
-					'description' => $event_desc,
-					'url'   => $event_url,
-					'startDate' => $event_start,
-					'endDate'   => $event_end,
-					'location'  => [
-						'@type'   => 'Place',
-						'name'    => $venue_name,
-						'address' => $venue_address
-					]
-				];
-			}
-		}
-
-		// Only output schema if we have events
-		if (!empty($schema_events) && $seo_schema) {
-			$schema_output = [
-				'@context' => 'https://schema.org',
-				'@type'    => 'ItemList',
-				'itemListElement' => []
-			];
-
-			// Convert event array into an ItemList format
-			foreach ($schema_events as $index => $item) {
-				$schema_output['itemListElement'][] = [
-					'@type'    => 'ListItem',
-					'position' => $index + 1,
-					'item'     => $item
-				];
-			}
-
-			echo '<script type="application/ld+json">'
-				. wp_json_encode($schema_output, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-				. '</script>';
 		}
 	}
 
@@ -477,7 +425,9 @@ class EventfulLoopHtml
 	public static function eventful_post_loop($options, $layout, $sorter, $eventful_count, $scode_id, $event)
 	{
 		$number_of_columns = EventfulFunctions::eventful_metabox_value('eventful_number_of_columns', $options);
+		$template_style         = EventfulFunctions::eventful_metabox_value('template_style', $options);
 		$content_template_style         = EventfulFunctions::eventful_metabox_value('content_template_style', $options);
+		$theme_style         = EventfulFunctions::eventful_metabox_value('theme_style', $options);
 		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
 		$event_thumb_zoom        = isset($_event_thumb_setting['event_thumb_zoom']) ? $_event_thumb_setting['event_thumb_zoom'] : 'none';
 		$event_thumb_gray_scale        = isset($_event_thumb_setting['event_thumb_gray_scale']) ? $_event_thumb_setting['event_thumb_gray_scale'] : 'none';
@@ -497,10 +447,16 @@ class EventfulLoopHtml
 
 		if (('carousel_layout' === $layout || 'grid_layout' === $layout)) {
 			echo '<div class="' . esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)) . '">';
-			if ('default' === $content_template_style) {
+			if ('custom' === $template_style) {
 				echo '<div class="' . esc_attr($item_wrapper_class) . '" data-id="' . esc_attr($event->ID) . '">';
 				self::eventful_post_content_with_thumb($sorter, $layout, $scode_id, $event, $options);
 				echo '</div>';
+			} else {
+				if ($theme_style) {
+					echo '<div class="pre_made ' . esc_attr($item_wrapper_class . ' ' . $theme_style) . '" data-id="' . esc_attr($event->ID) . '">';
+					self::eventful_post_content_with_thumb($sorter, $layout, $scode_id, $event, $options);
+					echo '</div>';
+				}
 			}
 			echo '</div>';
 		}
@@ -717,10 +673,14 @@ class EventfulLoopHtml
 
 		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;--margin_between_event_half: {$margin_between_event_half}px;";
 
-		if ('carousel_layout' === $layout_preset) {
-			include EventfulFunctions::eventful_locate_template('carousel.php');
-		} elseif ('grid_layout' === $layout_preset) {
-			include EventfulFunctions::eventful_locate_template('grid.php');
+		if ($eventful_query) {
+			if ('carousel_layout' === $layout_preset) {
+				include EventfulFunctions::eventful_locate_template('carousel.php');
+			} elseif ('grid_layout' === $layout_preset) {
+				include EventfulFunctions::eventful_locate_template('grid.php');
+			}
+		} else {
+			echo '<div style="text-align: center;">' . esc_html__('No events found based on your criteria.', 'eventful') . '</div>';
 		}
 	}
 }

@@ -34,17 +34,17 @@ if ($show_pagination) {
 	$load_more_text_color = isset($eventful_loadmore_btn_color['text_color']) ? $eventful_loadmore_btn_color['text_color'] : '#5e5e5e';
 	$load_more_text_hcolor = isset($eventful_loadmore_btn_color['text_hcolor']) ? $eventful_loadmore_btn_color['text_hcolor'] : '#ffffff';
 	$load_more_border_color = isset($eventful_loadmore_btn_color['border_color']) ? $eventful_loadmore_btn_color['border_color'] : '#bbbbbb';
-	$load_more_border_hcolor = isset($eventful_loadmore_btn_color['border_hcolor']) ? $eventful_loadmore_btn_color['border_hcolor'] : '#0015b5';
+	$load_more_border_hcolor = isset($eventful_loadmore_btn_color['border_hcolor']) ? $eventful_loadmore_btn_color['border_hcolor'] : '#222222';
 	$load_more_background = isset($eventful_loadmore_btn_color['background']) ? $eventful_loadmore_btn_color['background'] : '#ffffff';
-	$load_more_active_background = isset($eventful_loadmore_btn_color['active_background']) ? $eventful_loadmore_btn_color['active_background'] : '#0015b5';
+	$load_more_active_background = isset($eventful_loadmore_btn_color['active_background']) ? $eventful_loadmore_btn_color['active_background'] : '#222222';
 	
 	$eventful_pagination_btn_color = isset($options['eventful_pagination_btn_color']) ? $options['eventful_pagination_btn_color'] : array();
 	$pagination_btn_text_color = isset($eventful_pagination_btn_color['text_color']) ? $eventful_pagination_btn_color['text_color'] : '#5e5e5e';
 	$pagination_btn_text_acolor = isset($eventful_pagination_btn_color['text_acolor']) ? $eventful_pagination_btn_color['text_acolor'] : '#ffffff';
 	$pagination_btn_border_color = isset($eventful_pagination_btn_color['border_color']) ? $eventful_pagination_btn_color['border_color'] : '#bbbbbb';
-	$pagination_btn_border_acolor = isset($eventful_pagination_btn_color['border_acolor']) ? $eventful_pagination_btn_color['border_acolor'] : '#0015b5';
+	$pagination_btn_border_acolor = isset($eventful_pagination_btn_color['border_acolor']) ? $eventful_pagination_btn_color['border_acolor'] : '#222222';
 	$pagination_btn_background = isset($eventful_pagination_btn_color['background']) ? $eventful_pagination_btn_color['background'] : '#ffffff';
-	$pagination_btn_active_background = isset($eventful_pagination_btn_color['active_background']) ? $eventful_pagination_btn_color['active_background'] : '#0015b5';
+	$pagination_btn_active_background = isset($eventful_pagination_btn_color['active_background']) ? $eventful_pagination_btn_color['active_background'] : '#222222';
 	
 
 	echo '<div style="

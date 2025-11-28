@@ -160,12 +160,12 @@ $_pagination_colors            = isset($_pagination_color_set['eventful_paginati
 	'color'        => '#cccccc',
 	'active-color' => '#263ad0',
 );
-$pagination_color              = isset($_pagination_colors['color']) ? $_pagination_colors['color'] : '#444444';
+$pagination_color              = isset($_pagination_colors['color']) ? $_pagination_colors['color'] : '#cccccc';
 $pagination_color_active       = isset($_pagination_colors['active-color']) ? $_pagination_colors['active-color'] : '#263ad0';
 $_pagination_number_colors     = isset($_pagination_color_set['eventful_pagination_number_color']) ? $_pagination_color_set['eventful_pagination_number_color'] : array(
 	'color'       => '#ffffff',
 	'hover-color' => '#ffffff',
-	'bg'          => '#444444',
+	'bg'          => '#cccccc',
 	'hover-bg'    => '#263ad0',
 );
 $pagination_number_color       = $_pagination_number_colors['color'];
@@ -193,9 +193,9 @@ $_nav_colors                   = EventfulFunctions::eventful_metabox_value(
 		'color'              => '#aaa',
 		'hover-color'        => '#fff',
 		'bg'                 => '#fff',
-		'hover-bg'           => '#263ad0',
+		'hover-bg'           => '#222222',
 		'border-color'       => '#aaa',
-		'hover-border-color' => '#263ad0',
+		'hover-border-color' => '#222222',
 	)
 );
 
@@ -219,6 +219,7 @@ $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('even
 			<div class="swiper-wrapper">
 				<?php self::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query, $eventful_gl_id); ?>
 			</div>
+			<?php EventfulFunctions::eventful_seo_schema_script($eventful_query); ?>
 			<?php
 			if ('true' === $pagination && 'ticker' !== $carousel_mode) {
 			?>

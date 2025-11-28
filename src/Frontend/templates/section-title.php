@@ -15,7 +15,7 @@ $section_title_margin_bottom = !empty($section_title_margin['bottom']) ? $sectio
 $section_title_margin_left = !empty($section_title_margin['left']) ? $section_title_margin['left'] : '0';
 
 $_section_title_typography   = isset($options['section_title_typography']) ? $options['section_title_typography'] : array();
-$section_title_color = isset($_section_title_typography['color']) ? $_section_title_typography['color'] : '#444444';
+$section_title_color = isset($_section_title_typography['color']) ? $_section_title_typography['color'] : '#cccccc';
 $section_title_font_family = isset($_section_title_typography['font-family']) ? $_section_title_typography['font-family'] : '';
 $section_title_font_weight = isset($_section_title_typography['font-weight']) ? $_section_title_typography['font-weight'] : '';
 $section_title_subset = isset($_section_title_typography['subset']) ? $_section_title_typography['subset'] : '';

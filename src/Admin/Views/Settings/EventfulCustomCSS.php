@@ -29,6 +29,7 @@ class EventfulCustomCSS
 						'id'       => 'eventful_custom_css',
 						'type'     => 'code_editor',
 						'title'    => esc_html__('Custom CSS', 'eventful'),
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Add your own CSS rules here to style the domain for sale page without modifying theme files.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/custom-css-js/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'settings' => array(
 							'icon'  => 'icofont-edit',
 							'theme' => 'mbo',
@@ -38,7 +39,8 @@ class EventfulCustomCSS
 					array(
 						'id'       => 'eventful_custom_js',
 						'type'     => 'code_editor',
-						'title'    => esc_html__('Custom JS', 'eventful'),
+						'title'    => esc_html__('Custom JavaScript', 'eventful'),
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Insert custom JavaScript for extra functionality or tracking. Be careful — incorrect code may break the site.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/custom-css-js/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'settings' => array(
 							'icon'  => 'icofont-edit',
 							'theme' => 'monokai',

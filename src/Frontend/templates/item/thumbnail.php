@@ -11,6 +11,30 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
  * @subpackage Eventful/public
  */
 
+$template_style         = EventfulFunctions::eventful_metabox_value('template_style', $options);
+$theme_style         = EventfulFunctions::eventful_metabox_value('theme_style', $options);
+$event_thumb_meta_taxonomy  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_taxonomy', $options);
+$left_thumb_meta_taxonomy  = EventfulFunctions::eventful_metabox_value('left_thumb_meta_taxonomy', $options);
+$right_thumb_meta_taxonomy  = EventfulFunctions::eventful_metabox_value('right_thumb_meta_taxonomy', $options);
+$event_thumb_meta_position  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_position', $options);
+$left_right_thumb_meta_position  = EventfulFunctions::eventful_metabox_value('left_right_thumb_meta_position', $options);
+$event_thumb_meta_color  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_color', $options);
+$color  = EventfulFunctions::eventful_metabox_value('color', $event_thumb_meta_color);
+$bg_color  = EventfulFunctions::eventful_metabox_value('bg', $event_thumb_meta_color);
+$event_left_thumb_meta_color  = EventfulFunctions::eventful_metabox_value('event_left_thumb_meta_color', $options);
+$left_color  = EventfulFunctions::eventful_metabox_value('color', $event_left_thumb_meta_color);
+$left_bg_color  = EventfulFunctions::eventful_metabox_value('bg', $event_left_thumb_meta_color);
+$event_right_thumb_meta_color  = EventfulFunctions::eventful_metabox_value('event_right_thumb_meta_color', $options);
+$right_color  = EventfulFunctions::eventful_metabox_value('color', $event_right_thumb_meta_color);
+$right_bg_color  = EventfulFunctions::eventful_metabox_value('bg', $event_right_thumb_meta_color);
+$event_thumb_meta_background  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_background', $options);
+$background_color  = EventfulFunctions::eventful_metabox_value('background-color', $event_thumb_meta_background);
+$background_gradient_color  = EventfulFunctions::eventful_metabox_value('background-gradient-color', $event_thumb_meta_background);
+$background_gradient_direction  = EventfulFunctions::eventful_metabox_value('background-gradient-direction', $event_thumb_meta_background);
+$meta_alignment  = EventfulFunctions::eventful_metabox_value('meta_alignment', $options);
+$left_thumb_meta  = EventfulFunctions::eventful_metabox_value('left_thumb_meta', $options);
+$right_thumb_meta  = EventfulFunctions::eventful_metabox_value('right_thumb_meta', $options);
+
 $lazy_load = isset($_event_thumb_setting['eventful_img_lazy_load']) ? $_event_thumb_setting['eventful_img_lazy_load'] : true;
 $lazy_load = apply_filters('eventful_img_lazy_load', $lazy_load);
 
@@ -28,10 +52,10 @@ $event_thumb_border_radius_left = !empty($event_thumb_border_radius['left']) ? $
 $event_thumb_border_radius_unit = !empty($event_thumb_border_radius['unit']) ? $event_thumb_border_radius['unit'] : 'px';
 $event_thumb_border_radius = "{$event_thumb_border_radius_top}{$event_thumb_border_radius_unit} {$event_thumb_border_radius_right}{$event_thumb_border_radius_unit} {$event_thumb_border_radius_bottom}{$event_thumb_border_radius_unit} {$event_thumb_border_radius_left}{$event_thumb_border_radius_unit}";
 $event_thumb_border        = isset($_event_thumb_setting['event_thumb_border']) ? $_event_thumb_setting['event_thumb_border'] : array();
-$all        = isset($event_thumb_border['all']) ? $event_thumb_border['all'] : '';
-$style        = isset($event_thumb_border['style']) ? $event_thumb_border['style'] : 'solid';
-$color        = isset($event_thumb_border['color']) ? $event_thumb_border['color'] : 'transparent';
-$event_thumb_border = "{$all}px {$style} {$color};";
+$border_all        = isset($event_thumb_border['all']) ? $event_thumb_border['all'] : '';
+$border_style        = isset($event_thumb_border['style']) ? $event_thumb_border['style'] : 'solid';
+$border_color        = isset($event_thumb_border['color']) ? $event_thumb_border['color'] : 'transparent';
+$event_thumb_border = "{$border_all}px {$border_style} {$border_color};";
 $thumbnail_background = isset($_event_thumb_setting['thumbnail_background']) ? $_event_thumb_setting['thumbnail_background'] : '';
 $eventful_lazy_load = isset($options['eventful_lazy_load']) ? $options['eventful_lazy_load'] : '';
 $preloader_color = isset($options['preloader_color']) ? $options['preloader_color'] : '';
@@ -68,8 +92,82 @@ if ('carousel_layout' !== $layout && $lazy_load && !is_admin()) {
 		<?php } else { ?>
 			<a class="ta-eventful-thumb" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($eventful_link_target); ?>" <?php echo esc_attr($eventful_link_rel_text); ?>>
 			<?php
+			if ($template_style === 'pre-made') {
+				if ($theme_style === 'theme_one') {
+					if ($event_thumb_meta === 'taxonomy') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'taxonomy', $event_thumb_meta_position, $color, $bg_color, $event_thumb_meta_taxonomy);
+						echo wp_kses_post(apply_filters('eventful_thumb_taxonomy', ob_get_clean()));
+					} elseif ($event_thumb_meta === 'date') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'date', $event_thumb_meta_position, $color, $bg_color);
+						echo wp_kses_post(apply_filters('eventful_thumb_archive', ob_get_clean()));
+					}
+				} elseif ($theme_style === 'theme_two') {
+					// LEFT
+					if ($left_thumb_meta === 'taxonomy') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'taxonomy', $left_right_thumb_meta_position, $left_color, $left_bg_color, $left_thumb_meta_taxonomy, 'thumb_left');
+						echo wp_kses_post(apply_filters('eventful_thumb_taxonomy', ob_get_clean()));
+					} elseif ($left_thumb_meta === 'date') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'date', $left_right_thumb_meta_position, $left_color, $left_bg_color, '', 'thumb_left');
+						echo wp_kses_post(apply_filters('eventful_thumb_archive', ob_get_clean()));
+					}
+
+					// RIGHT
+					if ($right_thumb_meta === 'taxonomy') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'taxonomy', $left_right_thumb_meta_position, $right_color, $right_bg_color, $right_thumb_meta_taxonomy, 'thumb_right');
+						echo wp_kses_post(apply_filters('eventful_thumb_taxonomy', ob_get_clean()));
+					} elseif ($right_thumb_meta === 'date') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta($event, 'date', $left_right_thumb_meta_position, $right_color, $right_bg_color, '', 'thumb_right');
+						echo wp_kses_post(apply_filters('eventful_thumb_archive', ob_get_clean()));
+					}
+				} elseif ($theme_style === 'theme_three') {
+					if ($event_thumb_meta === 'taxonomy') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta(
+							$event,
+							'taxonomy',
+							'thumb_bottom',
+							$color,
+							$bg_color,
+							$event_thumb_meta_taxonomy,
+							'',
+							$background_color,
+							$background_gradient_color,
+							$background_gradient_direction,
+							true,
+							$theme_style,
+							$meta_alignment
+						);
+						echo apply_filters('eventful_thumb_taxonomy', ob_get_clean());
+					} elseif ($event_thumb_meta === 'date') {
+						ob_start();
+						EventfulFunctions::eventful_thumb_meta(
+							$event,
+							'date',
+							'thumb_bottom',
+							$color,
+							$bg_color,
+							'',
+							'',
+							$background_color,
+							$background_gradient_color,
+							$background_gradient_direction,
+							true,
+							$theme_style,
+							$meta_alignment,
+							$options
+						);
+						echo apply_filters('eventful_thumb_archive', ob_get_clean());
+					}
+				}
+			}
 		}
 		echo wp_kses_post($image);
-	?>
+			?>
 			</a>
 </div>

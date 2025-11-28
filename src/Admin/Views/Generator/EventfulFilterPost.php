@@ -159,6 +159,28 @@ class EventfulFilterPost
 						'min'      => 1,
 					),
 					array(
+						'id'       => 'condense_events_in_series',
+						'type'     => 'button_set',
+						'class'     => 'condense_events_in_series',
+						'title'    => esc_html__('Condense events in Series', 'eventful'),
+						'title_help'    => esc_html__('Show only the next event in each Series (TEC Pro feature). Default: based on TEC settings.', 'eventful'),
+						'desc'    => esc_html__('With Condense Events in Series enabled, only upcoming events are shown due to a TEC limitation.', 'eventful'),
+						'options'   => array(
+							'default' => array(
+								'text' => esc_html__('Default', 'eventful'),
+							),
+							'enabled'   => array(
+								'text'	=> esc_html__('Enabled', 'eventful'),
+								'pro_only' => true,
+							),
+							'disabled'    => array(
+								'text'	=> esc_html__('Disabled', 'eventful'),
+							),
+						),
+						'default'	=> 'default',
+						'dependency'  => array('eventful_include_only_posts|eventful_exclude_posts', '==|==', '' | '', true),
+					),
+					array(
 						'type'    => 'subheading',
 						'content' => esc_html__('Advanced Filtering', 'eventful'),
 					),
@@ -394,9 +416,9 @@ class EventfulFilterPost
 															'text_color'        => '#5e5e5e',
 															'text_acolor'       => '#ffffff',
 															'border_color'      => '#bbbbbb',
-															'border_acolor'     => '#0015b5',
+															'border_acolor'     => '#222222',
 															'background'        => '#ffffff',
-															'active_background' => '#0015b5',
+															'active_background' => '#222222',
 														),
 													),
 
@@ -575,7 +597,7 @@ class EventfulFilterPost
 						),
 						'default'  => array(
 							'color' => '#263ad0',
-							'hover_color' => '#0015b5',
+							'hover_color' => '#222222',
 						),
 						'dependency' => array(
 							array('eventful_advanced_filter', 'any', 'keyword,filter_option'),

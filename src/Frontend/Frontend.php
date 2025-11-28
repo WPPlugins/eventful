@@ -189,8 +189,6 @@ class Frontend
 				$total_page = EventfulFunctions::eventful_max_pages($event_limit, $event_per_page);
 			}
 			$eventful_last_page_post   = EventfulFunctions::eventful_last_page_post($event_limit, $event_per_page, $total_page);
-			$offset               = (int) $event_per_page * ($paged - 1);
-			$query_args['offset'] = (int) $offset + (int) $event_offset;
 			if ($total_page == $paged) {
 				$query_args['posts_per_page'] = $eventful_last_page_post;
 			}

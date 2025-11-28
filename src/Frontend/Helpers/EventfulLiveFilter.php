@@ -61,9 +61,9 @@ class EventfulLiveFilter
 		$eventful_filter_btn_text_color = isset($eventful_filter_btn_color['text_color']) ? $eventful_filter_btn_color['text_color'] : '#5e5e5e';
 		$eventful_filter_btn_text_acolor = isset($eventful_filter_btn_color['text_acolor']) ? $eventful_filter_btn_color['text_acolor'] : '#ffffff';
 		$eventful_filter_btn_border_color = isset($eventful_filter_btn_color['border_color']) ? $eventful_filter_btn_color['border_color'] : '#bbbbbb';
-		$eventful_filter_btn_border_acolor = isset($eventful_filter_btn_color['border_acolor']) ? $eventful_filter_btn_color['border_acolor'] : '#0015b5';
+		$eventful_filter_btn_border_acolor = isset($eventful_filter_btn_color['border_acolor']) ? $eventful_filter_btn_color['border_acolor'] : '#222222';
 		$eventful_filter_btn_background = isset($eventful_filter_btn_color['background']) ? $eventful_filter_btn_color['background'] : '#ffffff';
-		$eventful_filter_btn_active_background = isset($eventful_filter_btn_color['active_background']) ? $eventful_filter_btn_color['active_background'] : '#0015b5';
+		$eventful_filter_btn_active_background = isset($eventful_filter_btn_color['active_background']) ? $eventful_filter_btn_color['active_background'] : '#222222';
 
 		$is_checked       = $pre_checked;
 		$is_selected      = $pre_selected;
@@ -396,7 +396,7 @@ class EventfulLiveFilter
 		}
 		$show_hide_filter_button        = isset($options['show_hide_filter_button']) ? $options['show_hide_filter_button'] : '';
 		$background_color        = isset($options['show_hide_filter_button_background']['color']) ? $options['show_hide_filter_button_background']['color'] : '#263ad0';
-		$hover_background_color        = isset($options['show_hide_filter_button_background']['hover_color']) ? $options['show_hide_filter_button_background']['hover_color'] : '#0015b5';
+		$hover_background_color        = isset($options['show_hide_filter_button_background']['hover_color']) ? $options['show_hide_filter_button_background']['hover_color'] : '#222222';
 		if (in_array('keyword', $filter_by, true)) {
 			$eventful_filter_by_keyword = isset($options['eventful_filter_by_keyword']) ? $options['eventful_filter_by_keyword'] : '';
 			$add_filter_post       = isset($eventful_filter_by_keyword['add_search_filter_post']) ? $eventful_filter_by_keyword['add_search_filter_post'] : '';
