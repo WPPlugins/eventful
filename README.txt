@@ -5,7 +5,7 @@ Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.8.2
 Requires PHP: 7.0
-Stable tag: 2.1.9
+Stable tag: 2.1.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -139,6 +139,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.10 - November 29, 2025 =
+Fixed: Event loading issue.
+
 = 2.1.9 - November 28, 2025 =
 * Added: Pre-made templates option.
 * Added: Eventful shortcode duplicate option.
