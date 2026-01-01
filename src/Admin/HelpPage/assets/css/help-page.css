@@ -261,7 +261,7 @@
   color: #1e2939;
 }
 .themeatelier_footer {
-  margin-top: 80px;
+  margin-top: 50px;
 }
 .themeatelier_footer ul {
   display: flex;
@@ -534,6 +534,17 @@
   min-height: 140px;
   border: 1px solid #dadce0;
 }
+.lite_vs_pro_page .chat_testimonial_content a{
+  color: #0B21BE;
+  text-decoration: none;
+   font-style: italic;
+}
+.lite_vs_pro_page .chat_testimonial_content h3{
+  margin-top: 0;
+  margin-bottom: 5px;
+  line-height: 22px;
+ 
+}
 .lite_vs_pro_page .chat_testimonial_content::after {
   content: "";
   position: absolute;
@@ -627,6 +638,7 @@
 }
 .about-page .themeatelier-our-plugin-list-box h4 {
   font-size: 18px;
+  line-height: 25px;
   font-weight: 600;
   margin: 15px 0;
   color: #1d2327;

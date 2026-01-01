@@ -638,59 +638,6 @@ class EventfulFunctions
 
 		return isset($installed_plugins[$file_path]);
 	}
-
-	public static function eventful_seo_schema_script($eventful_query)
-	{
-		$eventful_settings = get_option('eventful_settings');
-		$seo_schema     = isset($eventful_settings['seo_schema']) ? $eventful_settings['seo_schema'] : true;
-		$schema_events = []; // ← collect all event schema here
-
-		foreach ($eventful_query as $key => $event) {
-			// Collect event data
-			$event_id       = $event->ID;
-			$event_title    = get_the_title($event_id);
-			$event_desc     = get_the_excerpt($event_id);
-			$event_url      = get_permalink($event_id);
-			$event_start    = tribe_get_start_date($event_id, true, 'Y-m-d H:i:s');
-			$event_end      = tribe_get_end_date($event_id, true, 'Y-m-d H:i:s');
-			$event_location = get_post_meta($event_id, '_EventVenueID', true);
-
-			$venue_name     = $event_location ? get_the_title($event_location) : '';
-			$venue_address  = $event_location ? get_post_meta($event_location, '_VenueAddress', true) : '';
-
-			if ($seo_schema) {
-				// Add event schema to collector array
-				$schema_events[] = [
-					'@type' => 'Event',
-					'name'  => $event_title,
-					'description' => $event_desc,
-					'url'   => $event_url,
-					'startDate' => $event_start,
-					'endDate'   => $event_end,
-					'location'  => [
-						'@type'   => 'Place',
-						'name'    => $venue_name,
-						'address' => $venue_address
-					]
-				];
-			}
-		}
-
-		// Only output schema if we have events
-		if (!empty($schema_events) && $seo_schema) {
-			$formatted_events = [];
-			foreach ($schema_events as $event_schema) {
-				$formatted_events[] = array_merge([
-					'@context' => 'https://schema.org',
-				], $event_schema);
-			}
-
-			echo '<script type="application/ld+json">'
-				. wp_json_encode($formatted_events, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-				. '</script>';
-		}
-	}
-
 	/**
 	 * Show event thumb category.
 	 *
@@ -699,10 +646,8 @@ class EventfulFunctions
 	 */
 	public static function eventful_thumb_meta(
 		$event,
-		$type, // 'taxonomy' or 'date'
+		$type,
 		$position,
-		$color,
-		$bg_color,
 		$taxonomy = '',
 		$side = '',
 		$background_color = '',
@@ -710,13 +655,12 @@ class EventfulFunctions
 		$background_gradient_direction = '',
 		$gradient = false,
 		$theme_style = '',
-		$meta_alignment = '',
 		$options = '',
 	) {
 		// Gradient styles
 		$gradient_style = '';
 		if ($gradient) {
-			$gradient_style = '--gradient_bg_start: ' . esc_attr($background_color) . ';  --gradient_bg_end: ' . esc_attr($background_gradient_color) . '; --gradient_direction: ' . esc_attr($background_gradient_direction) . '; --meta_alignment: ' . esc_attr($meta_alignment) . ';';
+			$gradient_style = '--gradient_bg_start: ' . esc_attr($background_color) . ';  --gradient_bg_end: ' . esc_attr($background_gradient_color) . '; --gradient_direction: ' . esc_attr($background_gradient_direction) . ';';
 		}
 
 		// Base icon markup
@@ -729,6 +673,12 @@ class EventfulFunctions
 			}
 		} elseif ($type === 'date') {
 			$icon = '<i class="icofont-clock-time"></i>';
+		} elseif ($type === 'venue') {
+			$icon = '<i class="icofont-google-map"></i>';
+		} elseif ($type === 'organizer') {
+			$icon = '<i class="icofont-user-alt-3"></i>';
+		} elseif ($type === 'social_media') {
+			$icon = '<i class="icofont-ui-social-link"></i>';
 		}
 
 		// ========== CONTENT GENERATION ==========
@@ -743,16 +693,16 @@ class EventfulFunctions
 				$first = reset($terms);
 
 				if ($first) {
-					$content = '<a href="' . esc_url(get_tag_link($first->term_id)) . '"><li>' .
+					$content = '<a href="' . esc_url(get_tag_link($first->term_id)) . '"><span class="meta_wrapper">' .
 						$icon . esc_html($first->name) .
-						'</li></a>';
+						'</span></a>';
 				}
 			}
 		}
 
 		// ---- 2. DATE MODE ----
 		elseif ($type === 'date') {
-			if ($theme_style === 'theme_three') {
+			if ($theme_style === 'theme-two') {
 				$event_date_style    = EventfulFunctions::eventful_metabox_value('event_thumb_meta_date_type', $options);
 				$meta_date_format  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_date_format', $options);
 				$custom_date_format  = EventfulFunctions::eventful_metabox_value('event_thumb_meta_custom_date_format', $options);
@@ -777,30 +727,210 @@ class EventfulFunctions
 					}
 				}
 
-				$content = '<li>' . $icon . '
-	            <span class="date">' . esc_html($event_date) . '</span></li>
+				$content = '<span class="meta_wrapper">' . $icon . '
+	            <span class="date">' . esc_html($event_date) . '</span></span>
 	        ';
 			} else {
 				$day = tribe_get_start_date($event->ID, false, 'd');
 				$month = tribe_get_start_date($event->ID, false, 'M');
 
-				$content = '<li>
+				$content = '<span class="meta_wrapper">
 				<span class="day">' . esc_html($day) . '</span><br>
 				<span class="month">' . esc_html($month) . '</span>
-				</li>';
+				</span>';
 			}
+		} elseif ($type === 'venue') {
+			$venue_id   = tribe_get_venue_id($event->ID);
+			$venue_url  = get_permalink($venue_id);
+			$venue_name = get_the_title($venue_id);
+			$content = '<a href="' . esc_url($venue_url) . '"><span class="meta_wrapper">' . $icon . '' . esc_html($venue_name) . '</span></a>';
+		} elseif ($type === 'organizer') {
+			$organizer   = tribe_get_organizer($event->ID, true);
+			$organizer_web_url   = tribe_get_organizer_website_url($event->ID);
+			$content = '<a href="' . esc_url($organizer_web_url) . '"><span class="meta_wrapper">' . $icon . '' . esc_html($organizer) . '</span></a>';
+		} elseif ($type === 'social_media') {
+			$permalink = esc_url(get_permalink($event));
+			$title     = esc_attr(get_the_title($event));
+			$content = '<div class="social_media_wrapper">
+							<div class="meta_wrapper">' . $icon . '</div>
+							<ul class="social_media">
+								<li><a href="https://www.facebook.com/sharer/sharer.php?u=' . $permalink . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Facebook', 'eventful') . '" onclick="window.open(this.href, \'facebook-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-facebook"></i></a></li>
+								<li> <a href="https://twitter.com/share?url=' . $permalink . '&text=' . $title . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Twitter', 'eventful') . '" onclick="window.open(this.href, \'twitter-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-twitter"></i> </a></li>
+								<li><a href="https://www.linkedin.com/shareArticle?mini=true&url=' . $permalink . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('LinkedIn', 'eventful') . '" onclick="window.open(this.href, \'linkedin-share\', \'width=550,height=400,left=\'+(screen.availWidth/2-275)+\',top=\'+(screen.availHeight/2-200)); return false;"><i class="icofont-linkedin"></i></a></li>
+								<li><a href="mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink) . '" title="' . esc_attr__('Email', 'eventful') . '"><i class="icofont-envelope"></i></a></li>
+								<li><a href="https://api.whatsapp.com/send?text=' . rawurlencode($title . ' ' . $permalink) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('WhatsApp', 'eventful') . '" onclick="window.open(this.href, \'whatsapp-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"><i class="icofont-whatsapp"></i></a></li>
+							</ul>
+						</div>';
 		}
-
-		// ========== OUTPUT WRAPPER ==========
 		?>
-		<div class="eventful__item--archive <?php echo esc_attr($position . ' ' . $side); ?>"
-			style="--text_color: <?php echo esc_attr($color); ?>; 
-                --bg_color: <?php echo esc_attr($bg_color); ?>;
-                <?php echo wp_kses_post($gradient_style); ?>">
+		<div class="eventful__item__thumb_meta <?php echo esc_attr($position . ' ' . $side . ' ' . $type); ?>"
+			style="<?php echo wp_kses_post($gradient_style); ?>">
 			<?php if (!empty($content)) : ?>
 				<?php echo wp_kses_post($content); ?>
 			<?php endif; ?>
 		</div>
 <?php
+	}
+
+	public static function category($event, $all = false)
+	{
+		$terms = get_the_terms($event->ID, 'tribe_events_cat');
+
+		if (!empty($terms) && !is_wp_error($terms)) {
+
+
+			if ($all) {
+				$term_links = [];
+
+				foreach ($terms as $term) {
+					$term_link = get_term_link($term);
+
+					if (!is_wp_error($term_link)) {
+						$term_links[] = '<a href="' . esc_url($term_link) . '">' . esc_html($term->name) . '</a>';
+					}
+				}
+
+				echo implode(', ', $term_links);
+			} else {
+				$first = reset($terms);
+
+				if ($first) {
+					echo '<a class="event_category" href="' . esc_url(get_tag_link($first->term_id)) . '">' . esc_html($first->name) . '</a>';
+				}
+			}
+		}
+	}
+	public static function date($event)
+	{
+		$event_start_date = tribe_get_start_date($event->ID, false, 'g:i a');
+		$event_end_date = tribe_get_end_date($event->ID, false, 'g:i a');
+		echo '<span class="event_date"><i class="icofont-clock-time"></i>' . esc_html($event_start_date) . ' - ' . esc_html($event_end_date) . '</span>';
+	}
+
+	public static function eventful_tribe_tickets_buy_button($event_id, $echo = true)
+	{
+		// get an array for ticket and rsvp counts
+		$types = \Tribe__Tickets__Tickets::get_ticket_counts($event_id);
+		// if no rsvp or tickets return
+		if (! $types) {
+			return null;
+		}
+
+		$html  = array();
+		$parts = array();
+
+		// If we have tickets or RSVP, but everything is Sold Out then display the Sold Out message
+		foreach ($types as $type => $data) {
+			if (! $data['count']) {
+				continue;
+			}
+
+
+
+			if (! $data['available']) {
+				$parts[$type . '-stock'] = '<span class="tribe-out-of-stock">' . esc_html_x('Sold out', 'list view stock sold out', 'eventful') . '</span>';
+
+				// Only re-apply if we don't have a stock yet
+				if (empty($html['stock'])) {
+					$html['stock'] = $parts[$type . '-stock'];
+				}
+			} else {
+				$stock = $data['stock'];
+
+				if ($data['unlimited'] || ! $data['stock']) {
+					// if unlimited tickets, tickets with no stock and rsvp, or no tickets and rsvp unlimited - hide the remaining count
+					$stock = false;
+				}
+
+				$stock_html = '';
+
+				if ($stock) {
+					$threshold = \Tribe__Settings_Manager::get_option('ticket-display-tickets-left-threshold', 0);
+
+					/**
+					 * Overwrites the threshold to display "# tickets left".
+					 *
+					 * @param int   $threshold Stock threshold to trigger display of "# tickets left"
+					 * @param array $data      Ticket data.
+					 * @param int   $event_id  Event ID.
+					 *
+					 * @since 4.10.1
+					 */
+					$threshold = absint(apply_filters('tribe_display_tickets_left_threshold', $threshold, $data, $event_id));
+
+					if (! $threshold || $stock <= $threshold) {
+
+						$number = number_format_i18n($stock);
+						if ('rsvp' === $type) {
+							$text = _n('%s spot left', '%s spots left', $stock, 'eventful');
+						} else {
+							$text = _n('%s ticket left', '(%s tickets left)', $stock, 'eventful');
+						}
+
+						$stock_html = '<span class="tribe-tickets-left">'
+							. esc_html(sprintf($text, $number))
+							. '</span>';
+					}
+				}
+
+
+				$parts[$type . '-stock'] = $html['stock'] = $stock_html;
+
+				if ('rsvp' === $type) {
+					$button_label  = __('RSVP Now', 'eventful');
+					$button_anchor = '#rsvp-now';
+				} else {
+					$button_label  = __('Buy Now', 'eventful');
+					$button_anchor = '#tpp-buy-tickets';
+				}
+
+				$permalink    = get_the_permalink($event_id);
+				$query_string = parse_url($permalink, PHP_URL_QUERY);
+				$query_params = empty($query_string) ? array() : (array) explode('&', $query_string);
+
+				// $button = '<form method="get" action="' . esc_url( $permalink . $button_anchor ) . '">';
+
+				$html['link'] = '<a href="' . esc_url($permalink . $button_anchor) . '">' . $button_label . '</a>';
+			}
+		}
+
+		/**
+		 * Filter the ticket count and purchase button
+		 *
+		 * @since  4.5
+		 *
+		 * @param array $html     An array with the final HTML
+		 * @param array $parts    An array with all the possible parts of the HTMl button
+		 * @param array $types    Ticket and RSVP count array for event
+		 * @param int   $event_id Post Event ID
+		 */
+		$html = apply_filters('tribe_tickets_buy_button', $html, $parts, $types, $event_id);
+		$html = implode("\n", $html);
+
+		if ($echo) {
+			echo $html;
+		}
+
+		return $html;
+	}
+
+	public static function event_price_content($event_price, $event_id)
+	{
+		if (empty($event_price)) {
+			return '';
+		}
+
+		$price_html  = '<span class="event_price">';
+		$price_html .= '<span><i class="icofont-air-ticket"></i>' . esc_html($event_price) . '</span>';
+
+		if (class_exists('Tribe__Tickets__Main')) {
+			$price_html .= '<span class="ect-ticket-info">';
+			$price_html .= EventfulFunctions::eventful_tribe_tickets_buy_button($event_id, false);
+			$price_html .= '</span>';
+		}
+
+		$price_html .= '</span>';
+
+		return $price_html;
 	}
 }

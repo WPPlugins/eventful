@@ -11,12 +11,17 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
  * @subpackage Eventful/public
  */
 
+$template_style   = isset($options['template_style']) ? $options['template_style'] : 'custom';
 $event_meta_margin        = isset($eventful_event_meta['event_meta_margin']) ? $eventful_event_meta['event_meta_margin'] : array();
 $event_meta_margin_top = !empty($event_meta_margin['top']) ? $event_meta_margin['top'] : '0';
 $event_meta_margin_right = !empty($event_meta_margin['right']) ? $event_meta_margin['right'] : '0';
 $event_meta_margin_bottom = !empty($event_meta_margin['bottom']) ? $event_meta_margin['bottom'] : '15';
 $event_meta_margin_left = !empty($event_meta_margin['left']) ? $event_meta_margin['left'] : '0';
-$event_meta_margin = "{$event_meta_margin_top}px {$event_meta_margin_right}px {$event_meta_margin_bottom}px {$event_meta_margin_left}px;";
+if ('custom' === $template_style) {
+	$event_meta_margin = "{$event_meta_margin_top}px {$event_meta_margin_right}px {$event_meta_margin_bottom}px {$event_meta_margin_left}px;";
+} else {
+	$event_meta_margin = '';
+}
 $event_meta_between_margin        = isset($eventful_event_meta['event_meta_between_margin']) ? $eventful_event_meta['event_meta_between_margin'] : array();
 $event_meta_between_margin_top = !empty($event_meta_between_margin['top']) ? $event_meta_between_margin['top'] : '0';
 $event_meta_between_margin_right = !empty($event_meta_between_margin['right']) ? $event_meta_between_margin['right'] : '0';

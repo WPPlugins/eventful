@@ -23,6 +23,9 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
  */
 function eventful_delete_plugin_data()
 {
+
+	// Delete offer banner related option keys.
+
     // Delete plugin option settings.
     $options = [
         'eventful_settings',
@@ -30,7 +33,8 @@ function eventful_delete_plugin_data()
         'eventful_db_version',
         'eventful_first_version',
         'eventful_activation_date',
-        'ta_eventful_settings'
+        'ta_eventful_settings',
+        'themeatelier_offer_banner_dismissed_new_year_2026',
     ];
 
     foreach ($options as $option_name) {

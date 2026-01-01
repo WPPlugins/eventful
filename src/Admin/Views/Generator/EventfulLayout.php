@@ -30,7 +30,7 @@ class EventfulLayout
 						'type'  => 'metabox_branding',
 						'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/eventful-logo.svg',
 						'after' => '<i class="icofont-life-ring"></i> Support',
-						'link'  => 'https://themeatelier.net/contact',
+						'link'  => 'https://wordpress.org/support/plugin/eventful/#new-topic-0',
 						'class' => 'eventful-admin-header',
 					),
 					array(

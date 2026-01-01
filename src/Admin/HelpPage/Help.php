@@ -58,7 +58,7 @@ class Help
      *
      * @var array
      */
-    protected static $not_show_plugin_list = array('eventful', 'chat-viber', 'chat-telegram', 'click-to-dial', 'chat-skype', 'click-to-mail', 'ask-faq,', 'attentive-security', 'booklet-booking-system', 'postify', 'ask-faq');
+    protected static $not_show_plugin_list = array('bizreview', 'idonate', 'eventful', 'chat-viber', 'chat-telegram', 'click-to-dial', 'chat-skype', 'click-to-mail', 'ask-faq,', 'attentive-security', 'booklet-booking-system', 'postify', 'ask-faq');
 
     /**
      * Help page construct function.
@@ -530,7 +530,7 @@ class Help
                                     <h4 class="quick_help_item_title">
                                         <?php echo esc_html__('Documentation', 'eventful') ?>
                                     </h4>
-                                    <div class="content"><?php echo esc_html__('Explore Whatsapp Chat Help plugin capabilities in our enriched documentation.', 'eventful') ?></div>
+                                    <div class="content"><?php echo esc_html__('Explore Eventful plugin capabilities in our enriched documentation.', 'eventful') ?></div>
                                 </div>
                             </a>
                             <a target="_blank" href="https://wordpress.org/support/plugin/eventful/" class="quick_help_item">
@@ -552,8 +552,82 @@ class Help
                                 </div>
                             </a>
                         </div>
+
+
+            <div class="lite_vs_pro_page">
+                    <div class="chat_testimonial">
+                        <div class="chat_testimonial_title_section">
+                            <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Eventful!', 'eventful'); ?></h2>
+                        </div>
+                        <div class="chat_testimonial_wrap">
+
+                            <div class="chat_testimonial_area">
+                                <div class="chat_testimonial_content">
+                                    <h3><a href="https://wordpress.org/support/topic/awesome-tool-for-sites-with-the-events-calendar/" target="_blank">Awesome tool for sites with The Events Calendar</a></h5>
+                                    <p><?php echo __('I am loving the layout options for The Events Calendar. I’m using this plugin for clients who want more control over their layouts but don’t want to always come through a developer to get small changes. It’s doing the job wonderfully. I am also impressed with the fast and responsive support.<br>Thanks guys, keep it up!', 'eventful'); ?></p>
+                                </div>
+                                <div class="chat_testimonial-info">
+                                    <div class="themeatelier-img">
+                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/bird-house-digital.png'); ?>"
+                                            alt="<?php echo esc_attr__('Bird House Digital', 'eventful'); ?>">
+                                    </div>
+                                    <div class="themeatelier-info">
+                                        <h3><?php echo esc_html__('Bird House Digital', 'eventful'); ?></h3>
+                                        <div class="themeatelier-star">
+                                            <i>★★★★★</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat_testimonial_area">
+                                <div class="chat_testimonial_content">
+                                    <h3><a href="https://wordpress.org/support/topic/invaluable-help/" target="_blank">Invaluable help</a></h5>
+                                    <p><?php echo __('After experiencing issues with the module that I couldn’t resolve, the team offered to help and take direct action on my site, and they took the time to do so. Everything is back to normal now, and I’m very happy about that.<br>Thanks again to the Themeatelier team for their follow-up!', 'eventful'); ?></p>
+                                </div>
+                                <div class="chat_testimonial-info">
+                                    <div class="themeatelier-img">
+                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/user_image.jpg'); ?>"
+                                            alt="<?php echo esc_attr__('Robin', 'eventful'); ?>">
+                                    </div>
+                                    <div class="themeatelier-info">
+                                        <h3><?php echo esc_html__('Robin', 'eventful'); ?></h3>
+                                        <div class="themeatelier-star">
+                                            <i>★★★★★</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat_testimonial_area">
+                                <div class="chat_testimonial_content">
+                                    <h3><a href="https://wordpress.org/support/topic/good-plugin-and-good-support-86/" target="_blank">Good plugin and good support!</a></h5>
+                                    <p><?php echo esc_html__('I recently started using this plugin and ran into a few minor issues. I contacted the support team and they quickly provided a solution. Many thanks for the assistance and for the nice work with this plugin, very easy to set up!', 'eventful'); ?></p>
+                                </div>
+                                <div class="chat_testimonial-info">
+                                    <div class="themeatelier-img">
+                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/user_image.jpg'); ?>"
+                                            alt="<?php echo esc_attr__('Whitelily85', 'eventful'); ?>">
+                                    </div>
+                                    <div class="themeatelier-info">
+                                        <h3><?php echo esc_html__('Whitelily85', 'eventful'); ?></h3>
+                                        <div class="themeatelier-star">
+                                            <i>★★★★★</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                         
+                        </div>
+
                     </div>
+</div>
+                    </div>
+
+                    
                 </div>
+
+                
             </section>
 
             <!-- Recommended Page -->
@@ -940,61 +1014,67 @@ class Help
                     <div class="chat_testimonial">
                         <div class="chat_testimonial_title_section">
                             <span class="chat_testimonial-subtitle"><?php echo esc_html__('NO NEED TO TAKE OUR WORD FOR IT', 'eventful'); ?></span>
-                            <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Eventful Pro!', 'eventful'); ?></h2>
+                            <h2 class="themeatelier-section-title"><?php echo esc_html__('Our Users Love Eventful!', 'eventful'); ?></h2>
                         </div>
                         <div class="chat_testimonial_wrap">
 
                             <div class="chat_testimonial_area">
                                 <div class="chat_testimonial_content">
-                                    <p><?php echo esc_html__('Great plugin with clean codes. Its codebase demonstrates a high standard of cleanliness and efficiency, reflecting thoughtful development practices geared towards performance and user accessibility.', 'eventful'); ?></p>
+                                    <h3><a href="https://wordpress.org/support/topic/awesome-tool-for-sites-with-the-events-calendar/" target="_blank">Awesome tool for sites with The Events Calendar</a></h5>
+                                    <p><?php echo __('I am loving the layout options for The Events Calendar. I’m using this plugin for clients who want more control over their layouts but don’t want to always come through a developer to get small changes. It’s doing the job wonderfully. I am also impressed with the fast and responsive support.<br>Thanks guys, keep it up!', 'eventful'); ?></p>
                                 </div>
                                 <div class="chat_testimonial-info">
                                     <div class="themeatelier-img">
-                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/user_image.jpg'); ?>"
-                                            alt="<?php echo esc_attr__('Prexius', 'eventful'); ?>">
+                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/bird-house-digital.png'); ?>"
+                                            alt="<?php echo esc_attr__('Bird House Digital', 'eventful'); ?>">
                                     </div>
                                     <div class="themeatelier-info">
-                                        <h3><?php echo esc_html__('Prexius', 'eventful'); ?></h3>
+                                        <h3><?php echo esc_html__('Bird House Digital', 'eventful'); ?></h3>
                                         <div class="themeatelier-star">
                                             <i>★★★★★</i>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="chat_testimonial_area">
                                 <div class="chat_testimonial_content">
-                                    <p><?php echo esc_html__('I had an issue and Foysal helped me very efficiently and fast. 10/10', 'eventful'); ?></p>
+                                    <h3><a href="https://wordpress.org/support/topic/invaluable-help/" target="_blank">Invaluable help</a></h5>
+                                    <p><?php echo __('After experiencing issues with the module that I couldn’t resolve, the team offered to help and take direct action on my site, and they took the time to do so. Everything is back to normal now, and I’m very happy about that.<br>Thanks again to the Themeatelier team for their follow-up!', 'eventful'); ?></p>
                                 </div>
                                 <div class="chat_testimonial-info">
                                     <div class="themeatelier-img">
                                         <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/user_image.jpg'); ?>"
-                                            alt="<?php echo esc_attr__('Ivanmvian', 'eventful'); ?>">
+                                            alt="<?php echo esc_attr__('Robin', 'eventful'); ?>">
                                     </div>
                                     <div class="themeatelier-info">
-                                        <h3><?php echo esc_html__('Ivanmvian', 'eventful'); ?></h3>
+                                        <h3><?php echo esc_html__('Robin', 'eventful'); ?></h3>
                                         <div class="themeatelier-star">
                                             <i>★★★★★</i>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="chat_testimonial_area">
                                 <div class="chat_testimonial_content">
-                                    <p><?php echo esc_html__('Great plugin at a killer price. It does the basic job easily and customization features go deep. Really fast customer support also noteworthy.Thanks!', 'eventful'); ?></p>
+                                    <h3><a href="https://wordpress.org/support/topic/good-plugin-and-good-support-86/" target="_blank">Good plugin and good support!</a></h5>
+                                    <p><?php echo esc_html__('I recently started using this plugin and ran into a few minor issues. I contacted the support team and they quickly provided a solution. Many thanks for the assistance and for the nice work with this plugin, very easy to set up!', 'eventful'); ?></p>
                                 </div>
                                 <div class="chat_testimonial-info">
                                     <div class="themeatelier-img">
                                         <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/user_image.jpg'); ?>"
-                                            alt="<?php echo esc_attr__('Albertmargeli', 'eventful'); ?>">
+                                            alt="<?php echo esc_attr__('Whitelily85', 'eventful'); ?>">
                                     </div>
                                     <div class="themeatelier-info">
-                                        <h3><?php echo esc_html__('Albertmargeli', 'eventful'); ?></h3>
+                                        <h3><?php echo esc_html__('Whitelily85', 'eventful'); ?></h3>
                                         <div class="themeatelier-star">
                                             <i>★★★★★</i>
                                         </div>
                                     </div>
                                 </div>
                             </div>
+                         
                         </div>
 
                     </div>
@@ -1071,6 +1151,7 @@ class Help
                         </div>
                     </div>
                 </div>
+                
             </section>
 
             <!-- Footer Section -->

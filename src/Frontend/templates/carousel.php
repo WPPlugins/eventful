@@ -219,7 +219,6 @@ $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('even
 			<div class="swiper-wrapper">
 				<?php self::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query, $eventful_gl_id); ?>
 			</div>
-			<?php EventfulFunctions::eventful_seo_schema_script($eventful_query); ?>
 			<?php
 			if ('true' === $pagination && 'ticker' !== $carousel_mode) {
 			?>

@@ -9,6 +9,7 @@
  * @subpackage Eventful/public
  */
 
+$template_style   = isset($options['template_style']) ? $options['template_style'] : 'custom';
 $eventful_event_content = isset($event_content_setting['eventful_event_content']) ? $event_content_setting['eventful_event_content'] : '';
 $read_more_btn_border = isset($eventful_event_content['read_more_btn_border']) ? $eventful_event_content['read_more_btn_border'] : '';
 $border_width = isset($read_more_btn_border['all']) ? $read_more_btn_border['all'] : '';
@@ -29,7 +30,11 @@ $event_readmore_margin_top = !empty($event_readmore_margin['top']) ? $event_read
 $event_readmore_margin_right = !empty($event_readmore_margin['right']) ? $event_readmore_margin['right'] : '0';
 $event_readmore_margin_bottom = !empty($event_readmore_margin['bottom']) ? $event_readmore_margin['bottom'] : '0';
 $event_readmore_margin_left = !empty($event_readmore_margin['left']) ? $event_readmore_margin['left'] : '0';
-$event_readmore_margin = "{$event_readmore_margin_top}px {$event_readmore_margin_right}px {$event_readmore_margin_bottom}px {$event_readmore_margin_left}px;";
+if ('custom' === $template_style) {
+	$event_readmore_margin = "{$event_readmore_margin_top}px {$event_readmore_margin_right}px {$event_readmore_margin_bottom}px {$event_readmore_margin_left}px;";
+} else {
+	$event_readmore_margin = '';
+}
 
 $_read_more_typography   = isset($options['read_more_typography']) ? $options['read_more_typography'] : array();
 $event_readmore_color = isset($_read_more_typography['color']) ? $_read_more_typography['color'] : '#444444';

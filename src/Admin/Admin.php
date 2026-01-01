@@ -12,8 +12,6 @@
  */
 
 namespace ThemeAtelier\Eventful\Admin;
-
-use ThemeAtelier\Eventful\Admin\TADiscountPage\TADiscountPage;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
 use ThemeAtelier\Eventful\Admin\Eventful_Duplicator;
 use ThemeAtelier\Eventful\Admin\Helpers\ReviewNotice;
@@ -23,7 +21,7 @@ use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulSettings;
 use ThemeAtelier\Eventful\Admin\Views\EventfulTools;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
-
+use ThemeAtelier\Eventful\Admin\Helpers\ThemeAtelier_Offer_Banner;
 class Admin
 {
     protected $suffix;
@@ -52,7 +50,10 @@ class Admin
         new DBUpdates();
         new Preview();
         new Eventful_Duplicator();
-        new TADiscountPage();
+        if ( ! defined( 'THEMEATELIER_OFFER_BANNER_LOADED' ) ) {
+            define( 'THEMEATELIER_OFFER_BANNER_LOADED', true );
+            ThemeAtelier_Offer_Banner::instance();
+        }
     }
 
     public function initialize_metabox_configs()
@@ -69,20 +70,15 @@ class Admin
         foreach ($active_plugins as $active_plugin) {
             $_temp = strpos($active_plugin, 'eventful.php');
             if (false != $_temp) {
+                add_filter( 'admin_footer_text', array( $this, 'eventful_admin_footer' ), 1, 2 );
                 add_filter('plugin_action_links_' . $active_plugin, array($this, 'add_plugin_action_links'));
+                add_filter( 'plugin_row_meta', array( $this, 'after_eventful_row_meta' ), 10, 4 );
             }
         }
     }
 
-    public function add_plugin_action_links($links)
-    {
-        $new_links = array(
-            sprintf('<a href="%s">%s</a>', admin_url('post-new.php?post_type=eventful'), esc_html__('Add New', 'eventful')),
-            sprintf('<a href="%s">%s</a>', admin_url('edit.php?post_type=eventful&page=eventful#get-start'), esc_html__('Settings', 'eventful')),
-        );
-        return array_merge($new_links, $links);
-    }
-
+    
+  
     public function eventful_support_submenu()
     {
         add_submenu_page(
@@ -300,4 +296,67 @@ class Admin
 
         register_post_type('eventful', $args);
     }
+
+        /**
+	 * Add plugin row action link.
+	 *
+	 * @since 2.0
+	 *
+	 * @param array  $plugin_action .
+	 * @param string $file .
+	 *
+	 * @return array
+	 */
+    public function add_plugin_action_links($links)
+    {
+        $new_links = array(
+            sprintf('<a href="%s">%s</a>', admin_url('post-new.php?post_type=eventful'), esc_html__('Add New', 'eventful')),
+            // sprintf('<a target="_blank" href="https://wordpress.org/support/plugin/eventful/#new-topic-0">' . esc_html__('Support', 'eventful') . '</a>'),
+
+        );
+        $links[] = sprintf( '<a style="font-weight: bold;color:#ef476f" target="_blank" href="https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=action_link&utm_campaign=new_year_2026">%s</a>', esc_html__( 'Holiday & New Year Sale 🎄 Up To 70% Off!', 'eventful' ));
+        return array_merge($new_links, $links);
+    }
+    /**
+	 * Add plugin row meta link.
+	 *
+	 * @since 2.0
+	 *
+	 * @param array  $plugin_meta .
+	 * @param string $file .
+	 *
+	 * @return array
+	 */
+	public function after_eventful_row_meta( $plugin_meta, $file ) {
+
+		if ( EVENTFUL_BASENAME === $file ) {
+			$plugin_meta[] = '<a href="'.EVENTFUL_DEMO_URL.'lite-version-demo/" target="_blank">' . __( 'Live Demo', 'eventful' ) . '</a>';
+		}
+
+		return $plugin_meta;
+	}
+
+    /**
+	 * Review Text.
+	 *
+	 * @param string $text text.
+	 *
+	 * @return string
+	 */
+	public function eventful_admin_footer( $text ) {
+
+		$screen = get_current_screen();
+		if ( 'eventful' === $screen->post_type || 'eventful_page_eventful-tools' === $screen->id || 'eventful_page_eventful-settings' === $screen->id ) {
+			$text = sprintf(
+				/* translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link */
+				__( '<i>Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊</i>', 'eventful' ),
+				'<strong>',
+				'</strong>',
+				'<span class="greet-footer-text-star">★★★★★</span> <a href="https://wordpress.org/support/plugin/eventful/reviews/#new-post" target="_blank">',
+				'</a>'
+			);
+		}
+
+		return $text;
+	}
 }

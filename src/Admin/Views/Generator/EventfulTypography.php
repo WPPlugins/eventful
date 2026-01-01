@@ -30,10 +30,17 @@ class EventfulTypography
 				'enqueue_webfont' => true,
 				'fields'          => array(
 					array(
+						 'type'    => 'notice',
+						 'style'   => 'info',
+						 'content' => __('In this section, you can customize the typography settings for various elements of your event showcase. Check <a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'custom-typography-and-styling/') . '"><b>Demo →</b></a> and <a target="_blank" href="'. esc_url(EVENTFUL_DEMO_URL . 'demo/typography/') . '"><b>Docs →</b></a> for guidance on using these typography options effectively.', 'eventful'),
+						 'class'  => 'eventful-info-box',
+					),
+					array(
 						'id'         => 'section_title_typography',
 						'type'       => 'typography',
 						'title'      => esc_html__('Section Title', 'eventful'),
-						'subtitle'   => esc_html__('Set item showcase section title font properties.', 'eventful'),
+						'subtitle'   => esc_html__('Set event showcase section title font properties.', 'eventful'),
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Set typography options for the section title, including font, size, and line height.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/typography/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'default'    => array(
 							'color'              => '#444',
 							'font-family'        => '',
@@ -54,36 +61,10 @@ class EventfulTypography
 						'dependency' => array('section_title', '==', 'true', 'all'),
 					),
 					array(
-						'id'          => 'event_date_typography',
-						'type'        => 'typography',
-						'title'       => esc_html__('Event Date', 'eventful'),
-						'subtitle'    => esc_html__('Set event date font properties.', 'eventful'),
-						'hover_color' => true,
-						'default'     => array(
-							'color'              => '#111111',
-							'hover_color'        => '#0015b5',
-							'font-family'        => '',
-							'font-weight'        => 'bold',
-							'subset'             => '',
-							'font-size'          => '18',
-							'tablet-font-size'   => '18',
-							'mobile-font-size'   => '16',
-							'line-height'        => '24',
-							'tablet-line-height' => '22',
-							'mobile-line-height' => '15',
-							'letter-spacing'     => '0',
-							'text-align'         => 'left',
-							'text-transform'     => 'none',
-							'type'               => '',
-							'unit'               => 'px',
-						),
-						'dependency'  => array('show_event_date', '==', 'true', 'all'),
-					),
-					array(
 						'id'          => 'event_title_typography',
 						'type'        => 'typography',
 						'title'       => esc_html__('Title', 'eventful'),
-						'subtitle'    => esc_html__('Set title font properties.', 'eventful'),
+						'subtitle'  => esc_html__('Set typography for individual event titles, including hover color.',	 'eventful'),
 						'hover_color' => true,
 						'default'     => array(
 							'color'              => '#111111',
@@ -105,11 +86,12 @@ class EventfulTypography
 						),
 						'dependency'  => array('show_event_title', '==', 'true', 'all'),
 					),
+					
 					array(
 						'id'          => 'event_meta_typography',
 						'type'        => 'typography',
 						'title'       => esc_html__('Event Meta Fields', 'eventful'),
-						'subtitle'    => esc_html__('Set event meta fields typography.', 'eventful'),
+						'subtitle'  => esc_html__('Set typography for event meta fields, including hover color.', 'eventful'),
 						'hover_color' => true,
 						'default'     => array(
 							'color'              => '#111111',
@@ -135,7 +117,7 @@ class EventfulTypography
 						'id'         => 'event_content_typography',
 						'type'       => 'typography',
 						'title'      => esc_html__('Event Content', 'eventful'),
-						'subtitle'   => esc_html__('Set event content font properties.', 'eventful'),
+						'subtitle' =>esc_html__('Set typography for the event content block.', 'eventful'),
 						'default'    => array(
 							'color'              => '#111111',
 							'font-family'        => '',
@@ -159,7 +141,7 @@ class EventfulTypography
 						'id'         => 'read_more_typography',
 						'type'       => 'typography',
 						'title'      => esc_html__('Read More', 'eventful'),
-						'subtitle'   => esc_html__('Set read more font properties.', 'eventful'),
+						'subtitle' => esc_html__('Set typography for the Read More button or link.', 'eventful'),
 						'color'      => false,
 						'default'    => array(
 							'font-family'        => '',

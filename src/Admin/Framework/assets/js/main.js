@@ -3865,150 +3865,96 @@
     }
   });
 
-  // Check is valid JSON string
-  function isValidJSONString(str) {
-    try {
-      JSON.parse(str);
-    } catch (e) {
-      return false;
-    }
-    return true;
-  }
-
-  // Eventful pro export.
-  var $export_type = $(".eventful_what_export").find("input:checked").val();
-  $(".eventful_what_export").on("change", function () {
-    $export_type = $(this).find("input:checked").val();
-  });
-
-  $(".eventful_export .eventful--button").on("click", function (event) {
-    event.preventDefault();
-    var $shortcode_ids = $(".eventful_post_id select").val();
-    var $forms_ids = $(".eventful_post_forms_id select").val();
-    var $ex_nonce = $("#eventful_options_nonceeventful_tools").val();    
-    if ("all_eventful_shortcodes" === $export_type) {
-      var data = {
-        action: "eventful_export_shortcodes",
-        lcp_ids: "all_eventful_shortcodes",
-        nonce: $ex_nonce,
-      };
-    } else if ("selected_eventful_shortcodes" === $export_type) {
-      var data = {
-        action: "eventful_export_shortcodes",
-        lcp_ids: $shortcode_ids,
-        text_ids: "select_shortcodes",
-        nonce: $ex_nonce,
-      };
-    } else {
-      $(".eventful-form-result.eventful-form-success")
-        .text("No group selected.")
-        .show();
-      setTimeout(function () {
-        $(".eventful-form-result.eventful-form-success").hide().text("");
-      }, 3000);
-    }
-
-    $.post(ajaxurl, data, function (resp) {
+  // Eventful export.
+	var $export_type = $('.eventful_what_export').find('input:checked').val();
+	$('.eventful_what_export').on('change', function () {
+		$export_type = $(this).find('input:checked').val();
+	});
+	// Check is valid JSON string.
+	function isValidJSONString(str) {
+		try {
+			JSON.parse(str);
+		} catch (e) {
+			return false;
+		}
+		return true;
+	}
+	$('.eventful_export .eventful--button').on('click', function (event) { 
+		event.preventDefault();
+		var $shortcode_ids = $('.eventful_post_id select').val();    
+		var $ex_nonce = $('#eventful_options_nonceeventful_tools').val();
+		var selected_shortcode = $export_type === 'selected_shortcodes' ? $shortcode_ids : 'all_shortcodes';
+    
+		if ($export_type === 'all_shortcodes' || $export_type === 'selected_shortcodes') {
+			var data = {
+				action: 'eventful_export_shortcodes',
+				eventful_ids: selected_shortcode,
+				nonce: $ex_nonce,
+			}
+		} else {
+			$('.eventful-form-result.eventful-form-success').text('No carousel selected.').show();
+			setTimeout(function () {
+				$('.eventful-form-result.eventful-form-success').hide().text('');
+			}, 3000);
+		}
+		$.post(ajaxurl, data, function (resp) {      
       if (resp) {
-        // Convert JSON Array to string.
-        if (isValidJSONString(resp)) {
-          var json = JSON.stringify(JSON.parse(resp));
-        } else {
-          var json = JSON.stringify(resp);
-        }
+				// Convert JSON Array to string.
+				if (isValidJSONString(resp)) {
+					var json = JSON.stringify(JSON.parse(resp));
+				} else {
+					var json = JSON.stringify(resp);
+				}
+				// Convert JSON string to BLOB.
+				json = [json];
+				var blob = new Blob(json);
+				var link = document.createElement('a');
+				var dfs_time = $.now();
+				link.href = window.URL.createObjectURL(blob);
+				link.download = "eventful-export-" + dfs_time + ".json";
+				link.click();
+				$('.eventful-form-result.eventful-form-success').text('Exported successfully!').show();
+				setTimeout(function () {
+					$('.eventful-form-result.eventful-form-success').hide().text('');
+					$('.eventful_post_id select').val('').trigger('chosen:updated');
+				}, 3000);
+			}
+		});
+	});
 
-        var blob = new Blob([json], { type: "application/json" });
-        var link = document.createElement("a");
-        var lcp_time = $.now();
-        link.href = window.URL.createObjectURL(blob);
-        // link.download = "testtimonial-pro-export-" + lcp_time + ".json";
-        link.download = "eventful-pro-export-" + lcp_time + ".json";
-        link.click();
-        $(".eventful-form-result.eventful-form-success")
-          .text("Exported successfully!")
-          .show();
-        setTimeout(function () {
-          $(".eventful-form-result.eventful-form-success").hide().text("");
-          $(".eventful_post_id select").val("").trigger("chosen:updated");
-          $(".eventful_post_forms_id select").val("").trigger("chosen:updated");
-        }, 3000);
-      }
-    });
-  });
-
-  // Eventful free import.
-  $(".eventful_import button.import").on("click", function (event) {
-    var $this = $(this),
-      button_label = $(this).text();
-    event.preventDefault();
-    var lcp_shortcodes = $("#import").prop("files")[0];
-    if ($("#import").val() != "") {
-      var getFileExtension = lcp_shortcodes.name.split(".").pop();
-      var $im_nonce = $("#eventful_options_nonceeventful_tools").val();
-      var reader = new FileReader();
-      reader.readAsText(lcp_shortcodes);
-      reader.onload = function (event) {
-        var jsonObj = JSON.stringify(event.target.result);
-
-        $this.append(
-          '<span class="eventful-page-loading-spinner"><i class="fa fa-spinner" aria-hidden="true"></i></span>'
-        );
-        $this.css("opacity", "0.7");
-        $.ajax({
-          url: ajaxurl,
-          type: "POST",
-          data: {
-            shortcode: jsonObj,
-            action: "eventful_import_shortcodes",
-            nonce: $im_nonce,
-          },
-          success: function (resp) {
-            $this.html(button_label).css("opacity", "1");
-
-            $(".eventful-form-result.eventful-form-success")
-              .text("Imported successfully!")
-              .show();
-            setTimeout(function () {
-              $(".eventful-form-result.eventful-form-success").hide().text("");
-              $("#import").val("");
-              if (resp.data === "eventful_eventful") {
-                window.location.replace(
-                  $("#eventful_link_redirect").attr("href")
-                );
-              } else if (resp.data === "eventful_form") {
-                window.location.replace(
-                  $("#eventful_forms_link_redirect").attr("href")
-                );
-              } else {
-                window.location.replace(
-                  $("#eventful_shortcode_link_redirect").attr("href")
-                );
-              }
-            }, 2000);
-          },
-          error: function (error) {
-            $("#import").val("");
-            $this.html(button_label).css("opacity", "1");
-            $(".eventful-form-result.eventful-form-success")
-              .addClass("error")
-              .text("Something went wrong, please try again!")
-              .show();
-            setTimeout(function () {
-              $(".eventful-form-result.eventful-form-success")
-                .hide()
-                .text("")
-                .removeClass("error");
-            }, 2000);
-          },
-        });
-      };
-    } else {
-      $(".eventful-form-result.eventful-form-success")
-        .text("No exported json file chosen.")
-        .show();
-      setTimeout(function () {
-        $(".eventful-form-result.eventful-form-success").hide().text("");
-      }, 3000);
-    }
-  });
+	// Product Slider import.
+	$('.eventful_import button.import').on('click', function (event) {
+		event.preventDefault();
+		var dfs_shortcodes = $('#import').prop('files')[0];
+		if ($('#import').val() != '') {
+			var $im_nonce = $('#eventful_options_nonceeventful_tools').val();
+			var reader = new FileReader();
+			reader.readAsText(dfs_shortcodes);
+			reader.onload = function (event) {
+				var jsonObj = JSON.stringify(event.target.result);
+				$.ajax({
+					url: ajaxurl,
+					type: 'POST',
+					data: {
+						shortcode: jsonObj,
+						action: 'eventful_import_shortcodes',
+						nonce: $im_nonce,
+					},
+					success: function (resp) {
+						$('.eventful-form-result.eventful-form-success').text('Imported successfully!').show();
+						setTimeout(function () {
+							$('.eventful-form-result.eventful-form-success').hide().text('');
+							$('#import').val('');
+							window.location.replace($('#eventful_shortcode_link_redirect').attr('href'));
+						}, 2000);
+					}
+				});
+			}
+		} else {
+			$('.eventful-form-result.eventful-form-success').text('No exported json file chosen.').show();
+			setTimeout(function () {
+				$('.eventful-form-result.eventful-form-success').hide().text('');
+			}, 3000);
+		}
+	});
 })(jQuery, window, document);

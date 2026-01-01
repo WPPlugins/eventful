@@ -56,14 +56,14 @@ class EventfulTools
                         'title'    => esc_html__('Choose What To Export', 'eventful'),
                         'multiple' => false,
                         'options'  => array(
-                            'all_eventful_shortcodes'      => esc_html__('All Eventful Views (Shortcodes)', 'eventful'),
-                            'selected_eventful_shortcodes' => esc_html__('Selected Eventful Views (Shortcodes)', 'eventful'),
+                            'all_shortcodes'      => esc_html__('All Eventful Views (Shortcodes)', 'eventful'),
+                            'selected_shortcodes' => esc_html__('Selected Eventful Views (Shortcodes)', 'eventful'),
                         ),
-                        'default'  => 'all_eventful_shortcodes',
+                        'default'  => 'all_shortcodes',
                         'sanitize' => 'eventful_sanitize_text',
                     ),
                     array(
-                        'id'          => 'lcp_post',
+                        'id'          => 'eventful_post',
                         'class'       => 'eventful_post_id',
                         'type'        => 'select',
                         'title'       => ' ',
@@ -76,7 +76,7 @@ class EventfulTools
                             'post_type'      => 'eventful',
                             'posts_per_page' => -1,
                         ),
-                        'dependency'  => array('eventful_what_export', '==', 'selected_eventful_shortcodes', true),
+                        'dependency'  => array('eventful_what_export', '==', 'selected_shortcodes', true),
                     ),
                     array(
                         'id'       => 'export',

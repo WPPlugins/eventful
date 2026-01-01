@@ -38,7 +38,6 @@ style="
 		<div class="ta-row">
 			<?php self::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query, $eventful_gl_id); ?>
 		</div>
-		<?php EventfulFunctions::eventful_seo_schema_script($eventful_query); ?>
 	</div>
 	<?php require EventfulFunctions::eventful_locate_template('pagination.php'); ?>
 </div>

@@ -133,37 +133,10 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_event_thumb_html($sorter, $scode_id, $event, $options, $layout)
 	{
-		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
-		$eventful_link_rel        = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $sorter);
-		$eventful_page_link_type  = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
-		$event_thumb_meta  = EventfulFunctions::eventful_metabox_value('event_thumb_meta', $options);
-		$eventful_post_type       = 'tribe_events';
-
-		$is_attachment       = false;
-		if ('attachment' === $eventful_post_type) {
-			$is_attachment = true;
-		}
-		$eventful_link_rel_text    = '1' === $eventful_link_rel ? "rel='nofollow'" : '';
-		$eventful_link_target      = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-		if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_setting)) {
-			$eventful_image_attr  = EventfulFunctions::eventful_sized_thumb($_event_thumb_setting, $event->ID, $is_attachment);
-
-			$thumb_url       = $eventful_image_attr['src'];
-
-			$retina_img_src  = $eventful_image_attr['2x_src'];
-			$retina_img_attr = '';
-			if (!empty($retina_img_src)) {
-				$retina_img_attr = 'srcset="' . esc_attr($thumb_url) . ', ' . esc_attr($retina_img_src) . ' 2x"';
-			}
-
-			$alter_text       = EventfulFunctions::eventful_thumb_alter_text($event->ID);
-			if (!empty($thumb_url)) {
-				ob_start();
-				include EventfulFunctions::eventful_locate_template('item/thumbnail.php');
-				$item_thumb = apply_filters('eventful_item_thumbnail', ob_get_clean());
-				echo $item_thumb; // phpcs:ignore
-			}
-		}
+		ob_start();
+		include EventfulFunctions::eventful_locate_template('item/thumbnail.php');
+		$item_thumb = apply_filters('eventful_item_thumbnail', ob_get_clean());
+		echo $item_thumb; // phpcs:ignore
 	}
 
 	/**
@@ -176,15 +149,10 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_social_share_html($sorter, $options, $event)
 	{
-		$eventful_event_social_share   = EventfulFunctions::eventful_metabox_value('eventful_event_social_share', $sorter);
-		$social_share_media   = EventfulFunctions::eventful_metabox_value('social_sharing_media', $eventful_event_social_share);
-		$social_icon_shape    = EventfulFunctions::eventful_metabox_value('social_icon_shape', $eventful_event_social_share);
-		if ($social_share_media) {
-			ob_start();
-			include EventfulFunctions::eventful_locate_template('item/social-share.php');
-			$social_share = apply_filters('eventful_item_social_share', ob_get_clean());
-			echo wp_kses_post($social_share);
-		}
+		ob_start();
+		include EventfulFunctions::eventful_locate_template('item/social-share.php');
+		$social_share = apply_filters('eventful_item_social_share', ob_get_clean());
+		echo wp_kses_post($social_share);
 	}
 
 	/**
@@ -452,9 +420,7 @@ class EventfulLoopHtml
 				echo '</div>';
 			} else {
 				if ($theme_style) {
-					echo '<div class="pre_made ' . esc_attr($item_wrapper_class . ' ' . $theme_style) . '" data-id="' . esc_attr($event->ID) . '">';
-					self::eventful_post_content_with_thumb($sorter, $layout, $scode_id, $event, $options);
-					echo '</div>';
+					include EventfulFunctions::eventful_locate_template('theme/' . esc_attr($theme_style) . '.php');
 				}
 			}
 			echo '</div>';

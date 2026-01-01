@@ -43,11 +43,9 @@ if ( ! class_exists( 'EventfulField_custom_import' ) ) {
 		public function render() {
 			echo wp_kses_post( $this->field_before() );
 			$eventful_shortcodes       = admin_url( 'edit.php?post_type=eventful' );
-			$eventful_form = admin_url( 'edit.php?post_type=eventful_form' );
 				echo '<p><input type="file" id="import" accept=".json, .csv"></p>';
 				echo '<p><button type="button" class="import">Import</button></p>';
 				echo '<a id="eventful_shortcode_link_redirect" href="' . esc_url( $eventful_shortcodes ) . '"></a>';
-				echo '<a id="eventful_forms_link_redirect" href="' . esc_url( $eventful_form ) . '"></a>';
 			echo wp_kses_post( $this->field_after() );
 		}
 	}

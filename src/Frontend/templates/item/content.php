@@ -11,12 +11,17 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
  * @subpackage Eventful/public
  */
 
+$template_style   = isset($options['template_style']) ? $options['template_style'] : 'custom';
 $event_content_margin        = isset($event_content_setting['event_content_margin']) ? $event_content_setting['event_content_margin'] : array();
 $event_content_margin_top = !empty($event_content_margin['top']) ? $event_content_margin['top'] : '0';
 $event_content_margin_right = !empty($event_content_margin['right']) ? $event_content_margin['right'] : '0';
 $event_content_margin_bottom = !empty($event_content_margin['bottom']) ? $event_content_margin['bottom'] : '15';
 $event_content_margin_left = !empty($event_content_margin['left']) ? $event_content_margin['left'] : '0';
-$event_content_margin = "{$event_content_margin_top}px {$event_content_margin_right}px {$event_content_margin_bottom}px {$event_content_margin_left}px;";
+if ('custom' === $template_style) {
+	$event_content_margin = "{$event_content_margin_top}px {$event_content_margin_right}px {$event_content_margin_bottom}px {$event_content_margin_left}px;";
+} else {
+	$event_content_margin = '';
+}
 
 $_event_content_typography   = isset($options['event_content_typography']) ? $options['event_content_typography'] : array();
 $event_content_color = isset($_event_content_typography['color']) ? $_event_content_typography['color'] : '#cccccc';

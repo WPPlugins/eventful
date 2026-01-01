@@ -66,3 +66,10 @@
     float: right;
     margin: 0 0 0 8px
   }
+
+  #themeatelier-offer-banner {
+    padding: 0;
+    border: 0;
+    line-height: 0;
+    background: 0 0;
+}

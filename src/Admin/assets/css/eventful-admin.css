@@ -268,3 +268,6 @@ top: 4px;
   pointer-events: none;
   opacity: 0.7;
 }
+.eventful-metabox .eventful-field.eventful-layout-preset {
+  padding-bottom: 25px;
+}

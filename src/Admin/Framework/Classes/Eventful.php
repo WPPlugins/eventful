@@ -648,14 +648,14 @@ if (! class_exists('Eventful')) {
           $title_help = '';
           if (! empty($field['title_help']) || ! empty($field['title_video'])) {
             $help_text       = ! empty($field['title_help']) ? $field['title_help'] : '';
-            $icon_type       = ! empty($field['title_video']) ? 'video_info.svg' : 'info.svg';
+            $icon_type       = ! empty($field['title_video']) ? 'icofont-play-alt-1' : 'icofont-info-circle';
             $video_help_attr = ! empty($field['title_video']) ? ' title-video-help' : '';
             $title_help      = sprintf('<span class="eventful-help eventful-title-help">
 							<span class="eventful-help-text' . esc_attr($video_help_attr) . '">%s</span>
 							<span class="tooltip-icon">
-								<img src="%s">
+								 <i style="font-size:14px" class="%s"></i>
 							</span>
-						</span>', $help_text . (! empty($field['title_video']) ? $field['title_video'] : ''), self::include_plugin_url('assets/img/' . $icon_type));
+						</span>', $help_text . (! empty($field['title_video']) ? $field['title_video'] : ''), $icon_type);
           }
 
           echo '<div class="eventful-title">';
