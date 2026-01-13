@@ -38,9 +38,14 @@ class EventfulTools
                 'show_search'      => false,
                 'show_footer'      => false,
                 'show_bar_menu'    => false,
-                'class'            => 'eventful-settings',
-                'framework_title'  => esc_html__('Eventful', 'eventful'),
+                'class'            => 'eventful-settings eventful_tools_page',
+                'framework_title'  => esc_html__('Tools', 'eventful'),
                 'menu_capability'  => $capability,
+                'show_reset_all'  => false,
+                'show_reset_all'  => false,
+                'show_reset_section'  => false,
+                'save_defaults'  => false,
+                'sticky_header'  => false,
             )
         );
         Eventful::createSection(

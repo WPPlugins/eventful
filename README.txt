@@ -1,11 +1,11 @@
 ===  Events Showcase & Filter Bar Addon for The Events Calendar - Eventful ===
-Contributors: ThemeAtelier
+Contributors: ThemeAtelier, faysal61
 Donate link: https://wpeventful.com/pricing/
 Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
-Requires PHP: 7.0
-Stable tag: 2.1.11
+Requires PHP: 7.2
+Stable tag: 2.1.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,19 @@ Unlike basic event shortcode plugins, Eventful gives you complete design control
 
 Whether you're running a nonprofit, school, church, conference, or local community calendar—Eventful helps you present your events in a way that **looks professional, feels intuitive**, and helps your visitors take action.
 
+== Pro Demo ==
+* **[Events Slider](https://wpeventful.com/events-carousel/)**
+* **[Events Ticker](https://wpeventful.com/events-ticker-carousel/)**
+* **[Multi-row Carousel](https://wpeventful.com/multi-row-carousel/)**
+* **[Events Grid](https://wpeventful.com/events-grid/)**
+* **[Events Masonry](https://wpeventful.com/events-masonry/)**
+* **[Events List](https://wpeventful.com/events-list/)**
+* **[Events Filter Bar](https://wpeventful.com/ajax-live-filter/)**
+* **[Events Live Search](https://wpeventful.com/ajax-events-search/)**
+* **[Events Live Search](https://wpeventful.com/event-content-positions/)**
+* **[Event Content Positions](https://wpeventful.com/pre-made-event-templates/)**
+* **[Events Popup](https://wpeventful.com/event-details-in-popup/)**
+
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
 ➡️ **[WhatsApp Chat Help](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
@@ -139,6 +152,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.12 - 13 January 2026 =
+* Added: Feature image custom sizes options.
+
 = 2.1.11 - 21 December 2025 =
 * Update: Pre-made templates options.
 * Fixed: Export/import issues.

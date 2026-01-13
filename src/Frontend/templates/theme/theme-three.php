@@ -21,17 +21,60 @@ $event_price_position = !empty($options['event_price_position']) ? $options['eve
 $event_thumb_meta_color = isset($options['event_thumb_meta_color']) ? $options['event_thumb_meta_color'] : array();
 $featured = !empty($event_thumb_meta_color['featured']) ? $event_thumb_meta_color['featured'] : '#222222';
 $non_featured = !empty($event_thumb_meta_color['non_featured']) ? $event_thumb_meta_color['non_featured'] : '#222222';
+$thumbnail_size = isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom';
+$thumbnail_custom_size = isset($options['thumbnail_custom_size']) ? $options['thumbnail_custom_size'] : array(
+    'top'  => '600',
+    'right' => '400',
+    'style' => esc_html__('Hard-crop', 'eventful'),
+    'unit' => 'px',
+);
+$event_image_width  = isset($thumbnail_custom_size['top']) ? $thumbnail_custom_size['top'] : '';
+$event_image_height = isset($thumbnail_custom_size['right']) ? $thumbnail_custom_size['right'] : '';
+$event_image_crop   = isset($thumbnail_custom_size['style']) ? $thumbnail_custom_size['style'] : '';
+
+$thumbnail_load_2x = isset($options['thumbnail_load_2x']) ? $options['thumbnail_load_2x'] : '';
+$image_resize_2x_url       = '';
 $content_alignment = isset($options['content_alignment']) ? $options['content_alignment'] : 'left';
 
 $event_title = get_the_title($event->ID);
 $thumb_id = get_post_thumbnail_id($event->ID);
-$thumb_src = wp_get_attachment_image_src($thumb_id, 'full');
-$thumb_src_url = isset($thumb_src[0]) ? $thumb_src[0] : '';
+$thumb_src    = wp_get_attachment_image_src($thumb_id, 'full');
+$thumb_src_url    = is_array($thumb_src) ? $thumb_src : array('', '', '');
+$image_src         = wp_get_attachment_image_src($thumb_id, $thumbnail_size);
+$image_src         = is_array($image_src) ? $image_src : array('', '', '');
+$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+
+if (('custom' === $thumbnail_size) && (!empty($event_image_width) && $thumb_src[1] >= $event_image_width) && (!empty($event_image_height) && $thumb_src[2] >= $event_image_height)) {
+    $hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
+
+    $image = EventfulFunctions::eventful_resize($thumb_src[0], $event_image_width, $event_image_height, $hard_crop);
+    if ($thumbnail_load_2x && ($thumb_src[1] >= ($event_image_width * 2)) && $thumb_src[2] >= ($event_image_height * 2)) {
+        $image_resize_2x_url = EventfulFunctions::eventful_resize($thumb_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
+    } elseif ($thumbnail_load_2x && (($event_image_width * 2) === $thumb_src[1]) && ($event_image_height * 2) === $thumb_src[2]) {
+        $image_resize_2x_url = $thumb_src[0];
+    }
+    $image_width  = $event_image_width;
+    $image_height = $event_image_height;
+} else {
+    $image        = !empty($image_src[0]) ? $image_src[0] : $placeholder_img;
+    $image_width  = !empty($image_src[1]) ? $image_src[1] : 600;
+    $image_height = !empty($image_src[2]) ? $image_src[2] : 450;
+}
+$eventful_image_attr = array(
+    'src'        => $image,
+    '2x_src'     => $image_resize_2x_url,
+    'width'      => $image_width,
+    'height'     => $image_height,
+);
 $event_content = get_the_excerpt($event);
 
 $google_map_link = tribe_get_map_link($event->ID);
 $venue_details       = tribe_get_venue_details($event->ID);
-$venue_details = implode(',', $venue_details);
+if (array_key_exists("linked_name", $venue_details)) {
+    $venue_details = implode(',', $venue_details);
+} else {
+    $venue_details = '';
+}
 $event_link = get_the_permalink($event->ID);
 $event_price = tribe_get_cost($event->ID, true);
 $venue_id   = tribe_get_venue_id($event->ID);
@@ -40,7 +83,7 @@ $venue_name = get_the_title($venue_id);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style . ' content_' . $content_alignment) . '" data-id="' . esc_attr($event->ID) . '">';
 echo '<div class="event__image">
-<a target="_self" href="' . esc_url($event_link) . '"><img src="' . esc_url($thumb_src_url) . '" alt="' . wp_kses_post($event_title) . '" /></a>';
+<a target="_self" href="' . esc_url($event_link) . '"><img src="' . esc_url($eventful_image_attr['src']) . '" alt="' . wp_kses_post($event_title) . '" /></a>';
 
 $day = tribe_get_start_date($event->ID, false, 'd');
 $month = tribe_get_start_date($event->ID, false, 'M');

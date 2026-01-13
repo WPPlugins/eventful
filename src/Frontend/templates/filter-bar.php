@@ -40,6 +40,7 @@ if (is_array($advanced_filter)) {
 	} else {
 		$search_bar_width = $search_bar_width . $search_br_unit;
 	}
+	$live_filter_align   = !empty($ajax_filter_options['eventful_live_filter_align']) ? $ajax_filter_options['eventful_live_filter_align'] : 'center';
 
 	$keyword = isset($eventful_advanced_filter[0]) ? $eventful_advanced_filter[0] : '';
 	$filter_option = isset($eventful_advanced_filter[1]) ? $eventful_advanced_filter[1] : '';
@@ -56,7 +57,7 @@ if (is_array($advanced_filter)) {
 		echo '<div class="eventful_filter_wrapper ' . esc_attr($show_hide_button) . '" style="--wrapper_margin: ' . esc_attr($wrapper_margin) . ';--search_bar_width: '. esc_attr($search_bar_width) .';">';
 
 		if (! empty($ex_filter_bar)) { ?>
-			<div class="eventful_ex_filter_bar">
+			<div class="eventful_ex_filter_bar <?php echo esc_attr('align_' . $live_filter_align); ?>">
 				<?php $allowed_tags = array(
 					'div'   => array('class' => array()),
 					'i'     => array('class' => array()),

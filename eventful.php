@@ -16,14 +16,14 @@
  * Plugin Name:       Eventful
  * Plugin URI:        https://wpeventful.com/
  * Description:       Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.
- * Version:           2.1.11
+ * Version:           2.1.12
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires Plugins: the-events-calendar
- * Requires at least: 5.7
- * Tested up to:      6.8.2
+ * Requires at least: 5.0
+ * Tested up to:      6.9
  * Text Domain:       eventful
  * Domain Path:       /languages
  */
@@ -43,7 +43,7 @@ use ThemeAtelier\Eventful\Includes\Eventful;
  * Rename this for your plugin and update it as you release new versions.
  */
 if (! defined('EVENTFUL_VERSION')) {
-	define('EVENTFUL_VERSION', '2.1.11');
+	define('EVENTFUL_VERSION', '2.1.12');
 }
 if (! defined('EVENTFUL_PLUGIN_NAME')) {
 	define('EVENTFUL_PLUGIN_NAME', 'eventful');
@@ -100,21 +100,3 @@ include_once ABSPATH . 'wp-admin/includes/plugin.php';
 if (! (is_plugin_active('eventful-pro/eventful-pro.php') || is_plugin_active_for_network('eventful-pro/eventful-pro.php'))) {
 	eventful_run();
 }
-
-// Appsero init
-/**
- * Initialize the plugin tracker
- *
- * @return void
- */
-function appsero_init_tracker_eventful()
-{
-	if (!class_exists('EventfulAppSero\Insights')) {
-		require_once  EVENTFUL_DIR_PATH . 'src/Admin/appsero/Client.php';
-	}
-	$client = new EventfulAppSero\Client('82e15bff-56c3-4809-bee3-51d69e047387', 'Eventful - Events Showcase For The Events Calendar', __FILE__);
-	// Active insights
-	$client->insights()->init();
-}
-
-appsero_init_tracker_eventful();

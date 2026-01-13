@@ -1099,7 +1099,7 @@ class EventfulDisplay
 											), // Custom fields end.
 										),
 									),
-									
+
 									array(
 										'id'       => 'eventful_background_overlay',
 										'type'     => 'color',
@@ -1142,6 +1142,52 @@ class EventfulDisplay
 										'dependency' => array('template_style', 'any|!=|==', 'pre-made'),
 									),
 
+									array(
+										'id'      => 'thumbnail_size',
+										'type'    => 'image_sizes',
+										'title'   => esc_html__('Thumbnail Size', 'eventful'),
+										'default' => 'custom',
+										'dependency' => array('template_style', '==', 'pre-made'),
+									),
+									array(
+										'id'       => 'thumbnail_custom_size',
+										'type'     => 'dimensions_advanced',
+										'title'    => esc_html__('Custom Size', 'eventful'),
+										'desc' => esc_html__('Set custom width and height, choose crop style.', 'eventful'),
+										'chosen'   => true,
+										'bottom'   => false,
+										'left'     => false,
+										'color'    => false,
+										'top_icon' => '<i class="icofont-long-arrow-left"></i><i class="icofont-long-arrow-right"></i>',
+										'right_icon' => '<i class="icofont-long-arrow-up"></i><i class="icofont-long-arrow-down"></i>',
+										'top_placeholder' => 'width',
+										'right_placeholder' => 'height',
+										'styles'   => array(
+											'Soft-crop',
+											'Hard-crop',
+										),
+										'default'  => array(
+											'top'  => '600',
+											'right' => '400',
+											'style' => esc_html__('Hard-crop', 'eventful'),
+											'unit' => 'px',
+										),
+										'attributes' => array(
+											'min' => 0,
+										),
+										'dependency' => array('template_style|thumbnail_size', '==|==', 'pre-made|custom'),
+									),
+									array(
+										'id'       => 'thumbnail_load_2x',
+										'type'     => 'switcher',
+										'title'    => esc_html__('Load 2x Resolution Image in Retina Display', 'eventful'),
+										'text_on'  => esc_html__('Enabled', 'eventful'),
+										'text_off' => esc_html__('Disabled', 'eventful'),
+										'text_width' => 94,
+										'default'  => false,
+										'dependency' => array('template_style|thumbnail_size', '==|==', 'pre-made|custom'),
+									),
+
 									// Meta Options
 									// array(
 									// 	'id'       => 'event_thumb_left_meta',
@@ -1171,7 +1217,7 @@ class EventfulDisplay
 									// 	'default'  => 'tribe_events_cat',
 									// 	'dependency' => array('theme_style|event_thumb_left_meta|template_style', 'any|==|==', 'theme-one,theme-two|taxonomy|pre-made'),
 									// ),
-// Meta Position
+									// Meta Position
 									// array(
 									// 	'id'       => 'event_thumb_left_meta_position',
 									// 	'type'     => 'button_set',
@@ -1278,7 +1324,7 @@ class EventfulDisplay
 									// 	'default'  => esc_html__('j F, Y g:i A', 'eventful'),
 									// 	'dependency' => array('theme_style|template_style|event_thumb_meta_date_format', 'any|==|==', 'theme-two|pre-made|custom'),
 									// ),
-									
+
 									// array(
 									// 	'id'       => 'content_element',
 									// 	'type'     => 'select',
@@ -1294,7 +1340,7 @@ class EventfulDisplay
 									// 		array('template_style', 'any|!=|==', 'pre-made'),
 									// 	),
 									// ),
-									
+
 									// array(
 									// 	'id'       => 'event_price_position',
 									// 	'type'     => 'select',
@@ -1339,7 +1385,7 @@ class EventfulDisplay
 									// 	),
 									// ),
 
-														array(
+									array(
 										'id'       => 'content_alignment',
 										'type'     => 'button_set',
 										'title'    => esc_html__('Alignment', 'eventful'),
@@ -1379,7 +1425,7 @@ class EventfulDisplay
 										'title'      => esc_html__('Pagination Type', 'eventful'),
 										'subtitle' => esc_html__('Select how pagination should behave on desktop view.', 'eventful'),
 										'desc'   => esc_html__('More amazing Ajax Pagination Settings are available in ', 'eventful') .
-										'<a href="https://wpeventful.com/pricing/" target="_blank"><strong>' . esc_html__('Pro', 'eventful') . '</strong></a>!',
+											'<a href="https://wpeventful.com/pricing/" target="_blank"><strong>' . esc_html__('Pro', 'eventful') . '</strong></a>!',
 										'options'    => array(
 											'ajax_load_more'  => esc_html__('Load More Button (Ajax)', 'eventful'),
 											'ajax_pagination' => esc_html__('Ajax Number Pagination (Pro)', 'eventful'),
@@ -1426,12 +1472,12 @@ class EventfulDisplay
 									array(
 										'id'         => 'load_more_ending_message',
 										'type'       => 'text',
-											'title'      => esc_html__('Ending Message', 'eventful'),
+										'title'      => esc_html__('Ending Message', 'eventful'),
 										'subtitle' => esc_html__('Message shown when there are no more events to load.', 'eventful'),
 										'default'    => esc_html__('No more events available', 'eventful'),
 										'dependency' => array('eventful_layout_preset|show_post_pagination', '!=|==', 'carousel_layout|true', true),
 									),
-									
+
 									array(
 										'id'         => 'eventful_loadmore_btn_color',
 										'type'       => 'color_group',

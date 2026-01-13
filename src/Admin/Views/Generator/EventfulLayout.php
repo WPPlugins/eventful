@@ -67,6 +67,12 @@ class EventfulLayout
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'multi-row-carousel/',
 								'pro_only'        => true,
 							),
+							'masonry_layout'      => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/masonry.svg',
+								'text'  => esc_html__('Masonry', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-masonry/',
+								'pro_only'        => true,
+							),
 							'list_layout'  => array(
 								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/list.svg',
 								'text'  => esc_html__('List', 'eventful'),

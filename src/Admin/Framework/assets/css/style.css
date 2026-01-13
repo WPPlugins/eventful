@@ -6251,3 +6251,7 @@ img {
 .eventful-info-box .eventful-notice-info a{
   text-decoration: none;
 }
+
+.eventful_tools_page .eventful-header-right{
+  display: none;
+}

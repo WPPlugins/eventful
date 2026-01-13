@@ -55,6 +55,6 @@ class EventfulSettings
 		EventfulAdvanced::section($prefix);
 		EventfulAccessibility::section($prefix);
 		EventfulCustomCSS::section($prefix);
-		License::section($prefix);
+		// License::section($prefix);
 	}
 }

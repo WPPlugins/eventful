@@ -255,6 +255,18 @@ class EventfulFilterPost
 												'default'	=> esc_html__('Search...', 'eventful')
 											),
 											array(
+												'id'      => 'eventful_live_filter_align',
+												'type'    => 'button_set',
+												'title'   => esc_html__('Alignment', 'eventful-pro'),
+												'options'    => array(
+													'left'   => wp_kses(__('<i class="icofont-align-left" title="Left"></i>', 'eventful-pro'), array('i' => array('class' => array()))),
+													'center' => wp_kses(__('<i class="icofont-align-center" title="Center"></i>', 'eventful-pro'), array('i' => array('class' => array()))),
+													'right'  => wp_kses(__('<i class="icofont-align-right" title="Right"></i>', 'eventful-pro'), array('i' => array('class' => array()))),
+												),
+												'default' => 'center',
+											),
+											
+											array(
 												'id'       => 'search_bar_width',
 												'title'    => esc_html__('Max Width', 'eventful'),
 												'desc' => esc_html__('Set the maximum width of the search field.', 'eventful'),

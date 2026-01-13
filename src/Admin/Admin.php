@@ -275,7 +275,7 @@ class Admin
                 'menu_icon'       => 'dashicons-calendar',
                 'hierarchical'    => false,
                 'query_var'       => false,
-                'menu_position'   => 5,
+                'menu_position'   => 7,
                 'supports'        => array('title'),
                 'capabilities'    => array(
                     'publish_posts'       => $capability,

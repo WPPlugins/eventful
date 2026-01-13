@@ -146,6 +146,17 @@ h2.eventful__section_title {
   max-width: var(--search_bar_width);
   margin: 0 auto;
 }
+.eventful_ex_filter_bar.align_left {
+  margin: 0;
+}
+.eventful_ex_filter_bar.align_right {
+  margin: 0 0 0 auto;
+}
+@media screen and (max-width: 768px) {
+  .eventful_ex_filter_bar {
+    max-width: 100%;
+  }
+}
 .eventful_ex_filter_bar .eventful-ajax-search button {
   background-color: var(--background_color);
   border: none;
@@ -743,10 +754,6 @@ h2.eventful__section_title {
 }
 .eventful__item.theme-one .event__image, .eventful__item.theme-two .event__image, .eventful__item.theme-three .event__image {
   position: relative;
-}
-.eventful__item.theme-one .event__image img, .eventful__item.theme-two .event__image img, .eventful__item.theme-three .event__image img {
-  width: 100%;
-  height: auto;
 }
 .eventful__item.theme-one .event__title h2,
 .eventful__item.theme-one .event__title a, .eventful__item.theme-two .event__title h2,

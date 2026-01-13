@@ -664,10 +664,10 @@ class Help
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Layouts Preset (Carousel, Grid, Ticker, Center Carousel, Multi-row Carousel, List)', 'eventful'); ?>
+                                        <?php echo esc_html__('Layouts Preset (Carousel, Grid, Ticker, Center Carousel, Multi-row Carousel, Masonry, List)', 'eventful'); ?>
                                     </span>
                                     <span class="themeatelier-free"><b>2</b></span>
-                                    <span class="themeatelier-pro"><b>6</b></span>
+                                    <span class="themeatelier-pro"><b>7</b></span>
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">

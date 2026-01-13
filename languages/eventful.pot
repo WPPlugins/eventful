@@ -1,4 +1,4 @@
-# Copyright (C) 2025 Eventful
+# Copyright (C) 2026 Eventful
 # This file is distributed under the same license as the Eventful package.
 msgid ""
 msgstr ""
@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-12-21 04:48+0000\n"
+"POT-Creation-Date: 2026-01-13 11:09+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:94, src/Admin/Admin.php:95, src/Admin/Views/EventfulTools.php:33
+#: src/Admin/Admin.php:94, src/Admin/Admin.php:95, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
 msgid "Tools"
 msgstr ""
 
@@ -42,7 +42,7 @@ msgstr ""
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:252, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51, src/Admin/Views/EventfulTools.php:42
+#: src/Admin/Admin.php:252, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51
 msgid "Eventful"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgid "All Free Version Features"
 msgstr ""
 
 #: src/Admin/HelpPage/Help.php:667
-msgid "Layouts Preset (Carousel, Grid, Ticker, Center Carousel, Multi-row Carousel, List)"
+msgid "Layouts Preset (Carousel, Grid, Ticker, Center Carousel, Multi-row Carousel, Masonry, List)"
 msgstr ""
 
 #: src/Admin/HelpPage/Help.php:674
@@ -559,35 +559,35 @@ msgstr ""
 msgid "Additional Features in Pro"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:49
+#: src/Admin/Views/EventfulTools.php:54
 msgid "Export"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:56
+#: src/Admin/Views/EventfulTools.php:61
 msgid "Choose What To Export"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:59
+#: src/Admin/Views/EventfulTools.php:64
 msgid "All Eventful Views (Shortcodes)"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:60
+#: src/Admin/Views/EventfulTools.php:65
 msgid "Selected Eventful Views (Shortcodes)"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:74
+#: src/Admin/Views/EventfulTools.php:79
 msgid "Choose eventful view(s)"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:97, src/Admin/Framework/fields/backup/backup.php:28
+#: src/Admin/Views/EventfulTools.php:102, src/Admin/Framework/fields/backup/backup.php:28
 msgid "Import"
 msgstr ""
 
-#: src/Admin/Views/EventfulTools.php:103
+#: src/Admin/Views/EventfulTools.php:108
 msgid "Import JSON File To Upload"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:427, src/Frontend/templates/theme/theme-one.php:115, src/Frontend/templates/theme/theme-one.php:106, src/Frontend/templates/theme/theme-three.php:76, src/Frontend/templates/theme/theme-three.php:67, src/Frontend/templates/theme/theme-two.php:87, src/Frontend/templates/theme/theme-two.php:78
+#: src/Frontend/Helpers/EventfulFunctions.php:427, src/Frontend/templates/theme/theme-one.php:159, src/Frontend/templates/theme/theme-one.php:150, src/Frontend/templates/theme/theme-three.php:119, src/Frontend/templates/theme/theme-three.php:110, src/Frontend/templates/theme/theme-two.php:131, src/Frontend/templates/theme/theme-two.php:122
 msgid " + Google Map"
 msgstr ""
 
@@ -636,7 +636,7 @@ msgctxt "list view stock sold out"
 msgid "Sold out"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:648
+#: src/Frontend/Helpers/EventfulLoopHtml.php:650
 msgid "No events found based on your criteria."
 msgstr ""
 
@@ -801,27 +801,27 @@ msgstr ""
 msgid "Number of event(s) to scroll at a time."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Framework/fields/column/column.php:46
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Framework/fields/column/column.php:46
 msgid "Large Desktop"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Views/Generator/EventfulFilterPost.php:513, src/Admin/Views/Generator/EventfulFilterPost.php:513, src/Admin/Framework/fields/dimensions/dimensions.php:22
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Views/Generator/EventfulFilterPost.php:525, src/Admin/Views/Generator/EventfulFilterPost.php:525, src/Admin/Framework/fields/dimensions/dimensions.php:22
 msgid "width"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Framework/fields/column/column.php:47
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Framework/fields/column/column.php:47
 msgid "Desktop"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:512, src/Admin/Framework/fields/column/column.php:48
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:75, src/Admin/Views/Generator/EventfulFilterPost.php:524, src/Admin/Framework/fields/column/column.php:48
 msgid "Tablet"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:513, src/Admin/Framework/fields/column/column.php:49
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:525, src/Admin/Framework/fields/column/column.php:49
 msgid "Mobile Landscape"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:513, src/Admin/Framework/fields/column/column.php:50
+#: src/Admin/Views/Generator/EventfulCarousel.php:44, src/Admin/Views/Generator/EventfulDisplay.php:76, src/Admin/Views/Generator/EventfulFilterPost.php:525, src/Admin/Framework/fields/column/column.php:50
 msgid "Mobile"
 msgstr ""
 
@@ -833,11 +833,11 @@ msgstr ""
 msgid "Enable or disable automatic slide rotation."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:60, src/Admin/Views/Generator/EventfulCarousel.php:97, src/Admin/Views/Generator/EventfulCarousel.php:108, src/Admin/Views/Generator/EventfulCarousel.php:119, src/Admin/Views/Generator/EventfulCarousel.php:390, src/Admin/Views/Generator/EventfulCarousel.php:401, src/Admin/Views/Generator/EventfulCarousel.php:412, src/Admin/Views/Generator/EventfulCarousel.php:423, src/Admin/Views/Generator/EventfulCarousel.php:434, src/Admin/Views/Generator/EventfulDisplay.php:108, src/Admin/Views/Generator/EventfulDisplay.php:202, src/Admin/Views/Generator/EventfulDisplay.php:327, src/Admin/Views/Generator/EventfulDisplay.php:419, src/Admin/Views/Generator/EventfulDisplay.php:1369, src/Admin/Views/Generator/EventfulFilterPost.php:176, src/Admin/Views/Generator/EventfulFilterPost.php:192, src/Admin/Views/Generator/EventfulFilterPost.php:549, src/Admin/Views/Settings/EventfulAccessibility.php:35, src/Admin/Framework/fields/sorter/sorter.php:21
+#: src/Admin/Views/Generator/EventfulCarousel.php:60, src/Admin/Views/Generator/EventfulCarousel.php:97, src/Admin/Views/Generator/EventfulCarousel.php:108, src/Admin/Views/Generator/EventfulCarousel.php:119, src/Admin/Views/Generator/EventfulCarousel.php:390, src/Admin/Views/Generator/EventfulCarousel.php:401, src/Admin/Views/Generator/EventfulCarousel.php:412, src/Admin/Views/Generator/EventfulCarousel.php:423, src/Admin/Views/Generator/EventfulCarousel.php:434, src/Admin/Views/Generator/EventfulDisplay.php:108, src/Admin/Views/Generator/EventfulDisplay.php:202, src/Admin/Views/Generator/EventfulDisplay.php:327, src/Admin/Views/Generator/EventfulDisplay.php:419, src/Admin/Views/Generator/EventfulDisplay.php:1184, src/Admin/Views/Generator/EventfulDisplay.php:1415, src/Admin/Views/Generator/EventfulFilterPost.php:176, src/Admin/Views/Generator/EventfulFilterPost.php:192, src/Admin/Views/Generator/EventfulFilterPost.php:561, src/Admin/Views/Settings/EventfulAccessibility.php:35, src/Admin/Framework/fields/sorter/sorter.php:21
 msgid "Enabled"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:61, src/Admin/Views/Generator/EventfulCarousel.php:98, src/Admin/Views/Generator/EventfulCarousel.php:109, src/Admin/Views/Generator/EventfulCarousel.php:120, src/Admin/Views/Generator/EventfulCarousel.php:391, src/Admin/Views/Generator/EventfulCarousel.php:402, src/Admin/Views/Generator/EventfulCarousel.php:413, src/Admin/Views/Generator/EventfulCarousel.php:424, src/Admin/Views/Generator/EventfulCarousel.php:435, src/Admin/Views/Generator/EventfulDisplay.php:109, src/Admin/Views/Generator/EventfulDisplay.php:203, src/Admin/Views/Generator/EventfulDisplay.php:328, src/Admin/Views/Generator/EventfulDisplay.php:420, src/Admin/Views/Generator/EventfulDisplay.php:1370, src/Admin/Views/Generator/EventfulFilterPost.php:180, src/Admin/Views/Generator/EventfulFilterPost.php:193, src/Admin/Views/Generator/EventfulFilterPost.php:550, src/Admin/Views/Settings/EventfulAccessibility.php:36, src/Admin/Framework/fields/sorter/sorter.php:22
+#: src/Admin/Views/Generator/EventfulCarousel.php:61, src/Admin/Views/Generator/EventfulCarousel.php:98, src/Admin/Views/Generator/EventfulCarousel.php:109, src/Admin/Views/Generator/EventfulCarousel.php:120, src/Admin/Views/Generator/EventfulCarousel.php:391, src/Admin/Views/Generator/EventfulCarousel.php:402, src/Admin/Views/Generator/EventfulCarousel.php:413, src/Admin/Views/Generator/EventfulCarousel.php:424, src/Admin/Views/Generator/EventfulCarousel.php:435, src/Admin/Views/Generator/EventfulDisplay.php:109, src/Admin/Views/Generator/EventfulDisplay.php:203, src/Admin/Views/Generator/EventfulDisplay.php:328, src/Admin/Views/Generator/EventfulDisplay.php:420, src/Admin/Views/Generator/EventfulDisplay.php:1185, src/Admin/Views/Generator/EventfulDisplay.php:1416, src/Admin/Views/Generator/EventfulFilterPost.php:180, src/Admin/Views/Generator/EventfulFilterPost.php:193, src/Admin/Views/Generator/EventfulFilterPost.php:562, src/Admin/Views/Settings/EventfulAccessibility.php:36, src/Admin/Framework/fields/sorter/sorter.php:22
 msgid "Disabled"
 msgstr ""
 
@@ -941,11 +941,11 @@ msgstr ""
 msgid "Show or hide the carousel navigation arrows."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:176, src/Admin/Views/Generator/EventfulCarousel.php:305, src/Admin/Views/Generator/EventfulDisplay.php:44, src/Admin/Views/Generator/EventfulDisplay.php:283, src/Admin/Views/Generator/EventfulDisplay.php:462, src/Admin/Views/Generator/EventfulDisplay.php:536, src/Admin/Views/Generator/EventfulDisplay.php:749, src/Admin/Views/Generator/EventfulDisplay.php:848, src/Admin/Views/Generator/EventfulDisplay.php:976, src/Admin/Views/Generator/EventfulFilterPost.php:577
+#: src/Admin/Views/Generator/EventfulCarousel.php:176, src/Admin/Views/Generator/EventfulCarousel.php:305, src/Admin/Views/Generator/EventfulDisplay.php:44, src/Admin/Views/Generator/EventfulDisplay.php:283, src/Admin/Views/Generator/EventfulDisplay.php:462, src/Admin/Views/Generator/EventfulDisplay.php:536, src/Admin/Views/Generator/EventfulDisplay.php:749, src/Admin/Views/Generator/EventfulDisplay.php:848, src/Admin/Views/Generator/EventfulDisplay.php:976, src/Admin/Views/Generator/EventfulFilterPost.php:589
 msgid "Show"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:177, src/Admin/Views/Generator/EventfulCarousel.php:306, src/Admin/Views/Generator/EventfulDisplay.php:45, src/Admin/Views/Generator/EventfulDisplay.php:284, src/Admin/Views/Generator/EventfulDisplay.php:463, src/Admin/Views/Generator/EventfulDisplay.php:537, src/Admin/Views/Generator/EventfulDisplay.php:750, src/Admin/Views/Generator/EventfulDisplay.php:849, src/Admin/Views/Generator/EventfulDisplay.php:977, src/Admin/Views/Generator/EventfulFilterPost.php:578
+#: src/Admin/Views/Generator/EventfulCarousel.php:177, src/Admin/Views/Generator/EventfulCarousel.php:306, src/Admin/Views/Generator/EventfulDisplay.php:45, src/Admin/Views/Generator/EventfulDisplay.php:284, src/Admin/Views/Generator/EventfulDisplay.php:463, src/Admin/Views/Generator/EventfulDisplay.php:537, src/Admin/Views/Generator/EventfulDisplay.php:750, src/Admin/Views/Generator/EventfulDisplay.php:849, src/Admin/Views/Generator/EventfulDisplay.php:977, src/Admin/Views/Generator/EventfulFilterPost.php:590
 msgid "Hide"
 msgstr ""
 
@@ -1029,19 +1029,19 @@ msgstr ""
 msgid "Set colors for navigation icons, background, border, and hover states."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:275, src/Admin/Views/Generator/EventfulCarousel.php:340, src/Admin/Views/Generator/EventfulCarousel.php:353, src/Admin/Views/Generator/EventfulDisplay.php:179, src/Admin/Views/Generator/EventfulDisplay.php:193, src/Admin/Views/Generator/EventfulFilterPost.php:612, src/Admin/Framework/fields/background/background.php:280, src/Admin/Framework/fields/border/border.php:138
+#: src/Admin/Views/Generator/EventfulCarousel.php:275, src/Admin/Views/Generator/EventfulCarousel.php:340, src/Admin/Views/Generator/EventfulCarousel.php:353, src/Admin/Views/Generator/EventfulDisplay.php:179, src/Admin/Views/Generator/EventfulDisplay.php:193, src/Admin/Views/Generator/EventfulFilterPost.php:624, src/Admin/Framework/fields/background/background.php:280, src/Admin/Framework/fields/border/border.php:138
 msgid "Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:276, src/Admin/Views/Generator/EventfulCarousel.php:354, src/Admin/Views/Generator/EventfulDisplay.php:180, src/Admin/Views/Generator/EventfulDisplay.php:194, src/Admin/Views/Generator/EventfulFilterPost.php:613, src/Admin/Framework/fields/border/border.php:147, src/Admin/Framework/fields/typography/typography.php:393
+#: src/Admin/Views/Generator/EventfulCarousel.php:276, src/Admin/Views/Generator/EventfulCarousel.php:354, src/Admin/Views/Generator/EventfulDisplay.php:180, src/Admin/Views/Generator/EventfulDisplay.php:194, src/Admin/Views/Generator/EventfulFilterPost.php:625, src/Admin/Framework/fields/border/border.php:147, src/Admin/Framework/fields/typography/typography.php:393
 msgid "Hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:277, src/Admin/Views/Generator/EventfulCarousel.php:355, src/Admin/Views/Generator/EventfulDisplay.php:176, src/Admin/Views/Generator/EventfulDisplay.php:881, src/Admin/Views/Generator/EventfulDisplay.php:1445, src/Admin/Views/Generator/EventfulFilterPost.php:423
+#: src/Admin/Views/Generator/EventfulCarousel.php:277, src/Admin/Views/Generator/EventfulCarousel.php:355, src/Admin/Views/Generator/EventfulDisplay.php:176, src/Admin/Views/Generator/EventfulDisplay.php:881, src/Admin/Views/Generator/EventfulDisplay.php:1491, src/Admin/Views/Generator/EventfulFilterPost.php:435
 msgid "Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:278, src/Admin/Views/Generator/EventfulCarousel.php:356, src/Admin/Views/Generator/EventfulDisplay.php:882, src/Admin/Views/Generator/EventfulDisplay.php:1446
+#: src/Admin/Views/Generator/EventfulCarousel.php:278, src/Admin/Views/Generator/EventfulCarousel.php:356, src/Admin/Views/Generator/EventfulDisplay.php:882, src/Admin/Views/Generator/EventfulDisplay.php:1492
 msgid "Hover Background"
 msgstr ""
 
@@ -1053,7 +1053,7 @@ msgstr ""
 msgid "Hover Border"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:295, src/Admin/Views/Generator/EventfulCarousel.php:302, src/Admin/Views/Generator/EventfulDisplay.php:1367
+#: src/Admin/Views/Generator/EventfulCarousel.php:295, src/Admin/Views/Generator/EventfulCarousel.php:302, src/Admin/Views/Generator/EventfulDisplay.php:1413
 msgid "Pagination"
 msgstr ""
 
@@ -1061,7 +1061,7 @@ msgstr ""
 msgid "Show or hide the carousel pagination indicators."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:315, src/Admin/Views/Generator/EventfulDisplay.php:1379
+#: src/Admin/Views/Generator/EventfulCarousel.php:315, src/Admin/Views/Generator/EventfulDisplay.php:1425
 msgid "Pagination Type"
 msgstr ""
 
@@ -1229,7 +1229,7 @@ msgstr ""
 msgid "Set number of column(s) in different devices for responsive view."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:90, src/Admin/Views/Generator/EventfulFilterPost.php:526
+#: src/Admin/Views/Generator/EventfulDisplay.php:90, src/Admin/Views/Generator/EventfulFilterPost.php:538
 msgid "Margin Between Columns"
 msgstr ""
 
@@ -1317,7 +1317,7 @@ msgstr ""
 msgid "Custom lets you fully control the layout. Pre-made Templates provide ready-to-use designs you can customize."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:220, src/Admin/Views/Generator/EventfulDisplay.php:267, src/Admin/Views/Generator/EventfulDisplay.php:1118, src/Admin/Views/Generator/EventfulFilterPost.php:42, src/Admin/Views/Generator/EventfulFilterPost.php:158, src/Admin/Views/Generator/EventfulFilterPost.php:169, src/Admin/Views/Generator/EventfulFilterPost.php:191, src/Admin/Views/Generator/EventfulFilterPost.php:206, src/Admin/Views/Generator/EventfulFilterPost.php:228, src/Admin/Views/Generator/EventfulFilterPost.php:346, src/Admin/Views/Generator/EventfulTypography.php:43, src/Admin/Views/Settings/EventfulAccessibility.php:34, src/Admin/Views/Settings/EventfulAdvanced.php:42
+#: src/Admin/Views/Generator/EventfulDisplay.php:220, src/Admin/Views/Generator/EventfulDisplay.php:267, src/Admin/Views/Generator/EventfulDisplay.php:1118, src/Admin/Views/Generator/EventfulFilterPost.php:42, src/Admin/Views/Generator/EventfulFilterPost.php:158, src/Admin/Views/Generator/EventfulFilterPost.php:169, src/Admin/Views/Generator/EventfulFilterPost.php:191, src/Admin/Views/Generator/EventfulFilterPost.php:206, src/Admin/Views/Generator/EventfulFilterPost.php:228, src/Admin/Views/Generator/EventfulFilterPost.php:358, src/Admin/Views/Generator/EventfulTypography.php:43, src/Admin/Views/Settings/EventfulAccessibility.php:34, src/Admin/Views/Settings/EventfulAdvanced.php:42
 msgid "Open Docs"
 msgstr ""
 
@@ -1377,19 +1377,19 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:298
+#: src/Admin/Views/Generator/EventfulDisplay.php:298, src/Admin/Views/Generator/EventfulDisplay.php:1155
 msgid "Custom Size"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:299
+#: src/Admin/Views/Generator/EventfulDisplay.php:299, src/Admin/Views/Generator/EventfulDisplay.php:1156
 msgid "Set custom width and height, choose crop style."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:315
+#: src/Admin/Views/Generator/EventfulDisplay.php:315, src/Admin/Views/Generator/EventfulDisplay.php:1172, src/Frontend/templates/theme/theme-one.php:34, src/Frontend/templates/theme/theme-three.php:28, src/Frontend/templates/theme/theme-two.php:35
 msgid "Hard-crop"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:326
+#: src/Admin/Views/Generator/EventfulDisplay.php:326, src/Admin/Views/Generator/EventfulDisplay.php:1183
 msgid "Load 2x Resolution Image in Retina Display"
 msgstr ""
 
@@ -1477,7 +1477,7 @@ msgstr ""
 msgid "Thumbnail Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:434, src/Admin/Views/Generator/EventfulDisplay.php:1072, src/Admin/Views/Generator/EventfulFilterPost.php:528
+#: src/Admin/Views/Generator/EventfulDisplay.php:434, src/Admin/Views/Generator/EventfulDisplay.php:1072, src/Admin/Views/Generator/EventfulFilterPost.php:540
 msgid "Margin"
 msgstr ""
 
@@ -1597,7 +1597,7 @@ msgstr ""
 msgid "Price"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:558, src/Admin/Views/Generator/EventfulFilterPost.php:295
+#: src/Admin/Views/Generator/EventfulDisplay.php:558, src/Admin/Views/Generator/EventfulFilterPost.php:307
 msgid "Organizer (Pro)"
 msgstr ""
 
@@ -1753,11 +1753,11 @@ msgstr ""
 msgid "Select which taxonomy to display for the event."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:655, src/Admin/Views/Generator/EventfulFilterPost.php:292
+#: src/Admin/Views/Generator/EventfulDisplay.php:655, src/Admin/Views/Generator/EventfulFilterPost.php:304
 msgid "Event Categories"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:656, src/Admin/Views/Generator/EventfulFilterPost.php:293
+#: src/Admin/Views/Generator/EventfulDisplay.php:656, src/Admin/Views/Generator/EventfulFilterPost.php:305
 msgid "Event Tags"
 msgstr ""
 
@@ -1913,7 +1913,7 @@ msgstr ""
 msgid "Set the ellipsis text at the end of the excerpt."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:846, src/Admin/Views/Generator/EventfulTypography.php:143, src/Frontend/templates/theme/theme-one.php:126, src/Frontend/templates/theme/theme-three.php:87, src/Frontend/templates/theme/theme-two.php:98
+#: src/Admin/Views/Generator/EventfulDisplay.php:846, src/Admin/Views/Generator/EventfulTypography.php:143, src/Frontend/templates/theme/theme-one.php:170, src/Frontend/templates/theme/theme-three.php:130, src/Frontend/templates/theme/theme-two.php:142
 msgid "Read More"
 msgstr ""
 
@@ -1929,7 +1929,7 @@ msgstr ""
 msgid "Choose whether the Read More is displayed as a button or text link."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:859, src/Admin/Views/Generator/EventfulFilterPost.php:379
+#: src/Admin/Views/Generator/EventfulDisplay.php:859, src/Admin/Views/Generator/EventfulFilterPost.php:391
 msgid "Button"
 msgstr ""
 
@@ -1953,7 +1953,7 @@ msgstr ""
 msgid "Set the colors for the Read More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:879, src/Admin/Views/Generator/EventfulDisplay.php:950, src/Admin/Views/Generator/EventfulDisplay.php:1441, src/Admin/Views/Generator/EventfulFilterPost.php:419
+#: src/Admin/Views/Generator/EventfulDisplay.php:879, src/Admin/Views/Generator/EventfulDisplay.php:950, src/Admin/Views/Generator/EventfulDisplay.php:1487, src/Admin/Views/Generator/EventfulFilterPost.php:431
 msgid "Text Color"
 msgstr ""
 
@@ -2077,7 +2077,7 @@ msgstr ""
 msgid "Original"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1059, src/Admin/Views/Generator/EventfulDisplay.php:1345, src/Admin/Views/Generator/EventfulDisplay.php:1461, src/Admin/Views/Generator/EventfulFilterPost.php:466
+#: src/Admin/Views/Generator/EventfulDisplay.php:1059, src/Admin/Views/Generator/EventfulDisplay.php:1391, src/Admin/Views/Generator/EventfulDisplay.php:1507, src/Admin/Views/Generator/EventfulFilterPost.php:478
 msgid "Alignment"
 msgstr ""
 
@@ -2085,15 +2085,15 @@ msgstr ""
 msgid "Set the alignment for social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1062, src/Admin/Views/Generator/EventfulDisplay.php:1464, src/Admin/Views/Generator/EventfulFilterPost.php:469
+#: src/Admin/Views/Generator/EventfulDisplay.php:1062, src/Admin/Views/Generator/EventfulDisplay.php:1510, src/Admin/Views/Generator/EventfulFilterPost.php:481
 msgid "<i class=\"icofont-align-left\" title=\"Left\"></i>"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1063, src/Admin/Views/Generator/EventfulDisplay.php:1465, src/Admin/Views/Generator/EventfulFilterPost.php:470
+#: src/Admin/Views/Generator/EventfulDisplay.php:1063, src/Admin/Views/Generator/EventfulDisplay.php:1511, src/Admin/Views/Generator/EventfulFilterPost.php:482
 msgid "<i class=\"icofont-align-center\" title=\"Center\"></i>"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1064, src/Admin/Views/Generator/EventfulDisplay.php:1466, src/Admin/Views/Generator/EventfulFilterPost.php:471
+#: src/Admin/Views/Generator/EventfulDisplay.php:1064, src/Admin/Views/Generator/EventfulDisplay.php:1512, src/Admin/Views/Generator/EventfulFilterPost.php:483
 msgid "<i class=\"icofont-align-right\" title=\"Right\"></i>"
 msgstr ""
 
@@ -2145,123 +2145,127 @@ msgstr ""
 msgid "Non Featured"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1346
+#: src/Admin/Views/Generator/EventfulDisplay.php:1148
+msgid "Thumbnail Size"
+msgstr ""
+
+#: src/Admin/Views/Generator/EventfulDisplay.php:1392
 msgid "Set alignment for the meta content."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1360
+#: src/Admin/Views/Generator/EventfulDisplay.php:1406
 msgid "Load More Pagination"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1368
+#: src/Admin/Views/Generator/EventfulDisplay.php:1414
 msgid "Enable or disable item pagination."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1380
+#: src/Admin/Views/Generator/EventfulDisplay.php:1426
 msgid "Select how pagination should behave on desktop view."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1381
+#: src/Admin/Views/Generator/EventfulDisplay.php:1427
 msgid "More amazing Ajax Pagination Settings are available in "
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1382
+#: src/Admin/Views/Generator/EventfulDisplay.php:1428
 msgid "Pro"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1384, src/Admin/Views/Generator/EventfulDisplay.php:1398, src/Admin/Views/Generator/EventfulDisplay.php:1410
+#: src/Admin/Views/Generator/EventfulDisplay.php:1430, src/Admin/Views/Generator/EventfulDisplay.php:1444, src/Admin/Views/Generator/EventfulDisplay.php:1456
 msgid "Load More Button (Ajax)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1385
+#: src/Admin/Views/Generator/EventfulDisplay.php:1431
 msgid "Ajax Number Pagination (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1386, src/Admin/Views/Generator/EventfulDisplay.php:1412
+#: src/Admin/Views/Generator/EventfulDisplay.php:1432, src/Admin/Views/Generator/EventfulDisplay.php:1458
 msgid "Infinite Scroll (Ajax) (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1387, src/Admin/Views/Generator/EventfulDisplay.php:1413
+#: src/Admin/Views/Generator/EventfulDisplay.php:1433, src/Admin/Views/Generator/EventfulDisplay.php:1459
 msgid "No Ajax (Normal Pagination) (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1395
+#: src/Admin/Views/Generator/EventfulDisplay.php:1441
 msgid "Filter Pagination Type"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1396
+#: src/Admin/Views/Generator/EventfulDisplay.php:1442
 msgid "Select the pagination type for filtered results."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1399
+#: src/Admin/Views/Generator/EventfulDisplay.php:1445
 msgid "Infinite Scroll (Ajax)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1407
+#: src/Admin/Views/Generator/EventfulDisplay.php:1453
 msgid "Pagination Type for Mobile"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1408
+#: src/Admin/Views/Generator/EventfulDisplay.php:1454
 msgid "Choose pagination behavior for mobile devices."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1411
+#: src/Admin/Views/Generator/EventfulDisplay.php:1457
 msgid "Ajax Pagination (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1421
+#: src/Admin/Views/Generator/EventfulDisplay.php:1467
 msgid "Load More Button Label"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1422
+#: src/Admin/Views/Generator/EventfulDisplay.php:1468
 msgid "Set the label for the Load More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1423
+#: src/Admin/Views/Generator/EventfulDisplay.php:1469
 msgid "Load More"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1429
+#: src/Admin/Views/Generator/EventfulDisplay.php:1475
 msgid "Ending Message"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1430
+#: src/Admin/Views/Generator/EventfulDisplay.php:1476
 msgid "Message shown when there are no more events to load."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1431
+#: src/Admin/Views/Generator/EventfulDisplay.php:1477
 msgid "No more events available"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1438
+#: src/Admin/Views/Generator/EventfulDisplay.php:1484
 msgid "Load More Button Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1439
+#: src/Admin/Views/Generator/EventfulDisplay.php:1485
 msgid "Customize text, hover text, border, and background colors for the Load More button."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1442
+#: src/Admin/Views/Generator/EventfulDisplay.php:1488
 msgid "Text hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1443, src/Admin/Views/Generator/EventfulFilterPost.php:421
+#: src/Admin/Views/Generator/EventfulDisplay.php:1489, src/Admin/Views/Generator/EventfulFilterPost.php:433
 msgid "Border Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1444
+#: src/Admin/Views/Generator/EventfulDisplay.php:1490
 msgid "Border Hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1462
+#: src/Admin/Views/Generator/EventfulDisplay.php:1508
 msgid "Align pagination to left, center, or right."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1474
+#: src/Admin/Views/Generator/EventfulDisplay.php:1520
 msgid "Items Per Page"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1475
+#: src/Admin/Views/Generator/EventfulDisplay.php:1521
 msgid "This value should be lesser than the Limit set in the Filter Events tab."
 msgstr ""
 
@@ -2429,7 +2433,7 @@ msgstr ""
 msgid "Filtering"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:205, src/Admin/Views/Generator/EventfulFilterPost.php:206, src/Admin/Views/Generator/EventfulFilterPost.php:373
+#: src/Admin/Views/Generator/EventfulFilterPost.php:205, src/Admin/Views/Generator/EventfulFilterPost.php:206, src/Admin/Views/Generator/EventfulFilterPost.php:385
 msgid "Filter Type"
 msgstr ""
 
@@ -2481,7 +2485,7 @@ msgstr ""
 msgid "Search bar"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:247, src/Admin/Views/Generator/EventfulFilterPost.php:439
+#: src/Admin/Views/Generator/EventfulFilterPost.php:247, src/Admin/Views/Generator/EventfulFilterPost.php:451
 msgid "Label"
 msgstr ""
 
@@ -2497,259 +2501,259 @@ msgstr ""
 msgid "Define the placeholder text shown inside the search input field."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:259
+#: src/Admin/Views/Generator/EventfulFilterPost.php:271
 msgid "Max Width"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:260
+#: src/Admin/Views/Generator/EventfulFilterPost.php:272
 msgid "Set the maximum width of the search field."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:277
+#: src/Admin/Views/Generator/EventfulFilterPost.php:289
 msgid "Advanced Filtering Options"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:289
+#: src/Admin/Views/Generator/EventfulFilterPost.php:301
 msgid "Select Option"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:290
+#: src/Admin/Views/Generator/EventfulFilterPost.php:302
 msgid "Select which event data you want to filter by."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:294
+#: src/Admin/Views/Generator/EventfulFilterPost.php:306
 msgid "Event Venue (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:296
+#: src/Admin/Views/Generator/EventfulFilterPost.php:308
 msgid "Event Type (Time-Based) (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:297
+#: src/Admin/Views/Generator/EventfulFilterPost.php:309
 msgid "Event Timeframe (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:298
+#: src/Admin/Views/Generator/EventfulFilterPost.php:310
 msgid "Event Month (Pro)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:307
+#: src/Admin/Views/Generator/EventfulFilterPost.php:319
 msgid "Choose Category(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:308
+#: src/Admin/Views/Generator/EventfulFilterPost.php:320
 msgid "Choose the category(s) to show events from. Leave empty to display events from all available categories."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:309
+#: src/Admin/Views/Generator/EventfulFilterPost.php:321
 msgid "No categories found."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:310
+#: src/Admin/Views/Generator/EventfulFilterPost.php:322
 msgid "Select Category(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:326
+#: src/Admin/Views/Generator/EventfulFilterPost.php:338
 msgid "Choose Tag(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:327
+#: src/Admin/Views/Generator/EventfulFilterPost.php:339
 msgid "Choose the tags to show events from. Leave empty to include events from all tags."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:328
+#: src/Admin/Views/Generator/EventfulFilterPost.php:340
 msgid "No tags found."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:329
+#: src/Admin/Views/Generator/EventfulFilterPost.php:341
 msgid "Select Tag(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:345
+#: src/Admin/Views/Generator/EventfulFilterPost.php:357
 msgid "Operator"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:346
+#: src/Admin/Views/Generator/EventfulFilterPost.php:358
 msgid "IN - Show events which associate with one or more terms"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:346
+#: src/Admin/Views/Generator/EventfulFilterPost.php:358
 msgid "AND - Show events which match all terms"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:346
+#: src/Admin/Views/Generator/EventfulFilterPost.php:358
 msgid "NOT IN - Show events which don't match the terms"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:349
+#: src/Admin/Views/Generator/EventfulFilterPost.php:361
 msgid "IN"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:350
+#: src/Admin/Views/Generator/EventfulFilterPost.php:362
 msgid "AND"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:351
+#: src/Admin/Views/Generator/EventfulFilterPost.php:363
 msgid "NOT IN"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:359
+#: src/Admin/Views/Generator/EventfulFilterPost.php:371
 msgid "Show Ajax Live Filter"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:360
+#: src/Admin/Views/Generator/EventfulFilterPost.php:372
 msgid "Check this option to enable the event filter in Ajax Live Filters."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:366
+#: src/Admin/Views/Generator/EventfulFilterPost.php:378
 msgid "Ajax Live Filter Options"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:374
+#: src/Admin/Views/Generator/EventfulFilterPost.php:386
 msgid "Select a type for live filter."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:384
+#: src/Admin/Views/Generator/EventfulFilterPost.php:396
 msgid "Dropdown"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:390
+#: src/Admin/Views/Generator/EventfulFilterPost.php:402
 msgid "Radio"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:396
+#: src/Admin/Views/Generator/EventfulFilterPost.php:408
 msgid "Checkbox"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:407
+#: src/Admin/Views/Generator/EventfulFilterPost.php:419
 msgid "Filter Icon"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:408
+#: src/Admin/Views/Generator/EventfulFilterPost.php:420
 msgid "Select an icon for the filter button."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:415
+#: src/Admin/Views/Generator/EventfulFilterPost.php:427
 msgid "Button Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:416
+#: src/Admin/Views/Generator/EventfulFilterPost.php:428
 msgid "Set the color for the button text, border, background, and hover states."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:420
+#: src/Admin/Views/Generator/EventfulFilterPost.php:432
 msgid "Text Hover"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:422
+#: src/Admin/Views/Generator/EventfulFilterPost.php:434
 msgid "Border Hover"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:424
+#: src/Admin/Views/Generator/EventfulFilterPost.php:436
 msgid "Active/Hover BG"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:440
+#: src/Admin/Views/Generator/EventfulFilterPost.php:452
 msgid "Enter the label to show before the live filter."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:445
+#: src/Admin/Views/Generator/EventfulFilterPost.php:457
 msgid "Rename \"All\" Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:446
+#: src/Admin/Views/Generator/EventfulFilterPost.php:458
 msgid "Rename the \"All\" text shown in the filter. Leave empty to hide."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:447
+#: src/Admin/Views/Generator/EventfulFilterPost.php:459
 msgid "All"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:453
+#: src/Admin/Views/Generator/EventfulFilterPost.php:465
 msgid "Hide Empty Option(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:454
+#: src/Admin/Views/Generator/EventfulFilterPost.php:466
 msgid "Check to hide filter options with no events."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:459
+#: src/Admin/Views/Generator/EventfulFilterPost.php:471
 msgid "Show Event Count"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:460
+#: src/Admin/Views/Generator/EventfulFilterPost.php:472
 msgid "Check to show the number of events for each filter option."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:467
+#: src/Admin/Views/Generator/EventfulFilterPost.php:479
 msgid "Set alignment of the live filter buttons."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:510
+#: src/Admin/Views/Generator/EventfulFilterPost.php:522
 msgid "Filter Option Column(s)"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:511
+#: src/Admin/Views/Generator/EventfulFilterPost.php:523
 msgid "Set the number of column(s) in different devices for a responsive view."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:527
+#: src/Admin/Views/Generator/EventfulFilterPost.php:539
 msgid "Adjust the spacing between each filter column. Use px values only."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:547
+#: src/Admin/Views/Generator/EventfulFilterPost.php:559
 msgid "Advance Filter Reset Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:548
+#: src/Admin/Views/Generator/EventfulFilterPost.php:560
 msgid "Enable to show a reset button for advanced filters."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:558
+#: src/Admin/Views/Generator/EventfulFilterPost.php:570
 msgid "Filter Wrapper Margin Bottom"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:559
+#: src/Admin/Views/Generator/EventfulFilterPost.php:571
 msgid "Set the bottom margin for the advanced filter wrapper."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:575
+#: src/Admin/Views/Generator/EventfulFilterPost.php:587
 msgid "Show Hide Filter Button"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:576
+#: src/Admin/Views/Generator/EventfulFilterPost.php:588
 msgid "Display a button to toggle the advanced filter panel."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:585
+#: src/Admin/Views/Generator/EventfulFilterPost.php:597
 msgid "Show Button Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:586
+#: src/Admin/Views/Generator/EventfulFilterPost.php:598
 msgid "Text displayed on the button when the filter is hidden."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:587
+#: src/Admin/Views/Generator/EventfulFilterPost.php:599
 msgid "Show Filter"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:597
+#: src/Admin/Views/Generator/EventfulFilterPost.php:609
 msgid "Hide Button Text"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:598
+#: src/Admin/Views/Generator/EventfulFilterPost.php:610
 msgid "Text displayed on the button when the filter is visible."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:599
+#: src/Admin/Views/Generator/EventfulFilterPost.php:611
 msgid "Hide Filter"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:609
+#: src/Admin/Views/Generator/EventfulFilterPost.php:621
 msgid "Show Hide Filter Button Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulFilterPost.php:610
+#: src/Admin/Views/Generator/EventfulFilterPost.php:622
 msgid "Set the color and hover color for the Show/Hide filter button."
 msgstr ""
 
@@ -2778,6 +2782,10 @@ msgid "Multi Row Carousel"
 msgstr ""
 
 #: src/Admin/Views/Generator/EventfulLayout.php:72
+msgid "Masonry"
+msgstr ""
+
+#: src/Admin/Views/Generator/EventfulLayout.php:78
 msgid "List"
 msgstr ""
 

@@ -643,6 +643,8 @@ class EventfulLoopHtml
 				include EventfulFunctions::eventful_locate_template('carousel.php');
 			} elseif ('grid_layout' === $layout_preset) {
 				include EventfulFunctions::eventful_locate_template('grid.php');
+			} else {
+				include EventfulFunctions::eventful_locate_template('carousel.php');
 			}
 		} else {
 			echo '<div style="text-align: center;">' . esc_html__('No events found based on your criteria.', 'eventful') . '</div>';
