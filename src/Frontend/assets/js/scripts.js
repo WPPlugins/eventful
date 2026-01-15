@@ -10,6 +10,12 @@ document.querySelectorAll(".event_meta_address").forEach((address) => {
   });
 });
 
+function isGutenbergEditor() {
+  return (
+    typeof wp !== "undefined" && wp.data && wp.data.select("core/block-editor")
+  );
+}
+
 jQuery(document).ready(function ($) {
   "use strict";
 
@@ -415,6 +421,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
 
@@ -480,6 +487,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -519,6 +527,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -568,6 +577,7 @@ jQuery(document).ready(function ($) {
               last_filter: eventful_last_filter,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data.animate({
                 opacity: 0.5,
@@ -957,10 +967,6 @@ jQuery(document).ready(function ($) {
               $(".eventful__event_pagination", eventful_Wrapper_ID).addClass(
                 "eventful-hide"
               );
-              $(
-                ".eventful .ta-row div[class*=ta-col-]",
-                eventful_Wrapper_ID
-              ).addClass("eventful-added");
               $(this)
                 .find(".eventful-load-more")
                 .addClass("eventful-load-more-initialize");
@@ -1063,17 +1069,6 @@ jQuery(document).ready(function ($) {
                         "eventfulcessing",
                         0
                       );
-                      $(
-                        ".eventful .ta-row div[class*=ta-col-]",
-                        eventful_Wrapper_ID
-                      )
-                        .not(".eventful-added")
-                        .addClass("animated eventfulFadeIn")
-                        .one("webkitAnimationEnd animationEnd", function () {
-                          $(this)
-                            .removeClass("animated eventfulFadeIn")
-                            .addClass("eventful-added");
-                        });
                       if (totalPage == current_page) {
                         $(".eventful-load-more", eventful_Wrapper_ID)
                           .addClass("finished")

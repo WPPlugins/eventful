@@ -977,10 +977,6 @@ jQuery(document).ready(function ($) {
               $(".eventful__event_pagination", eventful_Wrapper_ID).addClass(
                 "eventful-hide"
               );
-              $(
-                ".eventful .ta-row div[class*=ta-col-]",
-                eventful_Wrapper_ID
-              ).addClass("eventful-added");
               $(this)
                 .find(".eventful-load-more")
                 .addClass("eventful-load-more-initialize");
@@ -1085,17 +1081,6 @@ jQuery(document).ready(function ($) {
                         "eventfulcessing",
                         0
                       );
-                      $(
-                        ".eventful .ta-row div[class*=ta-col-]",
-                        eventful_Wrapper_ID
-                      )
-                        .not(".eventful-added")
-                        .addClass("animated eventfulFadeIn")
-                        .one("webkitAnimationEnd animationEnd", function () {
-                          $(this)
-                            .removeClass("animated eventfulFadeIn")
-                            .addClass("eventful-added");
-                        });
                       if (totalPage == current_page) {
                         $(".eventful-load-more", eventful_Wrapper_ID)
                           .addClass("finished")

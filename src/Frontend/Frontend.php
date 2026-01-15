@@ -69,6 +69,9 @@ class Frontend
 		add_action('wp_ajax_event_order', array($this, 'event_order'));
 		add_action('wp_ajax_nopriv_event_order', array($this, 'event_order'));
 
+		add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
+		add_action('wp_loaded', array($this, 'register_all_scripts'));
+
 		add_shortcode('eventful', array($this, 'eventful_shortcode_render'));
 
 		$this->suffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || (defined('WP_DEBUG') && WP_DEBUG) ? '' : '.min';
@@ -102,38 +105,44 @@ class Frontend
 	}
 
 	/**
-	 * Register the stylesheets for the public-facing side of the site.
-	 *
-	 * @since    2.0.0
+	 * Live preview Scripts and Styles.
 	 */
-	public function enqueue_styles()
+	public function admin_scripts()
 	{
-		/**
-		 * This function is provided for demonstration purposes only.
-		 *
-		 * An instance of this class should be passed to the run() function
-		 * defined in Eventful_Loader as all of the hooks are defined
-		 * in that particular class.
-		 *
-		 * The Eventful_Loader will then create the relationship
-		 * between the defined hooks and the functions defined in this
-		 * class.
-		 */
+		$current_screen        = get_current_screen();
+		$the_current_post_type = is_object($current_screen) ? $current_screen->post_type : '';
+		if ('eventful' === $the_current_post_type) {
+			// CSS Files.
+			wp_enqueue_style('eventful-icofont');
+			wp_enqueue_style('swiper-bundle');
+			wp_enqueue_style('eventful-grid');
+			wp_enqueue_style('eventful-style');
 
-		wp_register_style('eventful-icofont', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('eventful-grid', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array('swiper-bundle'), EVENTFUL_VERSION, 'all');
+			// JS Files.
+			wp_enqueue_script('swiper-bundle');
+			wp_enqueue_script('eventful-lazy');
+			wp_enqueue_script('eventful-script');
+		}
 	}
 
 	/**
-	 * Register the JavaScript for the public-facing side of the site.
+	 * Register the All scripts for the public-facing side of the site.
 	 *
 	 * @since    2.2.0
 	 */
-	public function enqueue_scripts()
+	public function register_all_scripts()
 	{
+		wp_register_style('eventful-icofont', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/jquery.bxslider' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('magnific-popup', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/magnific-popup' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+
+		wp_register_style('eventful-grid', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array('swiper-bundle'), EVENTFUL_VERSION, 'all');
+
 		wp_register_script('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+		wp_register_script('bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+		wp_register_script('magnific-popup', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/jquery.magnific-popup' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-lazy', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-script', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_localize_script(
@@ -141,7 +150,7 @@ class Frontend
 			'ta_eventful',
 			array(
 				'ajaxurl' => admin_url('admin-ajax.php'),
-				'nonce'   => wp_create_nonce('eventful_nonce'),
+				'nonce'   => wp_create_nonce('eventful_pro_nonce'),
 			)
 		);
 	}

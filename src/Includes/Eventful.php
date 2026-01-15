@@ -2,6 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Includes;
 
+use ThemeAtelier\Eventful\Admin\GutenbergBlock\Gutenberg_Block_Init;
 use ThemeAtelier\Eventful\Includes\Loader;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
@@ -23,7 +24,7 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
  */
 class Eventful
 {
-      /**
+    /**
      * The unique identifier of this plugin.
      *
      * @since    1.0.0
@@ -63,13 +64,21 @@ class Eventful
      */
     public function __construct()
     {
-        
+        new Admin(EVENTFUL_BASENAME, EVENTFUL_VERSION);
+        new Frontend();
         $this->load_dependencies();
-        $this->define_admin_hooks();
-        $this->define_public_hooks();
-        add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
-        add_action('activated_plugin', [$this, 'eventful_redirect_to']);
-        add_action('plugins_loaded', [$this, 'init']);
+        $this->init_filters();
+        $this->init_actions();
+    }
+
+    /**
+     * Initialize WordPress filter hooks
+     *
+     * @return void
+     */
+    public function init_filters()
+    {
+        new Gutenberg_Block_Init();
     }
 
     public function eventful_load_textdomain()
@@ -178,43 +187,63 @@ class Eventful
     }
 
     /**
-     * Register all of the hooks related to the admin area functionality
-     * of the plugin.
+     * Add eventful admin columns.
      *
-     * @since    1.0.0
-     * @access   private
+     * @since 2.0.0
+     * @return statement
      */
-    private function define_admin_hooks()
+    public function filter_eventful_admin_column()
     {
-        $plugin_admin = new Admin($this->get_plugin_name(), $this->get_version());
 
-        $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
-        $this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
+        $admin_columns['cb']         = '<input type="checkbox" />';
+        $admin_columns['title']      = esc_html__('Title', 'eventful');
+        $admin_columns['shortcode']  = esc_html__('Shortcode', 'eventful');
+        $admin_columns['eventful_layout'] = esc_html__('Layout', 'eventful');
+        $admin_columns['date']       = esc_html__('Date', 'eventful');
 
-        $this->loader->add_filter('manage_eventful_posts_columns', $plugin_admin, 'filter_eventful_admin_column');
-        $this->loader->add_action('manage_eventful_posts_custom_column', $plugin_admin, 'display_eventful_admin_fields', 10, 2);
-
-        // Import Export.
-        $import_export = new Import_Export($this->get_plugin_name(), $this->get_version());
-
-        add_action('wp_ajax_eventful_export_shortcodes', array($import_export, 'export_shortcodes'));
-        add_action('wp_ajax_eventful_import_shortcodes', array($import_export, 'import_shortcodes'));
+        return $admin_columns;
     }
 
     /**
-     * Register all of the hooks related to the public-facing functionality
-     * of the plugin.
+     * Display admin columns for the eventfuls.
      *
-     * @since    1.0.0
-     * @access   private
+     * @param mix    $column The columns.
+     * @param string $post_id The post ID.
+     * @return void
      */
-    private function define_public_hooks()
+    public function display_eventful_admin_fields($column, $post_id)
     {
+        $eventful_layouts     = get_post_meta($post_id, 'eventful_layouts', true);
+        $eventfuls_types = isset($eventful_layouts['eventful_layout_preset']) ? $eventful_layouts['eventful_layout_preset'] : '';
+        switch ($column) {
+            case 'shortcode':
+                $column_field = '<input  class="eventful_input" style="width: 230px;padding: 4px 8px;cursor: pointer;" type="text" onClick="this.select();" readonly="readonly" value="[eventful id=&quot;' . esc_attr($post_id) . '&quot;]"/> <div class="eventful-after-copy-text"><i class="icofont-check-circled"></i> ' . esc_html('Shortcode Copied to Clipboard!', 'eventful') . ' </div>';
 
-        $plugin_public = new Frontend($this->get_plugin_name(), $this->get_version());
+                $allowed_tags = array(
+                    'input' => array(
+                        'class' => true,
+                        'style' => true,
+                        'type' => true,
+                        'onclick' => true,
+                        'readonly' => true,
+                        'value' => true,
+                    ),
+                    'div' => array(
+                        'class' => true,
+                    ),
+                    'i' => array(
+                        'class' => true,
+                    ),
+                );
 
-        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
-        $this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
+                // Output with KSES sanitization
+                echo wp_kses($column_field, $allowed_tags);
+                break;
+            case 'eventful_layout':
+                $layout = ucwords(str_replace('_layout', ' ', $eventfuls_types));
+                echo esc_html($layout);
+                break;
+        } // end switch.
     }
 
     /**
@@ -228,19 +257,19 @@ class Eventful
     }
 
 
-    	/**
-	 * The name of the plugin used to uniquely identify it within the context of
-	 * WordPress and to define internationalization functionality.
-	 *
-	 * @since     1.0.0
-	 * @return    string    The name of the plugin.
-	 */
-	public function get_plugin_name()
-	{
-		return $this->plugin_name;
-	}
+    /**
+     * The name of the plugin used to uniquely identify it within the context of
+     * WordPress and to define internationalization functionality.
+     *
+     * @since     1.0.0
+     * @return    string    The name of the plugin.
+     */
+    public function get_plugin_name()
+    {
+        return $this->plugin_name;
+    }
 
-        /**
+    /**
      * Retrieve the version number of the plugin.
      *
      * @since     1.0.0
@@ -249,5 +278,21 @@ class Eventful
     public function get_version()
     {
         return $this->version;
+    }
+
+    private function init_actions()
+    {
+        add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
+        add_action('activated_plugin', [$this, 'eventful_redirect_to']);
+        add_action('plugins_loaded', [$this, 'init']);
+
+        add_filter('manage_eventful_posts_columns', [$this, 'filter_eventful_admin_column']);
+        add_action('manage_eventful_posts_custom_column', [$this, 'display_eventful_admin_fields'], 10, 2);
+
+        // Import Export.
+        $import_export = new Import_Export($this->get_plugin_name(), $this->get_version());
+
+        add_action('wp_ajax_eventful_export_shortcodes', array($import_export, 'export_shortcodes'));
+        add_action('wp_ajax_eventful_import_shortcodes', array($import_export, 'import_shortcodes'));
     }
 }

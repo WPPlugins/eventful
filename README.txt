@@ -1,11 +1,11 @@
-===  Events Showcase & Filter Bar Addon for The Events Calendar - Eventful ===
+===  Events Showcase and Filter Bar for The Events Calendar - Eventful ===
 Contributors: ThemeAtelier, faysal61
 Donate link: https://wpeventful.com/pricing/
 Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.12
+Stable tag: 2.1.13
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,8 +95,8 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 * **[Events List](https://wpeventful.com/events-list/)**
 * **[Events Filter Bar](https://wpeventful.com/ajax-live-filter/)**
 * **[Events Live Search](https://wpeventful.com/ajax-events-search/)**
-* **[Events Live Search](https://wpeventful.com/event-content-positions/)**
-* **[Event Content Positions](https://wpeventful.com/pre-made-event-templates/)**
+* **[Events Content Positions](https://wpeventful.com/event-content-positions/)**
+* **[Event Templates](https://wpeventful.com/pre-made-event-templates/)**
 * **[Events Popup](https://wpeventful.com/event-details-in-popup/)**
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
@@ -152,6 +152,11 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.13 - 15 January 2026 =
+* Added: Gutenberg block.
+* Removed Appsero integration.
+* Improved internal code structure.
+
 = 2.1.12 - 13 January 2026 =
 * Added: Feature image custom sizes options.
 

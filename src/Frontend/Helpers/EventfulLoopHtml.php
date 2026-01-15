@@ -394,7 +394,7 @@ class EventfulLoopHtml
 	{
 		$number_of_columns = EventfulFunctions::eventful_metabox_value('eventful_number_of_columns', $options);
 		$template_style         = isset($options['template_style']) ? $options['template_style'] : 'custom';
-		$theme_style         = isset($options['theme_style']) ? $options['theme_style'] : 'theme_one';
+		$theme_style         = isset($options['theme_style']) ? $options['theme_style'] : 'theme-one';
 		$_event_thumb_setting = EventfulFunctions::eventful_metabox_value('eventful_event_thumb', $sorter);
 		$event_thumb_zoom        = isset($_event_thumb_setting['event_thumb_zoom']) ? $_event_thumb_setting['event_thumb_zoom'] : 'none';
 		$event_thumb_gray_scale        = isset($_event_thumb_setting['event_thumb_gray_scale']) ? $_event_thumb_setting['event_thumb_gray_scale'] : 'none';
@@ -553,6 +553,7 @@ class EventfulLoopHtml
 		// Add dynamic style.
 		wp_add_inline_style('eventful-style', $custom_css);
 
+		wp_enqueue_script('eventful-lazy');
 		wp_enqueue_script('eventful-script');
 		$eventful_custom_js = isset($eventful_settings['eventful_custom_js']) ? $eventful_settings['eventful_custom_js'] : '';
 		if (!empty($eventful_custom_js)) {

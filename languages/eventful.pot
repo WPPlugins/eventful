@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-01-13 11:09+0000\n"
+"POT-Creation-Date: 2026-01-15 05:55+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,96 +14,88 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Admin/Admin.php:86, src/Admin/Admin.php:87, src/Admin/Views/EventfulSettings.php:42
+#: src/Admin/Admin.php:89, src/Admin/Admin.php:90, src/Admin/Views/EventfulSettings.php:42
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:94, src/Admin/Admin.php:95, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
+#: src/Admin/Admin.php:97, src/Admin/Admin.php:98, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/Admin.php:186, src/Admin/Views/Generator/EventfulDisplay.php:461, src/Admin/Views/Generator/EventfulFilterPost.php:136, src/Admin/Views/Generator/EventfulTypography.php:66
-msgid "Title"
-msgstr ""
-
-#: src/Admin/Admin.php:187, src/Admin/Admin.php:251, src/Admin/HelpPage/Help.php:958
-msgid "Shortcode"
-msgstr ""
-
-#: src/Admin/Admin.php:188
-msgid "Layout"
-msgstr ""
-
-#: src/Admin/Admin.php:189
-msgid "Date"
-msgstr ""
-
-#: src/Admin/Admin.php:250
+#: src/Admin/Admin.php:133, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:166
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:252, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51
+#: src/Admin/Admin.php:134, src/Includes/Eventful.php:200, src/Admin/HelpPage/Help.php:958
+msgid "Shortcode"
+msgstr ""
+
+#: src/Admin/Admin.php:135, src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:72, src/Admin/Helpers/ReviewNotice.php:63, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:67, src/Admin/Views/EventfulMetaboxes.php:57, src/Admin/Views/EventfulSettings.php:51
 msgid "Eventful"
 msgstr ""
 
-#: src/Admin/Admin.php:253
+#: src/Admin/Admin.php:136
 msgid "All Layouts"
 msgstr ""
 
-#: src/Admin/Admin.php:254
+#: src/Admin/Admin.php:137
 msgid "Add Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:255, src/Admin/Admin.php:256
+#: src/Admin/Admin.php:138, src/Admin/Admin.php:139
 msgid "Add New Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:257
+#: src/Admin/Admin.php:140
 msgid "Edit Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:258
+#: src/Admin/Admin.php:141
 msgid "View Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:259
+#: src/Admin/Admin.php:142
 msgid "Eventful Generator"
 msgstr ""
 
-#: src/Admin/Admin.php:260
+#: src/Admin/Admin.php:143
 msgid "Search Generated Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:261
+#: src/Admin/Admin.php:144
 msgid "Parent Generated Shortcode:"
 msgstr ""
 
-#: src/Admin/Admin.php:262
+#: src/Admin/Admin.php:145
 msgid "No Shortcode found."
 msgstr ""
 
-#: src/Admin/Admin.php:263
+#: src/Admin/Admin.php:146
 msgid "No Shortcode found in Trash."
 msgstr ""
 
-#: src/Admin/Admin.php:270, src/Admin/Admin.php:271
+#: src/Admin/Admin.php:153, src/Admin/Admin.php:154
 msgid "Eventful Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:313, src/Admin/Framework/fields/group/group.php:25
+#: src/Admin/Admin.php:196, src/Admin/Framework/fields/group/group.php:25
 msgid "Add New"
 msgstr ""
 
-#: src/Admin/Admin.php:317
-msgid "Holiday & New Year Sale 🎄 Up To 70% Off!"
+#: src/Admin/Admin.php:197
+msgid "Support"
 msgstr ""
 
-#: src/Admin/Admin.php:333, src/Admin/HelpPage/Help.php:516
+#: src/Admin/Admin.php:200
+msgid "Go Pro!"
+msgstr ""
+
+#: src/Admin/Admin.php:217, src/Admin/HelpPage/Help.php:516
 msgid "Live Demo"
 msgstr ""
 
 #. translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link
-#: src/Admin/Admin.php:352
+#: src/Admin/Admin.php:237
 msgid "<i>Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊</i>"
 msgstr ""
 
@@ -119,28 +111,40 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: src/Includes/Eventful.php:131
+#: src/Includes/Eventful.php:140
 msgid "Eventful plugin requires installing The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:132
+#: src/Includes/Eventful.php:141
 msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:133, src/Admin/HelpPage/Help.php:258
+#: src/Includes/Eventful.php:142, src/Admin/HelpPage/Help.php:258
 msgid "Install Now"
 msgstr ""
 
-#: src/Includes/Eventful.php:121
+#: src/Includes/Eventful.php:130
 msgid "Eventful plugin requires activate The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:122
+#: src/Includes/Eventful.php:131
 msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:123
+#: src/Includes/Eventful.php:132
 msgid "Activate Now"
+msgstr ""
+
+#: src/Includes/Eventful.php:199, src/Admin/Views/Generator/EventfulDisplay.php:461, src/Admin/Views/Generator/EventfulFilterPost.php:136, src/Admin/Views/Generator/EventfulTypography.php:66
+msgid "Title"
+msgstr ""
+
+#: src/Includes/Eventful.php:201
+msgid "Layout"
+msgstr ""
+
+#: src/Includes/Eventful.php:202
+msgid "Date"
 msgstr ""
 
 #: src/Includes/Import_Export.php:169, src/Admin/Framework/functions/actions.php:53, src/Admin/Framework/functions/actions.php:100, src/Admin/Framework/functions/actions.php:138, src/Admin/Framework/functions/actions.php:173, src/Admin/Framework/functions/actions.php:202
@@ -149,6 +153,14 @@ msgstr ""
 
 #: src/Includes/Import_Export.php:181
 msgid "Nothing to import."
+msgstr ""
+
+#: src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:167
+msgid "Events Slider, Carousel, List, and Filter Bar blocks for The Events Calendar."
+msgstr ""
+
+#: src/Admin/GutenbergBlock/Gutenberg_Block_Init.php:213
+msgid "<i></i>"
 msgstr ""
 
 #: src/Admin/Helpers/ReviewNotice.php:66
@@ -531,14 +543,6 @@ msgstr ""
 msgid "NO NEED TO TAKE OUR WORD FOR IT"
 msgstr ""
 
-#: src/Admin/TADiscountPage/TADiscountPage.php:40
-msgid "Black Friday Mega Sale is Live!"
-msgstr ""
-
-#: src/Admin/TADiscountPage/TADiscountPage.php:43
-msgid "⏳ Limited time only — Sale ends soon. Don’t miss out!"
-msgstr ""
-
 #: src/Admin/Views/EventfulMetaboxes.php:37
 msgid "Live Preview"
 msgstr ""
@@ -636,7 +640,7 @@ msgctxt "list view stock sold out"
 msgid "Sold out"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:650
+#: src/Frontend/Helpers/EventfulLoopHtml.php:651
 msgid "No events found based on your criteria."
 msgstr ""
 
@@ -2077,7 +2081,7 @@ msgstr ""
 msgid "Original"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1059, src/Admin/Views/Generator/EventfulDisplay.php:1391, src/Admin/Views/Generator/EventfulDisplay.php:1507, src/Admin/Views/Generator/EventfulFilterPost.php:478
+#: src/Admin/Views/Generator/EventfulDisplay.php:1059, src/Admin/Views/Generator/EventfulDisplay.php:1391, src/Admin/Views/Generator/EventfulDisplay.php:1507, src/Admin/Views/Generator/EventfulFilterPost.php:260, src/Admin/Views/Generator/EventfulFilterPost.php:478
 msgid "Alignment"
 msgstr ""
 
@@ -2085,15 +2089,15 @@ msgstr ""
 msgid "Set the alignment for social media icons."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1062, src/Admin/Views/Generator/EventfulDisplay.php:1510, src/Admin/Views/Generator/EventfulFilterPost.php:481
+#: src/Admin/Views/Generator/EventfulDisplay.php:1062, src/Admin/Views/Generator/EventfulDisplay.php:1510, src/Admin/Views/Generator/EventfulFilterPost.php:262, src/Admin/Views/Generator/EventfulFilterPost.php:481
 msgid "<i class=\"icofont-align-left\" title=\"Left\"></i>"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1063, src/Admin/Views/Generator/EventfulDisplay.php:1511, src/Admin/Views/Generator/EventfulFilterPost.php:482
+#: src/Admin/Views/Generator/EventfulDisplay.php:1063, src/Admin/Views/Generator/EventfulDisplay.php:1511, src/Admin/Views/Generator/EventfulFilterPost.php:263, src/Admin/Views/Generator/EventfulFilterPost.php:482
 msgid "<i class=\"icofont-align-center\" title=\"Center\"></i>"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:1064, src/Admin/Views/Generator/EventfulDisplay.php:1512, src/Admin/Views/Generator/EventfulFilterPost.php:483
+#: src/Admin/Views/Generator/EventfulDisplay.php:1064, src/Admin/Views/Generator/EventfulDisplay.php:1512, src/Admin/Views/Generator/EventfulFilterPost.php:264, src/Admin/Views/Generator/EventfulFilterPost.php:483
 msgid "<i class=\"icofont-align-right\" title=\"Right\"></i>"
 msgstr ""
 
