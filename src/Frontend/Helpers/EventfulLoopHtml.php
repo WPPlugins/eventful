@@ -553,7 +553,6 @@ class EventfulLoopHtml
 		// Add dynamic style.
 		wp_add_inline_style('eventful-style', $custom_css);
 
-		wp_enqueue_script('eventful-lazy');
 		wp_enqueue_script('eventful-script');
 		$eventful_custom_js = isset($eventful_settings['eventful_custom_js']) ? $eventful_settings['eventful_custom_js'] : '';
 		if (!empty($eventful_custom_js)) {

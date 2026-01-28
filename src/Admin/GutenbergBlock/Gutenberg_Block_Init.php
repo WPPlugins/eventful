@@ -38,42 +38,9 @@ class Gutenberg_Block_Init
 	public function __construct()
 	{
 		$this->suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG || defined('WP_DEBUG') && WP_DEBUG ? '' : '.min';
-		add_action('plugins_loaded', array($this, 'eventful_plugin_loaded'));
 		
 		add_action('init', array($this, 'eventful_gutenberg_shortcode_block'));
 		add_action('enqueue_block_editor_assets', array($this, 'eventful_block_editor_assets'));
-	}
-	
-	/**
-	 * Register category for Testimonial blocks
-	*/
-	public function eventful_plugin_loaded()
-	{
-		if (version_compare($GLOBALS['wp_version'], '5.7', '<')) {
-			add_filter('block_categories', array($this, 'eventful_block_category'));
-		} else {
-			add_filter('block_categories_all', array($this, 'eventful_block_category'));
-		}
-	}
-
-	/**
-	 * Method to register testimonial blocks category
-	 *
-	 * @param $categories
-	 *
-	 * @return $categories array
-	 */
-	public function eventful_block_category($categories)
-	{
-		return array_merge(
-			array(
-				array(
-					'slug'  => 'eventful',
-					'title' => __('Eventful', 'eventful'),
-				),
-			),
-			$categories
-		);
 	}
 
 	/**
@@ -94,7 +61,6 @@ class Gutenberg_Block_Init
 		 */
 		wp_enqueue_style('eventful-icofont');
 		wp_enqueue_style('swiper-bundle');
-		wp_enqueue_style('magnific-popup');
 
 		wp_enqueue_style('eventful-grid');
 		wp_enqueue_style('eventful-style');
@@ -165,7 +131,7 @@ class Gutenberg_Block_Init
 			array(
 				'title'           => __('Eventful Layout', 'eventful'),
 				'description'     => __('Events Slider, Carousel, List, and Filter Bar blocks for The Events Calendar.', 'eventful'),
-				'category'        => 'eventful',
+				'category'        => 'tribe-events',
 				'icon'            => 'calendar',
 				'editorStyle'     => 'file:./build/index.css',
 				'style'           => 'file:./build/style-index.css',

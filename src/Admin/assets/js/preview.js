@@ -10,6 +10,13 @@ document.querySelectorAll(".event_meta_address").forEach((address) => {
   });
 });
 
+function isGutenbergEditor() {
+  return (
+    typeof wp !== "undefined" && wp.data && wp.data.select("core/block-editor")
+  );
+}
+
+
 jQuery(document).ready(function ($) {
   "use strict";
   $(".show_hide_filter")
@@ -431,6 +438,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
 
@@ -498,6 +506,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -538,6 +547,7 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -588,6 +598,7 @@ jQuery(document).ready(function ($) {
               last_filter: eventful_last_filter,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
               var $data = $(data);
               var $newElements = $data.animate({
                 opacity: 0.5,
@@ -1031,6 +1042,7 @@ jQuery(document).ready(function ($) {
                     },
                     error: function (response) {},
                     success: function (response) {
+                      if (isGutenbergEditor()) return;
                       var $data = $(response);
                       var $newElements = $data;
                       if ($(eventful_Wrapper_ID).hasClass("eventful-masonry")) {

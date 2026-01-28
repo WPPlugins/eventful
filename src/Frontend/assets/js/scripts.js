@@ -1019,6 +1019,7 @@ jQuery(document).ready(function ($) {
                     },
                     error: function (response) {},
                     success: function (response) {
+                      if (isGutenbergEditor()) return;
                       var $data = $(response);
                       var $newElements = $data;
                       if ($(eventful_Wrapper_ID).hasClass("eventful-masonry")) {

@@ -1,15 +1,15 @@
-===  Events Showcase and Filter Bar for The Events Calendar - Eventful ===
+===  Events Slider, Events Carousel, Events Grid and Events Filter Bar for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier, faysal61
 Donate link: https://wpeventful.com/pricing/
 Tags: calendar, events, event manager, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.13
+Stable tag: 2.1.14
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display your events beautifully in sliders, carousels, grids, and lists with Eventful, a flexible addon for The Events Calendar.
+Display events in sliders, carousels, grids, and lists with a filter bar. Eventful is a flexible addon for The Events Calendar with shortcode & block support.
 == Description ==
 
 **👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
@@ -68,6 +68,8 @@ With support for popular page builders like Elementor and Gutenberg, Eventful ma
 * 1 arrow style and 3 position options
 * Pagination color, speed, and style options
 * Events Schema SEO Support
+* Events Showcase and Filter bar Block for Gutenberg editor
+* Events Showcase and Filter bar Block Elementor Widget
 * Page Builder support: Elementor, Gutenberg, Divi, WPBakery, Brizy, and others
 * Multilingual ready: WPML, Polylang
 * RTL support
@@ -152,6 +154,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.14 - 16 January 2026 =
+* Added: Elementor widget.
+
 = 2.1.13 - 15 January 2026 =
 * Added: Gutenberg block.
 * Removed Appsero integration.

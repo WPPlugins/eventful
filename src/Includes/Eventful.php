@@ -7,6 +7,7 @@ use ThemeAtelier\Eventful\Includes\Loader;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+use ThemeAtelier\Eventful\Admin\Eventful_Element_Shortcode_Block;
 
 /**
  * The core plugin class.
@@ -78,7 +79,16 @@ class Eventful
      */
     public function init_filters()
     {
-        new Gutenberg_Block_Init();
+        // Gutenberg Block.
+        if (version_compare($GLOBALS['wp_version'], '5.3', '>=')) {
+            new Gutenberg_Block_Init();
+        }
+
+        // Elementor shortcode block.
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        if ((is_plugin_active('elementor/elementor.php') || is_plugin_active_for_network('elementor/elementor.php'))) {
+            new Eventful_Element_Shortcode_Block();
+        }
     }
 
     public function eventful_load_textdomain()
