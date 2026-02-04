@@ -123,15 +123,22 @@ class EventfulQueryInside
 		$args['post_status'] = 'publish';
 		$args['orderby'] = $filter_order_by;
 		$args['order'] = $filter_order;
+		$upcoming_by_start_date = isset($view_options['upcoming_by_start_date']) ? $view_options['upcoming_by_start_date'] : '';
+
 
 		$event_filter = isset($view_options['event_filter']) ? $view_options['event_filter'] : 'latest';
 		if ($event_filter === 'feature') {
 			$args['featured'] = true;
 		}
+		if ($upcoming_by_start_date) {
+			$meta_key = '_EventStartDate';
+		} else {
+			$meta_key = '_EventEndDate';
+		}
 		$args['meta_key']    = '_EventStartDate';
 		$args['meta_query']    = array(
 			array(
-				'key'     => '_EventEndDate',
+				'key'     => $meta_key,
 				'value'   => current_time('Y-m-d H:i:s'),
 				'compare' => '>=',
 				'type'    => 'DATETIME',

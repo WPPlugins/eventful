@@ -127,6 +127,14 @@ class EventfulFilterPost
 						'dependency'  => array('eventful_include_only_posts|eventful_exclude_posts', '==|==', '' | '', true),
 					),
 					array(
+						'id'    => 'upcoming_by_start_date',
+						'type'  => 'checkbox',
+						'title' => esc_html__('Determine Event Status By Event start date', 'eventful'),
+						'label' => esc_html__('Event start date','eventful'),
+						'subtitle' => esc_html__('Events are upcoming until they begin, and past once they start.', 'eventful'),
+						'dependency' => array('eventful_include_only_posts|eventful_exclude_posts|eventful_event_type', '==|==|==', '||future', true),
+					),
+					array(
 						'id'      => 'filter_order_by',
 						'type'    => 'select',
 						'title'   => esc_html__('Order by', 'eventful'),

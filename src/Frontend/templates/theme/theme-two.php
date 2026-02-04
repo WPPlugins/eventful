@@ -103,7 +103,7 @@ EventfulFunctions::eventful_thumb_meta(
     $theme_style,
     $options
 );
-echo apply_filters('eventful_thumb_' . $event_thumb_meta . '', ob_get_clean());
+echo ob_get_clean();
 
 echo '</div>';
 echo '<div class="event__wrapper">';

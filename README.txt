@@ -1,29 +1,34 @@
 ===  Events Slider, Events Carousel, Events Grid and Events Filter Bar for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier, faysal61
 Donate link: https://wpeventful.com/pricing/
-Tags: calendar, events, event manager, events grid, the events calendar
+Tags: events, event showcase, events slider, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.14
+Stable tag: 2.1.15
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Display events in sliders, carousels, grids, and lists with a filter bar. Eventful is a flexible addon for The Events Calendar with shortcode & block support.
 == Description ==
+Eventful is an add-on for [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) that lets you showcase your events using modern, responsive layouts designed for real-world event websites.
 
-**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
+Display events in sliders, carousels, grids, or lists with an optional filter bar, and customize the look to match your website — no coding required.
 
-Eventful is an addon for [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) that lets you showcase your events in modern, responsive layouts.  
-Choose from sliders, carousels, grids, or lists, and customize the design to fit your website — no coding required.
-
-With support for popular page builders like Elementor and Gutenberg, Eventful makes it easy to highlight upcoming events, workshops, conferences, or community activities in a way that feels professional and engaging.
+Built specifically for The Events Calendar, Eventful works seamlessly with your existing events and categories while giving you flexible display options that look great on all devices. With support for popular page builders like Elementor and Gutenberg, Eventful makes it easy to highlight upcoming events, workshops, conferences, and community activities in a clean, professional, and engaging way.
 
 **Key Highlights:**
 - Works with the free version of The Events Calendar
-- Mobile-friendly layouts that adapt to any device
-- Easy to configure with an intuitive settings panel
+- Display events in sliders, carousels, grids, and lists
+- Mobile-friendly, responsive layouts for all screen sizes
+- Easy to configure with a simple and intuitive settings panel
 - Shortcode and block support for flexible placement
+- Lightweight and performance-optimized
+
+**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
+
+== How to Display Events in WordPress (Eventful Plugin Tutorial – Free) ==
+[youtube https://youtu.be/bkQ3CtPX5hY]
 
 == Key Features ==
 * **Multiple Layouts** : Create sliders and grids across your website
@@ -154,6 +159,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.15 - 29 January 2026 =
+* Added: New option to determine event status by the event start date.
+
 = 2.1.14 - 16 January 2026 =
 * Added: Elementor widget.
 
