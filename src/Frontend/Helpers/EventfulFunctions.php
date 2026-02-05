@@ -655,7 +655,7 @@ class EventfulFunctions
 		$background_gradient_direction = '',
 		$gradient = false,
 		$theme_style = '',
-		$options = '',
+		$options = ''
 	) {
 		// Gradient styles
 		$gradient_style = '';

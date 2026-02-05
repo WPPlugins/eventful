@@ -487,13 +487,20 @@ class Help
                         </div>
                         <div class="section_video">
                             <div class="video">
-                                <iframe width="724" height="405" src="https://www.youtube.com/embed/xCS9jqt2lBQ"
-                                    title="EVENTFUL - Events Showcase for The Events Calendar - Overview" frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                <iframe width="724" height="405" src="https://www.youtube.com/embed/bkQ3CtPX5hY" title="How to Display Events in WordPress (Eventful Plugin Tutorial)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  
                             </div>
                             <div class="section_video_play_list">
-                                <div class="play_list_item active" data-video_id="xCS9jqt2lBQ">
+                                 <div class="play_list_item active" data-video_id="bkQ3CtPX5hY">
+                                    <div class="play_list_item_img">
+                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.jpg') ?>" alt="">
+                                    </div>
+                                    <div class="play_list_item_content">
+                                        <div class="title">How to Display Events in WordPress (Eventful Plugin Tutorial)</div>
+                                        <span>3.44</span>
+                                    </div>
+                                </div>
+                                 <div class="play_list_item" data-video_id="xCS9jqt2lBQ">
                                     <div class="play_list_item_img">
                                         <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.jpg') ?>" alt="">
                                     </div>

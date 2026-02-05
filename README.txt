@@ -5,11 +5,11 @@ Tags: events, event showcase, events slider, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.15
+Stable tag: 2.1.16
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display events in sliders, carousels, grids, and lists with a filter bar. Eventful is a flexible addon for The Events Calendar with shortcode & block support.
+Display events in sliders, carousels and grids with a filter bar. Eventful is a flexible addon for The Events Calendar with shortcode & block support.
 == Description ==
 Eventful is an add-on for [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) that lets you showcase your events using modern, responsive layouts designed for real-world event websites.
 
@@ -159,6 +159,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.16 - 05 February 2026 =
+* Fixed: Issue with Eventful thumbnail meta attributes.
+
 = 2.1.15 - 29 January 2026 =
 * Added: New option to determine event status by the event start date.
 
@@ -167,117 +170,114 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 
 = 2.1.13 - 15 January 2026 =
 * Added: Gutenberg block.
-* Removed Appsero integration.
-* Improved internal code structure.
+* Removed: Third-party SDK integration.
+* Improved: Internal code structure.
 
 = 2.1.12 - 13 January 2026 =
-* Added: Feature image custom sizes options.
+* Added: Featured image custom size options.
 
 = 2.1.11 - 21 December 2025 =
-* Update: Pre-made templates options.
+* Updated: Pre-made templates options.
 * Fixed: Export/import issues.
 * Tested: WordPress 6.9 compatibility.
 
 = 2.1.10 - 29 November 2025 =
-Fixed: Event loading issue.
+* Fixed: Event loading issue.
 
 = 2.1.9 - 28 November 2025 =
 * Added: Pre-made templates option.
 * Added: Eventful shortcode duplicate option.
-* Fixed: Issue where event SEO schema was not being detected correctly.
+* Fixed: Event SEO schema detection issue.
 
 = 2.1.8 - 20 November 2025 =
-* Resolved: An issue where the taxonomy filter was not functioning correctly.
+* Fixed: Taxonomy filter issue.
 
 = 2.1.7 - 17 November 2025 =
-* Added: Tools Export/Import option.
-* Update: Enhanced SEO schema implementation.
-* Update: Styling for settings panel.
-* Fixed: Issue with the default event type (time-based).
-* Security: Ensured all data is properly sanitized, validated, and escaped.
+* Added: Tools export/import option.
+* Improved: SEO schema implementation.
+* Updated: Settings panel styling.
+* Fixed: Default event type (time-based) issue.
+* Security: Sanitized, validated, and escaped all data.
 
 = 2.1.6 - 05 November 2025 =
-* Added: JSON-LD event schema markup for improved SEO.
-* Fixed: Missing composer.json file while using Composer.
-* Updated: Code improvements and compliance with latest WordPress Plugin Review Guidelines.
-* Security: Ensured all data is properly sanitized, validated, and escaped.
+* Added: JSON-LD event schema markup.
+* Fixed: Missing composer.json file.
+* Updated: Code improvements and compliance with WordPress Plugin Review Guidelines.
 * Security: Escaped all variables and options before output.
 
 = 2.1.5 - 03 October 2025 =
 * Fixed: Google Fonts loading issue.
 
 = 2.1.4 - 17 September 2025 =
-Added: Documentation and demo links for all available fields.
+* Added: Documentation and demo links for all available fields.
 
 = 2.1.3 - 30 August 2025 =
-* Fixed: PHP Compatibility Issue.
+* Fixed: PHP compatibility issue.
 
 = 2.1.2 - 11 August 2025 =
 * Fixed: Featured events filter.
 
 = 2.1.1 - 06 August 2025 =
-* Added: Marked The Events Calendar as required plugin
+* Added: Marked The Events Calendar as a required plugin.
 
 = 2.1.0 - 05 August 2025 =
-* Added: Clean-up Data on Deletion
-* Fixed: Navigation positioning issue for improved layout consistency.
-* Improved: Advanced filter options for greater flexibility.
-* Update: Titles and descriptions for setting fields for better clarity.
-* Update: Admin panel redesigned for a more intuitive user experience.
+* Added: Clean-up data on deletion.
+* Fixed: Navigation positioning issue.
+* Improved: Advanced filter options.
+* Updated: Setting field titles and descriptions.
+* Updated: Admin panel redesign.
 
 = 2.0.6 - 22 April 2025 =
-* Fix: The translation-related warning was found with WP 6.8.
+* Fixed: Translation-related warning with WordPress 6.8.
 
 = 2.0.5 - 08 April 2025 =
 * Tested: WordPress 6.8 compatibility.
-* Update: Plugin help page content.
+* Updated: Plugin help page content.
 * Updated: Plugin readme content.
 
-= 2.0.4 – 12 March 2025 =
-* Added: Admin preview feature, allowing administrators to view and test configurations before applying changes.
+= 2.0.4 - 12 March 2025 =
+* Added: Admin preview feature.
 
-= 2.0.3  – 06 March 2025 =
-* Added: Review notice for the plugin.
+= 2.0.3 - 06 March 2025 =
+* Added: Plugin review notice.
 
-= 2.0.2  – 27 February 2025 =
+= 2.0.2 - 27 February 2025 =
 * Fixed: Filtering option.
-* Fixed: Translation issue with latest WordPress version
-* Added: Help and video tutorials tabs.
+* Fixed: Translation issue with latest WordPress version.
+* Added: Help and video tutorial tabs.
 * Tested: WordPress 6.7.2 compatibility.
 
-= 2.0.1  – 15 December 2024 =
+= 2.0.1 - 15 December 2024 =
 * Tested: WordPress 6.7.1 compatibility.
 
-= 2.0.0  – 16 November 2024 =
-* Added: IcoFont support in both admin and frontend.
-* Fixed: Code structure updated for better readability.
-* Fixed: Various CSS issues for improved styling.
-* Updated: Compatibility with the latest WordPress version.
-* Updated: Compatibility with the latest PHP version.
+= 2.0.0 - 16 November 2024 =
+* Added: IcoFont support.
+* Fixed: Code structure improvements.
+* Fixed: CSS issues.
+* Updated: WordPress and PHP compatibility.
 
-= 1.0.5  – 06 November 2024
-* Fixed: Carousel and navigation issue.
+= 1.0.5 - 06 November 2024 =
+* Fixed: Carousel navigation issue.
 * Fixed: Minor CSS issues.
 
 = 1.0.4 - 17 August 2024 =
-* Update: Appsero SDK
+* Updated: Appsero SDK.
 
 = 1.0.3 - 13 June 2024 =
-* Fixed plugins URL
+* Fixed: Plugin URL issue.
 
 = 1.0.2 - 13 June 2024 =
-* Fixed codemirror issue for code editor field
-* Fixed check icon loading issue on admin panel
-* Fixed conflict issue with pro version
-* Added screenshots
-* Added FAQ on readme file
-* Added pro version link on the plugin list
-* Added shortcode and layout column for Eventful shortcode posts
-* Update language file
+* Fixed: CodeMirror editor issue.
+* Fixed: Admin panel icon loading issue.
+* Fixed: Conflict with Pro version.
+* Added: Screenshots.
+* Added: FAQ section.
+* Added: Shortcode and layout column support.
+* Updated: Language files.
 
 = 1.0.1 =
-* Added language files
-* Update plugin banner and thumbnail
+* Added: Language files.
+* Updated: Plugin banner and thumbnail.
 
 = 1.0.0 =
-* Initial release
+* Initial release.
