@@ -49,6 +49,11 @@ class EventfulLayout
 								'text'  => esc_html__('Grid', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-grid/',
 							),
+							'minimal_list'      => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/list-minimal.svg',
+								'text'  => esc_html__('Minimal List', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/',
+							),
 							'ticker'  => array(
 								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/ticker.svg',
 								'text'  => esc_html__('Ticker', 'eventful'),

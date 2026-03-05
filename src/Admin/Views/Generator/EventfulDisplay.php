@@ -121,7 +121,6 @@ class EventfulDisplay
 										'default'  => array(
 											'all'   => '0',
 											'style' => 'solid',
-											'color' => '#e2e2e2',
 										),
 									),
 									array(
@@ -178,10 +177,6 @@ class EventfulDisplay
 										'options'   => array(
 											'color' => esc_html__('Color', 'eventful'),
 											'hover_color' => esc_html__('Hover Color', 'eventful'),
-										),
-										'default'  => array(
-											'color' => '#ffffff',
-											'hover_color' => '#ffffff',
 										),
 									),
 									array(
@@ -257,7 +252,47 @@ class EventfulDisplay
 											),
 										),
 										'default'  => 'default',
-										'dependency' => array('eventful_layout_preset|template_style', '!=|==', 'list_layout|custom', 'any'),
+										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list|custom', 'any'),
+									),
+									array(
+										'id'         => 'theme_style_minimal_list',
+										'class'      => 'theme_style_minimal_list',
+										'preview'    => 'minimal_list',
+										'type'       => 'select',
+										'title'      => esc_html__('Template Style Minimal List', 'eventful'),
+										'title_help' => '<div class="eventful-info-label">' . esc_html__('Choose from available ready-made templates to control how events are displayed.', 'eventful') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'eventful') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'pre-made-event-templates/') . '">' . esc_html__('Demo', 'eventful') . '</a>',
+										'subtitle' => esc_html__('Select which template style you want to display.', 'eventful'),
+										'options'    => array(
+											'theme-one'   => esc_html__('Template One', 'eventful'),
+											'theme-two'   => esc_html__('Template Two', 'eventful'),
+											'theme-three'   => esc_html__('Template Three', 'eventful'),
+										),
+										'default'    => 'theme-one',
+										'dependency' => array('eventful_layout_preset|template_style', '==|==', 'minimal_list|pre-made', 'any'),
+									),
+									array(
+										'id'         => 'list_template',
+										'type'       => 'layout_preset',
+										'class'      => 'img_custom_width',
+										'title'      => esc_html__('Content Position', 'eventful'),
+										'subtitle' => esc_html__('Set a position for the event content.', 'eventful'),
+										'options'    => array(
+											'left_thumb'  => array(
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/left.svg',
+												'text'  => esc_html__('Left Image', 'eventful'),
+												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/#left-image',
+											),
+											'right_thumb' => array(
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/right.svg',
+												'text'  => esc_html__('Right Image', 'eventful'),
+												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/#right-image',
+												'pro_only' => true,
+											),
+										),
+										'default'    => 'left_thumb',
+										'dependency' => array(
+											array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any'),
+										)
 									),
 									array(
 										'id'       => 'event_content_sorter',
@@ -592,7 +627,7 @@ class EventfulDisplay
 																	),
 																	array(
 																		'id'      => 'select_event_fildes_icon',
-																		'class'      => 'eventful-pro-options',
+																		'class'      => 'eventful-options',
 																		'type'    => 'icon',
 																		'title'   => esc_html__('Meta Icon', 'eventful'),
 																		'desc' => esc_html__('Select an icon to display for this meta field.', 'eventful'),
@@ -881,12 +916,6 @@ class EventfulDisplay
 																	'bg' => esc_html__('Background', 'eventful'),
 																	'hover_bg' => esc_html__('Hover Background', 'eventful'),
 																),
-																'default' => array(
-																	'text' => '#111111',
-																	'hover_text' => '#ffffff',
-																	'bg' => 'transparent',
-																	'hover_bg' => '#222222',
-																),
 																'dependency' => array('show_read_more|read_more_type', '==|==', 'true|button'),
 															),
 															array(
@@ -902,8 +931,8 @@ class EventfulDisplay
 																'default'       => array(
 																	'all'   => '1',
 																	'style' => 'solid',
-																	'color' => '#888',
-																	'hover_color' => '#222222',
+																	'color' => '',
+																	'hover_color' => '',
 																	'border_radius' => '0',
 																	'unit'  => 'px',
 																),
@@ -949,10 +978,6 @@ class EventfulDisplay
 																'options' => array(
 																	'color' => esc_html__('Text Color', 'eventful'),
 																	'hover_color' => esc_html__('Text Hover Color', 'eventful'),
-																),
-																'default' => array(
-																	'color' => '#111111',
-																	'hover_color' => '#222222',
 																),
 																'dependency' => array('show_read_more|read_more_type', '==|==', 'true|text_link'),
 															),
@@ -1111,7 +1136,7 @@ class EventfulDisplay
 
 									array(
 										'id'         => 'theme_style',
-										'class'      => 'theme_style',
+										'class'      => 'theme_style_grid',
 										'preview'    => true,
 										'type'       => 'select',
 										'title'      => esc_html__('Template Style', 'eventful'),
@@ -1134,10 +1159,6 @@ class EventfulDisplay
 										'options'  => array(
 											'featured' => esc_html__('Featured', 'eventful'),
 											'non_featured'    => esc_html__('Non Featured', 'eventful'),
-										),
-										'default' => array(
-											'featured' => '#222222',
-											'non_featured'    => '#222222',
 										),
 										'dependency' => array('template_style', 'any|!=|==', 'pre-made'),
 									),
@@ -1186,6 +1207,28 @@ class EventfulDisplay
 										'text_width' => 94,
 										'default'  => false,
 										'dependency' => array('template_style|thumbnail_size', '==|==', 'pre-made|custom'),
+									),
+									array(
+										'id'       => 'thumb_border',
+										'type'     => 'border',
+										'title'    => esc_html__('Thumbnail Border', 'eventful'),
+										'title_help' => esc_html__('Configure the thumbnail border.', 'eventful'),
+										'all'      => true,
+										'border_radius' => true,
+										'show_units'    => true,
+										'units'         => 'px',
+										'default'       => array(
+											'all'   => '2',
+											'style' => 'solid',
+											'color' => 'gray',
+											'border_radius' => '5',
+											'unit'  => 'px',
+										),
+										'dependency' => array(
+											array('eventful_layout_preset', '==', 'minimal_list', 'any'),
+											array('template_style', '==', 'pre-made'),
+											array('theme_style_minimal_list', '==', 'theme-two'),
+										)
 									),
 
 									// Meta Options
@@ -1490,14 +1533,6 @@ class EventfulDisplay
 											'border_hcolor'     => esc_html__('Border Hover Color', 'eventful'),
 											'background'        => esc_html__('Background', 'eventful'),
 											'active_background' => esc_html__('Hover Background', 'eventful'),
-										),
-										'default'    => array(
-											'text_color'        => '#5e5e5e',
-											'text_hcolor'       => '#ffffff',
-											'border_color'      => '#bbbbbb',
-											'border_hcolor'     => '#222222',
-											'background'        => '#ffffff',
-											'active_background' => '#222222',
 										),
 										'dependency' => array('eventful_layout_preset|show_post_pagination|event_pagination_type', '!=|==|==', 'carousel_layout|true|ajax_load_more', true),
 									),

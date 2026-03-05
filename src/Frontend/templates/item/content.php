@@ -23,8 +23,12 @@ if ('custom' === $template_style) {
 	$event_content_margin = '';
 }
 
+$setting_options = get_option('eventful_settings');
+$event_content_color  = isset($setting_options['event_content_color']) ? $setting_options['event_content_color'] : '';
+$g_color  = isset($event_content_color['color']) ? $event_content_color['color'] : '#111111';
+
 $_event_content_typography   = isset($options['event_content_typography']) ? $options['event_content_typography'] : array();
-$event_content_color = isset($_event_content_typography['color']) ? $_event_content_typography['color'] : '#cccccc';
+$event_content_color = !empty($_event_content_typography['color']) ? $_event_content_typography['color'] : $g_color;
 $event_content_font_family = isset($_event_content_typography['font-family']) ? $_event_content_typography['font-family'] : '';
 $event_content_font_weight = !empty($_event_content_typography['font-weight']) ? $_event_content_typography['font-weight'] : '400';
 $event_content_font_style = !empty($_event_content_typography['font-style']) ? $_event_content_typography['font-style'] : 'normal';

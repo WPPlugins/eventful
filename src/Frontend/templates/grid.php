@@ -14,8 +14,8 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$eventful_settings                  = get_option( 'eventful_settings' );
-$responsive_screen_setting = isset( $eventful_settings['responsive_screen_setting'] ) ? $eventful_settings['responsive_screen_setting'] : '';
+$g_option                  = get_option( 'eventful_settings' );
+$responsive_screen_setting = isset( $g_option['responsive_screen_setting'] ) ? $g_option['responsive_screen_setting'] : '';
 $desktop_screen_size           = isset( $responsive_screen_setting ['desktop'] ) ? $responsive_screen_setting ['desktop'] : '1200';
 $tablet_screen_size            = isset( $responsive_screen_setting ['tablet'] ) ? $responsive_screen_setting ['tablet'] : '992';
 $mobile_land_screen_size       = isset( $responsive_screen_setting ['mobile_landscape'] ) ? $responsive_screen_setting ['mobile_landscape'] : '768';

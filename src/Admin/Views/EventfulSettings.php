@@ -12,8 +12,8 @@ namespace ThemeAtelier\Eventful\Admin\Views;
 use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAdvanced;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAccessibility;
+use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulColorScheme;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulCustomCSS;
-use ThemeAtelier\Eventful\Admin\Views\Settings\License;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 if (! defined('ABSPATH')) {
@@ -52,9 +52,10 @@ class EventfulSettings
 				'menu_capability'  => $capability,
 			)
 		);
+		EventfulColorScheme::section($prefix);
+		EventfulCustomCSS::section($prefix);
 		EventfulAdvanced::section($prefix);
 		EventfulAccessibility::section($prefix);
-		EventfulCustomCSS::section($prefix);
 		// License::section($prefix);
 	}
 }

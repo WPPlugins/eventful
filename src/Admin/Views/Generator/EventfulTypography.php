@@ -42,7 +42,7 @@ class EventfulTypography
 						'subtitle'   => esc_html__('Set event showcase section title font properties.', 'eventful'),
 						'title_help' => '<div class="eventful-info-label">' . esc_html__('Set typography options for the section title, including font, size, and line height.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/typography/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'default'    => array(
-							'color'              => '#444',
+							'color'              => '',
 							'font-family'        => '',
 							'font-weight'        => '',
 							'subset'             => '',
@@ -67,8 +67,8 @@ class EventfulTypography
 						'subtitle'  => esc_html__('Set typography for individual event titles, including hover color.',	 'eventful'),
 						'hover_color' => true,
 						'default'     => array(
-							'color'              => '#111111',
-							'hover_color'        => '#0015b5',
+							'color'              => '',
+							'hover_color'        => '',
 							'font-family'        => '',
 							'font-weight'        => '',
 							'subset'             => '',
@@ -94,8 +94,8 @@ class EventfulTypography
 						'subtitle'  => esc_html__('Set typography for event meta fields, including hover color.', 'eventful'),
 						'hover_color' => true,
 						'default'     => array(
-							'color'              => '#111111',
-							'hover_color'        => '#0015b5',
+							'color'              => '',
+							'hover_color'        => '',
 							'font-family'        => '',
 							'font-weight'        => '',
 							'subset'             => '',
@@ -119,7 +119,7 @@ class EventfulTypography
 						'title'      => esc_html__('Event Content', 'eventful'),
 						'subtitle' =>esc_html__('Set typography for the event content block.', 'eventful'),
 						'default'    => array(
-							'color'              => '#111111',
+							'color'              => '',
 							'font-family'        => '',
 							'font-weight'        => '',
 							'subset'             => '',

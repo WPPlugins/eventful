@@ -12,7 +12,7 @@
 
     // Initial setup
     var layoutValue = $(
-      ".eventful-layout-preset .eventful--sibling.eventful--active"
+      ".eventful-layout-preset .eventful--sibling.eventful--active",
     )
       .find("input")
       .val();
@@ -23,12 +23,12 @@
       "input",
       function (event) {
         layoutValue = $(this).val();
-      }
+      },
     );
 
     // Get the last activated or selected layout.
     var lastSelectedOption = $(
-      'input[name="eventful_layouts[eventful_layout_preset]"]:checked'
+      'input[name="eventful_layouts[eventful_layout_preset]"]:checked',
     ).val();
     $('input[name="eventful_layouts[eventful_layout_preset]"]').on(
       "change",
@@ -36,7 +36,7 @@
         if (!$(this).is(":disabled")) {
           lastSelectedOption = $(this).val();
         }
-      }
+      },
     );
     // Get the last activated or selected layout.
     var lastSelectedContentOrientation = "default";
@@ -46,31 +46,31 @@
         if (!$(this).is(":disabled")) {
           lastSelectedContentOrientation = $(this).val();
         }
-      }
+      },
     );
 
     // Revert the selection to the last valid activated option that was selected before if the disabled/pro option is chosen.
     $("#publishing-action").on("click", "#publish", function (e) {
       if (
         $('input[name="eventful_layouts[eventful_layout_preset]"]:checked').is(
-          ":disabled"
+          ":disabled",
         )
       ) {
         $(
           'input[name="eventful_layouts[eventful_layout_preset]"][value="' +
             lastSelectedOption +
-            '"]'
+            '"]',
         ).prop("checked", true);
       }
       if (
         $(
-          'input[name="eventful_view_options[content_template_style]"]:checked'
+          'input[name="eventful_view_options[content_template_style]"]:checked',
         ).is(":disabled")
       ) {
         $(
           'input[name="eventful_view_options[content_template_style]"][value="' +
             lastSelectedContentOrientation +
-            '"]'
+            '"]',
         ).prop("checked", true);
       }
     });
@@ -85,10 +85,10 @@
     });
 
     var eventful_layout_type = $(
-      "#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling"
+      "#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling",
     );
     var eventful_get_layout_value = $(
-      "#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling.eventful--active"
+      "#eventful-section-eventful_layouts_1 .eventful-field-layout_preset .eventful-siblings .eventful--sibling.eventful--active",
     )
       .find("input")
       .val();
@@ -96,19 +96,19 @@
     // Carousel Layout.
     if (eventful_get_layout_value !== "carousel_layout") {
       $(
-        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3"
+        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
       ).hide();
       $(".display_options .eventful-field-section_tab a.section_tab_2").show();
       $(
-        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a"
+        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
       ).trigger("click");
     } else {
       $(".display_options .eventful-field-section_tab a.section_tab_0").trigger(
-        "click"
+        "click",
       );
       $(".display_options .eventful-field-section_tab a.section_tab_2").hide();
       $(
-        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3"
+        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
       ).show();
     }
 
@@ -121,23 +121,23 @@
       // Carousel Layout.
       if (eventful_get_layout_value !== "carousel_layout") {
         $(
-          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3"
+          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
         ).hide();
         $(
-          ".display_options .eventful-field-section_tab a.section_tab_2"
+          ".display_options .eventful-field-section_tab a.section_tab_2",
         ).show();
         $(
-          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a"
+          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
         ).trigger("click");
       } else {
         $(
-          ".display_options .eventful-field-section_tab a.section_tab_0"
+          ".display_options .eventful-field-section_tab a.section_tab_0",
         ).trigger("click");
         $(
-          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3"
+          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
         ).show();
         $(
-          ".display_options .eventful-field-section_tab a.section_tab_2"
+          ".display_options .eventful-field-section_tab a.section_tab_2",
         ).hide();
       }
     });
@@ -161,20 +161,20 @@
           opacity: 1,
           bottom: 25,
         },
-        300
+        300,
       );
       setTimeout(function () {
         jQuery(".eventful-after-copy-text").animate(
           {
             opacity: 0,
           },
-          200
+          200,
         );
         jQuery(".eventful-after-copy-text").animate(
           {
             bottom: 0,
           },
-          0
+          0,
         );
       }, 2000);
     });
@@ -190,20 +190,20 @@
           opacity: 1,
           bottom: 25,
         },
-        300
+        300,
       );
       setTimeout(function () {
         jQuery(".eventful-after-copy-text").animate(
           {
             opacity: 0,
           },
-          200
+          200,
         );
         jQuery(".eventful-after-copy-text").animate(
           {
             bottom: 0,
           },
-          0
+          0,
         );
       }, 2000);
     });
@@ -243,11 +243,11 @@
         e.preventDefault();
         var _this = $(this);
         _this.html(
-          '<i class="icofont-eye-open" aria-hidden="true"></i>Show Preview'
+          '<i class="icofont-eye-open" aria-hidden="true"></i>Show Preview',
         );
         preview_box.html("");
         preview_display.hide();
-      }
+      },
     );
     $(document).on(
       "click",
@@ -274,18 +274,18 @@
             preview_box.html(response);
             $.getScript(previewJS, function () {
               _this.html(
-                '<i class="icofont-eye-blocked" aria-hidden="true"></i>Hide Preview'
+                '<i class="icofont-eye-blocked" aria-hidden="true"></i>Hide Preview',
               );
               $(document).on("keyup change", function (e) {
                 e.preventDefault();
                 _this.html(
-                  '<i class="icofont-refresh" aria-hidden="true"></i>Update Preview'
+                  '<i class="icofont-refresh" aria-hidden="true"></i>Update Preview',
                 );
               });
               if (is_manage_preview) {
                 $("html, body").animate(
                   { scrollTop: preview_display.offset().top - 50 },
-                  "slow"
+                  "slow",
                 );
                 $(".eventful-preloader").animate({ opacity: 1 }, 600).hide();
 
@@ -300,41 +300,55 @@
                         opacity: 1,
                         bottom: 25,
                       },
-                      300
+                      300,
                     );
                     setTimeout(function () {
                       jQuery(".eventful-pagination-not-work").animate(
                         {
                           opacity: 0,
                         },
-                        200
+                        200,
                       );
                       jQuery(".eventful-pagination-not-work").animate(
                         {
                           bottom: 0,
                         },
-                        0
+                        0,
                       );
                     }, 2500);
-                  }
+                  },
                 );
               }
             });
           },
         });
-      }
+      },
     );
   });
 
-  $(".theme_style").on("change", function () {
+  $(".theme_style_grid").on("change", function () {
     var str = "";
-    $(".theme_style option:selected").each(function () {
+    $(".theme_style_grid option:selected").each(function () {
       str = $(this).val();
     });
-    var src = $(".theme_style img").attr("src");
-    console.log(src);
-    var result = src.match(/theme\/(.+)\.webp/);
+
+    var src = $(".theme_style_grid .eventful-fieldset img").attr("src");
+    var result = src.match(/theme\/grid\/(.+)\.webp/);
     src = src.replace(result[1], str);
-    $(".theme_style img").attr("src", src);
+    $(".theme_style_grid .eventful-fieldset img").attr("src", src);
+  });
+
+  $(".theme_style_minimal_list").on("change", function () {
+    var str = "";
+    $(".theme_style_minimal_list option:selected").each(function () {
+      str = $(this).val();
+    });
+
+    var src = $(".theme_style_minimal_list .eventful-fieldset img").attr(
+      "src",
+    );
+    var result = src.match(/theme\/minimal-list\/(.+)\.webp/);
+    src = src.replace(result[1], str);
+    $(".theme_style_minimal_list .eventful-fieldset img").attr("src", src);
   });
 })(jQuery);

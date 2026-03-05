@@ -22,7 +22,7 @@ $lazy_load = apply_filters('eventful_img_lazy_load', $lazy_load);
 $event_thumb_margin        = isset($_event_thumb_setting['event_thumb_margin']) ? $_event_thumb_setting['event_thumb_margin'] : array();
 $event_thumb_margin_top    = ! empty($event_thumb_margin['top']) ? $event_thumb_margin['top'] : '0';
 $event_thumb_margin_right = ! empty($event_thumb_margin['right']) ? $event_thumb_margin['right'] : '0';
-$event_thumb_margin_bottom = ! empty($event_thumb_margin['bottom']) ? $event_thumb_margin['bottom'] : '15';
+$event_thumb_margin_bottom = ! empty($event_thumb_margin['bottom']) ? $event_thumb_margin['bottom'] : '0';
 $event_thumb_margin_left  = ! empty($event_thumb_margin['left']) ? $event_thumb_margin['left'] : '0';
 $event_thumb_margin       = "{$event_thumb_margin_top}px {$event_thumb_margin_right}px {$event_thumb_margin_bottom}px {$event_thumb_margin_left}px;";
 $event_thumb_border_radius        = isset($_event_thumb_setting['event_thumb_border_radius']) ? $_event_thumb_setting['event_thumb_border_radius'] : array();
@@ -39,7 +39,9 @@ $border_color       = isset($event_thumb_border['color']) ? $event_thumb_border[
 $event_thumb_border = "{$border_all}px {$border_style} {$border_color};";
 $thumbnail_background = isset($_event_thumb_setting['thumbnail_background']) ? $_event_thumb_setting['thumbnail_background'] : '';
 $eventful_lazy_load   = isset($options['eventful_lazy_load']) ? $options['eventful_lazy_load'] : '';
-$preloader_color      = isset($options['preloader_color']) ? $options['preloader_color'] : '';
+$g_option = get_option('eventful_settings');
+$carousel_preloader_color = isset($g_option['carousel_preloader_color']) ? $g_option['carousel_preloader_color'] : '';
+$preloader_color      = isset($options['preloader_color']) ? $options['preloader_color'] : $carousel_preloader_color;
 $eventful_link_rel_text = ('1' === $eventful_link_rel) ? "rel='nofollow'" : '';
 $eventful_link_target   = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
 if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_setting)) :
@@ -116,7 +118,8 @@ if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_
 						'height' => true,
 						'class' => true,
 						'style' => true,
-						'data-eventful_pro_src' => true,
+						'data-eventful_src' => true,
+						'loading' => true,
 					],
 				]);
 				?>

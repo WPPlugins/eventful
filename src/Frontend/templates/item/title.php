@@ -11,6 +11,11 @@
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
+$g_option = get_option('eventful_settings');
+$event_title_color  = isset($g_option['event_title_color']) ? $g_option['event_title_color'] : '';
+$g_color  = isset($event_title_color['color']) ? $event_title_color['color'] : '#111111';
+$g_hover_color  = isset($event_title_color['hover_color']) ? $event_title_color['hover_color'] : '#0015b5';
+
 $event_title_margin = EventfulFunctions::eventful_metabox_value('event_title_margin', $event_title_setting);
 $event_title_margin_top = EventfulFunctions::eventful_metabox_value('top', $event_title_margin);
 $event_title_margin_right = EventfulFunctions::eventful_metabox_value('right', $event_title_margin);
@@ -19,8 +24,8 @@ $event_title_margin_left = EventfulFunctions::eventful_metabox_value('left', $ev
 $event_title_margin = "{$event_title_margin_top}px {$event_title_margin_right}px {$event_title_margin_bottom}px {$event_title_margin_left}px;";
 
 $_event_title_typography = EventfulFunctions::eventful_metabox_value('event_title_typography', $options);
-$event_title_color = EventfulFunctions::eventful_metabox_value('color', $_event_title_typography);
-$event_title_hover_color = EventfulFunctions::eventful_metabox_value('hover_color', $_event_title_typography);
+$event_title_color = !empty($_event_title_typography['color']) ? $_event_title_typography['color'] : $g_color;
+$event_title_hover_color = !empty($_event_title_typography['hover_color']) ? $_event_title_typography['hover_color'] : $g_hover_color;
 $event_title_font_family = EventfulFunctions::eventful_metabox_value('font-family', $_event_title_typography);
 
 $event_title_font_weight = ! empty($_event_title_typography['font-weight']) ? $_event_title_typography['font-weight'] : '400';
@@ -68,8 +73,8 @@ style="
 
 
 if ('none' === $eventful_page_link_type) {
-	echo sprintf('<a %2$s>%1$s</a>', wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text));
+    echo sprintf('<a %2$s>%1$s</a>', wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text));
 } else {
-	echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($event)), wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target));
+    echo sprintf('<a href="%1$s" %3$s target="%4$s">%2$s</a>', esc_url(get_the_permalink($event)), wp_kses(trim($eventful_event_title), $allowed_html_tags), esc_attr($eventful_link_rel_text), esc_attr($eventful_link_target));
 }
 echo '</' . esc_attr($event_title_tag) . '>';

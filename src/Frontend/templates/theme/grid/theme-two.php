@@ -19,9 +19,14 @@ $event_content = isset($options['event_content']) ? $options['event_content'] : 
 $event_thumb_left_meta = !empty($options['event_thumb_left_meta']) ? $options['event_thumb_left_meta'] : 'date';
 $event_thumb_right_meta = !empty($options['event_thumb_right_meta']) ? $options['event_thumb_right_meta'] : 'taxonomy';
 $content_element = !empty($options['content_element']) ? $options['content_element'] : '';
+$g_option = get_option('eventful_settings');
+$pre_made_theme_color_scheme = isset($g_option['pre_made_theme_color_scheme']) ? $g_option['pre_made_theme_color_scheme'] : array();
+$featured = isset($pre_made_theme_color_scheme['featured']) ? $pre_made_theme_color_scheme['featured'] : '#222222';
+$non_featured = isset($pre_made_theme_color_scheme['non_featured']) ? $pre_made_theme_color_scheme['non_featured'] : '#222222';
+
 $event_thumb_meta_color = isset($options['event_thumb_meta_color']) ? $options['event_thumb_meta_color'] : array();
-$featured = !empty($event_thumb_meta_color['featured']) ? $event_thumb_meta_color['featured'] : '#222222';
-$non_featured = !empty($event_thumb_meta_color['non_featured']) ? $event_thumb_meta_color['non_featured'] : '#222222';
+$featured = !empty($event_thumb_meta_color['featured']) ? $event_thumb_meta_color['featured'] : $featured;
+$non_featured = !empty($event_thumb_meta_color['non_featured']) ? $event_thumb_meta_color['non_featured'] : $non_featured;
 $event_thumb_meta_background = isset($options['event_thumb_meta_background']) ? $options['event_thumb_meta_background'] : array();
 $background_color = !empty($event_thumb_meta_background['background-color']) ? $event_thumb_meta_background['background-color'] : 'rgba(0,0,0,.8)';
 $background_gradient_color = !empty($event_thumb_meta_background['background-gradient-color']) ? $event_thumb_meta_background['background-gradient-color'] : 'rgba(0,0,0,.8)';

@@ -29,9 +29,14 @@ $event_meta_between_margin_bottom = !empty($event_meta_between_margin['bottom'])
 $event_meta_between_margin_left = !empty($event_meta_between_margin['left']) ? $event_meta_between_margin['left'] : '0';
 $event_meta_between_margin = "{$event_meta_between_margin_top}px {$event_meta_between_margin_right}px {$event_meta_between_margin_bottom}px {$event_meta_between_margin_left}px;";
 
+$setting_options = get_option('eventful_settings');
+$event_meta_field_color  = isset($setting_options['event_meta_field_color']) ? $setting_options['event_meta_field_color'] : '';
+$g_color  = isset($event_meta_field_color['color']) ? $event_meta_field_color['color'] : '#111111';
+$g_hover_color  = isset($event_meta_field_color['hover_color']) ? $event_meta_field_color['hover_color'] : '#0015b5';
+
 $_event_meta_typography   = isset($options['event_meta_typography']) ? $options['event_meta_typography'] : array();
-$event_meta_color = isset($_event_meta_typography['color']) ? $_event_meta_typography['color'] : '#444444';
-$event_meta_hover_color = isset($_event_meta_typography['hover_color']) ? $_event_meta_typography['hover_color'] : '#0015b5';
+$event_meta_color = !empty($_event_meta_typography['color']) ? $_event_meta_typography['color'] : $g_color;
+$event_meta_hover_color = !empty($_event_meta_typography['hover_color']) ? $_event_meta_typography['hover_color'] : $g_hover_color;
 $event_meta_font_family = isset($_event_meta_typography['font-family']) ? $_event_meta_typography['font-family'] : '';
 $event_meta_font_weight = !empty($_event_meta_typography['font-weight']) ? $_event_meta_typography['font-weight'] : '400';
 $event_meta_font_style = !empty($_event_meta_typography['font-style']) ? $_event_meta_typography['font-style'] : 'normal';

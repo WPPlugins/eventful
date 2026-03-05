@@ -6251,6 +6251,9 @@ img {
 .eventful-info-box .eventful-notice-info a{
   text-decoration: none;
 }
+img.theme_preview{
+  display: block;
+}
 
 .eventful_tools_page .eventful-header-right{
   display: none;

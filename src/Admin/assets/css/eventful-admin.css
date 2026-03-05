@@ -271,3 +271,7 @@ top: 4px;
 .eventful-metabox .eventful-field.eventful-layout-preset {
   padding-bottom: 25px;
 }
+.eventful-field.pro_only .eventful-fieldset {
+  opacity: 0.7;
+  pointer-events: none;
+}

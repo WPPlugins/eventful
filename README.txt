@@ -5,7 +5,7 @@ Tags: events, event showcase, events slider, events grid, the events calendar
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.16
+Stable tag: 2.1.17
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,13 +25,13 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 - Shortcode and block support for flexible placement
 - Lightweight and performance-optimized
 
-**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
-
-== How to Display Events in WordPress (Eventful Plugin Tutorial – Free) ==
 [youtube https://youtu.be/bkQ3CtPX5hY]
 
+**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
+
 == Key Features ==
-* **Multiple Layouts** : Create sliders and grids across your website
+* **Multiple Layouts** : Create unlimited events sliders, events grids and events minimal layouts across your website
+* **Beautiful Event Templates to Start** : 6+ Professionally Pre-designed event templates to setup your event layout quickly.
 * **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
 * Equalize box height for uniform display
 * Set custom margins between events
@@ -73,6 +73,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 * 1 arrow style and 3 position options
 * Pagination color, speed, and style options
 * Events Schema SEO Support
+* Global color scheme options for easier branding customization.
 * Events Showcase and Filter bar Block for Gutenberg editor
 * Events Showcase and Filter bar Block Elementor Widget
 * Page Builder support: Elementor, Gutenberg, Divi, WPBakery, Brizy, and others
@@ -159,6 +160,11 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.17 - 05 March 2026 =
+* Added: Minimal List Layout.
+* Added: Three pre-made templates for the Minimal List Layout.
+* Added: Global color scheme options for easier branding customization.
+
 = 2.1.16 - 05 February 2026 =
 * Fixed: Issue with Eventful thumbnail meta attributes.
 

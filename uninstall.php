@@ -64,8 +64,8 @@ function eventful_delete_plugin_data()
 
 // Load WPTP file.
 require plugin_dir_path(__FILE__) . '/eventful.php';
-$eventful_plugin_settings = get_option('eventful_settings');
-$eventful_data_delete     = isset($eventful_plugin_settings['clean_up_data']) ? $eventful_plugin_settings['clean_up_data'] : false;
+$g_option = get_option('eventful_settings');
+$eventful_data_delete     = isset($g_option['clean_up_data']) ? $g_option['clean_up_data'] : false;
 
 if ($eventful_data_delete) {
     eventful_delete_plugin_data();

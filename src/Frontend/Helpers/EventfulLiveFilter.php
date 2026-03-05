@@ -58,13 +58,21 @@ class EventfulLiveFilter
 		}
 		$ajax_filter_options = isset($taxonomy_types_index['ajax_filter_options']) ? $taxonomy_types_index['ajax_filter_options'] : array();
 		$eventful_filter_btn_color = isset($ajax_filter_options['eventful_filter_btn_color']) ? $ajax_filter_options['eventful_filter_btn_color'] : '';
-		$eventful_filter_btn_text_color = isset($eventful_filter_btn_color['text_color']) ? $eventful_filter_btn_color['text_color'] : '#5e5e5e';
-		$eventful_filter_btn_text_acolor = isset($eventful_filter_btn_color['text_acolor']) ? $eventful_filter_btn_color['text_acolor'] : '#ffffff';
-		$eventful_filter_btn_border_color = isset($eventful_filter_btn_color['border_color']) ? $eventful_filter_btn_color['border_color'] : '#bbbbbb';
-		$eventful_filter_btn_border_acolor = isset($eventful_filter_btn_color['border_acolor']) ? $eventful_filter_btn_color['border_acolor'] : '#222222';
-		$eventful_filter_btn_background = isset($eventful_filter_btn_color['background']) ? $eventful_filter_btn_color['background'] : '#ffffff';
-		$eventful_filter_btn_active_background = isset($eventful_filter_btn_color['active_background']) ? $eventful_filter_btn_color['active_background'] : '#222222';
+		$g_option = get_option('eventful_settings');
+		$filter_bar_button_color = isset($g_option['filter_bar_button_color']) ? $g_option['filter_bar_button_color'] : '';
+		$btn_text_color = isset($filter_bar_button_color['text_color']) ? $filter_bar_button_color['text_color'] : '#5e5e5e';
+		$btn_text_acolor = isset($filter_bar_button_color['text_acolor']) ? $filter_bar_button_color['text_acolor'] : '#ffffff';
+		$btn_border_color = isset($filter_bar_button_color['border_color']) ? $filter_bar_button_color['border_color'] : '#bbbbbb';
+		$btn_border_acolor = isset($filter_bar_button_color['border_acolor']) ? $filter_bar_button_color['border_acolor'] : '#222222';
+		$btn_background = isset($filter_bar_button_color['background']) ? $filter_bar_button_color['background'] : '#ffffff';
+		$btn_active_background = isset($filter_bar_button_color['active_background']) ? $filter_bar_button_color['active_background'] : '#222222';
 
+		$filter_btn_text_color = !empty($eventful_filter_btn_color['text_color']) ? $eventful_filter_btn_color['text_color'] : $btn_text_color;
+		$filter_btn_text_acolor = !empty($eventful_filter_btn_color['text_acolor']) ? $eventful_filter_btn_color['text_acolor'] : $btn_text_acolor;
+		$filter_btn_border_color = !empty($eventful_filter_btn_color['border_color']) ? $eventful_filter_btn_color['border_color'] : $btn_border_color;
+		$filter_btn_border_acolor = !empty($eventful_filter_btn_color['border_acolor']) ? $eventful_filter_btn_color['border_acolor'] : $btn_border_acolor;
+		$filter_btn_background = !empty($eventful_filter_btn_color['background']) ? $eventful_filter_btn_color['background'] : $btn_background;
+		$filter_btn_active_background = !empty($eventful_filter_btn_color['active_background']) ? $eventful_filter_btn_color['active_background'] : $btn_active_background;
 		$is_checked       = $pre_checked;
 		$is_selected      = $pre_selected;
 		$checked          = $pre_checked;
@@ -109,12 +117,12 @@ class EventfulLiveFilter
 			$first_item = '<form class="eventful__filter_by eventful__bar ' . esc_attr(EventfulLoopHtml::eventful_post_responsive_columns($layout = "", $number_of_columns)) . ' fl_button filter-' . esc_attr($taxonomy) . '" 
 				style="
 					text-align: ' . esc_attr($align) . ';
-					--eventful-filter-btn-text-color: ' . esc_attr($eventful_filter_btn_text_color) . ';
-					--eventful_filter_btn_text_acolor: ' . esc_attr($eventful_filter_btn_text_acolor) . ';
-					--eventful_filter_btn_border_color: ' . esc_attr($eventful_filter_btn_border_color) . ';
-					--eventful_filter_btn_border_acolor: ' . esc_attr($eventful_filter_btn_border_acolor) . ';
-					--eventful_filter_btn_background: ' . esc_attr($eventful_filter_btn_background) . ';
-					--eventful_filter_btn_active_background: ' . esc_attr($eventful_filter_btn_active_background) . ';">';
+					--eventful-filter-btn-text-color: ' . esc_attr($filter_btn_text_color) . ';
+					--eventful_filter_btn_text_acolor: ' . esc_attr($filter_btn_text_acolor) . ';
+					--eventful_filter_btn_border_color: ' . esc_attr($filter_btn_border_color) . ';
+					--eventful_filter_btn_border_acolor: ' . esc_attr($filter_btn_border_acolor) . ';
+					--eventful_filter_btn_background: ' . esc_attr($filter_btn_background) . ';
+					--eventful_filter_btn_active_background: ' . esc_attr($filter_btn_active_background) . ';">';
 			if (!empty($label)) {
 				$first_item .= '<p>' . esc_html($label) . '</p>';
 			}
@@ -386,6 +394,15 @@ class EventfulLiveFilter
 		$filter_by        = isset($options['eventful_advanced_filter']) ? $options['eventful_advanced_filter'] : array();
 		$show_button_text        = isset($options['show_button_text']) ? $options['show_button_text'] : 'Show Filter';
 		$hide_button_text        = isset($options['hide_button_text']) ? $options['hide_button_text'] : 'Hide Filter';
+
+		$g_option = get_option('eventful_settings');
+		$g_show_hide_filter_button = isset($g_option['g_show_hide_filter_button']) ? $g_option['g_show_hide_filter_button'] : '';
+		$show_hide_filter_button_text = isset($g_show_hide_filter_button['text']) ? $g_show_hide_filter_button['text'] : '#ffffff';
+		$show_hide_filter_button_hover_text = isset($g_show_hide_filter_button['hover_text']) ? $g_show_hide_filter_button['hover_text'] : '#ffffff';
+		$show_hide_filter_button_color = isset($g_show_hide_filter_button['color']) ? $g_show_hide_filter_button['color'] : '#222222';
+		$show_hide_filter_button_hover_color = isset($g_show_hide_filter_button['hover_color']) ? $g_show_hide_filter_button['hover_color'] : '#222222';
+
+
 		$final_keyword    = '';
 		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
 		if (!empty($filter_url_value)) {
@@ -395,8 +412,11 @@ class EventfulLiveFilter
 			}
 		}
 		$show_hide_filter_button        = isset($options['show_hide_filter_button']) ? $options['show_hide_filter_button'] : '';
-		$background_color        = isset($options['show_hide_filter_button_background']['color']) ? $options['show_hide_filter_button_background']['color'] : '#263ad0';
-		$hover_background_color        = isset($options['show_hide_filter_button_background']['hover_color']) ? $options['show_hide_filter_button_background']['hover_color'] : '#222222';
+		$background_color        = !empty($options['show_hide_filter_button_background']['color']) ? $options['show_hide_filter_button_background']['color'] : $show_hide_filter_button_color;
+		$hover_background_color        = !empty($options['show_hide_filter_button_background']['hover_color']) ? $options['show_hide_filter_button_background']['hover_color'] : $show_hide_filter_button_hover_color;
+		$text_color        = !empty($options['show_hide_filter_button_background']['text']) ? $options['show_hide_filter_button_background']['text'] : $show_hide_filter_button_text;
+		$hover_text_color        = !empty($options['show_hide_filter_button_background']['hover_text']) ? $options['show_hide_filter_button_background']['hover_text'] : $show_hide_filter_button_hover_text;
+
 		if (in_array('keyword', $filter_by, true)) {
 			$eventful_filter_by_keyword = isset($options['eventful_filter_by_keyword']) ? $options['eventful_filter_by_keyword'] : '';
 			$add_filter_post       = isset($eventful_filter_by_keyword['add_search_filter_post']) ? $eventful_filter_by_keyword['add_search_filter_post'] : '';
@@ -407,16 +427,16 @@ class EventfulLiveFilter
 
 				$eventful_live_filter_align = isset($ajax_filter_options['eventful_live_filter_align']) ? $ajax_filter_options['eventful_live_filter_align'] : 'center';
 				echo '<div class="" style="text-align:' . esc_attr($eventful_live_filter_align) . ';">';
-				if($label) {
-					echo '<label for="search_event">'. esc_html($label) .'</label>';
+				if ($label) {
+					echo '<label for="search_event">' . esc_html($label) . '</label>';
 				}
-				
+
 				echo '<div class="eventful-ajax-search eventful__bar"><div class="search_input_area"><i class="icofont-search-1"></i><input id="search_event" type="text" value="' . esc_attr($final_keyword) . '" class="eventful-search-field" placeholder="' . esc_attr($placeholder) . '" /></div>';
 
 				$keyword = isset($filter_by[0]) ? $filter_by[0] : '';
 				$filter_option = isset($filter_by[1]) ? $filter_by[1] : '';
 				if ($keyword && $filter_option && $show_hide_filter_button && $add_filter_post) {
-					echo '<button data-show_button="' . esc_attr($show_button_text) . '" data-hide_button="' . esc_attr($hide_button_text) . '" style="--background_color: ' . esc_attr($background_color) . ';--hover_background_color: ' . esc_attr($hover_background_color) . '" class="show_hide_filter">' . esc_html($show_button_text) . '</button>';
+					echo '<button data-show_button="' . esc_attr($show_button_text) . '" data-hide_button="' . esc_attr($hide_button_text) . '" style="--background_color: ' . esc_attr($background_color) . ';--hover_background_color: ' . esc_attr($hover_background_color) . ';--text_color: ' . esc_attr($text_color) . ';--hover_text_color: ' . esc_attr($hover_text_color) . '" class="show_hide_filter">' . esc_html($show_button_text) . '</button>';
 				}
 				echo '</div></div>';
 			}

@@ -130,7 +130,7 @@ class EventfulFilterPost
 						'id'    => 'upcoming_by_start_date',
 						'type'  => 'checkbox',
 						'title' => esc_html__('Determine Event Status By Event start date', 'eventful'),
-						'label' => esc_html__('Event start date','eventful'),
+						'label' => esc_html__('Event start date', 'eventful'),
 						'subtitle' => esc_html__('Events are upcoming until they begin, and past once they start.', 'eventful'),
 						'dependency' => array('eventful_include_only_posts|eventful_exclude_posts|eventful_event_type', '==|==|==', '||future', true),
 					),
@@ -196,7 +196,7 @@ class EventfulFilterPost
 						'type'       => 'switcher',
 						'title'      => esc_html__('SEO Schema Markup', 'eventful'),
 						'subtitle' 	=> esc_html__('Enable/Disable schema markup.', 'eventful'),
-						'title_help' => '<div class="eventful-info-label">' . esc_html__('Schema Markup', 'eventful') . '</div><div class="eventful-info-content">'.__('<b>Schema Markup</b> adds structured data to your Event Showcase, enhancing search engine visibility and improving the display of your Event Showcase in search results.','eventful').'</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/advanced/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Schema Markup', 'eventful') . '</div><div class="eventful-info-content">' . __('<b>Schema Markup</b> adds structured data to your Event Showcase, enhancing search engine visibility and improving the display of your Event Showcase in search results.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/advanced/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'text_on'    => esc_html__('Enabled', 'eventful'),
 						'text_off'   => esc_html__('Disabled', 'eventful'),
 						'text_width' => 100,
@@ -211,7 +211,7 @@ class EventfulFilterPost
 						'type'     => 'checkbox',
 						'class'    => 'eventful_column_2 eventful_advanced_filter',
 						'title'    => esc_html__('Filter Type', 'eventful'),
-						'title_help' => '<div class="eventful-info-label">' . esc_html__('Filter Type', 'eventful') . '</div> <div>'.__('Enable <b>Keyword Search</b> to let users filter events by search terms and display a search bar. Enable <b>Advanced Filtering</b> to add powerful filters such as taxonomies, venues, organizers, event type, timeframe, month, and more.', 'eventful').'</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'ajax-live-filter/?ref=1') . '">' . esc_html__('Demo', 'eventful') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/filter-events/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
+						'title_help' => '<div class="eventful-info-label">' . esc_html__('Filter Type', 'eventful') . '</div> <div>' . __('Enable <b>Keyword Search</b> to let users filter events by search terms and display a search bar. Enable <b>Advanced Filtering</b> to add powerful filters such as taxonomies, venues, organizers, event type, timeframe, month, and more.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'ajax-live-filter/?ref=1') . '">' . esc_html__('Demo', 'eventful') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/filter-events/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 						'subtitle' => esc_html__('Select the filtering options you want to enable for event filtering.', 'eventful'),
 						'options'  => array(
 							'keyword'      		=> esc_html__('Keyword Search', 'eventful'),
@@ -273,7 +273,7 @@ class EventfulFilterPost
 												),
 												'default' => 'center',
 											),
-											
+
 											array(
 												'id'       => 'search_bar_width',
 												'title'    => esc_html__('Max Width', 'eventful'),
@@ -371,7 +371,7 @@ class EventfulFilterPost
 													'NOT IN' => esc_html__('NOT IN', 'eventful'),
 												),
 												'default' => 'IN',
-												
+
 											),
 											array(
 												'id'    => 'add_filter_option_event',
@@ -436,20 +436,12 @@ class EventfulFilterPost
 														'subtitle' => esc_html__('Set the color for the button text, border, background, and hover states.', 'eventful'),
 														'dependency' => array('ajax_filter_style', '==', 'fl_btn'),
 														'options'  => array(
-															'text_color'        => esc_html__('Text Color', 'eventful'),
-															'text_acolor'       => esc_html__('Text Hover', 'eventful'),
-															'border_color'      => esc_html__('Border Color', 'eventful'),
-															'border_acolor'     => esc_html__('Border Hover', 'eventful'),
+															'text_color'        => esc_html__('Text', 'eventful'),
+															'text_acolor'       => esc_html__('Text Active', 'eventful'),
+															'border_color'      => esc_html__('Border', 'eventful'),
+															'border_acolor'     => esc_html__('Border Active', 'eventful'),
 															'background'        => esc_html__('Background', 'eventful'),
-															'active_background' => esc_html__('Active/Hover BG', 'eventful'),
-														),
-														'default'  => array(
-															'text_color'        => '#5e5e5e',
-															'text_acolor'       => '#ffffff',
-															'border_color'      => '#bbbbbb',
-															'border_acolor'     => '#222222',
-															'background'        => '#ffffff',
-															'active_background' => '#222222',
+															'active_background' => esc_html__('Active Background', 'eventful'),
 														),
 													),
 
@@ -629,12 +621,10 @@ class EventfulFilterPost
 						'title'    => esc_html__('Show Hide Filter Button Background', 'eventful'),
 						'subtitle' => esc_html__('Set the color and hover color for the Show/Hide filter button.', 'eventful'),
 						'options'   => array(
+							'text'       => esc_html__('Color', 'eventful'),
+							'hover_text' => esc_html__('Hover Color', 'eventful'),
 							'color' => esc_html__('Color', 'eventful'),
 							'hover_color' => esc_html__('Hover Color', 'eventful'),
-						),
-						'default'  => array(
-							'color' => '#263ad0',
-							'hover_color' => '#222222',
 						),
 						'dependency' => array(
 							array('eventful_advanced_filter', 'any', 'keyword,filter_option'),

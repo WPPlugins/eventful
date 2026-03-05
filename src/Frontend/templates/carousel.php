@@ -13,7 +13,7 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
 if (!defined('ABSPATH')) {
 	exit;
 }
-$eventful_swiper_css      = isset($eventful_settings['eventful_swiper_css']) ? $eventful_settings['eventful_swiper_css'] : true;
+$eventful_swiper_css      = isset($g_option['eventful_swiper_css']) ? $g_option['eventful_swiper_css'] : true;
 if ($eventful_swiper_css) {
 	wp_enqueue_style('swiper-bundle');
 }
@@ -58,14 +58,14 @@ $carousel_direction = (isset($options['eventful_carousel_direction'])) ? $option
 if ('ticker' === $carousel_mode) {
 	$carousel_direction = 'rtl' === $carousel_direction ? 'prev' : 'next';
 }
-$is_carousel_accessibility            = (isset($eventful_settings['accessibility']) && ($eventful_settings['accessibility'])) ? 'true' : 'false';
-$accessibility_prev_slide_text        = isset($eventful_settings['prev_slide_message']) ? $eventful_settings['prev_slide_message'] : '';
-$accessibility_next_slide_text        = isset($eventful_settings['next_slide_message']) ? $eventful_settings['next_slide_message'] : '';
-$accessibility_first_slide_text       = isset($eventful_settings['first_slide_message']) ? $eventful_settings['first_slide_message'] : '';
-$accessibility_last_slide_text        = isset($eventful_settings['last_slide_message']) ? $eventful_settings['last_slide_message'] : '';
-$accessibility_pagination_bullet_text = isset($eventful_settings['pagination_bullet_message']) ? $eventful_settings['pagination_bullet_message'] : '';
+$is_carousel_accessibility            = (isset($g_option['accessibility']) && ($g_option['accessibility'])) ? 'true' : 'false';
+$accessibility_prev_slide_text        = isset($g_option['prev_slide_message']) ? $g_option['prev_slide_message'] : '';
+$accessibility_next_slide_text        = isset($g_option['next_slide_message']) ? $g_option['next_slide_message'] : '';
+$accessibility_first_slide_text       = isset($g_option['first_slide_message']) ? $g_option['first_slide_message'] : '';
+$accessibility_last_slide_text        = isset($g_option['last_slide_message']) ? $g_option['last_slide_message'] : '';
+$accessibility_pagination_bullet_text = isset($g_option['pagination_bullet_message']) ? $g_option['pagination_bullet_message'] : '';
 
-$responsive_screen_setting = isset($eventful_settings['responsive_screen_setting']) ? $eventful_settings['responsive_screen_setting'] : '';
+$responsive_screen_setting = isset($g_option['responsive_screen_setting']) ? $g_option['responsive_screen_setting'] : '';
 $desktop_screen_size           = isset($responsive_screen_setting['desktop']) ? $responsive_screen_setting['desktop'] : '1200';
 $tablet_screen_size            = isset($responsive_screen_setting['tablet']) ? $responsive_screen_setting['tablet'] : '980';
 $mobile_land_screen_size       = isset($responsive_screen_setting['mobile_landscape']) ? $responsive_screen_setting['mobile_landscape'] : '736';
@@ -79,7 +79,7 @@ $carousel_row = array(
 	'mobile'           => '1',
 );
 
-$eventful_swiper_js = isset($eventful_settings['eventful_swiper_js']) ? $eventful_settings['eventful_swiper_js'] : '';
+$eventful_swiper_js = isset($g_option['eventful_swiper_js']) ? $g_option['eventful_swiper_js'] : '';
 if ($eventful_swiper_js) {
 	wp_enqueue_script('eventful_swiper');
 }
@@ -155,23 +155,14 @@ if ('center' === $carousel_mode) {
 	$center_mode = 'true';
 }
 
+$carousel_pagination_color         = isset($g_option['carousel_pagination_color']) ? $g_option['carousel_pagination_color'] : array();
+$pagination_color         = isset($carousel_pagination_color['color']) ? $carousel_pagination_color['color'] : '#cccccc';
+$pagination_active_color  = isset($carousel_pagination_color['active-color']) ? $carousel_pagination_color['active-color'] : '#222222';
+
 $_pagination_color_set         = isset($options['eventful_pagination_color_set']) ? $options['eventful_pagination_color_set'] : '';
-$_pagination_colors            = isset($_pagination_color_set['eventful_pagination_color']) ? $_pagination_color_set['eventful_pagination_color'] : array(
-	'color'        => '#cccccc',
-	'active-color' => '#263ad0',
-);
-$pagination_color              = isset($_pagination_colors['color']) ? $_pagination_colors['color'] : '#cccccc';
-$pagination_color_active       = isset($_pagination_colors['active-color']) ? $_pagination_colors['active-color'] : '#263ad0';
-$_pagination_number_colors     = isset($_pagination_color_set['eventful_pagination_number_color']) ? $_pagination_color_set['eventful_pagination_number_color'] : array(
-	'color'       => '#ffffff',
-	'hover-color' => '#ffffff',
-	'bg'          => '#cccccc',
-	'hover-bg'    => '#263ad0',
-);
-$pagination_number_color       = $_pagination_number_colors['color'];
-$pagination_number_hover_color = $_pagination_number_colors['hover-color'];
-$pagination_number_bg          = $_pagination_number_colors['bg'];
-$pagination_number_hover_bg    = $_pagination_number_colors['hover-bg'];
+$_pagination_colors            = isset($_pagination_color_set['eventful_pagination_color']) ? $_pagination_color_set['eventful_pagination_color'] : '';
+$pagination_color              = !empty($_pagination_colors['color']) ? $_pagination_colors['color'] : $pagination_color;
+$pagination_color_active       = !empty($_pagination_colors['active-color']) ? $_pagination_colors['active-color'] : $pagination_active_color;
 
 $_nav_icon_radius              = EventfulFunctions::eventful_metabox_value(
 	'navigation_icons_border_radius',
@@ -186,25 +177,21 @@ $nav_icon_radius_all = !empty($_nav_icon_radius['all']) ? $_nav_icon_radius['all
 $nav_icon_radius_unit = !empty($_nav_icon_radius['unit']) ? $_nav_icon_radius['unit'] : 'px';
 $nav_icon_radius = "{$nav_icon_radius_all}{$nav_icon_radius_unit}";
 
-$_nav_colors                   = EventfulFunctions::eventful_metabox_value(
-	'eventful_nav_colors',
-	$options,
-	array(
-		'color'              => '#aaa',
-		'hover-color'        => '#fff',
-		'bg'                 => '#fff',
-		'hover-bg'           => '#222222',
-		'border-color'       => '#aaa',
-		'hover-border-color' => '#222222',
-	)
-);
+$carousel_navigation_colors = isset($g_option['carousel_navigation_colors']) ? $g_option['carousel_navigation_colors'] : '';
+$navigation_color = isset($carousel_navigation_colors['color']) ? $carousel_navigation_colors['color'] : '#aaa';
+$navigation_hover_color = isset($carousel_navigation_colors['hover-color']) ? $carousel_navigation_colors['hover-color'] : '#fff';
+$navigation_bg = isset($carousel_navigation_colors['bg']) ? $carousel_navigation_colors['bg'] : '#fff';
+$navigation_hover_bg = isset($carousel_navigation_colors['hover-bg']) ? $carousel_navigation_colors['hover-bg'] : '#222222';
+$navigation_border = isset($carousel_navigation_colors['border-color']) ? $carousel_navigation_colors['border-color'] : '#aaa';
+$navigation_hover_border = isset($carousel_navigation_colors['hover-border-color']) ? $carousel_navigation_colors['hover-border-color'] : '#222222';
 
-$nav_color                     = EventfulFunctions::eventful_metabox_value('color', $_nav_colors);
-$nav_color_hover               = EventfulFunctions::eventful_metabox_value('hover-color', $_nav_colors);
-$nav_color_bg                  = EventfulFunctions::eventful_metabox_value('bg', $_nav_colors);
-$nav_color_bg_hover            = EventfulFunctions::eventful_metabox_value('hover-bg', $_nav_colors);
-$nav_color_border              = EventfulFunctions::eventful_metabox_value('border-color', $_nav_colors);
-$nav_color_hover_border        = EventfulFunctions::eventful_metabox_value('hover-border-color', $_nav_colors);
+$_nav_colors                   = isset($options['eventful_nav_colors']) ? $options['eventful_nav_colors'] : '';
+$nav_color                     = !empty($_nav_colors['color']) ? $_nav_colors['color'] : $navigation_color;
+$nav_color_hover               = !empty($_nav_colors['hover-color']) ? $_nav_colors['hover-color'] : $navigation_hover_color;
+$nav_color_bg                  = !empty($_nav_colors['bg']) ? $_nav_colors['bg'] : $navigation_bg;
+$nav_color_bg_hover            = !empty($_nav_colors['hover-bg']) ? $_nav_colors['hover-bg'] : $navigation_hover_bg;
+$nav_color_border              = !empty($_nav_colors['border-color']) ? $_nav_colors['border-color'] : $navigation_border;
+$nav_color_hover_border        = !empty($_nav_colors['hover-border-color']) ? $_nav_colors['hover-border-color'] : $navigation_hover_border;
 $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('eventful_nav_icon_size', $options);
 ?>
 <!-- Markup Starts -->
@@ -226,10 +213,6 @@ $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('even
 					style="
 						--pagination_color: <?php echo esc_attr($pagination_color); ?>;
 						--pagination_color_active: <?php echo esc_attr($pagination_color_active); ?>;
-						--pagination_number_color: <?php echo esc_attr($pagination_number_color); ?>;
-						--pagination_number_hover_color: <?php echo esc_attr($pagination_number_hover_color); ?>;
-						--pagination_number_bg: <?php echo esc_attr($pagination_number_bg); ?>;
-						--pagination_number_hover_bg: <?php echo esc_attr($pagination_number_hover_bg); ?>;
 					">
 				</div>
 			<?php

@@ -69,6 +69,13 @@ class ThemeAtelier_Offer_Banner {
 				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/eventful-ny-banner.svg',
 				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=new_year_2026',
 			),
+						'ltd'     => array(
+				'id'    => 'ltd_2026',
+				'start' => strtotime( '2026-03-05 00:00:00' ),
+				'end'   => strtotime( '2026-03-31 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/eventful-ltd-banner.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=ltd_2026',
+			),
 		);
 
 		$active_offers = array();
