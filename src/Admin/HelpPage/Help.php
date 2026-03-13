@@ -493,22 +493,54 @@ class Help
                             <div class="section_video_play_list">
                                  <div class="play_list_item active" data-video_id="bkQ3CtPX5hY">
                                     <div class="play_list_item_img">
-                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.jpg') ?>" alt="">
+                                       Overview
                                     </div>
                                     <div class="play_list_item_content">
                                         <div class="title">How to Display Events in WordPress (Eventful Plugin Tutorial)</div>
                                         <span>3.44</span>
                                     </div>
                                 </div>
-                                 <div class="play_list_item" data-video_id="xCS9jqt2lBQ">
+                                 <div class="play_list_item" data-video_id="DLP-NigYld8">
                                     <div class="play_list_item_img">
-                                        <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/eventful.jpg') ?>" alt="">
+                                        Carousel
                                     </div>
                                     <div class="play_list_item_content">
-                                        <div class="title">EVENTFUL - Events Showcase for The Events Calendar - Overview</div>
-                                        <span>2.00</span>
+                                        <div class="title">How to Create an Events Carousel in WordPress | Eventful Plugin Tutorial</div>
+                                        <span>5.33</span>
                                     </div>
                                 </div>
+
+                                <div class="play_list_item" data-video_id="aJ05gBjA_Kc">
+                                    <div class="play_list_item_img">
+                                        Event Grid
+                                    </div>
+                                    <div class="play_list_item_content">
+                                        <div class="title">How to Create a WordPress Event Grid Layout | Eventful Plugin Tutorial</div>
+                                        <span>6.09</span>
+                                    </div>
+                                </div>
+
+                                <div class="play_list_item" data-video_id="VpqNl31Rt20">
+                                    <div class="play_list_item_img">
+                                        Minimal List
+                                    </div>
+                                    <div class="play_list_item_content">
+                                        <div class="title">How to Create an Event Minimal List Layout in WordPress (Eventful Plugin Tutorial)</div>
+                                        <span>5.42</span>
+                                    </div>
+                                </div>
+
+                                  <div class="play_list_item" data-video_id="eyCKojduUmI">
+                                    <div class="play_list_item_img">
+                                        Global Settings
+                                    </div>
+                                    <div class="play_list_item_content">
+                                        <div class="title">Eventful Global Settings Tutorial – Color Scheme, Custom CSS & Advanced Options</div>
+                                        <span>4.06</span>
+                                    </div>
+                                </div>
+
+                                                                 
                             </div>
                         </div>
 

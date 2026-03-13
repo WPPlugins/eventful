@@ -1,11 +1,11 @@
 ===  Events Slider, Events Carousel, Events Grid and Events Filter Bar for The Events Calendar – Eventful ===
-Contributors: ThemeAtelier, faysal61
+Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
-Tags: events, event showcase, events slider, events grid, the events calendar
+Tags: events, events grid, the events calendar, event calendar, events
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.17
+Stable tag: 2.1.18
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,7 +109,7 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
-➡️ **[WhatsApp Chat Help](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
+➡️ **[ChatHelp =- WhatsApp Chat Help Plugin](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
 
 ➡️ **[Darkify Dark Mode](https://wordpress.org/plugins/darkify/)** -  Lightweight, customizable WordPress dark mode plugin for a sleek, accessible, and eye-friendly experience on both frontend and admin dashboard.
 
@@ -127,26 +127,51 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 5. Use the generated shortcode or Gutenberg block to display it on your site
 
 == Frequently Asked Questions ==
-= Does this plugin work without The Events Calendar? =
-No. Eventful is an addon that requires the free [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) plugin to function.
+= What is Eventful – Events Showcase for The Events Calendar? =
 
-= Can I use this inside Elementor or Gutenberg editor? =
-Yes! Eventful works seamlessly with Elementor and Gutenberg. Use the shortcode or block to embed your layout anywhere.
+Eventful is a WordPress plugin that extends [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) plugin and allows you to display events in beautiful layouts such as grid, carousel, slider, and list views. It helps you create modern event showcases with filtering and customization options.
 
-= Is it mobile responsive? =  
-Absolutely. All Eventful layouts are 100% responsive and mobile-friendly.
+= Do I need The Events Calendar plugin to use Eventful? =
+Yes. Eventful works as an **addon for The Events Calendar plugin**. You must install and activate [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) before using Eventful.
 
-= Can I choose which events to show? =  
-Yes. Filter events by category, tag, date, venue, organizer, and more.
+= Can I display events in a grid layout? =  
+Yes. Eventful allows you to display events in **grid layouts**, making it easy to create modern event showcases for conferences, meetups, webinars, and other events.
 
-= Do you offer a Pro version? =  
-Yes. Eventful Pro unlocks advanced layouts, design templates, extended filtering, and premium support. [Compare Free vs Pro →](https://wpeventful.com/free-vs-pro/)
+= Can I create an event carousel or slider? =  
+Yes. Eventful includes carousel and slider layouts so you can showcase upcoming events in a dynamic and interactive way.
 
-= How can I obtain support? =
-Submit your query in plugin [Support Forum](https://wordpress.org/support/plugin/eventful/)
+= Can I display events in a list layout? =
+Yes. Eventful includes a minimal **list layout** that allows you to display events in a clean and simple format. This layout is available in the free version and works great for showing upcoming events in an organized list.
 
-= I have some suggestions for improving this plugin. How can I communicate with you? =
-You can create a topic in our [Support Forum](https://wordpress.org/support/plugin/eventful/) or send me a direct mail at [themeatelierbd@gmail.com](mailto:themeatelierbd@gmail.com)
+= Can visitors filter events by category or tag? =
+Yes. Eventful allows visitors to **filter events by categories, tags, venues, organizers, and dates**, helping users find the events they are interested in quickly.
+
+= Does Eventful work with Elementor? =
+Yes. Eventful works perfectly with **Elementor**, allowing you to place event showcases anywhere on your page using shortcodes or widgets.
+
+= Can I display events using a shortcode? =
+Yes. Eventful provides **shortcodes** so you can easily display event layouts inside posts, pages, or custom sections of your website.
+
+= Does Eventful support Gutenberg block editor? =
+Yes. Eventful works with the **WordPress Gutenberg editor** and allows you to embed event showcases within block-based layouts.
+
+= Can I show only upcoming events? =
+Yes. Eventful allows you to display **upcoming events, past events, or specific event categories** depending on your configuration.
+
+= Can I customize the event layout design? =
+Yes. Eventful provides multiple customization options including layout styles, colors, event metadata display, and filtering options.
+
+= Does Eventful support responsive layouts? =
+Yes. All Eventful layouts are **fully responsive** and work perfectly on desktop, tablet, and mobile devices.
+
+= Is Eventful compatible with most WordPress themes? =
+Yes. Eventful is built following WordPress coding standards and works with most modern WordPress themes.
+
+= Is there a Pro version of Eventful? =
+Yes. [Eventful Pro →](https://wpeventful.com/) includes additional layouts, advanced filtering, more customization options, and enhanced event display features. [Compare Free vs Pro →](https://wpeventful.com/free-vs-pro/)
+
+= Where can I get support for Eventful? =
+You can get support through the [WordPress.org support forum](https://wordpress.org/support/plugin/eventful/) for the free version or through our website for [premium support](http://themeatelier.net/create-support-ticket/).
 
 == Screenshots ==
 1. Event Carousel With Category Filter
@@ -160,6 +185,9 @@ You can create a topic in our [Support Forum](https://wordpress.org/support/plug
 9. Admin: Global Settings
 
 == Changelog ==
+= 2.1.18 - 09 March 2026 =
+* Added: Instructional videos to the dashboard.
+
 = 2.1.17 - 05 March 2026 =
 * Added: Minimal List Layout.
 * Added: Three pre-made templates for the Minimal List Layout.

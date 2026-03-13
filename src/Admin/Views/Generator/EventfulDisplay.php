@@ -280,12 +280,12 @@ class EventfulDisplay
 											'left_thumb'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/left.svg',
 												'text'  => esc_html__('Left Image', 'eventful'),
-												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/#left-image',
+												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/#left-image',
 											),
 											'right_thumb' => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/right.svg',
 												'text'  => esc_html__('Right Image', 'eventful'),
-												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/#right-image',
+												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/#right-image',
 												'pro_only' => true,
 											),
 										),
@@ -1147,7 +1147,7 @@ class EventfulDisplay
 											'theme-three' => esc_html__('Template Three', 'eventful'),
 										),
 										'default'    => 'theme-one',
-										'dependency' => array('eventful_layout_preset|template_style', '!=|==', 'list_layout|pre-made', 'any'),
+										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list|pre-made', 'any'),
 									),
 
 									// Meta Background & Text Color

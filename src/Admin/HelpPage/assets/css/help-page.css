@@ -195,6 +195,20 @@
 .section_video_play_list .play_list_item.active {
   background-color: #e9f3ff;
 }
+.play_list_item_img {
+    width: 100px;
+    height: 100px;
+    background: #000;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+}
 .play_list_item .play_list_item_img img {
   height: 80px;
   width: 120px;

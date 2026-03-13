@@ -275,3 +275,26 @@ top: 4px;
   opacity: 0.7;
   pointer-events: none;
 }
+.eventful-field-color.pro_only .eventful-fieldset .wp-picker-container,
+.eventful-field-color_group.pro_only .eventful-fieldset .eventful-field-color:last-child {
+  position: relative;
+}
+.eventful-field-color.pro_only .eventful-fieldset .wp-picker-container::after,
+.eventful-field-color_group.pro_only .eventful-fieldset .eventful-field-color:last-child::after {
+  position: absolute;
+  content: "PRO";
+  left: auto;
+  top: 30px;
+  font-weight: 600;
+  z-index: 999;
+  background-color: #cbd6df;
+  color: #585b6f;
+  padding: 2px 4px;
+  font-size: 8px;
+  line-height: 12px;
+  border-radius: 2px;
+}
+.eventful-field-color.pro_only .eventful-fieldset .wp-picker-container::after {
+  right: -30px;
+  top: 8px;
+}

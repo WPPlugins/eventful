@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-05 04:03+0000\n"
+"POT-Creation-Date: 2026-03-09 06:40+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:136, src/Includes/Eventful.php:210, src/Admin/HelpPage/Help.php:971
+#: src/Admin/Admin.php:136, src/Includes/Eventful.php:210, src/Admin/HelpPage/Help.php:1003
 msgid "Shortcode"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "Go Pro!"
 msgstr ""
 
-#: src/Admin/Admin.php:219, src/Admin/HelpPage/Help.php:523
+#: src/Admin/Admin.php:219, src/Admin/HelpPage/Help.php:555
 msgid "Live Demo"
 msgstr ""
 
@@ -265,297 +265,297 @@ msgid ""
 "                                    plugin. Enjoy!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:519
+#: src/Admin/HelpPage/Help.php:551
 msgid "Create Layout"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:527
+#: src/Admin/HelpPage/Help.php:559
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:538
+#: src/Admin/HelpPage/Help.php:570
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:540
+#: src/Admin/HelpPage/Help.php:572
 msgid "Explore Eventful plugin capabilities in our enriched documentation."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:547
+#: src/Admin/HelpPage/Help.php:579
 msgid "Technical Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:549
+#: src/Admin/HelpPage/Help.php:581
 msgid "For personalized assistance, reach out to our skilled support team for prompt help."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:556
+#: src/Admin/HelpPage/Help.php:588
 msgid "Hire Us!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:558
+#: src/Admin/HelpPage/Help.php:590
 msgid "We are available for freelance work for any WordPress, React, NextJS projects. Click to contact us."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:567, src/Admin/HelpPage/Help.php:1030
+#: src/Admin/HelpPage/Help.php:599, src/Admin/HelpPage/Help.php:1062
 msgid "Our Users Love Eventful!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:574, src/Admin/HelpPage/Help.php:1037
+#: src/Admin/HelpPage/Help.php:606, src/Admin/HelpPage/Help.php:1069
 msgid "I am loving the layout options for The Events Calendar. I’m using this plugin for clients who want more control over their layouts but don’t want to always come through a developer to get small changes. It’s doing the job wonderfully. I am also impressed with the fast and responsive support.<br>Thanks guys, keep it up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:579, src/Admin/HelpPage/Help.php:582, src/Admin/HelpPage/Help.php:1042, src/Admin/HelpPage/Help.php:1045
+#: src/Admin/HelpPage/Help.php:611, src/Admin/HelpPage/Help.php:614, src/Admin/HelpPage/Help.php:1074, src/Admin/HelpPage/Help.php:1077
 msgid "Bird House Digital"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:593, src/Admin/HelpPage/Help.php:1056
+#: src/Admin/HelpPage/Help.php:625, src/Admin/HelpPage/Help.php:1088
 msgid "After experiencing issues with the module that I couldn’t resolve, the team offered to help and take direct action on my site, and they took the time to do so. Everything is back to normal now, and I’m very happy about that.<br>Thanks again to the Themeatelier team for their follow-up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:598, src/Admin/HelpPage/Help.php:601, src/Admin/HelpPage/Help.php:1061, src/Admin/HelpPage/Help.php:1064
+#: src/Admin/HelpPage/Help.php:630, src/Admin/HelpPage/Help.php:633, src/Admin/HelpPage/Help.php:1093, src/Admin/HelpPage/Help.php:1096
 msgid "Robin"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:612, src/Admin/HelpPage/Help.php:1075
+#: src/Admin/HelpPage/Help.php:644, src/Admin/HelpPage/Help.php:1107
 msgid "I recently started using this plugin and ran into a few minor issues. I contacted the support team and they quickly provided a solution. Many thanks for the assistance and for the nice work with this plugin, very easy to set up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:617, src/Admin/HelpPage/Help.php:620, src/Admin/HelpPage/Help.php:1080, src/Admin/HelpPage/Help.php:1083
+#: src/Admin/HelpPage/Help.php:649, src/Admin/HelpPage/Help.php:652, src/Admin/HelpPage/Help.php:1112, src/Admin/HelpPage/Help.php:1115
 msgid "Whitelily85"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:663
+#: src/Admin/HelpPage/Help.php:695
 msgid "FEATURES"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:664
+#: src/Admin/HelpPage/Help.php:696
 msgid "Lite"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:665
+#: src/Admin/HelpPage/Help.php:697
 msgid "PRO"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:668
+#: src/Admin/HelpPage/Help.php:700
 msgid "All Free Version Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:674
+#: src/Admin/HelpPage/Help.php:706
 msgid "Layouts Preset (Carousel, Grid, Minimal List, Ticker, Center Carousel, Multi-row Carousel, Masonry, List)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:681
+#: src/Admin/HelpPage/Help.php:713
 msgid "Filter By Event types (Latest, Feature, Specific)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:682, src/Admin/HelpPage/Help.php:690, src/Admin/HelpPage/Help.php:699, src/Admin/HelpPage/Help.php:721, src/Admin/HelpPage/Help.php:732, src/Admin/HelpPage/Help.php:843
+#: src/Admin/HelpPage/Help.php:714, src/Admin/HelpPage/Help.php:722, src/Admin/HelpPage/Help.php:731, src/Admin/HelpPage/Help.php:753, src/Admin/HelpPage/Help.php:764, src/Admin/HelpPage/Help.php:875
 msgid "Hot"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:689
+#: src/Admin/HelpPage/Help.php:721
 msgid "Events View by (Upcoming, Past, All)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:698
+#: src/Admin/HelpPage/Help.php:730
 msgid "Filter Order By (ID, Title, Event Start Date, Event Slug, Random, ASC, DESC etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:708
+#: src/Admin/HelpPage/Help.php:740
 msgid "Advanced Live Search & Sort By Keyword"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:714
+#: src/Admin/HelpPage/Help.php:746
 msgid "Advanced Live Filter By Category & Tags "
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:720
+#: src/Admin/HelpPage/Help.php:752
 msgid "Advanced Live Filter By Venue, Organizer & Event Type (Time Based)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:730
+#: src/Admin/HelpPage/Help.php:762
 msgid "Ajax Live Filter Type (Button, Dropdown, Radio, Checkbox)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:731, src/Admin/HelpPage/Help.php:842
+#: src/Admin/HelpPage/Help.php:763, src/Admin/HelpPage/Help.php:874
 msgid "New"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:738
+#: src/Admin/HelpPage/Help.php:770
 msgid "Filter by - Event Date & Time"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:744
+#: src/Admin/HelpPage/Help.php:776
 msgid "Event Item Same Height"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:752
+#: src/Admin/HelpPage/Help.php:784
 msgid "Event Item Border, Radius, BoxShadow, Background, Inner Padding, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:760
+#: src/Admin/HelpPage/Help.php:792
 msgid "Event Content Position (Default, Overlay)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:769
+#: src/Admin/HelpPage/Help.php:801
 msgid "Event Image Custom Dimensions and Retina Ready Supported"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:776
+#: src/Admin/HelpPage/Help.php:808
 msgid "Replace default/featured event image with first resource (Image, Video, Audio)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:784
+#: src/Admin/HelpPage/Help.php:816
 msgid "Enable Event Image Lazy Load"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:792
+#: src/Admin/HelpPage/Help.php:824
 msgid "Zoom In, Zoom Out, and Grayscale Modes for Event Images"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:799
+#: src/Admin/HelpPage/Help.php:831
 msgid "Event Title (HTML Tag, Limit Character, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:806
+#: src/Admin/HelpPage/Help.php:838
 msgid "Event Meta (Venue, Price, Event Time, Organizer, Taxonomy)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:813
+#: src/Admin/HelpPage/Help.php:845
 msgid "Event Meta Icon"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:820
+#: src/Admin/HelpPage/Help.php:852
 msgid "Event Meta Styles (Separator, Margin, Meta Between Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:827
+#: src/Admin/HelpPage/Help.php:859
 msgid "Event Content (Display Type, Margin, HTML Tags)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:834
+#: src/Admin/HelpPage/Help.php:866
 msgid "Event Read More Button (Type, Label, Color, Border, Padding)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:841
+#: src/Admin/HelpPage/Help.php:873
 msgid "Social Share"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:850
+#: src/Admin/HelpPage/Help.php:882
 msgid "Social Share (Icon Shape, Alignment, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:857
+#: src/Admin/HelpPage/Help.php:889
 msgid "Sharing Media Custom Color"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:864
+#: src/Admin/HelpPage/Help.php:896
 msgid "Custom Fields as Content Fields"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:871
+#: src/Admin/HelpPage/Help.php:903
 msgid "Pagination Type (Load More, Ajax Number, Infinite, No Ajax)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:879
+#: src/Admin/HelpPage/Help.php:911
 msgid "Pagination Settings (Color, Alignment, Items Per Page, ect.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:886
+#: src/Admin/HelpPage/Help.php:918
 msgid "Carousel Mode (Standard, Center, Ticker, Multi Rows.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:893
+#: src/Admin/HelpPage/Help.php:925
 msgid "Powerful Carousel Settings (AutoPlay, AutoPlay Speed, Carousel Speed, Pause on Hover, Infinite Loop, Carousel Direction, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:900
+#: src/Admin/HelpPage/Help.php:932
 msgid "Carousel Transition Effect (Slide, Fade, Coverflow, Cube, Flip.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:910
+#: src/Admin/HelpPage/Help.php:942
 msgid "Number Type Pagination"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:918
+#: src/Admin/HelpPage/Help.php:950
 msgid "Navigation Arrows Positions"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:926
+#: src/Admin/HelpPage/Help.php:958
 msgid "Navigation Arrows Icons Variants"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:934
+#: src/Admin/HelpPage/Help.php:966
 msgid "Adaptive Carousel Height, Tab and Key Navigation, Touch Swipe, Mouse Draggable, Mouse Wheel for carousel."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:941
+#: src/Admin/HelpPage/Help.php:973
 msgid "Detail Page Link Type (Popup, Single Page, None)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:947
+#: src/Admin/HelpPage/Help.php:979
 msgid "Customize Details Page Popup Type, Maximum Width, Maximum Height, Color, Background, Close button, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:953
+#: src/Admin/HelpPage/Help.php:985
 msgid "Content Field Drag and Drop Sorting for the Detail Page."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:959
+#: src/Admin/HelpPage/Help.php:991
 msgid "Advanced Typography for Each Elements."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:965
+#: src/Admin/HelpPage/Help.php:997
 msgid "Global color scheme option"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:977
+#: src/Admin/HelpPage/Help.php:1009
 msgid "Tools (Export/Import)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:982
+#: src/Admin/HelpPage/Help.php:1014
 msgid "Events Schema SEO Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:988
+#: src/Admin/HelpPage/Help.php:1020
 msgid "Compatible With Elementor"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:995
+#: src/Admin/HelpPage/Help.php:1027
 msgid "Gutenberg Blocks"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1004
+#: src/Admin/HelpPage/Help.php:1036
 msgid "Upgrade To PRO & Enjoy Advanced Features!"
 msgstr ""
 
 #. translators: %s: Number of people using Eventful (e.g., 1300+).
-#: src/Admin/HelpPage/Help.php:1008
+#: src/Admin/HelpPage/Help.php:1040
 msgid "Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1013
+#: src/Admin/HelpPage/Help.php:1045
 msgid "Upgrade to Pro Now!"
 msgstr ""
 
 #. translators: %s: Refund Policy link.
-#: src/Admin/HelpPage/Help.php:1018
+#: src/Admin/HelpPage/Help.php:1050
 msgid "14-Day No-Questions-Asked %s"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1018
+#: src/Admin/HelpPage/Help.php:1050
 msgid "Refund Policy"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1021
+#: src/Admin/HelpPage/Help.php:1053
 msgid "See All Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1022
+#: src/Admin/HelpPage/Help.php:1054
 msgid "Pro Live Demo"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1029
+#: src/Admin/HelpPage/Help.php:1061
 msgid "NO NEED TO TAKE OUR WORD FOR IT"
 msgstr ""
 
