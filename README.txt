@@ -1,11 +1,11 @@
 ===  Events Slider, Events Carousel, Events Grid and Events Filter Bar for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
-Tags: events, events grid, the events calendar, event calendar, events
+Tags: events, events grid, the events calendar, event calendar, event
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 2.1.18
+Stable tag: 2.1.19
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,7 +109,7 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
-➡️ **[ChatHelp =- WhatsApp Chat Help Plugin](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
+➡️ **[ChatHelp - WhatsApp Chat Help Plugin](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
 
 ➡️ **[Darkify Dark Mode](https://wordpress.org/plugins/darkify/)** -  Lightweight, customizable WordPress dark mode plugin for a sleek, accessible, and eye-friendly experience on both frontend and admin dashboard.
 
@@ -138,7 +138,7 @@ Yes. Eventful works as an **addon for The Events Calendar plugin**. You must ins
 Yes. Eventful allows you to display events in **grid layouts**, making it easy to create modern event showcases for conferences, meetups, webinars, and other events.
 
 = Can I create an event carousel or slider? =  
-Yes. Eventful includes carousel and slider layouts so you can showcase upcoming events in a dynamic and interactive way.
+Yes. Eventful includes **carousel and slider layouts** so you can showcase upcoming events in a dynamic and interactive way.
 
 = Can I display events in a list layout? =
 Yes. Eventful includes a minimal **list layout** that allows you to display events in a clean and simple format. This layout is available in the free version and works great for showing upcoming events in an organized list.
@@ -174,17 +174,30 @@ Yes. [Eventful Pro →](https://wpeventful.com/) includes additional layouts, ad
 You can get support through the [WordPress.org support forum](https://wordpress.org/support/plugin/eventful/) for the free version or through our website for [premium support](http://themeatelier.net/create-support-ticket/).
 
 == Screenshots ==
-1. Event Carousel With Category Filter
-2. Event Grid With Load More Pagination
-3. Specific Events With Inner Padding
-4. Admin: Filter Events
-5. Admin: Display Options
-6. Admin: Carousel Controls
-7. Admin: Detail Page
-8. Admin: Typography
-9. Admin: Global Settings
+1. Event calendar plugin with carousel layout and live filter – display and filter events beautifully.
+2. Event slider for WordPress – showcase featured events with responsive design and modern UI.
+3. Event grid with category filter – organize events by type, tags, and date.
+4. Minimal event list layouts – clean and professional event listing styles with filter support.
+5. Manage event layouts easily – generate shortcodes for grid, carousel, slider, and list views.
+6. Powerful event filtering options – filter events by category, tags, date, and keywords.
+7. Customize event layout design – control columns, spacing, colors, and card styles.
+8. Drag-and-drop event template builder – customize event title, image, meta, and content layout.
+9. Pre-made event templates – quickly create event listings with ready-made professional designs.
+10. Advanced carousel settings – autoplay, speed control, infinite loop, and responsive behavior.
+11. Customize carousel navigation – control arrows, position, icons, and styling for event sliders.
+12. Flexible pagination options – choose dots or numbers with full color and dynamic pagination control.
+13. Advanced carousel behavior – enable touch swipe, drag support, keyboard navigation, and adaptive height.
+14. Event detail page control – choose link behavior, popup options, and target settings for event pages.
+15. Full typography control – customize fonts, sizes, spacing, and styles for event titles and content.
+16. Customize event colors easily – control buttons, filters, links, and social icon styles.
+17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
 
 == Changelog ==
+= 2.1.19 – 02 April 2026 =
+* Added: Content Display Type, Read More Button Label, and Show/Hide Price options for pre-made templates.
+* Added: Title and Content length (by lines) option for custom templates.
+* Updated: Minor CSS improvements.
+
 = 2.1.18 - 09 March 2026 =
 * Added: Instructional videos to the dashboard.
 

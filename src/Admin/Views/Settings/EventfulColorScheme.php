@@ -3,8 +3,8 @@
 /**
  * The Enqueue and Dequeue CSS and JS files setting configurations.
  *
- * @package Eventful_pro
- * @subpackage Eventful_pro/admin
+ * @package Eventful
+ * @subpackage Eventful/admin
  */
 
 namespace ThemeAtelier\Eventful\Admin\Views\Settings;

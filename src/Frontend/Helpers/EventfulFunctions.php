@@ -119,15 +119,14 @@ class EventfulFunctions
 	 */
 	public static function eventful_content($event_content_setting, $options, $type, $event)
 	{
-		$eventful_content_length_type      = isset($event_content_setting['eventful_content_length_type']) ? $event_content_setting['eventful_content_length_type'] : 'words';
-		$event_content_length          = isset($event_content_setting['eventful_content_limit']) ? $event_content_setting['eventful_content_limit'] : '';
-		$eventful_content_characters_limit = isset($event_content_setting['eventful_content_characters_limit']) ? $event_content_setting['eventful_content_characters_limit'] : '';
+		$eventful_content_length      = isset($event_content_setting['eventful_content_length']) ? $event_content_setting['eventful_content_length'] : '';
+		$template_content_length_limit      = isset($eventful_content_length['all']) ? $eventful_content_length['all'] : '20';
+		$template_content_length_unit      = isset($eventful_content_length['unit']) ? $eventful_content_length['unit'] : 'words';
 
 		$event_content_ellipsis        = isset($event_content_setting['post_content_ellipsis']) ? $event_content_setting['post_content_ellipsis'] : '';
 		$eventful_strip_tags               = isset($event_content_setting['eventful_strip_tags']) ? $event_content_setting['eventful_strip_tags'] : '';
 		$eventful_allow_tag_name           = isset($event_content_setting['eventful_allow_tag_name']) ? $event_content_setting['eventful_allow_tag_name'] : '';
 		$allowed_tags                 = explode(',', $eventful_allow_tag_name);
-
 
 		$is_page_content = false;
 		$is_page_content = apply_filters('eventful_strip_shortcode_in_page_content', $is_page_content);
@@ -156,11 +155,18 @@ class EventfulFunctions
 			} else {
 				$event_content = apply_filters('eventful_the_content', $event->post_content);
 			}
-			if ('characters' === $eventful_content_length_type) {
-				$_trimmed_content = ('strip_all' === $eventful_strip_tags) ? wp_html_excerpt($event_content, $eventful_content_characters_limit, $event_content_ellipsis) : self::limit_content_chr($event_content, $eventful_content_characters_limit, $event_content_ellipsis);
+			if ($template_content_length_limit > 0) {
+				if ('characters' === $template_content_length_unit) {
+					$_trimmed_content = ('strip_all' === $eventful_strip_tags) ? wp_html_excerpt($event_content, $template_content_length_limit, $event_content_ellipsis) : self::limit_content_chr($event_content, $template_content_length_limit, $event_content_ellipsis);
+				} else if ('words' === $template_content_length_unit) {
+					$_trimmed_content = self::eventful_limit_text($event_content, $template_content_length_limit, $event_content_ellipsis);
+				} else {
+					$_trimmed_content = $event_content;
+				}
 			} else {
-				$_trimmed_content = self::eventful_limit_text($event_content, $event_content_length, $event_content_ellipsis);
+				$_trimmed_content = $event_content;
 			}
+
 			if ('allow_some' === $eventful_strip_tags) {
 				$eventful_post_content = strip_tags($_trimmed_content, self::short_tag_to_html($allowed_tags));
 			} elseif ('strip_all' === $eventful_strip_tags) {

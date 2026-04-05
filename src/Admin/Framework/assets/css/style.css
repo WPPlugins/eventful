@@ -6111,6 +6111,11 @@ span.flatpickr-weekday {
   opacity: 1;
   line-height: 18px;
 }
+.eventful_title_limit .eventful-input-number,
+.eventful_content_limit .eventful-input-number {
+	pointer-events: none;
+	opacity: .7;
+}
 /*
 Layout metaboxes
 */

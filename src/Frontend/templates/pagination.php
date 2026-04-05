@@ -45,15 +45,17 @@ if ($show_pagination) {
 	$load_more_background = !empty($eventful_loadmore_btn_color['background']) ? $eventful_loadmore_btn_color['background'] : $load_more_background;
 	$load_more_active_background = !empty($eventful_loadmore_btn_color['active_background']) ? $eventful_loadmore_btn_color['active_background'] : $load_more_active_background;
 
-	echo '<div style="
-		--load_more_text_color: ' . esc_attr($load_more_text_color) . ';
-		--load_more_text_hcolor: ' . esc_attr($load_more_text_hcolor) . ';
-		--load_more_border_color: ' . esc_attr($load_more_border_color) . ';
-		--load_more_border_hcolor: ' . esc_attr($load_more_border_hcolor) . ';
-		--load_more_background: ' . esc_attr($load_more_background) . ';
-		--load_more_active_background: ' . esc_attr($load_more_active_background) . ';
-		--pagination_alignment: ' . esc_attr($pagination_alignment) . ';
-	">'
+	echo '<div class="ta-row">
+		<div class="ta-col-xs-1 eventful_py_0">
+		<div style="
+			--load_more_text_color: ' . esc_attr($load_more_text_color) . ';
+			--load_more_text_hcolor: ' . esc_attr($load_more_text_hcolor) . ';
+			--load_more_border_color: ' . esc_attr($load_more_border_color) . ';
+			--load_more_border_hcolor: ' . esc_attr($load_more_border_hcolor) . ';
+			--load_more_background: ' . esc_attr($load_more_background) . ';
+			--load_more_active_background: ' . esc_attr($load_more_active_background) . ';
+			--pagination_alignment: ' . esc_attr($pagination_alignment) . ';
+		">';
 ?>
 	<span class="ta-eventful-pagination-data" style="display:none;" data-loadmoretext="<?php echo esc_attr($load_more_button_text); ?>" data-endingtext="<?php echo esc_attr($load_more_ending_message); ?>"></span>
 
@@ -64,8 +66,11 @@ if ($show_pagination) {
 		<nav class="eventful__event_pagination eventful-on-mobile <?php echo esc_attr($pagination_type_mobile); ?>">
 			<?php EventfulLoopHtml::eventful_pagination_bar($events_found, $options, $layout, $eventful_gl_id, $eventful_paged, 'on_mobile'); ?>
 		</nav>
+
 <?php
 	}
-	echo '</div>';
+	echo '</div>		
+		</div>
+		</div>';
 }
 ?>

@@ -33,42 +33,10 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_event_title($sorter, $layout, $options, $event)
 	{
-		$event_title_setting     = EventfulFunctions::eventful_metabox_value('eventful_event_title', $sorter);
-		$show_event_title     = EventfulFunctions::eventful_metabox_value('show_event_title', $event_title_setting);
-		$eventful_page_link_type = EventfulFunctions::eventful_metabox_value('eventful_page_link_type', $options);
-		$eventful_link_rel       = EventfulFunctions::eventful_metabox_value('eventful_link_rel', $options);
-		$eventful_link_rel_text  = '1' === $eventful_link_rel ? "rel='nofollow'" : '';
-		$eventful_link_target 	 = EventfulFunctions::eventful_metabox_value('eventful_link_target', $options);
-
-		$eventful_event_title = get_the_title($event->ID);
-
-		if ($show_event_title && !empty($eventful_event_title)) {
-			// Event Title Settings.
-			$event_title_tag    = EventfulFunctions::eventful_metabox_value('event_title_tag', $event_title_setting, 'h2');
-			$event_title_limit = EventfulFunctions::eventful_metabox_value('event_title_limit', $event_title_setting);
-			if ($event_title_limit) {
-				$event_title_length     = EventfulFunctions::eventful_metabox_value('eventful_title_length', $event_title_setting);
-				$eventful_event_title    = EventfulFunctions::event_title_limit($eventful_event_title, $event_title_length);
-			}
-
-			$allowed_html_tags = array(
-				'em'     => array(),
-				'strong' => array(),
-				'sup'    => array(),
-				'i'      => array(),
-				'small'  => array(),
-				'del'    => array(),
-				'ins'    => array(),
-				'span'   => array(
-					'style' => array(),
-					'class' => array(),
-				),
-			);
-			ob_start();
-			include EventfulFunctions::eventful_locate_template('item/title.php');
-			$title = apply_filters('eventful_item_title', ob_get_clean());
-			echo wp_kses_post($title);
-		}
+		ob_start();
+		include EventfulFunctions::eventful_locate_template('item/title.php');
+		$title = apply_filters('eventful_item_title', ob_get_clean());
+		echo wp_kses_post($title);
 	}
 
 	/**
@@ -79,18 +47,10 @@ class EventfulLoopHtml
 	 */
 	public static function eventful_content_html($sorter, $options, $event)
 	{
-		$event_content_setting     = EventfulFunctions::eventful_metabox_value('eventful_event_content', $sorter);
-		$show_event_content     = EventfulFunctions::eventful_metabox_value('show_event_content', $event_content_setting);
-
-		$show_read_more                = EventfulFunctions::eventful_metabox_value('show_read_more', $event_content_setting);
-		$eventful_content_type              = EventfulFunctions::eventful_metabox_value('post_content_type', $event_content_setting);
-
-		if ($show_event_content || $show_read_more) {
-			ob_start();
-			include EventfulFunctions::eventful_locate_template('item/content.php');
-			$description = apply_filters('eventful_item_description', ob_get_clean());
-			echo wp_kses_post($description);
-		}
+		ob_start();
+		include EventfulFunctions::eventful_locate_template('item/content.php');
+		$description = apply_filters('eventful_item_description', ob_get_clean());
+		echo wp_kses_post($description);
 	}
 
 	/**
@@ -661,7 +621,7 @@ class EventfulLoopHtml
 		$eventful_event_border = "{$all}px {$style} {$color}";
 		$item_style_var = "--eventful_event_border: $eventful_event_border;--eventful_event_border_radius: $eventful_event_border_radius;--event_inner_padding: $event_inner_padding;$eventful_event_box_shadow_property";
 
-		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;--margin_between_event_half: {$margin_between_event_half}px;";
+		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;";
 
 		if ($eventful_query) {
 			if ('carousel_layout' === $layout_preset) {

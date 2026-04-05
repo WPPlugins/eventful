@@ -5,8 +5,8 @@
  *
  * This template can be overridden by copying it to yourtheme/eventful/templates/item/read-more.php
  *
- * @package    Eventful_pro
- * @subpackage Eventful_pro/public
+ * @package    Eventful
+ * @subpackage Eventful/public
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
