@@ -51,6 +51,7 @@ class EventfulLiveFilter
 	 */
 	public static function eventful_filter_style($number_of_columns, $taxonomy_types_index, $btn_type, $ajax_filter_icon, $taxonomy, $label, $all_text, $align = 'center', $show_count = false, $term = null, $name = null, $p_count = null, $id = '', $pre_selected = '', $pre_checked = '')
 	{
+		$name = __($name, 'eventful-pro');
 		if ($show_count) {
 			$event_count_markup = '<span class="eventful-count">(' . $p_count . ')</span>';
 		} else {

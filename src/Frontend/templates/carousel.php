@@ -85,22 +85,28 @@ if ($template_style === 'custom') {
 }
 ?>
 <style>
-	<?php if ($event_title_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item--title a {
+	<?php
+	if ($template_style === 'custom') {
+		if ($event_title_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item--title a {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
 		line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
 		-webkit-box-orient: vertical;
 	}
+
 	<?php }
-	if ($event_content_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item__content {
+		if ($event_content_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item__content {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
 		line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
 		-webkit-box-orient: vertical;
 	}
-	<?php } ?>
+
+	<?php }
+	}
+	?>
 </style>
 <?php
 // Row.

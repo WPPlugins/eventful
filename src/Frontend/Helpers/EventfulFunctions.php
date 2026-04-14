@@ -274,7 +274,11 @@ class EventfulFunctions
 			$thumb_id = get_post_thumbnail_id($slide_id);
 		}
 
-		$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+		if (function_exists('wc_placeholder_img_src')) {
+			$placeholder_img = wc_placeholder_img_src();
+		} else {
+			$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+		}
 		$placeholder_img = apply_filters('eventful_no_thumb_placeholder', $placeholder_img);
 
 		if (empty($thumb_id) && !empty($placeholder_img)) {
@@ -283,11 +287,11 @@ class EventfulFunctions
 		if ($is_attachment) {
 			$thumb_id = $slide_id;
 		}
+		$image_sizes       = isset($event_thumb_setting['eventful_thumb_sizes']) ? $event_thumb_setting['eventful_thumb_sizes'] : 'large';
+		$event_image_width  = isset($event_thumb_setting['eventful_image_crop_size']['top']) ? $event_thumb_setting['eventful_image_crop_size']['top'] : '';
+		$event_image_height = isset($event_thumb_setting['eventful_image_crop_size']['right']) ? $event_thumb_setting['eventful_image_crop_size']['right'] : '';
+		$event_image_crop   = isset($event_thumb_setting['eventful_image_crop_size']['style']) ? $event_thumb_setting['eventful_image_crop_size']['style'] : '';
 		if (!empty($thumb_id)) {
-			$image_sizes       = isset($event_thumb_setting['eventful_thumb_sizes']) ? $event_thumb_setting['eventful_thumb_sizes'] : 'large';
-			$event_image_width  = isset($event_thumb_setting['eventful_image_crop_size']['top']) ? $event_thumb_setting['eventful_image_crop_size']['top'] : '';
-			$event_image_height = isset($event_thumb_setting['eventful_image_crop_size']['right']) ? $event_thumb_setting['eventful_image_crop_size']['right'] : '';
-			$event_image_crop   = isset($event_thumb_setting['eventful_image_crop_size']['style']) ? $event_thumb_setting['eventful_image_crop_size']['style'] : '';
 			$thumb_full_src    = wp_get_attachment_image_src($thumb_id, 'full');
 			$thumb_full_src    = is_array($thumb_full_src) ? $thumb_full_src : array('', '', '');
 			$image_src         = wp_get_attachment_image_src($thumb_id, $image_sizes);
@@ -311,8 +315,8 @@ class EventfulFunctions
 			}
 		} else {
 			$image        = $placeholder_img;
-			$image_width  = 600;
-			$image_height = 450;
+			$image_width  = $event_image_width;
+			$image_height = $event_image_height;
 		}
 		$eventful_image_attr = array(
 			'src'        => $image,

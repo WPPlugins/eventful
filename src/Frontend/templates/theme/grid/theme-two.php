@@ -32,48 +32,51 @@ $background_color = !empty($event_thumb_meta_background['background-color']) ? $
 $background_gradient_color = !empty($event_thumb_meta_background['background-gradient-color']) ? $event_thumb_meta_background['background-gradient-color'] : 'rgba(0,0,0,.8)';
 $background_gradient_direction = !empty($event_thumb_meta_background['background-gradient-direction']) ? $event_thumb_meta_background['background-gradient-direction'] : 'to right';
 $event_price_position = !empty($options['event_price_position']) ? $options['event_price_position'] : 'right_side';
-
-$thumbnail_size = isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom';
-$thumbnail_custom_size = isset($options['thumbnail_custom_size']) ? $options['thumbnail_custom_size'] : array(
-    'top'  => '600',
-    'right' => '400',
-    'style' => esc_html__('Hard-crop', 'eventful'),
-    'unit' => 'px',
-);
-$event_image_width  = isset($thumbnail_custom_size['top']) ? $thumbnail_custom_size['top'] : '';
-$event_image_height = isset($thumbnail_custom_size['right']) ? $thumbnail_custom_size['right'] : '';
-$event_image_crop   = isset($thumbnail_custom_size['style']) ? $thumbnail_custom_size['style'] : '';
-
-$thumbnail_load_2x = isset($options['thumbnail_load_2x']) ? $options['thumbnail_load_2x'] : '';
-$image_resize_2x_url       = '';
 $content_alignment = isset($options['content_alignment']) ? $options['content_alignment'] : 'left';
 
 $event_title = get_the_title($event->ID);
 $thumb_id = get_post_thumbnail_id($event->ID);
-$thumb_src    = wp_get_attachment_image_src($thumb_id, 'full');
-$thumb_src_url    = is_array($thumb_src) ? $thumb_src : array('', '', '');
-$image_src         = wp_get_attachment_image_src($thumb_id, $thumbnail_size);
-$image_src         = is_array($image_src) ? $image_src : array('', '', '');
-$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+if (function_exists('wc_placeholder_img_src')) {
+    $placeholder_img = wc_placeholder_img_src();
+} else {
+    $placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+}
+$placeholder_img = apply_filters('eventful_no_thumb_placeholder', $placeholder_img);
+if (empty($thumb_id) && !empty($placeholder_img)) {
+    $thumb_id = attachment_url_to_postid($placeholder_img);
+}
+$image_sizes       = isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom';
+$event_image_width  = isset($options['thumbnail_custom_size']['top']) ? $options['thumbnail_custom_size']['top'] : '';
+$event_image_height = isset($options['thumbnail_custom_size']['right']) ? $options['thumbnail_custom_size']['right'] : '';
+$event_image_crop   = isset($options['thumbnail_custom_size']['style']) ? $options['thumbnail_custom_size']['style'] : '';
+$thumbnail_load_2x = isset($options['thumbnail_load_2x']) ? $options['thumbnail_load_2x'] : '';
+$image_resize_2x_url       = '';
+$hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
+if (!empty($thumb_id)) {
+    $thumb_full_src    = wp_get_attachment_image_src($thumb_id, 'full');
+    $thumb_full_src    = is_array($thumb_full_src) ? $thumb_full_src : array('', '', '');
+    $image_src         = wp_get_attachment_image_src($thumb_id, $image_sizes);
+    $image_src         = is_array($image_src) ? $image_src : array('', '', '');
 
-$event_read_more_button_label = !empty($options['event_read_more_button_label']) ? $options['event_read_more_button_label'] : '';
-$read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'eventful');
+    if (('custom' === $image_sizes) && (!empty($event_image_width) && $thumb_full_src[1] >= $event_image_width) && (!empty($event_image_height) && $thumb_full_src[2] >= $event_image_height)) {
 
-if (('custom' === $thumbnail_size) && (!empty($event_image_width) && $thumb_src[1] >= $event_image_width) && (!empty($event_image_height) && $thumb_src[2] >= $event_image_height)) {
-    $hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
-
-    $image = EventfulFunctions::eventful_resize($thumb_src[0], $event_image_width, $event_image_height, $hard_crop);
-    if ($thumbnail_load_2x && ($thumb_src[1] >= ($event_image_width * 2)) && $thumb_src[2] >= ($event_image_height * 2)) {
-        $image_resize_2x_url = EventfulFunctions::eventful_resize($thumb_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
-    } elseif ($thumbnail_load_2x && (($event_image_width * 2) === $thumb_src[1]) && ($event_image_height * 2) === $thumb_src[2]) {
-        $image_resize_2x_url = $thumb_src[0];
+        $image = EventfulFunctions::eventful_resize($thumb_full_src[0], $event_image_width, $event_image_height, $hard_crop);
+        if ($thumbnail_load_2x && ($thumb_full_src[1] >= ($event_image_width * 2)) && $thumb_full_src[2] >= ($event_image_height * 2)) {
+            $image_resize_2x_url = EventfulFunctions::eventful_resize($thumb_full_src[0], $event_image_width * 2, $event_image_height * 2, $hard_crop);
+        } elseif ($thumbnail_load_2x && (($event_image_width * 2) === $thumb_full_src[1]) && ($event_image_height * 2) === $thumb_full_src[2]) {
+            $image_resize_2x_url = $thumb_full_src[0];
+        }
+        $image_width  = $event_image_width;
+        $image_height = $event_image_height;
+    } else {
+        $image        = !empty($image_src[0]) ? $image_src[0] : $placeholder_img;
+        $image_width  = !empty($image_src[1]) ? $image_src[1] : 600;
+        $image_height = !empty($image_src[2]) ? $image_src[2] : 450;
     }
+} else {
+    $image        = $placeholder_img;
     $image_width  = $event_image_width;
     $image_height = $event_image_height;
-} else {
-    $image        = !empty($image_src[0]) ? $image_src[0] : $placeholder_img;
-    $image_width  = !empty($image_src[1]) ? $image_src[1] : 600;
-    $image_height = !empty($image_src[2]) ? $image_src[2] : 450;
 }
 $eventful_image_attr = array(
     'src'        => $image,
@@ -103,10 +106,8 @@ if ('excerpt' === $template_content_type) {
         $event_content = apply_filters('eventful_the_content', $event->post_content);
     }
     $_trimmed_content = EventfulFunctions::eventful_limit_text($event_content, 30, $event_content_ellipsis);
-    $eventful_post_content = $_trimmed_content;
+    $eventful_post_content = force_balance_tags($_trimmed_content);
 }
-$_trimmed_content = EventfulFunctions::eventful_limit_text($event_content, 30, $event_content_ellipsis);
-$eventful_post_content = $_trimmed_content;
 
 $google_map_link = tribe_get_map_link($event->ID);
 $venue_details       = tribe_get_venue_details($event->ID);
@@ -159,6 +160,7 @@ echo '<div class="event__buttons event_price_' . esc_attr($event_price_position)
 if (in_array($event_price_position, ['before_read_more', 'left_side'], true) && $event_price_display) {
     echo EventfulFunctions::event_price_content($event_price, $event->ID);
 }
+$read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'eventful');
 echo '<a class="event__btn" target="_self" href="' . esc_url($event_link) . '">' . esc_html($read_more_label) . '</a>';
 if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {
     echo EventfulFunctions::event_price_content($event_price, $event->ID);

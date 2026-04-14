@@ -12,7 +12,9 @@ document.querySelectorAll(".event_meta_address").forEach((address) => {
 
 jQuery(document).ready(function ($) {
   "use strict";
-  $(document).off("click", ".show_hide_filter").on("click", ".show_hide_filter", function (e) {
+  $(document)
+    .off("click", ".show_hide_filter")
+    .on("click", ".show_hide_filter", function (e) {
       e.preventDefault();
       e.stopPropagation();
 
@@ -36,9 +38,7 @@ jQuery(document).ready(function ($) {
           eventfulCarousel = $(
             "#" + eventful_container_id + " .ta-eventful-carousel",
           ),
-          eventfulAccordion = $(
-            "#" + eventful_container_id + " .ta-collapse",
-          ),
+          eventfulAccordion = $("#" + eventful_container_id + " .ta-collapse"),
           eventfulfilter = $(
             "#" + eventful_container_id + ".eventful-filter-wrapper",
           ),
@@ -392,9 +392,7 @@ jQuery(document).ready(function ($) {
           eventful_Wrapper_ID,
         ).on("mouseover", function () {
           $(this)
-            .find(
-              ".eventful__item__content.animated:not(.eventful_hover)",
-            )
+            .find(".eventful__item__content.animated:not(.eventful_hover)")
             .addClass("eventful_hover");
         });
 
@@ -408,8 +406,7 @@ jQuery(document).ready(function ($) {
             },
           );
           $(
-            eventful_Wrapper_ID +
-              ".eventful_same_height .ta-eventful-post",
+            eventful_Wrapper_ID + ".eventful_same_height .ta-eventful-post",
           ).height(maxHeight);
         }
         if (
@@ -460,16 +457,12 @@ jQuery(document).ready(function ($) {
               } else if (eventfulCarousel.length > 0) {
                 if (eventfulCarouselData.mode == "ticker") {
                   eventfulSwiper.destroySlider();
-                  $(".swiper-wrapper", eventful_Wrapper_ID).html(
-                    $newElements,
-                  );
+                  $(".swiper-wrapper", eventful_Wrapper_ID).html($newElements);
                   eventful_carousel_init();
                   eventfulSwiper.reloadSlider();
                 } else {
                   eventfulSwiper.destroy(true, true);
-                  $(".swiper-wrapper", eventful_Wrapper_ID).html(
-                    $newElements,
-                  );
+                  $(".swiper-wrapper", eventful_Wrapper_ID).html($newElements);
                   eventful_carousel_init();
                 }
               } else {
@@ -527,15 +520,11 @@ jQuery(document).ready(function ($) {
                   .removeClass("finished")
                   .removeClass("eventful-hide")
                   .html(
-                    '<button eventfulcessing="0">' +
-                      LoadMoreText +
-                      "</button>",
+                    '<button eventfulcessing="0">' + LoadMoreText + "</button>",
                   );
                 if (
-                  !$(
-                    ".eventful__event_pagination a",
-                    eventful_Wrapper_ID,
-                  ).length
+                  !$(".eventful__event_pagination a", eventful_Wrapper_ID)
+                    .length
                 ) {
                   $(".eventful-load-more", eventful_Wrapper_ID)
                     .show()
@@ -567,18 +556,17 @@ jQuery(document).ready(function ($) {
                 eventful_Wrapper_ID,
               ).html($newElements);
               if (Pagination_Type == "ajax_load_more") {
+                console.log("LoadMore");
+
                 $(".eventful-load-more", eventful_Wrapper_ID)
                   .removeClass("finished")
                   .removeClass("eventful-hide")
                   .html(
-                    '<button eventfulcessing="0">' +
-                      LoadMoreText +
-                      "</button>",
+                    '<button eventfulcessing="0">' + LoadMoreText + "</button>",
                   );
               }
               if (
-                !$(".eventful__event_pagination a", eventful_Wrapper_ID)
-                  .length
+                !$(".eventful__event_pagination a", eventful_Wrapper_ID).length
               ) {
                 $(".eventful-load-more", eventful_Wrapper_ID)
                   .show()
@@ -635,10 +623,7 @@ jQuery(document).ready(function ($) {
           if (eventful_hash_url.length > 0) {
             eventful_hash_url.forEach(function (row) {
               if (
-                $.inArray(
-                  eventful_filter_keyword,
-                  row.eventful_filter_keyword,
-                )
+                $.inArray(eventful_filter_keyword, row.eventful_filter_keyword)
               ) {
                 row[key] = eventful_filter_keyword;
               } else {
@@ -672,11 +657,7 @@ jQuery(document).ready(function ($) {
             eventful_last_filter = "keyword";
             var eventful_search_arr = { keyword, keyword };
             eventful_live_filter_reset(selected_term_list);
-            eventful_hash_update_arr(
-              keyword,
-              eventful_search_arr,
-              "keyword",
-            );
+            eventful_hash_update_arr(keyword, eventful_search_arr, "keyword");
             eventful_ajax_action(selected_term_list);
             eventful_pagination_action();
             is_pagination_url_change = false;
@@ -708,11 +689,7 @@ jQuery(document).ready(function ($) {
 
             // Re-trigger filtering functions
             eventful_live_filter_reset(selected_term_list);
-            eventful_hash_update_arr(
-              "",
-              eventful_search_arr,
-              "keyword",
-            );
+            eventful_hash_update_arr("", eventful_search_arr, "keyword");
             eventful_ajax_action(selected_term_list);
             eventful_pagination_action();
 
@@ -785,13 +762,11 @@ jQuery(document).ready(function ($) {
               tax_list = Array(taxonomy);
             }
           });
-        $("input.eventful-search-field", eventful_Wrapper_ID).each(
-          function () {
-            var that;
-            var that = $(this);
-            keyword = that.val();
-          },
-        );
+        $("input.eventful-search-field", eventful_Wrapper_ID).each(function () {
+          var that;
+          var that = $(this);
+          keyword = that.val();
+        });
         $(".eventful__filter_by-checkbox", eventful_Wrapper_ID).each(
           function () {
             var current_tax = $(this).data("taxonomy");
@@ -832,29 +807,28 @@ jQuery(document).ready(function ($) {
           function (e) {
             e.stopPropagation();
             e.preventDefault();
-            $(
-              ".eventful__filter_by-checkbox",
-              eventful_Wrapper_ID,
-            ).each(function () {
-              var current_tax = $(this).data("taxonomy");
-              var term_ids = "";
-              $(this)
-                .find("input[name='" + current_tax + "']:checkbox:checked")
-                .each(function () {
-                  term_ids += $(this).val() + ",";
-                  taxonomy = $(this).data("taxonomy");
+            $(".eventful__filter_by-checkbox", eventful_Wrapper_ID).each(
+              function () {
+                var current_tax = $(this).data("taxonomy");
+                var term_ids = "";
+                $(this)
+                  .find("input[name='" + current_tax + "']:checkbox:checked")
+                  .each(function () {
+                    term_ids += $(this).val() + ",";
+                    taxonomy = $(this).data("taxonomy");
+                  });
+                term_id = term_ids.replace(/,(?=\s*$)/, "");
+                selected_term_list.map(function (person) {
+                  if (person.taxonomy === current_tax) {
+                    person.term_id = term_id;
+                  }
                 });
-              term_id = term_ids.replace(/,(?=\s*$)/, "");
-              selected_term_list.map(function (person) {
-                if (person.taxonomy === current_tax) {
-                  person.term_id = term_id;
-                }
-              });
-              selected_term_list.push({
-                taxonomy,
-                term_id,
-              });
-            });
+                selected_term_list.push({
+                  taxonomy,
+                  term_id,
+                });
+              },
+            );
             selected_term_list = $.grep(selected_term_list, function (e, i) {
               return e.term_id.length;
             });
@@ -960,24 +934,20 @@ jQuery(document).ready(function ($) {
         );
 
         // Event order asc/dsc.
-        $(eventful_Wrapper_ID).on(
-          "change",
-          ".eventful__order",
-          function (e) {
-            var that;
-            $(this)
-              .find("option:selected, input:radio:checked")
-              .each(function () {
-                that = $(this);
-                order = $(this).val();
-              });
-            var order_arr = { order, order };
-            eventful_hash_update_arr(order, order_arr, "order");
-            eventful_ajax_action();
-            eventful_pagination_action();
-            eventful_hash_update_arr("page", { page: "" }, "page");
-          },
-        );
+        $(eventful_Wrapper_ID).on("change", ".eventful__order", function (e) {
+          var that;
+          $(this)
+            .find("option:selected, input:radio:checked")
+            .each(function () {
+              that = $(this);
+              order = $(this).val();
+            });
+          var order_arr = { order, order };
+          eventful_hash_update_arr(order, order_arr, "order");
+          eventful_ajax_action();
+          eventful_pagination_action();
+          eventful_hash_update_arr("page", { page: "" }, "page");
+        });
 
         /**
          * Grid masonry.
@@ -995,9 +965,8 @@ jQuery(document).ready(function ($) {
          */
         var Pagination_Type = $(eventful_Wrapper_ID).data("pagination");
         if ($(window).width() <= 480) {
-          var Pagination_Type = $(eventful_Wrapper_ID).data(
-            "pagination_mobile",
-          );
+          var Pagination_Type =
+            $(eventful_Wrapper_ID).data("pagination_mobile");
         }
 
         /**
@@ -1017,8 +986,7 @@ jQuery(document).ready(function ($) {
                 .hasClass("eventful-load-more-initialize")
             ) {
               if (
-                $(".eventful__event_pagination a", eventful_Wrapper_ID)
-                  .length
+                $(".eventful__event_pagination a", eventful_Wrapper_ID).length
               ) {
                 $(".eventful__event_pagination", eventful_Wrapper_ID)
                   .eq(0)
@@ -1028,153 +996,143 @@ jQuery(document).ready(function ($) {
                       "</button></div>",
                   );
               }
-              $(
-                ".eventful__event_pagination",
-                eventful_Wrapper_ID,
-              ).addClass("eventful-hide");
+              $(".eventful__event_pagination", eventful_Wrapper_ID).addClass(
+                "eventful-hide",
+              );
               $(this)
                 .find(".eventful-load-more")
                 .addClass("eventful-load-more-initialize");
-              $(this).on(
-                "click",
-                ".eventful-load-more button",
-                function (e) {
-                  e.preventDefault();
-                  if (
+              $(this).on("click", ".eventful-load-more button", function (e) {
+                e.preventDefault();
+                if (
+                  $(
+                    ".eventful__event_pagination a.active:not(.eventful_next, .eventful_prev)",
+                    eventful_Wrapper_ID,
+                  ).length
+                ) {
+                  $(".eventful-load-more button").attr("eventfulcessing", 1);
+                  var current_page = parseInt(
                     $(
                       ".eventful__event_pagination a.active:not(.eventful_next, .eventful_prev)",
                       eventful_Wrapper_ID,
-                    ).length
-                  ) {
-                    $(".eventful-load-more button").attr(
-                      "eventfulcessing",
-                      1,
+                    ).data("page"),
+                  );
+                  current_page = current_page + 1;
+                  $(".eventful-load-more", eventful_Wrapper_ID).hide();
+                  $(".eventful__event_pagination", eventful_Wrapper_ID)
+                    .eq(0)
+                    .before(
+                      '<div class="eventful-infinite-scroll-loader"><svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" stroke="#444"><g fill="none" fill-rule="evenodd" stroke-width="2"><circle cx="22" cy="22" r="1"><animate attributeName="r" begin="0s" dur="1.8s" values="1; 20" calcMode="spline" keyTimes="0; 1" keySplines="0.165, 0.84, 0.44, 1" repeatCount="indefinite" /> <animate attributeName="stroke-opacity" begin="0s" dur="1.8s" values="1; 0" calcMode="spline" keyTimes="0; 1" keySplines="0.3, 0.61, 0.355, 1" repeatCount="indefinite" /> </circle> <circle cx="22" cy="22" r="1"> <animate attributeName="r" begin="-0.9s" dur="1.8s" values="1; 20" calcMode="spline" keyTimes="0; 1" keySplines="0.165, 0.84, 0.44, 1" repeatCount="indefinite" /> <animate attributeName="stroke-opacity" begin="-0.9s" dur="1.8s" values="1; 0" calcMode="spline" keyTimes="0; 1" keySplines="0.3, 0.61, 0.355, 1" repeatCount="indefinite"/></circle></g></svg></div>',
                     );
-                    var current_page = parseInt(
-                      $(
-                        ".eventful__event_pagination a.active:not(.eventful_next, .eventful_prev)",
-                        eventful_Wrapper_ID,
-                      ).data("page"),
-                    );
-                    current_page = current_page + 1;
-                    $(
-                      ".eventful-load-more",
+                  var totalPage = $(
+                    ".eventful__event_pagination.eventful-on-desktop.infinite_scroll a:not(.eventful_next, .eventful_prev), .eventful__event_pagination.eventful-on-desktop.ajax_load_more a:not(.eventful_next, .eventful_prev)",
+                    eventful_Wrapper_ID,
+                  ).length;
+                  if ($(window).width() <= 480) {
+                    var totalPage = $(
+                      ".eventful__event_pagination.eventful-on-mobile.infinite_scroll a:not(.eventful_next, .eventful_prev), .eventful__event_pagination.ajax_load_more.eventful-on-mobile  a:not(.eventful_next, .eventful_prev)",
                       eventful_Wrapper_ID,
-                    ).hide();
-                    $(
-                      ".eventful__event_pagination",
-                      eventful_Wrapper_ID,
-                    )
-                      .eq(0)
-                      .before(
-                        '<div class="eventful-infinite-scroll-loader"><svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" stroke="#444"><g fill="none" fill-rule="evenodd" stroke-width="2"><circle cx="22" cy="22" r="1"><animate attributeName="r" begin="0s" dur="1.8s" values="1; 20" calcMode="spline" keyTimes="0; 1" keySplines="0.165, 0.84, 0.44, 1" repeatCount="indefinite" /> <animate attributeName="stroke-opacity" begin="0s" dur="1.8s" values="1; 0" calcMode="spline" keyTimes="0; 1" keySplines="0.3, 0.61, 0.355, 1" repeatCount="indefinite" /> </circle> <circle cx="22" cy="22" r="1"> <animate attributeName="r" begin="-0.9s" dur="1.8s" values="1; 20" calcMode="spline" keyTimes="0; 1" keySplines="0.165, 0.84, 0.44, 1" repeatCount="indefinite" /> <animate attributeName="stroke-opacity" begin="-0.9s" dur="1.8s" values="1; 0" calcMode="spline" keyTimes="0; 1" keySplines="0.3, 0.61, 0.355, 1" repeatCount="indefinite"/></circle></g></svg></div>',
-                      );
-                    page = current_page;
-                    var _data = $("form#post").serialize();
-                    $.ajax({
-                      url: ajaxurl,
-                      type: "post",
-                      data: {
-                        page: page,
-                        id: eventful_sid,
-                        data: _data,
-                        action: "admin_event_grid_ajax",
-                        lang: ta_eventful_lang,
-                        keyword: keyword,
-                        taxonomy: taxonomy,
-                        term_id: term_id,
-                        term_list: selected_term_list,
-                        nonce: nonce,
-                      },
-                      error: function (response) {},
-                      success: function (response) {
-                        var $data = $(response);
-                        var $newElements = $data;
-                        if (
-                          $(eventful_Wrapper_ID).hasClass(
-                            "eventful-masonry",
-                          )
-                        ) {
-                          var $event_wrapper = $(
-                            ".eventful .ta-row",
-                            eventful_Wrapper_ID,
-                          );
-                          $event_wrapper.masonry("destroy");
-                          $event_wrapper
-                            .append($newElements)
-                            .imagesLoaded(function () {
-                              $event_wrapper.masonry();
-                            });
-                        } else {
-                          var $newElements = $data.css({
-                            opacity: 0,
-                          });
-                          $(
-                            ".eventful .ta-row, .eventful-timeline-grid, .ta-collapse, .table-responsive tbody",
-                            eventful_Wrapper_ID,
-                          ).append($newElements);
-                          if (eventfulAccordion.length > 0) {
-                            eventfulAccordion.accordion("refresh");
-                            if (accordion_mode === "multi-open") {
-                              eventfulAccordion
-                                .find(".eventful-collapse-header")
-                                .next()
-                                .slideDown();
-                              eventfulAccordion
-                                .find(".eventful-collapse-header .fa")
-                                .removeClass("fa-plus")
-                                .addClass("fa-minus");
-                            }
-                          }
-                          var $newElements = $data.css({
-                            opacity: 1,
-                          });
-                        }
-                        $(".page-numbers", eventful_Wrapper_ID).removeClass(
-                          "active",
-                        );
-                        $(".page-numbers", eventful_Wrapper_ID).each(
-                          function () {
-                            $(
-                              ".eventful__event_pagination a[data-page=" +
-                                page +
-                                "]",
-                              eventful_Wrapper_ID,
-                            ).addClass("active");
-                          },
-                        );
-                        $(
-                          ".eventful-infinite-scroll-loader",
-                          eventful_Wrapper_ID,
-                        ).remove();
-                        if (Pagination_Type == "ajax_load_more") {
-                          $(".eventful-load-more").show();
-                        }
-                        $(".eventful-load-more button").attr(
-                          "eventfulcessing",
-                          0,
-                        );
-                        if (totalPage == current_page) {
-                          $(".eventful-load-more", eventful_Wrapper_ID)
-                            .addClass("finished")
-                            .removeClass("eventful-hide");
-                          $(".eventful-load-more", eventful_Wrapper_ID)
-                            .show()
-                            .html(EndingMessage);
-                        }
-                        eventful_lazyload();
-                      },
-                    });
-                  } else {
-                    $(".eventful-load-more", eventful_Wrapper_ID)
-                      .addClass("finished")
-                      .removeClass("eventful-hide");
-                    $(".eventful-load-more", eventful_Wrapper_ID)
-                      .show()
-                      .html(EndingMessage);
+                    ).length;
                   }
-                },
-              );
+                  page = current_page;
+                  var _data = $("form#post").serialize();
+                  $.ajax({
+                    url: ajaxurl,
+                    type: "post",
+                    data: {
+                      page: page,
+                      id: eventful_sid,
+                      data: _data,
+                      action: "admin_event_grid_ajax",
+                      lang: ta_eventful_lang,
+                      keyword: keyword,
+                      taxonomy: taxonomy,
+                      term_id: term_id,
+                      term_list: selected_term_list,
+                      nonce: nonce,
+                    },
+                    error: function (response) {},
+                    success: function (response) {
+                      var $data = $(response);
+                      var $newElements = $data;
+                      if ($(eventful_Wrapper_ID).hasClass("eventful-masonry")) {
+                        var $event_wrapper = $(
+                          ".eventful .ta-row",
+                          eventful_Wrapper_ID,
+                        );
+                        $event_wrapper.masonry("destroy");
+                        $event_wrapper
+                          .append($newElements)
+                          .imagesLoaded(function () {
+                            $event_wrapper.masonry();
+                          });
+                      } else {
+                        var $newElements = $data.css({
+                          opacity: 0,
+                        });
+                        $(
+                          ".eventful .ta-row, .eventful-timeline-grid, .ta-collapse, .table-responsive tbody",
+                          eventful_Wrapper_ID,
+                        ).append($newElements);
+                        if (eventfulAccordion.length > 0) {
+                          eventfulAccordion.accordion("refresh");
+                          if (accordion_mode === "multi-open") {
+                            eventfulAccordion
+                              .find(".eventful-collapse-header")
+                              .next()
+                              .slideDown();
+                            eventfulAccordion
+                              .find(".eventful-collapse-header .fa")
+                              .removeClass("fa-plus")
+                              .addClass("fa-minus");
+                          }
+                        }
+                        var $newElements = $data.css({
+                          opacity: 1,
+                        });
+                      }
+                      $(".page-numbers", eventful_Wrapper_ID).removeClass(
+                        "active",
+                      );
+                      $(".page-numbers", eventful_Wrapper_ID).each(function () {
+                        $(
+                          ".eventful__event_pagination a[data-page=" +
+                            page +
+                            "]",
+                          eventful_Wrapper_ID,
+                        ).addClass("active");
+                      });
+                      $(
+                        ".eventful-infinite-scroll-loader",
+                        eventful_Wrapper_ID,
+                      ).remove();
+                      if (Pagination_Type == "ajax_load_more") {
+                        $(".eventful-load-more").show();
+                      }
+                      $(".eventful-load-more button").attr(
+                        "eventfulcessing",
+                        0,
+                      );
+                      if (totalPage == current_page) {
+                        $(".eventful-load-more", eventful_Wrapper_ID)
+                          .addClass("finished")
+                          .removeClass("eventful-hide");
+                        $(".eventful-load-more", eventful_Wrapper_ID)
+                          .show()
+                          .html(EndingMessage);
+                      }
+                      eventful_lazyload();
+                    },
+                  });
+                } else {
+                  $(".eventful-load-more", eventful_Wrapper_ID)
+                    .addClass("finished")
+                    .removeClass("eventful-hide");
+                  $(".eventful-load-more", eventful_Wrapper_ID)
+                    .show()
+                    .html(EndingMessage);
+                }
+              });
             }
           });
         }

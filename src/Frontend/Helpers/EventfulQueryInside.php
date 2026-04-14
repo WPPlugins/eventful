@@ -36,7 +36,8 @@ class EventfulQueryInside
 	public static function get_filtered_content($view_options, $id = '', $layout_preset = 'default', $on_screen = null)
 	{
 		$eventful_post_type   = 'tribe_events';
-
+		$hide_free_events = !empty($view_options['hide_free_events']) ? $view_options['hide_free_events'] : '';
+		$hide_event_without_thumbnail = !empty($view_options['hide_event_without_thumbnail']) ? $view_options['hide_event_without_thumbnail'] : '';
 		$event_limit      = isset($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
 		$event_per_page   = isset($view_options['post_per_page']) ? $view_options['post_per_page'] : 12;
 		$event_offset     = 0;
@@ -136,7 +137,10 @@ class EventfulQueryInside
 			$meta_key = '_EventEndDate';
 		}
 		$args['meta_key']    = '_EventStartDate';
-		$args['meta_query']    = array(
+		$meta_query = array(
+			'relation' => 'AND',
+
+			// Existing upcoming filter
 			array(
 				'key'     => $meta_key,
 				'value'   => current_time('Y-m-d H:i:s'),
@@ -144,6 +148,35 @@ class EventfulQueryInside
 				'type'    => 'DATETIME',
 			),
 		);
+
+		/**
+		 * 🔹 Hide free events (no price)
+		 */
+		if (!empty($hide_free_events)) {
+			$meta_query[] = array(
+				'key'     => '_EventCost',
+				'compare' => 'EXISTS',
+			);
+
+			$meta_query[] = array(
+				'key'     => '_EventCost',
+				'value'   => '',
+				'compare' => '!=',
+			);
+		}
+
+		/**
+		 * 🔹 Hide events without featured image
+		 */
+		if (!empty($hide_event_without_thumbnail)) {
+			$meta_query[] = array(
+				'key'     => '_thumbnail_id',
+				'compare' => 'EXISTS',
+			);
+		}
+
+		// Assign back
+		$args['meta_query'] = $meta_query;
 
 		$advanced_filters    = isset($view_options['eventful_advanced_filter']) && !empty($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : '';
 		if ($advanced_filters) {

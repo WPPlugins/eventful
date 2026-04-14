@@ -16,12 +16,12 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$g_option                  = get_option( 'eventful_settings' );
-$responsive_screen_setting = isset( $g_option['responsive_screen_setting'] ) ? $g_option['responsive_screen_setting'] : '';
-$desktop_screen_size           = isset( $responsive_screen_setting ['desktop'] ) ? $responsive_screen_setting ['desktop'] : '1200';
-$tablet_screen_size            = isset( $responsive_screen_setting ['tablet'] ) ? $responsive_screen_setting ['tablet'] : '992';
-$mobile_land_screen_size       = isset( $responsive_screen_setting ['mobile_landscape'] ) ? $responsive_screen_setting ['mobile_landscape'] : '768';
-$mobile_screen_size            = isset( $responsive_screen_setting ['mobile'] ) ? $responsive_screen_setting ['mobile'] : '576';
+$g_option                  = get_option('eventful_settings');
+$responsive_screen_setting = isset($g_option['responsive_screen_setting']) ? $g_option['responsive_screen_setting'] : '';
+$desktop_screen_size           = isset($responsive_screen_setting['desktop']) ? $responsive_screen_setting['desktop'] : '1200';
+$tablet_screen_size            = isset($responsive_screen_setting['tablet']) ? $responsive_screen_setting['tablet'] : '992';
+$mobile_land_screen_size       = isset($responsive_screen_setting['mobile_landscape']) ? $responsive_screen_setting['mobile_landscape'] : '768';
+$mobile_screen_size            = isset($responsive_screen_setting['mobile']) ? $responsive_screen_setting['mobile'] : '576';
 $template_style = isset($options['template_style']) ? $options['template_style'] : 'custom';
 if ($template_style === 'custom') {
 	$eventful_event_title            = isset($event_content_sorter['eventful_event_title']) ? $event_content_sorter['eventful_event_title'] : '';
@@ -36,34 +36,39 @@ if ($template_style === 'custom') {
 }
 ?>
 <style>
-	<?php if ($event_title_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item--title a {
+	<?php
+	if ($template_style === 'custom') {
+		if ($event_title_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item--title a {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
 		line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
 		-webkit-box-orient: vertical;
 	}
+
 	<?php }
-	if ($event_content_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item__content {
+		if ($event_content_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item__content {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
 		line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
 		-webkit-box-orient: vertical;
 	}
-	<?php } ?>
+
+	<?php }
+	}
+	?>
 </style>
 <div id="eventful_<?php echo esc_attr($eventful_gl_id); ?>" class="<?php self::eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class); ?>" <?php self::wrapper_data($pagination_type, $pagination_type_mobile, $eventful_gl_id); ?> data-sid="<?php echo esc_attr($eventful_gl_id); ?>" data-lang="<?php echo esc_attr($ta_eventful_lang); ?>"
-style="
+	style="
 --desktop_screen_size: <?php echo esc_attr($desktop_screen_size) ?>px;
 --tablet_screen_size: <?php echo esc_attr($tablet_screen_size) ?>px;
 --mobile_land_screen_size: <?php echo esc_attr($mobile_land_screen_size) ?>px;
 --mobile_screen_size: <?php echo esc_attr($mobile_screen_size) ?>px;
 --margin_between_event_half: <?php echo esc_attr($margin_between_event_half); ?>px;
-"
->
+">
 	<?php
-	EventfulLoopHtml::eventful_section_title($options,$section_title, $show_section_title);
+	EventfulLoopHtml::eventful_section_title($options, $section_title, $show_section_title);
 	EventfulLoopHtml::eventful_preloader($show_preloader);
 	?>
 	<?php require EventfulFunctions::eventful_locate_template('filter-bar.php'); ?>

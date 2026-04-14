@@ -135,6 +135,18 @@ class EventfulFilterPost
 						'dependency' => array('eventful_include_only_posts|eventful_exclude_posts|eventful_event_type', '==|==|==', '||future', true),
 					),
 					array(
+						'id'         => 'hide_free_events',
+						'type'       => 'checkbox',
+						'title'      => esc_html__('Hide Free Events', 'eventful'),
+						'subtitle' 	=> esc_html__('Check to hide free events.', 'eventful'),
+					),
+					array(
+						'id'         => 'hide_event_without_thumbnail',
+						'type'       => 'checkbox',
+						'title'      => esc_html__('Hide Events Without Featured Images', 'eventful'),
+						'subtitle' 	=> esc_html__('Hide event if featured image not exist', 'eventful'),
+					),
+					array(
 						'id'      => 'filter_order_by',
 						'type'    => 'select',
 						'title'   => esc_html__('Order by', 'eventful'),

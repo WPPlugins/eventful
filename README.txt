@@ -3,9 +3,9 @@ Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
 Tags: events, events grid, the events calendar, event calendar, event
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.1.19
+Stable tag: 2.1.20
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,13 +31,12 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 
 == Key Features ==
 * **Multiple Layouts** : Create unlimited events sliders, events grids and events minimal layouts across your website
-* **Beautiful Event Templates to Start** : 6+ Professionally Pre-designed event templates to setup your event layout quickly.
+* **Beautiful Event Templates to Start** : 9+ Professionally Pre-designed event templates to setup your event layout quickly.
 * **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
 * Equalize box height for uniform display
 * Set custom margins between events
 * Fully responsive and mobile-friendly design
 * Works seamlessly with any theme and The Events Calendar plugin
-
 * **Display by** : 
  - Latest, Featured or Specific Event
  - Exclude Specific Event
@@ -45,6 +44,8 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
  - Keyword
 * Filter by Categories, Tags.
 * Sort by: Title, Event Start Date, ID, Slug, Random
+* **Hide Free Events:** Easily exclude events that don’t have a price set.
+* **Hide Events Without Featured Images:** Automatically hide events missing a thumbnail for a cleaner layout.
 * Ascending / Descending order option
 * Advanced Shortcode Generator with 300+ visual customization options
 * Effortless shortcode copy-paste for posts, pages, and builders
@@ -107,17 +108,29 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 * **[Event Templates](https://wpeventful.com/pre-made-event-templates/)**
 * **[Events Popup](https://wpeventful.com/event-details-in-popup/)**
 
+## External services
+Eventful uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
+
+Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users.
+
+Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
+
+Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
+
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
-➡️ **[ChatHelp - WhatsApp Chat Help Plugin](https://wordpress.org/plugins/chat-help/)** -  A WordPress plugin that allows website owners to easily add a WhatsApp chat bubble to their website and comes with Gutenberg, Elementor and Shortcode options.
+➡️ **[ChatHelp - WhatsApp Chat Help Plugin](https://wordpress.org/plugins/chat-help/)** - Add WhatsApp click to chat with floating chat button, chat to order for WooCommerce, and chat forms to convert visitors into customers.
 
-➡️ **[Darkify Dark Mode](https://wordpress.org/plugins/darkify/)** -  Lightweight, customizable WordPress dark mode plugin for a sleek, accessible, and eye-friendly experience on both frontend and admin dashboard.
+➡️ **[Darkify Dark Mode](https://wordpress.org/plugins/darkify/)** -  Darkify Dark Mode adds dark mode and night mode to WordPress websites and admin dashboards using a fast, lightweight, customizable dark mode toggle.
 
-➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - Transform your unused domain names into cash with this easy-to-use plugin that provides a professional template, customizable options, and a contact form for effortless selling.
+➡️ **[Domain For Sale](https://wordpress.org/plugins/domain-for-sale/)** - Create professional domain for sale landing pages in WordPress. Accept offers and inquiries, and manage domain sales directly from your dashboard.
 
-➡️ **[Eventful for Elementor – Events Showcase For The Events Calendar and Elementor](https://wordpress.org/plugins/eventful-for-elementor/)** -  Elevate your event management with this dynamic addon, enhancing ‘The Events Calendar’ with versatile layouts, advanced filtering, and user-friendly features for superior event showcasing.
+➡️ **[Eventful for Elementor – Events Showcase For The Events Calendar and Elementor](https://wordpress.org/plugins/eventful-for-elementor/)** -  Seamlessly showcase events from The Events Calendar in Elementor with customizable widgets and dynamic layouts.
 
-➡️ **[Greet – Video Bubble Warm Welcome Plugin](https://wordpress.org/plugins/greet-bubble/)** - A powerful and user-friendly video bubble plugin for WordPress that provides website owners with the opportunity to create a dynamic and engaging welcome experience for their visitors.
+➡️ **[Greet – Video Bubble Warm Welcome Plugin](https://wordpress.org/plugins/greet-bubble/)** - Create engaging video welcome bubbles to greet visitors, boost interaction, and make your WordPress site more memorable.
+
+➡️ **[Better Chat Support for Messenger](https://wordpress.org/plugins/better-chat-support/)** - Add a customizable Messenger chat bubble to your site for instant conversations, smart pre-filled messages, and availability control.
+
 
 == Installation ==
 1. Install and activate [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/)
@@ -193,6 +206,12 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
 
 == Changelog ==
+= 2.1.20 – 14 April 2026 =
+* Added: Option to hide free events (events without price).
+* Added: Option to hide events without featured images.
+* Improved: Query filtering for better event visibility control.
+* Updated: Minor CSS improvements.
+
 = 2.1.19 – 02 April 2026 =
 * Added: Content Display Type, Read More Button Label, and Show/Hide Price options for pre-made templates.
 * Added: Title and Content length (by lines) option for custom templates.
