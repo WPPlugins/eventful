@@ -82,9 +82,9 @@ class Preview
 		$eventful_lang       = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
 		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
-		
+
 		$settings = array();
-		parse_str( $_POST['data'], $settings );// phpcs:ignore
+		parse_str($_POST['data'], $settings); // phpcs:ignore
 		$view_options       = $settings['eventful_view_options'];
 		$layout         	= $settings['eventful_layouts'];
 		$layout_preset 		= isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -112,6 +112,8 @@ class Preview
 				$total_page = EventfulFunctions::eventful_max_pages($event_limit, $event_per_page);
 			}
 			$eventful_last_page_post   = EventfulFunctions::eventful_last_page_post($event_limit, $event_per_page, $total_page);
+			$offset               = (int) $event_per_page * ($paged - 1);
+			$query_args['offset'] = (int) $offset + (int) 0;
 			if ($total_page == $paged) {
 				$query_args['posts_per_page'] = $eventful_last_page_post;
 			}
@@ -152,7 +154,7 @@ class Preview
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
 		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
 		$settings 			 = array();
-		parse_str( $_POST['data'], $settings );// phpcs:ignore
+		parse_str($_POST['data'], $settings); // phpcs:ignore
 		$view_options         = $settings['eventful_view_options'];
 		$layout         	= $settings['eventful_layouts'];
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -189,7 +191,7 @@ class Preview
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
 		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
 		$settings = array();
-		parse_str( $_POST['data'], $settings );// phpcs:ignore
+		parse_str($_POST['data'], $settings); // phpcs:ignore
 		$view_options         = $settings['eventful_view_options'];
 		$layout         	= $settings['eventful_layouts'];
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -226,7 +228,7 @@ class Preview
 		$selected_term_list     = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
 
 		$settings = array();
-		parse_str( $_POST['data'], $settings );// phpcs:ignore
+		parse_str($_POST['data'], $settings); // phpcs:ignore
 		$view_options         = $settings['eventful_view_options'];
 		$layout         = $settings['eventful_layouts'];
 		$layout_preset          = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -260,7 +262,7 @@ class Preview
 		}
 
 		$settings = array();
-		parse_str( $_POST['data'], $settings );// phpcs:ignore
+		parse_str($_POST['data'], $settings); // phpcs:ignore
 		$event_id            = $settings['post_ID'];
 		// Preset Layouts.
 		$options  			= $settings['eventful_view_options'];
@@ -312,7 +314,7 @@ class Preview
 		if (! empty($enqueue_fonts)) {
 			echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=' . implode('|', array_merge(...$enqueue_fonts)) . '" media="all">';
 		}
-	?>
+?>
 		<div class="eventful_preview_header">
 			<div class="eventful_dot_wrap">
 				<span class="dot dot-red"></span>

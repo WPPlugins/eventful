@@ -206,6 +206,8 @@ class Frontend
 				$total_page = EventfulFunctions::eventful_max_pages($event_limit, $event_per_page);
 			}
 			$eventful_last_page_post   = EventfulFunctions::eventful_last_page_post($event_limit, $event_per_page, $total_page);
+			$offset               = (int) $event_per_page * ($paged - 1);
+			$query_args['offset'] = (int) $offset + (int) 0;
 			if ($total_page == $paged) {
 				$query_args['posts_per_page'] = $eventful_last_page_post;
 			}
@@ -225,7 +227,6 @@ class Frontend
 			);
 		}
 		$eventful_query           = new \WP_Query($query_args);
-
 		EventfulLoopHtml::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id);
 		die();
 	}

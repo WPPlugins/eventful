@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, event
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.1.20
+Stable tag: 2.1.21
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -206,6 +206,9 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
 
 == Changelog ==
+= 2.1.21 – 14 April 2026 =
+* Fixed: Issue where the Event "Load More" button loaded a duplicate event.
+
 = 2.1.20 – 14 April 2026 =
 * Added: Option to hide free events (events without price).
 * Added: Option to hide events without featured images.
