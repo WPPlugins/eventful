@@ -703,10 +703,10 @@ class Help
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Layouts Preset (Carousel, Grid, Minimal List, Ticker, Center Carousel, Multi-row Carousel, Masonry, List)', 'eventful'); ?>
+                                        <?php echo esc_html__('Layouts Preset (Carousel, Slider, Grid, Minimal List, Ticker, Center Carousel, Multi-row Carousel, Masonry, List)', 'eventful'); ?>
                                     </span>
-                                    <span class="themeatelier-free"><b>3</b></span>
-                                    <span class="themeatelier-pro"><b>8</b></span>
+                                    <span class="themeatelier-free"><b>4</b></span>
+                                    <span class="themeatelier-pro"><b>9</b></span>
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">

@@ -29,11 +29,20 @@ $_slides_to_scroll    = isset($options['eventful_slides_to_scroll']) ? $options[
 $infinite_loop        = (isset($options['eventful_infinite_loop']) && ($options['eventful_infinite_loop'])) ? 'true' : 'false';
 $carousel_auto_height = (isset($options['eventful_adaptive_height']) && ($options['eventful_adaptive_height'])) ? 'true' : 'false';
 $number_of_columns    = isset($options['eventful_number_of_columns']) ? $options['eventful_number_of_columns'] : array();
-$column_lg_desktop = !empty($number_of_columns['lg_desktop']) ? $number_of_columns['lg_desktop'] : '3';
-$column_desktop = !empty($number_of_columns['desktop']) ? $number_of_columns['desktop'] : '3';
-$column_tablet = !empty($number_of_columns['tablet']) ? $number_of_columns['tablet'] : '2';
-$column_mobile_landscape = !empty($number_of_columns['mobile_landscape']) ? $number_of_columns['mobile_landscape'] : '1';
-$column_mobile = !empty($number_of_columns['mobile']) ? $number_of_columns['mobile'] : '1';
+
+if ($layout_preset === 'slider') {
+	$column_lg_desktop = '1';
+	$column_desktop = '1';
+	$column_tablet = '1';
+	$column_mobile_landscape = '1';
+	$column_mobile = '1';
+} else {
+	$column_lg_desktop = !empty($number_of_columns['lg_desktop']) ? $number_of_columns['lg_desktop'] : '3';
+	$column_desktop = !empty($number_of_columns['desktop']) ? $number_of_columns['desktop'] : '3';
+	$column_tablet = !empty($number_of_columns['tablet']) ? $number_of_columns['tablet'] : '2';
+	$column_mobile_landscape = !empty($number_of_columns['mobile_landscape']) ? $number_of_columns['mobile_landscape'] : '1';
+	$column_mobile = !empty($number_of_columns['mobile']) ? $number_of_columns['mobile'] : '1';
+}
 
 $ticker_slide_width   = isset($options['eventful_ticker_slide_width']) ? $options['eventful_ticker_slide_width'] : '450';
 $lazy_load            = (isset($options['eventful_lazy_load']) && ($options['eventful_lazy_load'])) ? 'true' : 'false';
@@ -240,7 +249,7 @@ $nav_icon_size                 = EventfulFunctions::eventful_metabox_value('even
 	EventfulLoopHtml::eventful_preloader($show_preloader);
 
 	require EventfulFunctions::eventful_locate_template('filter-bar.php'); ?>
-	<div class="eventful <?php echo $carousel_nav_position === 'vertically_center_outer' ? 'vertically_center_outer' : '' ?>" style="<?php echo esc_attr($item_style_var) ?>">
+	<div class="eventful event_<?php echo esc_attr($layout_preset); echo $carousel_nav_position === 'vertically_center_outer' ? 'vertically_center_outer' : '' ?>" style="<?php echo esc_attr($item_style_var) ?>">
 		<div style="--nav-position:<?php echo esc_attr($eventful_nav_position); ?>" id="ta-eventful-id-<?php echo esc_html($eventful_gl_id); ?>" class="swiper swiper-container ta-eventful-carousel <?php echo esc_html($carousel_nav_position . $ta_eventful_class); ?>" dir="<?php echo esc_html($carousel_direction); ?>" data-carousel='{"mode":"<?php echo esc_html($carousel_mode); ?>", "speed":<?php echo esc_html($carousel_speed); ?>, "ticker_speed":<?php echo esc_html($ticker_speed); ?>, "ticker_width":<?php echo esc_html($ticker_slide_width); ?>, "items":<?php echo esc_html($column_lg_desktop); ?>, "spaceBetween":<?php echo esc_html($margin_between_event); ?>, "navigation":<?php echo esc_html($navigation); ?>, "pagination": <?php echo esc_html($pagination); ?>, "autoplay": <?php echo esc_html($carousel_autoplay); ?>, "autoplay_speed": <?php echo esc_html($autoplay_speed); ?>, "loop": <?php echo esc_html($infinite_loop); ?>, "autoHeight": <?php echo esc_html($carousel_auto_height); ?>, "lazy":  <?php echo esc_html($lazy_load); ?>, "effect": "slide", "simulateTouch": <?php echo esc_html($slider_draggable); ?>, "slider_mouse_wheel": <?php echo esc_html($slider_mouse_wheel); ?>, "allowTouchMove": <?php echo esc_html($touch_swipe); ?>, "dynamicBullets": <?php echo esc_html($dynamic_bullets); ?>, "bullet_types": "<?php echo esc_html($bullet_types); ?>", "center_mode": <?php echo esc_html($center_mode); ?>, "slidesRow": {"lg_desktop": <?php echo esc_html($carousel_row['lg_desktop']); ?>, "desktop": <?php echo esc_html($carousel_row['desktop']); ?>, "tablet": <?php echo esc_html($carousel_row['tablet']); ?>, "mobile_landscape": <?php echo esc_html($carousel_row['mobile_landscape']); ?>, "mobile": <?php echo esc_html($carousel_row['mobile']); ?>}, "responsive": {"lg_desktop": <?php echo esc_html($desktop_screen_size); ?>, "desktop": <?php echo esc_html($tablet_screen_size); ?>, "tablet": <?php echo esc_html($mobile_land_screen_size); ?>, "mobile_landscape": <?php echo esc_html($mobile_screen_size); ?>}, "slidesPerView": {"lg_desktop": <?php echo esc_html($column_lg_desktop); ?>, "desktop": <?php echo esc_html($column_desktop); ?>, "tablet": <?php echo esc_html($column_tablet); ?>, "mobile_landscape": <?php echo esc_html($column_mobile_landscape); ?>, "mobile": <?php echo esc_html($column_mobile); ?>}, "slideToScroll": {"lg_desktop": <?php echo esc_html($_slides_to_scroll['lg_desktop']); ?>, "desktop": <?php echo esc_html($_slides_to_scroll['desktop']); ?>, "tablet": <?php echo esc_html($_slides_to_scroll['tablet']); ?>, "mobile_landscape": <?php echo esc_html($_slides_to_scroll['mobile_landscape']); ?>, "mobile": <?php echo esc_html($_slides_to_scroll['mobile']); ?> }, "navigation_mobile": <?php echo esc_html($navigation_mobile); ?>, "pagination_mobile": <?php echo esc_html($pagination_mobile); ?>, "stop_onHover": <?php echo esc_html($pause_hover); ?>, "enabled": <?php echo esc_html($is_carousel_accessibility); ?>, "prevSlideMessage": "<?php echo esc_html($accessibility_prev_slide_text); ?>", "nextSlideMessage": "<?php echo esc_html($accessibility_next_slide_text); ?>", "firstSlideMessage": "<?php echo esc_html($accessibility_first_slide_text); ?>", "lastSlideMessage": "<?php echo esc_html($accessibility_last_slide_text); ?>","keyboard": "<?php echo esc_html($eventful_accessibility); ?>", "paginationBulletMessage": "<?php echo esc_html($accessibility_pagination_bullet_text); ?>" }'>
 			<div class="swiper-wrapper">
 				<?php self::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query, $eventful_gl_id); ?>

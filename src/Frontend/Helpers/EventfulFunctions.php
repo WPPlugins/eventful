@@ -260,11 +260,10 @@ class EventfulFunctions
 	 *
 	 * @param array   $event_thumb_setting Thumbnails options array.
 	 * @param integer $slide_id The slide/post ID.
-	 * @param  bool    $is_attachment type attachment.
 	 *
 	 * @return string
 	 */
-	public static function eventful_sized_thumb($event_thumb_setting, $slide_id, $is_attachment = false)
+	public static function eventful_sized_thumb($event_thumb_setting, $slide_id, $layout)
 	{
 		$thumb_id                  = '';
 		$image                     = '';
@@ -284,13 +283,18 @@ class EventfulFunctions
 		if (empty($thumb_id) && !empty($placeholder_img)) {
 			$thumb_id = attachment_url_to_postid($placeholder_img);
 		}
-		if ($is_attachment) {
-			$thumb_id = $slide_id;
+
+		if ($layout === 'slider') {
+			$image_sizes       = isset($event_thumb_setting['eventful_slider_thumb_sizes']) ? $event_thumb_setting['eventful_slider_thumb_sizes'] : 'large';
+			$event_image_width  = isset($event_thumb_setting['eventful_slider_image_crop_size']['top']) ? $event_thumb_setting['eventful_slider_image_crop_size']['top'] : '';
+			$event_image_height = isset($event_thumb_setting['eventful_slider_image_crop_size']['right']) ? $event_thumb_setting['eventful_slider_image_crop_size']['right'] : '';
+			$event_image_crop   = isset($event_thumb_setting['eventful_slider_image_crop_size']['style']) ? $event_thumb_setting['eventful_slider_image_crop_size']['style'] : '';
+		} else {
+			$image_sizes       = isset($event_thumb_setting['eventful_thumb_sizes']) ? $event_thumb_setting['eventful_thumb_sizes'] : 'large';
+			$event_image_width  = isset($event_thumb_setting['eventful_image_crop_size']['top']) ? $event_thumb_setting['eventful_image_crop_size']['top'] : '';
+			$event_image_height = isset($event_thumb_setting['eventful_image_crop_size']['right']) ? $event_thumb_setting['eventful_image_crop_size']['right'] : '';
+			$event_image_crop   = isset($event_thumb_setting['eventful_image_crop_size']['style']) ? $event_thumb_setting['eventful_image_crop_size']['style'] : '';
 		}
-		$image_sizes       = isset($event_thumb_setting['eventful_thumb_sizes']) ? $event_thumb_setting['eventful_thumb_sizes'] : 'large';
-		$event_image_width  = isset($event_thumb_setting['eventful_image_crop_size']['top']) ? $event_thumb_setting['eventful_image_crop_size']['top'] : '';
-		$event_image_height = isset($event_thumb_setting['eventful_image_crop_size']['right']) ? $event_thumb_setting['eventful_image_crop_size']['right'] : '';
-		$event_image_crop   = isset($event_thumb_setting['eventful_image_crop_size']['style']) ? $event_thumb_setting['eventful_image_crop_size']['style'] : '';
 		if (!empty($thumb_id)) {
 			$thumb_full_src    = wp_get_attachment_image_src($thumb_id, 'full');
 			$thumb_full_src    = is_array($thumb_full_src) ? $thumb_full_src : array('', '', '');

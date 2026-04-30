@@ -46,10 +46,17 @@ $placeholder_img = apply_filters('eventful_no_thumb_placeholder', $placeholder_i
 if (empty($thumb_id) && !empty($placeholder_img)) {
     $thumb_id = attachment_url_to_postid($placeholder_img);
 }
-$image_sizes       = isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom';
-$event_image_width  = isset($options['thumbnail_custom_size']['top']) ? $options['thumbnail_custom_size']['top'] : '';
-$event_image_height = isset($options['thumbnail_custom_size']['right']) ? $options['thumbnail_custom_size']['right'] : '';
-$event_image_crop   = isset($options['thumbnail_custom_size']['style']) ? $options['thumbnail_custom_size']['style'] : '';
+if ($layout === 'slider') {
+    $image_sizes = isset($options['slider_thumbnail_size']) ? $options['slider_thumbnail_size'] : 'full';
+    $event_image_width  = isset($options['slider_thumbnail_custom_size']['top']) ? $options['slider_thumbnail_custom_size']['top'] : '';
+    $event_image_height = isset($options['slider_thumbnail_custom_size']['right']) ? $options['slider_thumbnail_custom_size']['right'] : '';
+    $event_image_crop   = isset($options['slider_thumbnail_custom_size']['style']) ? $options['slider_thumbnail_custom_size']['style'] : '';
+} else {
+    $image_sizes = isset($options['thumbnail_size']) ? $options['thumbnail_size'] : 'custom';
+    $event_image_width  = isset($options['thumbnail_custom_size']['top']) ? $options['thumbnail_custom_size']['top'] : '';
+    $event_image_height = isset($options['thumbnail_custom_size']['right']) ? $options['thumbnail_custom_size']['right'] : '';
+    $event_image_crop   = isset($options['thumbnail_custom_size']['style']) ? $options['thumbnail_custom_size']['style'] : '';
+}
 $thumbnail_load_2x = isset($options['thumbnail_load_2x']) ? $options['thumbnail_load_2x'] : '';
 $image_resize_2x_url       = '';
 $hard_crop = 'Hard-crop' === $event_image_crop ? true : false;
@@ -127,7 +134,7 @@ if ($event_thumb_left_meta === 'taxonomy') {
 }
 
 echo '<div class="event__image">
-<a target="_self" ' . wp_kses_post($link_attr) . '><img src="' . esc_url($eventful_image_attr['src']) . '" alt="' . wp_kses_post($event_title) . '" /></a>';
+<a target="_self" ' . wp_kses_post($link_attr) . '><img src="' . esc_url($eventful_image_attr['src']) . '" alt="' . wp_kses_post($event_title) . '" width="' . esc_attr($eventful_image_attr['width']) . '" height="' . esc_attr($eventful_image_attr['height']) . '" /></a>';
 echo '</div>';
 echo '<div class="event__wrapper">';
 echo '<div class="event__meta">';

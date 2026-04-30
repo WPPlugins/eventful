@@ -44,6 +44,11 @@ class EventfulLayout
 								'text'  => esc_html__('Carousel', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/',
 							),
+							'slider'  => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/slider_layout.svg',
+								'text'  => esc_html__('Slider', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-slider/',
+							),
 							'grid_layout'      => array(
 								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/grid.svg',
 								'text'  => esc_html__('Grid', 'eventful'),

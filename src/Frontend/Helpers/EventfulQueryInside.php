@@ -63,7 +63,7 @@ class EventfulQueryInside
 		}
 		$offset               = (int) $event_per_page * ($paged - 1);
 		$sticky_post_position = 'top_list' === $eventful_sticky_post ? 0 : 1;
-		if ('carousel_layout' === $layout_preset) {
+		if ('carousel_layout' === $layout_preset || 'slider' === $layout_preset) {
 			$event_per_page = ($event_limit > 0) ? $event_limit : 999999;
 			$args          = array(
 				'post_type'           => $eventful_post_type,

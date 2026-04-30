@@ -255,6 +255,19 @@ class EventfulDisplay
 										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list|custom', 'any'),
 									),
 									array(
+										'id'      => 'event_alignment',
+										'type'    => 'button_set',
+										'title'   => esc_html__('Alignment', 'eventful'),
+										'desc' => esc_html__('Set the alignment for event.', 'eventful'),
+										'options' => array(
+											'left'   => '<i class="icofont-align-left" title="Left"></i>',
+											'center' => '<i class="icofont-align-center" title="Center"></i>',
+											'right'  => '<i class="icofont-align-right" title="Right"></i>',
+										),
+										'default' => 'left',
+										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list|custom', 'any'),
+									),
+									array(
 										'id'         => 'theme_style_minimal_list',
 										'class'      => 'theme_style_minimal_list',
 										'preview'    => 'minimal_list',
@@ -325,7 +338,7 @@ class EventfulDisplay
 																'type'    => 'image_sizes',
 																'title'   => esc_html__('Size', 'eventful'),
 																'default' => 'custom',
-																'dependency' => array('event_thumb_show', '==', 'true', true),
+																'dependency' => array('event_thumb_show|eventful_layout_preset', '==|not-any', 'true|slider', true),
 															),
 															array(
 																'id'       => 'eventful_image_crop_size',
@@ -353,7 +366,37 @@ class EventfulDisplay
 																'attributes' => array(
 																	'min' => 0,
 																),
-																'dependency' => array('event_thumb_show|eventful_thumb_sizes', '==|==', 'true|custom'),
+																'dependency' => array('event_thumb_show|eventful_layout_preset|eventful_thumb_sizes', '==|not-any|==', 'true|slider|custom'),
+															),
+															array(
+																'id'      => 'eventful_slider_thumb_sizes',
+																'type'    => 'image_sizes',
+																'title'   => esc_html__('Size', 'eventful'),
+																'default' => 'full',
+																'dependency' => array('event_thumb_show|eventful_layout_preset', '==|any', 'true|slider', true),
+															),
+															array(
+																'id'       => 'eventful_slider_image_crop_size',
+																'type'     => 'dimensions_advanced',
+																'title'    => esc_html__('Custom Size', 'eventful'),
+																'desc' => esc_html__('Set custom width and height, choose crop style.', 'eventful'),
+																'chosen'   => true,
+																'bottom'   => false,
+																'left'     => false,
+																'color'    => false,
+																'top_icon' => '<i class="icofont-long-arrow-left"></i><i class="icofont-long-arrow-right"></i>',
+																'right_icon' => '<i class="icofont-long-arrow-up"></i><i class="icofont-long-arrow-down"></i>',
+																'top_placeholder' => 'width',
+																'right_placeholder' => 'height',
+																'styles'   => array('Soft-crop', 'Hard-crop'),
+																'default'  => array(
+																	'top'  => '600',
+																	'right' => '400',
+																	'style' => esc_html__('Hard-crop', 'eventful'),
+																	'unit' => 'px',
+																),
+																'attributes' => array('min' => 0),
+																'dependency' => array('event_thumb_show|eventful_layout_preset|eventful_slider_thumb_sizes', '==|any|==', 'true|slider|custom', true),
 															),
 															array(
 																'id'       => 'load_2x_image',
@@ -1078,11 +1121,12 @@ class EventfulDisplay
 																'title'   => esc_html__('Alignment', 'eventful'),
 																'desc' => esc_html__('Set the alignment for social media icons.', 'eventful'),
 																'options'    => array(
-																	'left'   => wp_kses(__('<i class="icofont-align-left" title="Left"></i>', 'eventful'), array('i' => array('class' => array()))),
-																	'center' => wp_kses(__('<i class="icofont-align-center" title="Center"></i>', 'eventful'), array('i' => array('class' => array()))),
-																	'right'  => wp_kses(__('<i class="icofont-align-right" title="Right"></i>', 'eventful'), array('i' => array('class' => array()))),
+																	'inherit'   => '<i class="icofont-refresh" title="Left"></i>',
+																	'left'   => '<i class="icofont-align-left" title="Left"></i>',
+																	'center' => '<i class="icofont-align-center" title="Center"></i>',
+																	'right'  => '<i class="icofont-align-right" title="Right"></i>',
 																),
-																'default' => 'left',
+																'default' => 'inherit',
 																'dependency' => array('show_social_media|social_sharing_media', '==|!=', 'true|'),
 															),
 															array(
@@ -1162,7 +1206,7 @@ class EventfulDisplay
 										'type'    => 'image_sizes',
 										'title'   => esc_html__('Thumbnail Size', 'eventful'),
 										'default' => 'custom',
-										'dependency' => array('template_style', '==', 'pre-made'),
+										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'slider|pre-made', true)
 									),
 									array(
 										'id'       => 'thumbnail_custom_size',
@@ -1190,7 +1234,42 @@ class EventfulDisplay
 										'attributes' => array(
 											'min' => 0,
 										),
-										'dependency' => array('template_style|thumbnail_size', '==|==', 'pre-made|custom'),
+										'dependency' => array('eventful_layout_preset|template_style|thumbnail_size', 'not-any|==|==', 'slider|pre-made|custom', true),
+									),
+									array(
+										'id'      => 'slider_thumbnail_size',
+										'type'    => 'image_sizes',
+										'title'   => esc_html__('Slider Thumbnail Size', 'eventful'),
+										'default' => 'full',
+										'dependency' => array('eventful_layout_preset|template_style', 'any|==', 'slider|pre-made', true),
+									),
+									array(
+										'id'       => 'slider_thumbnail_custom_size',
+										'type'     => 'dimensions_advanced',
+										'title'    => esc_html__('Custom Size', 'eventful'),
+										'desc' => esc_html__('Set custom width and height, choose crop style.', 'eventful'),
+										'chosen'   => true,
+										'bottom'   => false,
+										'left'     => false,
+										'color'    => false,
+										'top_icon' => '<i class="icofont-long-arrow-left"></i><i class="icofont-long-arrow-right"></i>',
+										'right_icon' => '<i class="icofont-long-arrow-up"></i><i class="icofont-long-arrow-down"></i>',
+										'top_placeholder' => 'width',
+										'right_placeholder' => 'height',
+										'styles'   => array(
+											'Soft-crop',
+											'Hard-crop',
+										),
+										'default'  => array(
+											'top'  => '600',
+											'right' => '400',
+											'style' => esc_html__('Hard-crop', 'eventful'),
+											'unit' => 'px',
+										),
+										'attributes' => array(
+											'min' => 0,
+										),
+										'dependency' => array('eventful_layout_preset|template_style|slider_thumbnail_size', 'any|==|==', 'slider|pre-made|custom', true),
 									),
 									array(
 										'id'       => 'thumbnail_load_2x',
@@ -1606,7 +1685,7 @@ class EventfulDisplay
 							array(
 								'title' => esc_html__('Load More Pagination', 'eventful'),
 								'icon'  => 'icofont-spinner-alt-5',
-								'dependency' => array('eventful_layout_preset', '!=', 'carousel_layout', true),
+								'dependency' => array('eventful_layout_preset', 'not-any', 'carousel_layout,slider', true),
 								'fields' => array(
 									array(
 										'id'         => 'show_post_pagination',
@@ -1617,7 +1696,7 @@ class EventfulDisplay
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 100,
 										'default'    => true,
-										'dependency' => array('eventful_layout_preset', '!=', 'carousel_layout', true),
+										'dependency' => array('eventful_layout_preset', 'not-any', 'carousel_layout,slider', true),
 									),
 
 									array(

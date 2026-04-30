@@ -48,7 +48,7 @@ if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_
 	$eventful_image_attr = EventfulFunctions::eventful_sized_thumb(
 		$_event_thumb_setting,
 		$event->ID,
-		false
+		$layout
 	);
 	$thumb_url = $eventful_image_attr['src'];
 	if (! empty($thumb_url)) :
@@ -60,7 +60,7 @@ if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_
 
 		$alter_text = EventfulFunctions::eventful_thumb_alter_text($event->ID);
 
-		if ('carousel_layout' !== $layout && $lazy_load && ! is_admin()) {
+		if (('grid_layout' === $layout || 'masonry_layout' === $layout || 'list_layout' === $layout || 'minimal_list' === $layout) && $lazy_load && ! is_admin()) {
 			wp_enqueue_script('eventful-lazy');
 			$image = sprintf(
 				'<img data-eventful_src="%1$s" %5$s class="eventful-lazyload" width="%2$s" height="%3$s" alt="%4$s">',
@@ -71,7 +71,7 @@ if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_
 				$retina_img_attr
 			);
 		} else {
-			$lazy_loading = ('carousel_layout' === $layout && $eventful_lazy_load) ? 'loading="lazy"' : '';
+			$lazy_loading = $eventful_lazy_load ? 'loading="lazy"' : '';
 			$image = sprintf(
 				'<img %6$s %5$s src="%1$s" width="%2$s" height="%3$s" alt="%4$s">',
 				esc_url($thumb_url),
@@ -93,7 +93,7 @@ if (EventfulFunctions::eventful_metabox_value('event_thumb_show', $_event_thumb_
 				--preloader_color: <?php echo esc_attr($preloader_color); ?>;
 			">
 
-			<?php if ($eventful_lazy_load && 'carousel_layout' === $layout) : ?>
+			<?php if ($eventful_lazy_load && in_array($layout, array('carousel_layout', 'slider'), true) && 'ticker' !== $layout) : ?>
 				<div class="swiper-lazy-preloader"
 					style="--swiper-preloader-color: <?php echo esc_attr($preloader_color); ?>"></div>
 			<?php endif; ?>

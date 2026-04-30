@@ -359,7 +359,7 @@ class EventfulLoopHtml
 		$column_mobile = !empty($columns['mobile']) ? $columns['mobile'] : '1';
 
 		$eventful_post_columns = '';
-		if ('carousel_layout' === $layout) {
+		if ('carousel_layout' === $layout || 'slider' === $layout) {
 			$eventful_post_columns .= 'swiper-slide swiper-lazy eventful__carousel_item';
 		} elseif ('minimal_list' === $layout) {
 			$eventful_post_columns = 'ta-col-xs-1 minimal_list';
@@ -402,7 +402,7 @@ class EventfulLoopHtml
 			$item_wrapper_class .= " {$event_thumb_gray_scale}";
 		}
 
-		if (('carousel_layout' === $layout || 'grid_layout' === $layout)) {
+		if (('carousel_layout' === $layout || 'slider' === $layout || 'grid_layout' === $layout)) {
 			echo '<div class="' . esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns)) . '">';
 			if ('custom' === $template_style) {
 				echo '<div class="' . esc_attr($item_wrapper_class) . '" data-id="' . esc_attr($event->ID) . '">';
@@ -441,6 +441,9 @@ class EventfulLoopHtml
 		$wrapper_class = "ta-eventful-section ta-container eventful-wrapper-{$eventful_gl_id}";
 		switch ($layout_preset) {
 			case 'carousel_layout':
+				$wrapper_class .= " eventful__carousel_wrapper{$item_same_height_class}";
+				break;
+			case 'slider':
 				$wrapper_class .= " eventful__carousel_wrapper{$item_same_height_class}";
 				break;
 			case 'grid_layout':
@@ -559,6 +562,7 @@ class EventfulLoopHtml
 
 		$event_inner_padding = "{$event_inner_padding_top}px {$event_inner_padding_right}px {$event_inner_padding_bottom}px {$event_inner_padding_left}px";
 
+		$event_alignment         = isset($options['event_alignment']) ? $options['event_alignment'] : 'left';
 		$content_template_style         = EventfulFunctions::eventful_metabox_value('content_template_style', $options);
 		$eventful_event_background         = isset($options['eventful_event_background']) ? $options['eventful_event_background'] : 'transparent';
 		$eventful_event_background_color         = isset($eventful_event_background['color']) ? $eventful_event_background['color'] : 'transparent';
@@ -619,12 +623,14 @@ class EventfulLoopHtml
 		$style   = EventfulFunctions::eventful_metabox_value('style', $eventful_event_border);
 		$color   = EventfulFunctions::eventful_metabox_value('color', $eventful_event_border);
 		$eventful_event_border = "{$all}px {$style} {$color}";
-		$item_style_var = "--eventful_event_border: $eventful_event_border;--eventful_event_border_radius: $eventful_event_border_radius;--event_inner_padding: $event_inner_padding;$eventful_event_box_shadow_property";
+		$item_style_var = "--eventful_event_border: $eventful_event_border;--eventful_event_border_radius: $eventful_event_border_radius;--event_inner_padding: $event_inner_padding;$eventful_event_box_shadow_property;--eventful_event_alignment: $event_alignment;";
 
 		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;";
 
 		if ($eventful_query) {
 			if ('carousel_layout' === $layout_preset) {
+				include EventfulFunctions::eventful_locate_template('carousel.php');
+			} elseif ('slider' === $layout_preset) {
 				include EventfulFunctions::eventful_locate_template('carousel.php');
 			} elseif ('grid_layout' === $layout_preset) {
 				include EventfulFunctions::eventful_locate_template('grid.php');

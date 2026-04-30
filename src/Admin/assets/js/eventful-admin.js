@@ -94,22 +94,29 @@
       .val();
 
     // Carousel Layout.
-    if (eventful_get_layout_value !== "carousel_layout") {
+    if (
+      eventful_get_layout_value !== "carousel_layout" ||
+      eventful_get_layout_value === "slider"
+    ) {
       $(
-        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
-      ).hide();
-      $(".display_options .eventful-field-section_tab a.section_tab_2").show();
-      $(
-        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
+        ".display_options .eventful-field-section_tab a.section_tab_0",
       ).trigger("click");
-    } else {
-      $(".display_options .eventful-field-section_tab a.section_tab_0").trigger(
-        "click",
-      );
-      $(".display_options .eventful-field-section_tab a.section_tab_2").hide();
+      $(
+        ".display_options .eventful-field-section_tab a.section_tab_2",
+      ).hide();
       $(
         "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
       ).show();
+    } else {
+      $(
+        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
+      ).hide();
+      $(
+        ".display_options .eventful-field-section_tab a.section_tab_2",
+      ).show();
+      $(
+        "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
+      ).trigger("click");
     }
 
     /**
@@ -119,17 +126,10 @@
       var eventful_get_layout_value = $(this).val();
 
       // Carousel Layout.
-      if (eventful_get_layout_value !== "carousel_layout") {
-        $(
-          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
-        ).hide();
-        $(
-          ".display_options .eventful-field-section_tab a.section_tab_2",
-        ).show();
-        $(
-          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
-        ).trigger("click");
-      } else {
+      if (
+        eventful_get_layout_value !== "carousel_layout" ||
+        eventful_get_layout_value === "slider"
+      ) {
         $(
           ".display_options .eventful-field-section_tab a.section_tab_0",
         ).trigger("click");
@@ -139,6 +139,16 @@
         $(
           ".display_options .eventful-field-section_tab a.section_tab_2",
         ).hide();
+      } else {
+        $(
+          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_3",
+        ).hide();
+        $(
+          ".display_options .eventful-field-section_tab a.section_tab_2",
+        ).show();
+        $(
+          "#eventful_view_options .eventful-nav ul li.menu-item_eventful_view_options_1 a",
+        ).trigger("click");
       }
     });
 
@@ -344,9 +354,7 @@
       str = $(this).val();
     });
 
-    var src = $(".theme_style_minimal_list .eventful-fieldset img").attr(
-      "src",
-    );
+    var src = $(".theme_style_minimal_list .eventful-fieldset img").attr("src");
     var result = src.match(/theme\/minimal-list\/(.+)\.webp/);
     src = src.replace(result[1], str);
     $(".theme_style_minimal_list .eventful-fieldset img").attr("src", src);

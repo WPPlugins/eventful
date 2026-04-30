@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, event
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.1.21
+Stable tag: 2.1.22
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 **👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
 
 == Key Features ==
-* **Multiple Layouts** : Create unlimited events sliders, events grids and events minimal layouts across your website
+* **Multiple Layouts** : Create unlimited events sliders, events carousel, events grids and events minimal layouts across your website
 * **Beautiful Event Templates to Start** : 9+ Professionally Pre-designed event templates to setup your event layout quickly.
 * **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
 * Equalize box height for uniform display
@@ -206,6 +206,11 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
 
 == Changelog ==
+= 2.1.22 - 30 April 2026 =
+* Added: Events slider layout including pre-made templates.
+* Added: Content alignment option.
+* Updated: Minor CSS improvements.
+
 = 2.1.21 – 14 April 2026 =
 * Fixed: Issue where the Event "Load More" button loaded a duplicate event.
 
