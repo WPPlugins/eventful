@@ -45,7 +45,7 @@ class Admin
         // $this->eventful_support_submenu();
 
         add_action('admin_menu', array($this, 'eventful_support_submenu'));
-        add_filter('init', array($this, 'register_eventful_post_type'));
+        add_action('init', array($this, 'register_eventful_post_type'));
         add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
         add_action('after_setup_theme', array($this, 'initialize_metabox_configs'));
         new ReviewNotice();

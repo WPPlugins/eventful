@@ -53,7 +53,7 @@ class DBUpdates
             update_option('eventful_first_version', EVENTFUL_VERSION);
         }
         if (false === $activation_date) {
-            update_option('eventful_activation_date', current_time('timestamp'));
+            update_option('eventful_activation_date', time());
         }
 
         if (version_compare($installed_version, EVENTFUL_VERSION, '<')) {
@@ -76,7 +76,7 @@ class DBUpdates
 
         foreach (self::$updates as $version => $path) {
             if (version_compare($installed_version, $version, '<')) {
-                include $path;
+                include EVENTFUL_DIR_PATH . $path;
                 update_option('eventful_version', $version);
             }
         }

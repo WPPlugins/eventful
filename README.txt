@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, event
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.1.22
+Stable tag: 2.1.23
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -206,6 +206,14 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
 
 == Changelog ==
+= 2.1.23 - 05 May 2026 =
+* Fixed: `add_filter` incorrectly used instead of `add_action` for the `init` hook, preventing post type registration in some edge cases.
+* Fixed: `add_shortcode()` called with unsupported extra arguments, causing PHP warnings.
+* Fixed: Deprecated `current_time('timestamp')` replaced with `time()` for WordPress 6.x compatibility.
+* Fixed: Update script included via a relative path, which could cause activation errors depending on server configuration.
+* Fixed: `wp_safe_redirect()` incorrectly wrapped in `exit(wp_kses_post(...))`, causing malformed redirect output.
+* Fixed: Double `json_decode()` with `stripslashes()` in the import function, which caused import failures on PHP 8.
+
 = 2.1.22 - 30 April 2026 =
 * Added: Events slider layout including pre-made templates.
 * Added: Content alignment option.

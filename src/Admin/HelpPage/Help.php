@@ -1050,7 +1050,7 @@ class Help
                                         echo sprintf(esc_html__('14-Day No-Questions-Asked %s', 'eventful'), '<a target="_blank" href="https://themeatelier.net/refund-policy/">' . esc_html__('Refund Policy', 'eventful') . '</a>'); ?>
                                     </span>
                                 </div>
-                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/features"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
+                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/features/"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
                                 <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/#demo"><?php echo esc_html__('Pro Live Demo', 'eventful'); ?></a>
                             </div>
                         </div>

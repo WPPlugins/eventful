@@ -171,8 +171,7 @@ class Import_Export
 		// Don't worry sanitize after JSON decode below.
 		// phpcs:ignore
 		$data         = isset($_POST['shortcode']) ? $_POST['shortcode'] : '';
-		$data         = json_decode(stripslashes($data));
-		$data         = json_decode($data, true);
+		$data         = json_decode(wp_unslash($data), true);
 		$import_value = apply_filters('eventful_allow_import_tags', false);
 		$shortcodes   = $import_value ? $data['shortcode'] : wp_kses_post_deep($data['shortcode']);
 		if (! $data) {

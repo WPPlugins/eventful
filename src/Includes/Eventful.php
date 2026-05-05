@@ -101,7 +101,8 @@ class Eventful
     {
         if (EVENTFUL_BASENAME === $plugin) {
             $redirect_url = admin_url('edit.php?post_type=eventful&page=eventful#get-start');
-            exit(wp_kses_post(wp_safe_redirect($redirect_url)));
+            wp_safe_redirect($redirect_url);
+            exit;
         }
     }
 
