@@ -377,13 +377,13 @@ class Insights {
         $notice .= 'We are using Appsero to collect your data. <a href="' . $policy_url . '">Learn more</a> about how Appsero collects and handle your data.</p>';
 
         echo '<div class="updated"><p>';
-            echo $notice;
+            echo wp_kses_post( $notice );
             echo '</p><p class="submit">';
-            echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . $this->client->eventful_trans( 'Allow' ) . '</a>';
-            echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . $this->client->eventful_trans( 'No thanks' ) . '</a>';
+            echo '&nbsp;<a href="' . esc_url( $optin_url ) . '" class="button-primary button-large">' . esc_html( $this->client->eventful_trans( 'Allow' ) ) . '</a>';
+            echo '&nbsp;<a href="' . esc_url( $optout_url ) . '" class="button-secondary button-large">' . esc_html( $this->client->eventful_trans( 'No thanks' ) ) . '</a>';
         echo '</p></div>';
 
-        echo "<script type='text/javascript'>jQuery('." . $this->client->slug . "-insights-data-we-collect').on('click', function(e) {
+        echo "<script type='text/javascript'>jQuery('." . esc_js( $this->client->slug ) . "-insights-data-we-collect').on('click', function(e) {
                 e.preventDefault();
                 jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
             });
@@ -401,14 +401,14 @@ class Insights {
         if ( isset( $_GET[ $this->client->slug . '_tracker_optin' ] ) && $_GET[ $this->client->slug . '_tracker_optin' ] == 'true' ) {
             $this->optin();
 
-            wp_redirect( remove_query_arg( $this->client->slug . '_tracker_optin' ) );
+            wp_safe_redirect( remove_query_arg( $this->client->slug . '_tracker_optin' ) );
             exit;
         }
 
         if ( isset( $_GET[ $this->client->slug . '_tracker_optout' ] ) && $_GET[ $this->client->slug . '_tracker_optout' ] == 'true' ) {
             $this->optout();
 
-            wp_redirect( remove_query_arg( $this->client->slug . '_tracker_optout' ) );
+            wp_safe_redirect( remove_query_arg( $this->client->slug . '_tracker_optout' ) );
             exit;
         }
     }
@@ -526,22 +526,22 @@ class Insights {
         foreach ( $plugins as $k => $v ) {
             // Take care of formatting the data how we want it.
             $formatted = array();
-            $formatted['name'] = strip_tags( $v['Name'] );
+            $formatted['name'] = wp_strip_all_tags( $v['Name'] );
 
             if ( isset( $v['Version'] ) ) {
-                $formatted['version'] = strip_tags( $v['Version'] );
+                $formatted['version'] = wp_strip_all_tags( $v['Version'] );
             }
 
             if ( isset( $v['Author'] ) ) {
-                $formatted['author'] = strip_tags( $v['Author'] );
+                $formatted['author'] = wp_strip_all_tags( $v['Author'] );
             }
 
             if ( isset( $v['Network'] ) ) {
-                $formatted['network'] = strip_tags( $v['Network'] );
+                $formatted['network'] = wp_strip_all_tags( $v['Network'] );
             }
 
             if ( isset( $v['PluginURI'] ) ) {
-                $formatted['plugin_uri'] = strip_tags( $v['PluginURI'] );
+                $formatted['plugin_uri'] = wp_strip_all_tags( $v['PluginURI'] );
             }
 
             if ( in_array( $k, $active_plugins_keys ) ) {
@@ -736,7 +736,7 @@ class Insights {
         $custom_reasons = apply_filters( 'appsero_custom_deactivation_reasons', [] );
         ?>
 
-<div class="wd-dr-modal" id="<?php echo $this->client->slug; ?>-wd-dr-modal">
+<div class="wd-dr-modal" id="<?php echo esc_attr( $this->client->slug ); ?>-wd-dr-modal">
     <div class="wd-dr-modal-wrap">
         <div class="wd-dr-modal-header">
             <h3><?php $this->client->_etrans( 'Goodbyes are always hard. If you have a moment, please let us know how we can improve.' ); ?>
@@ -744,13 +744,24 @@ class Insights {
         </div>
 
         <div class="wd-dr-modal-body">
+            <?php
+            $allowed_svg = array(
+                'svg'  => array( 'xmlns' => array(), 'width' => array(), 'height' => array(), 'viewbox' => array(), 'fill' => array(), 'stroke' => array(), 'stroke-width' => array(), 'class' => array() ),
+                'g'    => array( 'fill' => array(), 'stroke' => array(), 'class' => array() ),
+                'path' => array( 'd' => array(), 'fill' => array(), 'stroke' => array(), 'stroke-width' => array(), 'fill-rule' => array(), 'clip-rule' => array() ),
+                'rect' => array( 'x' => array(), 'y' => array(), 'width' => array(), 'height' => array(), 'fill' => array(), 'rx' => array(), 'ry' => array() ),
+                'circle' => array( 'cx' => array(), 'cy' => array(), 'r' => array(), 'fill' => array(), 'stroke' => array() ),
+                'polygon' => array( 'points' => array(), 'fill' => array() ),
+                'line'   => array( 'x1' => array(), 'y1' => array(), 'x2' => array(), 'y2' => array(), 'stroke' => array(), 'stroke-width' => array() ),
+            );
+            ?>
             <ul class="wd-de-reasons">
                 <?php foreach ( $reasons as $reason ) { ?>
                 <li data-placeholder="<?php echo esc_attr( $reason['placeholder'] ); ?>">
                     <label>
-                        <input type="radio" name="selected-reason" value="<?php echo $reason['id']; ?>">
-                        <div class="wd-de-reason-icon"><?php echo $reason['icon']; ?></div>
-                        <div class="wd-de-reason-text"><?php echo $reason['text']; ?></div>
+                        <input type="radio" name="selected-reason" value="<?php echo esc_attr( $reason['id'] ); ?>">
+                        <div class="wd-de-reason-icon"><?php echo wp_kses( $reason['icon'], $allowed_svg ); ?></div>
+                        <div class="wd-de-reason-text"><?php echo esc_html( $reason['text'] ); ?></div>
                     </label>
                 </li>
                 <?php } ?>
@@ -760,9 +771,9 @@ class Insights {
                 <?php foreach ( $custom_reasons as $reason ) { ?>
                 <li data-placeholder="<?php echo esc_attr( $reason['placeholder'] ); ?>" data-customreason="true">
                     <label>
-                        <input type="radio" name="selected-reason" value="<?php echo $reason['id']; ?>">
-                        <div class="wd-de-reason-icon"><?php echo $reason['icon']; ?></div>
-                        <div class="wd-de-reason-text"><?php echo $reason['text']; ?></div>
+                        <input type="radio" name="selected-reason" value="<?php echo esc_attr( $reason['id'] ); ?>">
+                        <div class="wd-de-reason-icon"><?php echo wp_kses( $reason['icon'], $allowed_svg ); ?></div>
+                        <div class="wd-de-reason-text"><?php echo esc_html( $reason['text'] ); ?></div>
                     </label>
                 </li>
                 <?php } ?>
@@ -771,11 +782,11 @@ class Insights {
             <div class="wd-dr-modal-reason-input"><textarea></textarea></div>
             <p class="wd-dr-modal-reasons-bottom">
                 <?php
-                       echo sprintf(
-	                       $this->client->eventful_trans( 'We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.'),
+                       echo wp_kses_post( sprintf(
+	                       $this->client->eventful_trans( 'We share your data with <a href="%1$s" target="_blank">Appsero</a> to troubleshoot problems &amp; make product improvements. <a href="%2$s" target="_blank">Learn more</a> about how Appsero handles your data.' ),
 	                       esc_url( 'https://appsero.com/' ),
                            esc_url( 'https://appsero.com/privacy-policy' )
-                       );
+                       ) );
                        ?>
             </p>
         </div>
@@ -793,11 +804,11 @@ class Insights {
 <script type="text/javascript">
 (function($) {
     $(function() {
-        var modal = $('#<?php echo $this->client->slug; ?>-wd-dr-modal');
+        var modal = $('#<?php echo esc_js( $this->client->slug ); ?>-wd-dr-modal');
         var deactivateLink = '';
 
         // Open modal
-        $('#the-list').on('click', 'a.<?php echo $this->client->slug; ?>-deactivate-link', function(e) {
+        $('#the-list').on('click', 'a.<?php echo esc_js( $this->client->slug ); ?>-deactivate-link', function(e) {
             e.preventDefault();
 
             modal.addClass('modal-active');

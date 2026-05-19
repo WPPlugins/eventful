@@ -6263,3 +6263,14 @@ img.theme_preview{
 .eventful_tools_page .eventful-header-right{
   display: none;
 }
+.eventful_sub_preset {
+  border-top: unset !important;
+  padding-top: 0 !important;
+  padding-bottom: 25px !important;
+}
+.eventful_sub_preset .eventful-fieldset {
+  margin-top: 10px !important;
+}
+.eventful_sub_preset img {
+  max-height: 75px !important;
+}

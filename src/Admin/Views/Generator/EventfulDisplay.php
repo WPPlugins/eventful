@@ -366,7 +366,7 @@ class EventfulDisplay
 																'attributes' => array(
 																	'min' => 0,
 																),
-																'dependency' => array('event_thumb_show|eventful_layout_preset|eventful_thumb_sizes', '==|not-any|==', 'true|slider|custom'),
+																'dependency' => array('event_thumb_show|eventful_layout_preset|eventful_thumb_sizes', '==|not-any|==', 'true|slider|custom', true),
 															),
 															array(
 																'id'      => 'eventful_slider_thumb_sizes',
@@ -1683,7 +1683,7 @@ class EventfulDisplay
 								),
 							),
 							array(
-								'title' => esc_html__('Load More Pagination', 'eventful'),
+								'title' => esc_html__('Pagination', 'eventful'),
 								'icon'  => 'icofont-spinner-alt-5',
 								'dependency' => array('eventful_layout_preset', 'not-any', 'carousel_layout,slider', true),
 								'fields' => array(

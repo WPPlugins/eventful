@@ -14,42 +14,42 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-$g_option                  = get_option('eventful_settings');
-$responsive_screen_setting = isset($g_option['responsive_screen_setting']) ? $g_option['responsive_screen_setting'] : '';
-$desktop_screen_size           = isset($responsive_screen_setting['desktop']) ? $responsive_screen_setting['desktop'] : '1200';
-$tablet_screen_size            = isset($responsive_screen_setting['tablet']) ? $responsive_screen_setting['tablet'] : '992';
-$mobile_land_screen_size       = isset($responsive_screen_setting['mobile_landscape']) ? $responsive_screen_setting['mobile_landscape'] : '768';
-$mobile_screen_size            = isset($responsive_screen_setting['mobile']) ? $responsive_screen_setting['mobile'] : '576';
-$template_style = isset($options['template_style']) ? $options['template_style'] : 'custom';
-if ($template_style === 'custom') {
-	$eventful_event_title            = isset($event_content_sorter['eventful_event_title']) ? $event_content_sorter['eventful_event_title'] : '';
-	$event_title_length     = isset($eventful_event_title['eventful_title_length']) ? $eventful_event_title['eventful_title_length'] : '';
-	$event_title_length_limit = isset($event_title_length['all']) ? $event_title_length['all'] : '20';
-	$event_title_length_unit = isset($event_title_length['unit']) ? $event_title_length['unit'] : 'words';
+$eventful_g_option                  = get_option( 'eventful_settings' );
+$eventful_responsive_screen_setting = isset( $eventful_g_option['responsive_screen_setting'] ) ? $eventful_g_option['responsive_screen_setting'] : '';
+$eventful_desktop_screen_size       = isset( $eventful_responsive_screen_setting['desktop'] ) ? $eventful_responsive_screen_setting['desktop'] : '1200';
+$eventful_tablet_screen_size        = isset( $eventful_responsive_screen_setting['tablet'] ) ? $eventful_responsive_screen_setting['tablet'] : '992';
+$eventful_mobile_land_screen_size   = isset( $eventful_responsive_screen_setting['mobile_landscape'] ) ? $eventful_responsive_screen_setting['mobile_landscape'] : '768';
+$eventful_mobile_screen_size        = isset( $eventful_responsive_screen_setting['mobile'] ) ? $eventful_responsive_screen_setting['mobile'] : '576';
+$eventful_template_style            = isset( $options['template_style'] ) ? $options['template_style'] : 'custom';
+if ( $eventful_template_style === 'custom' ) {
+	$eventful_event_title             = isset( $event_content_sorter['eventful_event_title'] ) ? $event_content_sorter['eventful_event_title'] : '';
+	$eventful_event_title_length      = isset( $eventful_event_title['eventful_title_length'] ) ? $eventful_event_title['eventful_title_length'] : '';
+	$eventful_event_title_length_limit = isset( $eventful_event_title_length['all'] ) ? $eventful_event_title_length['all'] : '20';
+	$eventful_event_title_length_unit  = isset( $eventful_event_title_length['unit'] ) ? $eventful_event_title_length['unit'] : 'words';
 
-	$eventful_event_content            = isset($event_content_sorter['eventful_event_content']) ? $event_content_sorter['eventful_event_content'] : '';
-	$event_content_length     = isset($eventful_event_content['eventful_content_length']) ? $eventful_event_content['eventful_content_length'] : '';
-	$event_content_length_limit = isset($event_content_length['all']) ? $event_content_length['all'] : '20';
-	$event_content_length_unit = isset($event_content_length['unit']) ? $event_content_length['unit'] : 'words';
+	$eventful_event_content             = isset( $event_content_sorter['eventful_event_content'] ) ? $event_content_sorter['eventful_event_content'] : '';
+	$eventful_event_content_length      = isset( $eventful_event_content['eventful_content_length'] ) ? $eventful_event_content['eventful_content_length'] : '';
+	$eventful_event_content_length_limit = isset( $eventful_event_content_length['all'] ) ? $eventful_event_content_length['all'] : '20';
+	$eventful_event_content_length_unit  = isset( $eventful_event_content_length['unit'] ) ? $eventful_event_content_length['unit'] : 'words';
 }
 ?>
 <style>
 	<?php
-	if ($template_style === 'custom') {
-		if ($event_title_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item--title a {
+	if ( $eventful_template_style === 'custom' ) {
+		if ( $eventful_event_title_length_unit === 'lines' ) { ?>#eventful_<?php echo esc_attr( $eventful_gl_id . ' ' ); ?>.eventful__item--title a {
 		overflow: hidden;
 		display: -webkit-box;
-		-webkit-line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
-		line-clamp: <?php echo esc_attr($event_title_length_limit); ?>;
+		-webkit-line-clamp: <?php echo esc_attr( $eventful_event_title_length_limit ); ?>;
+		line-clamp: <?php echo esc_attr( $eventful_event_title_length_limit ); ?>;
 		-webkit-box-orient: vertical;
 	}
 
 	<?php }
-		if ($event_content_length_unit === 'lines') { ?>#eventful_<?php echo esc_attr($eventful_gl_id . ' '); ?>.eventful__item__content {
+		if ( $eventful_event_content_length_unit === 'lines' ) { ?>#eventful_<?php echo esc_attr( $eventful_gl_id . ' ' ); ?>.eventful__item__content {
 		overflow: hidden;
 		display: -webkit-box;
-		-webkit-line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
-		line-clamp: <?php echo esc_attr($event_content_length_limit); ?>;
+		-webkit-line-clamp: <?php echo esc_attr( $eventful_event_content_length_limit ); ?>;
+		line-clamp: <?php echo esc_attr( $eventful_event_content_length_limit ); ?>;
 		-webkit-box-orient: vertical;
 	}
 
@@ -60,10 +60,10 @@ if ($template_style === 'custom') {
 
 <div id="eventful_<?php echo esc_attr($eventful_gl_id); ?>" class="<?php self::eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class); ?>" <?php self::wrapper_data($pagination_type, $pagination_type_mobile, $eventful_gl_id); ?> data-lang="<?php echo esc_attr($ta_eventful_lang); ?>"
 	style="
---desktop_screen_size: <?php echo esc_attr($desktop_screen_size); ?>px;
---tablet_screen_size: <?php echo esc_attr($tablet_screen_size); ?>px;
---mobile_land_screen_size: <?php echo esc_attr($mobile_land_screen_size); ?>px;
---mobile_screen_size: <?php echo esc_attr($mobile_screen_size); ?>px;
+--desktop_screen_size: <?php echo esc_attr( $eventful_desktop_screen_size ); ?>px;
+--tablet_screen_size: <?php echo esc_attr( $eventful_tablet_screen_size ); ?>px;
+--mobile_land_screen_size: <?php echo esc_attr( $eventful_mobile_land_screen_size ); ?>px;
+--mobile_screen_size: <?php echo esc_attr( $eventful_mobile_screen_size ); ?>px;
 --margin_between_event_half: <?php echo esc_attr($margin_between_event_half); ?>px;
 ">
 	<?php

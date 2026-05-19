@@ -1,11 +1,11 @@
-===  Events Slider, Events Carousel, Events Grid and Events Filter Bar for The Events Calendar – Eventful ===
+===  Events Slider, Events Carousel, Events Grid, Events Timeline and Events Filter Bar for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
-Tags: events, events grid, the events calendar, event calendar, event
+Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.0
 Tested up to: 7.0
-Requires PHP: 7.2
-Stable tag: 2.1.23
+Requires PHP: 7.4
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 
 **Key Highlights:**
 - Works with the free version of The Events Calendar
-- Display events in sliders, carousels, grids, and lists
+- Display events in sliders, carousels, grids, lists, and timelines
 - Mobile-friendly, responsive layouts for all screen sizes
 - Easy to configure with a simple and intuitive settings panel
 - Shortcode and block support for flexible placement
@@ -30,7 +30,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 **👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
 
 == Key Features ==
-* **Multiple Layouts** : Create unlimited events sliders, events carousel, events grids and events minimal layouts across your website
+* **Multiple Layouts** : Create unlimited events sliders, events carousels, events grids, events minimal list, and vertical timeline layouts across your website
 * **Beautiful Event Templates to Start** : 9+ Professionally Pre-designed event templates to setup your event layout quickly.
 * **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
 * Equalize box height for uniform display
@@ -102,6 +102,8 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 * **[Events Grid](https://wpeventful.com/events-grid/)**
 * **[Events Masonry](https://wpeventful.com/events-masonry/)**
 * **[Events List](https://wpeventful.com/events-list/)**
+* **[Events Timeline](https://wpeventful.com/events-timeline/)**
+* **[Vertical Timeline](https://wpeventful.com/vertical-timeline/)**
 * **[Events Filter Bar](https://wpeventful.com/ajax-live-filter/)**
 * **[Events Live Search](https://wpeventful.com/ajax-events-search/)**
 * **[Events Content Positions](https://wpeventful.com/event-content-positions/)**
@@ -191,21 +193,30 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 2. Event slider for WordPress – showcase featured events with responsive design and modern UI.
 3. Event grid with category filter – organize events by type, tags, and date.
 4. Minimal event list layouts – clean and professional event listing styles with filter support.
-5. Manage event layouts easily – generate shortcodes for grid, carousel, slider, and list views.
-6. Powerful event filtering options – filter events by category, tags, date, and keywords.
-7. Customize event layout design – control columns, spacing, colors, and card styles.
-8. Drag-and-drop event template builder – customize event title, image, meta, and content layout.
-9. Pre-made event templates – quickly create event listings with ready-made professional designs.
-10. Advanced carousel settings – autoplay, speed control, infinite loop, and responsive behavior.
-11. Customize carousel navigation – control arrows, position, icons, and styling for event sliders.
-12. Flexible pagination options – choose dots or numbers with full color and dynamic pagination control.
-13. Advanced carousel behavior – enable touch swipe, drag support, keyboard navigation, and adaptive height.
-14. Event detail page control – choose link behavior, popup options, and target settings for event pages.
-15. Full typography control – customize fonts, sizes, spacing, and styles for event titles and content.
-16. Customize event colors easily – control buttons, filters, links, and social icon styles.
-17. Import and export layouts – easily migrate event layouts and shortcodes between websites.
+5. Vertical timeline layout for events – display events chronologically with date badges, timeline line color, dot color, and optional month/year separators.
+6. Manage event layouts easily – generate shortcodes for grid, carousel, slider, and list views.
+7. Powerful event filtering options – filter events by category, tags, date, and keywords.
+8. Customize event layout design – control columns, spacing, colors, and card styles.
+9. Drag-and-drop event template builder – customize event title, image, meta, and content layout.
+10. Pre-made event templates – quickly create event listings with ready-made professional designs.
+11. Advanced carousel settings – autoplay, speed control, infinite loop, and responsive behavior.
+12. Customize carousel navigation – control arrows, position, icons, and styling for event sliders.
+13. Flexible pagination options – choose dots or numbers with full color and dynamic pagination control.
+14. Advanced carousel behavior – enable touch swipe, drag support, keyboard navigation, and adaptive height.
+15. Event detail page control – choose link behavior, popup options, and target settings for event pages.
+16. Full typography control – customize fonts, sizes, spacing, and styles for event titles and content.
+17. Customize event colors easily – control buttons, filters, links, and social icon styles.
+18. Import and export layouts – easily migrate event layouts and shortcodes between websites.
+
 
 == Changelog ==
+= 2.2.0 - 19 May 2026 =
+* Added: Vertical Timeline layout with month/year separator, timeline line and dot color controls, and date badge color.
+* Added: Carousel Style sub-picker (Standard available free; Ticker, Center, and Multi Row available in Pro).
+* Fixed: Load More pagination now correctly continues the left/right alternation for the Timeline layout when events per page is odd.
+* Updated: DB migration to convert legacy `event_type_time` filter data to the unified `eventful_event_type` meta key.
+* Updated: Admin panel CSS for sub-preset layout pickers.
+
 = 2.1.23 - 05 May 2026 =
 * Fixed: `add_filter` incorrectly used instead of `add_action` for the `init` hook, preventing post type registration in some edge cases.
 * Fixed: `add_shortcode()` called with unsupported extra arguments, causing PHP warnings.

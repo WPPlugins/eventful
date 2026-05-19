@@ -115,7 +115,7 @@ class Admin
         // Review notice CSS
         wp_enqueue_style('eventful-review-notice', EVENTFUL_DIR_URL . 'src/Admin/assets/css/review-notice' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
         wp_enqueue_style('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-        wp_enqueue_script('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array(), EVENTFUL_VERSION, 'all');
+        wp_enqueue_script('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array(), EVENTFUL_VERSION, true);
     }
 
 

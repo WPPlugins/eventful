@@ -560,7 +560,7 @@ if (! class_exists('Eventful')) {
             $fonts[] = $family . ((! empty($styles)) ? ':' . implode(',', $styles) : '');
           }
 
-          wp_enqueue_script('eventful-google-web-fonts', esc_url('//ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js'), array(), null);
+          wp_enqueue_script('eventful-google-web-fonts', EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/js/webfont.js', array(), '1.6.26', false);
 
           wp_localize_script('eventful-google-web-fonts', 'WebFontConfig', array('google' => array('families' => $fonts)));
         }

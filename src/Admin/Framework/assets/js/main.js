@@ -206,6 +206,9 @@
         $sections = $nav.parent().find(".eventful-section"),
         $last;
 
+      var postId = $("#post_ID").val() || "default";
+      var storageKey = "eventful_active_tab_" + postId;
+
       $links.each(function (index) {
         $(this).on("click", function (e) {
           e.preventDefault();
@@ -225,10 +228,21 @@
           $section.eventful_reload_script();
 
           $last = $section;
+
+          try { sessionStorage.setItem(storageKey, index); } catch (e) {}
         });
       });
 
-      $links.first().trigger("click");
+      var savedIndex = 0;
+      try {
+        var stored = sessionStorage.getItem(storageKey);
+        if (stored !== null) {
+          savedIndex = parseInt(stored, 10) || 0;
+        }
+      } catch (e) {}
+      if (savedIndex >= $links.length) savedIndex = 0;
+
+      $links.eq(savedIndex).trigger("click");
     });
   };
 

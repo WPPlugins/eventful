@@ -144,7 +144,7 @@ EventfulFunctions::eventful_thumb_meta(
     $theme_style,
     $options
 );
-echo ob_get_clean();
+echo wp_kses_post( ob_get_clean() );
 
 echo '</div>';
 echo '<div class="event__wrapper">';
@@ -158,19 +158,19 @@ echo '<div class="event__title"><h2><a href="' . esc_url($event_link) . '">' . w
 echo '<div class="event__content">' . wp_kses($eventful_post_content, EventfulFunctions::allowed_tags()) . '</div>';
 if (!empty($venue_details)) {
     if (!empty($google_map_link)) {
-        $venue_details .= '<a href="' . esc_url($google_map_link) . '" target="_blank" rel="nofollow noopener">' . esc_html__(' + Google Map', 'eventful-pro') . '</a>';
+        $venue_details .= '<a href="' . esc_url($google_map_link) . '" target="_blank" rel="nofollow noopener">' . esc_html__(' + Google Map', 'eventful') . '</a>';
     }
     echo '<div class="event__venue"><i class="icofont-google-map"></i><span class="venue_content">' . wp_kses_post($venue_details) . '</span></div>';
 }
 
 echo '<div class="event__buttons event_price_' . esc_attr($event_price_position) . '">';
 if (in_array($event_price_position, ['before_read_more', 'left_side'], true) && $event_price_display) {
-    echo EventfulFunctions::event_price_content($event_price, $event->ID);
+    echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }
 $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'eventful');
 echo '<a class="event__btn" target="_self" href="' . esc_url($event_link) . '">' . esc_html($read_more_label) . '</a>';
 if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {
-    echo EventfulFunctions::event_price_content($event_price, $event->ID);
+    echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }
 echo '</div>';
 echo '</div></div>';

@@ -195,12 +195,12 @@ if (!empty($venue_details)) {
 
 echo '<div class="event__buttons event_price_' . esc_attr($event_price_position) . '">';
 if (in_array($event_price_position, ['before_read_more', 'left_side'], true) && $event_price_display) {
-    echo EventfulFunctions::event_price_content($event_price, $event->ID);
+    echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }
 $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'eventful');
 echo '<a class="event__btn" target="_self" href="' . esc_url($event_link) . '">' . esc_html($read_more_label) . '</a>';
 if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {
-    echo EventfulFunctions::event_price_content($event_price, $event->ID);
+    echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }
 echo '</div>';
 echo '</div></div>';

@@ -79,7 +79,7 @@ if (is_array($advanced_filter)) {
 			$margin_between_filter = isset($eventful_filter_options['margin_between_filter']['all']) ? $eventful_filter_options['margin_between_filter']['all'] : 20;
 			$margin_between_filter_half = $margin_between_filter / 2;
 		?>
-			<div class="eventful__filter_bar ta-row" style="--margin_between_event: <?= esc_attr($margin_between_filter) ?>px;--margin_between_event_half: <?= esc_attr($margin_between_filter_half) ?>px;">
+			<div class="eventful__filter_bar ta-row" style="--margin_between_event: <?php echo esc_attr( $margin_between_filter ); ?>px;--margin_between_event_half: <?php echo esc_attr( $margin_between_filter_half ); ?>px;">
 				<?php $allowed_tags = array(
 					'div'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
 					'i'     => array('class' => array()),

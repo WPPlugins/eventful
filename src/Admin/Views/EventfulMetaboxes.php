@@ -10,6 +10,7 @@ use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulCarousel;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulTypography;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulShortcode;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDetailSettings;
+use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulTimeline;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -87,6 +88,7 @@ class EventfulMetaboxes
 		EventfulFilterPost::section($prefix);
 		EventfulDisplay::section($prefix);
 		EventfulCarousel::section($prefix);
+		EventfulTimeline::section($prefix);
 		EventfulDetailSettings::section($prefix);
 		EventfulTypography::section($prefix);
 	}

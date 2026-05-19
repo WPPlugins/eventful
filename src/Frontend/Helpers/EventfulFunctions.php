@@ -804,7 +804,7 @@ class EventfulFunctions
 					}
 				}
 
-				echo implode(', ', $term_links);
+				echo wp_kses_post( implode( ', ', $term_links ) );
 			} else {
 				$first = reset($terms);
 
@@ -922,7 +922,7 @@ class EventfulFunctions
 		$html = implode("\n", $html);
 
 		if ($echo) {
-			echo $html;
+			echo wp_kses_post( $html );
 		}
 
 		return $html;

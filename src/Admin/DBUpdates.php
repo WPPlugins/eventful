@@ -25,6 +25,7 @@ class DBUpdates
      */
     private static $updates = array(
         '2.0.0' => 'updates/update-2.0.0.php',
+        '2.2.0' => 'updates/update-2.2.0.php',
     );
     
     /**

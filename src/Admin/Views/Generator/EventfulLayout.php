@@ -59,23 +59,10 @@ class EventfulLayout
 								'text'  => esc_html__('Minimal List', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/',
 							),
-							'ticker'  => array(
-								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/ticker.svg',
-								'text'  => esc_html__('Ticker', 'eventful'),
-								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-ticker-carousel/',
-								'pro_only'        => true,
-							),
-							'center'  => array(
-								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/centered.svg',
-								'text'  => esc_html__('Center Carousel', 'eventful'),
-								'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/',
-								'pro_only'        => true,
-							),
-							'multi-rows'  => array(
-								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/multi-row.svg',
-								'text'  => esc_html__('Multi Row Carousel', 'eventful'),
-								'option_demo_url' => EVENTFUL_DEMO_URL . 'multi-row-carousel/',
-								'pro_only'        => true,
+							'timeline'  => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/timeline.svg',
+								'text'  => esc_html__('Timeline', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-timeline/',
 							),
 							'masonry_layout'      => array(
 								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/masonry.svg',
@@ -91,6 +78,60 @@ class EventfulLayout
 							),
 						),
 						'default' => 'carousel_layout',
+					),
+					array(
+						'id'         => 'timeline_style',
+						'type'       => 'layout_preset',
+						'title'      => esc_html__('Timeline Style', 'eventful'),
+						'class'      => 'eventful_sub_preset',
+						'options'    => array(
+							'vertical'   => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/timeline.svg',
+								'text'            => esc_html__('Vertical', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/',
+							),
+							'horizontal' => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/horizontal-timeline.svg',
+								'text'            => esc_html__('Horizontal', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'horizontal-timeline/',
+								'pro_only'        => true,
+							),
+						),
+						'default'    => 'vertical',
+						'dependency' => array('eventful_layout_preset', '==', 'timeline'),
+					),
+					array(
+						'id'         => 'carousel_style',
+						'type'       => 'layout_preset',
+						'title'      => esc_html__('Carousel Style', 'eventful'),
+						'class'      => 'eventful_sub_preset',
+						'options'    => array(
+							'standard'  => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/carousel.svg',
+								'text'            => esc_html__('Standard', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/',
+							),
+							'ticker'    => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/ticker.svg',
+								'text'            => esc_html__('Ticker', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-ticker-carousel/',
+								'pro_only'        => true,
+							),
+							'center'    => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/centered.svg',
+								'text'            => esc_html__('Center', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/',
+								'pro_only'        => true,
+							),
+							'multi_row' => array(
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/multi-row.svg',
+								'text'            => esc_html__('Multi Row', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'multi-row-carousel/',
+								'pro_only'        => true,
+							),
+						),
+						'default'    => 'standard',
+						'dependency' => array('eventful_layout_preset', '==', 'carousel_layout'),
 					),
 				), // End of fields array.
 			)

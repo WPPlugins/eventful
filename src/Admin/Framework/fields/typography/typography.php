@@ -476,7 +476,7 @@ if ( ! class_exists( 'EventfulField_typography' ) ) {
 
 				Eventful::include_plugin_file( 'fields/typography/google-fonts.php' );
 
-				wp_enqueue_script( 'eventful-webfont-loader', 'https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js', array( 'eventful' ), '1.6.28', true );
+				wp_enqueue_script( 'eventful-webfont-loader', EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/js/webfont.js', array( 'eventful' ), '1.6.26', true );
 
 				$webfonts = array();
 

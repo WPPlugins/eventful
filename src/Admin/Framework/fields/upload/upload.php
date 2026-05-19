@@ -50,7 +50,7 @@ if ( ! class_exists( 'EventfulField_upload' ) ) {
 
       echo '<div class="eventful--wrap">';
       echo '<input type="text" name="'. esc_attr( $this->field_name() ) .'" value="'. esc_attr( $this->value ) .'"'. wp_kses_post($this->field_attributes()) .'/>';
-      echo '<a href="#" class="button button-primary eventful--button" data-library="'. esc_attr( $library ) .'">'. $args['button_title'] .'</a>';
+      echo '<a href="#" class="button button-primary eventful--button" data-library="'. esc_attr( $library ) .'">'. esc_html( $args['button_title'] ) .'</a>';
       echo '<a href="#" class="button button-secondary eventful-warning-primary eventful--remove'. esc_attr( $hidden ) .'">'. wp_kses_post($args['remove_title']) .'</a>';
       echo '</div>';
 

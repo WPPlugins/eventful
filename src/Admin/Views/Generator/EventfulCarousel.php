@@ -161,31 +161,31 @@ class EventfulCarousel
 									array(
 										'id'         => 'slider_style',
 										'type'       => 'layout_preset',
-										'title'      => esc_html__('Slider Style', 'eventful-pro'),
-										'subtitle' => esc_html__('Select how slides transition between each other (e.g., fade, cube, or flip).', 'eventful-pro'),
+										'title'      => esc_html__('Slider Style', 'eventful'),
+										'subtitle' => esc_html__('Select how slides transition between each other (e.g., fade, cube, or flip).', 'eventful'),
 										'options'    => array(
 											'slide'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/slider.svg',
-												'text'  => esc_html__('Slide', 'eventful-pro'),
+												'text'  => esc_html__('Slide', 'eventful'),
 											),
 											'fade'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/fade.svg',
-												'text'  => esc_html__('Fade', 'eventful-pro'),
+												'text'  => esc_html__('Fade', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'coverflow'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/coverflow.svg',
-												'text'  => esc_html__('Cover Flow', 'eventful-pro'),
+												'text'  => esc_html__('Cover Flow', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'cube'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/cube.svg',
-												'text'  => esc_html__('Cube', 'eventful-pro'),
+												'text'  => esc_html__('Cube', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'flip'  => array(
 												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/flip.svg',
-												'text'  => esc_html__('Flip', 'eventful-pro'),
+												'text'  => esc_html__('Flip', 'eventful'),
 												'pro_only'	=> true,
 											),
 										),

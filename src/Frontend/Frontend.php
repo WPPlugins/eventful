@@ -227,7 +227,8 @@ class Frontend
 			);
 		}
 		$eventful_query           = new \WP_Query($query_args);
-		EventfulLoopHtml::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id);
+		$start_count = isset($offset) ? (int) $offset + 1 : 1;
+		EventfulLoopHtml::eventful_get_posts($options, $layout_preset, $event_content_sorter, $eventful_query->posts, $views_id, $start_count);
 		die();
 	}
 

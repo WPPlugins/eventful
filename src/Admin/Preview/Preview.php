@@ -312,7 +312,7 @@ class Preview
 
 		// Enqueue Google fonts.
 		if (! empty($enqueue_fonts)) {
-			echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=' . implode('|', array_merge(...$enqueue_fonts)) . '" media="all">';
+			echo '<link rel="stylesheet" href="' . esc_url( 'https://fonts.googleapis.com/css?family=' . implode( '|', array_merge( ...$enqueue_fonts ) ) ) . '" media="all">';
 		}
 ?>
 		<div class="eventful_preview_header">

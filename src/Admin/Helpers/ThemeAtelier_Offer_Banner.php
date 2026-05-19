@@ -62,26 +62,20 @@ class ThemeAtelier_Offer_Banner {
 
 		// Define offer durations.
 		$offers = array(
-			'new_year'     => array(
-				'id'    => 'new_year_2026',
-				'start' => strtotime( '2025-12-20 00:00:00' ),
-				'end'   => strtotime( '2026-01-15 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/eventful-ny-banner.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=new_year_2026',
-			),
-			'spring'     => array(
-				'id'    => 'spring_2026',
-				'start' => strtotime( '2026-04-01 00:00:00' ),
-				'end'   => strtotime( '2026-04-31 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/eventful-spring-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=spring_2026',
-			),
-						'growth_sale'     => array(
+			'growth_sale'     => array(
 				'id'    => 'may_2026',
 				'start' => strtotime( '2026-05-01 00:00:00' ),
 				'end'   => strtotime( '2026-05-31 23:59:59' ),
 				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/growth-sale.svg',
 				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=may_2026',
+			),
+
+			'mid_year_sale'     => array(
+				'id'    => 'mid_year_2026',
+				'start' => strtotime( '2026-06-01 00:00:00' ),
+				'end'   => strtotime( '2026-06-30 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mid-year-mega-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mid_year_2026',
 			),
 
 			

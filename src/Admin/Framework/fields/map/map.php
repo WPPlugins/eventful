@@ -56,7 +56,7 @@ if ( ! class_exists( 'EventfulField_map' ) ) {
         echo '<div class="eventful--address-field" data-address-field="'. esc_attr( $args['address_field'] ) .'"></div>';
       }
 
-      echo '<div class="eventful--map-osm-wrap"><div class="eventful--map-osm" data-map="'. esc_attr( wp_json_encode( $settings ) ) .'"'. wp_kses_psot($style_attr) .'></div></div>';
+      echo '<div class="eventful--map-osm-wrap"><div class="eventful--map-osm" data-map="'. esc_attr( wp_json_encode( $settings ) ) .'"'. wp_kses_post($style_attr) .'></div></div>';
 
       echo '<div class="eventful--map-inputs">';
 

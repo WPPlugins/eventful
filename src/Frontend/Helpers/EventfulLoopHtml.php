@@ -115,7 +115,7 @@ class EventfulLoopHtml
 			ob_start();
 			include EventfulFunctions::eventful_locate_template('item/event-meta.php');
 			$item_meta = apply_filters('eventful_item_meta', ob_get_clean());
-			echo $item_meta;
+			echo wp_kses_post( $item_meta );
 		}
 	}
 
@@ -334,10 +334,25 @@ class EventfulLoopHtml
 	 * @param int   $view_id Shortcode ID.
 	 * @return void
 	 */
-	public static function eventful_get_posts($options, $layout, $sorter, $eventful_query, $view_id)
+	public static function eventful_get_posts($options, $layout, $sorter, $eventful_query, $view_id, $start_count = 1)
 	{
-		$eventful_count = 1;
+		$eventful_count            = (int) $start_count > 0 ? (int) $start_count : 1;
+		$timeline_show_month_sep   = ('timeline' === $layout) ? (isset($options['timeline_show_month_separator']) ? $options['timeline_show_month_separator'] : '') : '';
+		$vertical_timeline_style   = isset($options['vertical_timeline_style']) ? $options['vertical_timeline_style'] : 'style_01';
+		$show_separator            = ('timeline' === $layout && !empty($timeline_show_month_sep));
+		$prev_month_year           = '';
+
 		foreach ($eventful_query as $key => $event) {
+			if ($show_separator) {
+				$current_month_year = tribe_get_start_date($event->ID, false, 'M Y');
+				if ($current_month_year !== $prev_month_year) {
+					echo '<div class="timeline-month-separator"><span>' . esc_html($current_month_year) . '</span></div>';
+					$prev_month_year = $current_month_year;
+					if (in_array($vertical_timeline_style, array('style_02', 'style_03'), true)) {
+						$eventful_count = 1;
+					}
+				}
+			}
 			self::eventful_post_loop($options, $layout, $sorter, $eventful_count, $view_id, $event);
 			$eventful_count++;
 		}
@@ -363,6 +378,8 @@ class EventfulLoopHtml
 			$eventful_post_columns .= 'swiper-slide swiper-lazy eventful__carousel_item';
 		} elseif ('minimal_list' === $layout) {
 			$eventful_post_columns = 'ta-col-xs-1 minimal_list';
+		} elseif ('timeline' === $layout) {
+			$eventful_post_columns = 'ta-col-xs-1 timeline_layout';
 		} else {
 			$eventful_post_columns .= " ta-col-xs-$column_mobile ta-col-sm-$column_mobile_landscape ta-col-md-$column_tablet ta-col-lg-$column_desktop ta-col-xl-$column_lg_desktop";
 		}
@@ -426,6 +443,19 @@ class EventfulLoopHtml
 				include EventfulFunctions::eventful_locate_template('theme/minimal-list/' . esc_attr($theme_style_minimal_list) . '.php');
 			}
 			echo '</div>';
+		} else if ('timeline' === $layout) {
+			$position_class = ($eventful_count % 2 !== 0) ? 'timeline-left' : 'timeline-right';
+			echo '<div class="' . esc_attr(self::eventful_post_responsive_columns($layout, $number_of_columns) . ' ' . $position_class) . '">';
+			if ('custom' === $template_style) {
+				echo '<div class="' . esc_attr($item_wrapper_class) . '" data-id="' . esc_attr($event->ID) . '">';
+				self::eventful_post_content_with_thumb($sorter, $layout, $scode_id, $event, $options);
+				echo '</div>';
+			} else {
+				if ($theme_style) {
+					include EventfulFunctions::eventful_locate_template('theme/grid/' . esc_attr($theme_style) . '.php');
+				}
+			}
+			echo '</div>';
 		}
 	}
 
@@ -447,6 +477,9 @@ class EventfulLoopHtml
 				$wrapper_class .= " eventful__carousel_wrapper{$item_same_height_class}";
 				break;
 			case 'grid_layout':
+				$wrapper_class .= $item_same_height_class;
+				break;
+			case 'timeline':
 				$wrapper_class .= $item_same_height_class;
 				break;
 		}
@@ -627,6 +660,15 @@ class EventfulLoopHtml
 
 		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;";
 
+		if ('timeline' === $layout_preset) {
+			$timeline_date_badge_color = EventfulFunctions::eventful_metabox_value('date_badge_color', $options, '#1e1e2f');
+			$timeline_line_thickness   = EventfulFunctions::eventful_metabox_value('timeline_line_thickness', $options, array('all' => 5));
+			$timeline_line_thickness   = isset($timeline_line_thickness['all']) ? $timeline_line_thickness['all'] . 'px' : '5px';
+			$timeline_line_color       = EventfulFunctions::eventful_metabox_value('timeline_line_color', $options, '#1e1e2f');
+			$timeline_event_dot_color  = EventfulFunctions::eventful_metabox_value('event_dot_color', $options, '#1e1e2f');
+			$item_style_var .= "--date_badge_color: {$timeline_date_badge_color};--timeline_line_thickness: {$timeline_line_thickness};--timeline_line_color: {$timeline_line_color};--event_dot_color: {$timeline_event_dot_color};";
+		}
+
 		if ($eventful_query) {
 			if ('carousel_layout' === $layout_preset) {
 				include EventfulFunctions::eventful_locate_template('carousel.php');
@@ -636,6 +678,8 @@ class EventfulLoopHtml
 				include EventfulFunctions::eventful_locate_template('grid.php');
 			} elseif ('minimal_list' === $layout_preset) {
 				include EventfulFunctions::eventful_locate_template('list.php');
+			} elseif ('timeline' === $layout_preset) {
+				include EventfulFunctions::eventful_locate_template('timeline.php');
 			} else {
 				include EventfulFunctions::eventful_locate_template('carousel.php');
 			}
