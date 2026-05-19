@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-19 06:57+0000\n"
+"POT-Creation-Date: 2026-05-19 14:28+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:136, src/Includes/Eventful.php:211, src/Admin/HelpPage/Help.php:1060
+#: src/Admin/Admin.php:136, src/Includes/Eventful.php:211, src/Admin/HelpPage/Help.php:1070
 msgid "Shortcode"
 msgstr ""
 
@@ -90,7 +90,7 @@ msgstr ""
 msgid "Go Pro!"
 msgstr ""
 
-#: src/Admin/Admin.php:219, src/Admin/HelpPage/Help.php:555
+#: src/Admin/Admin.php:219, src/Admin/HelpPage/Help.php:565
 msgid "Live Demo"
 msgstr ""
 
@@ -135,7 +135,7 @@ msgstr ""
 msgid "Activate Now"
 msgstr ""
 
-#: src/Includes/Eventful.php:210, src/Admin/Views/Generator/EventfulDisplay.php:539, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:66, src/Admin/Views/Settings/EventfulColorScheme.php:302
+#: src/Includes/Eventful.php:210, src/Admin/Views/Generator/EventfulDisplay.php:539, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:66, src/Admin/Views/Settings/EventfulColorScheme.php:322
 msgid "Title"
 msgstr ""
 
@@ -155,7 +155,7 @@ msgstr ""
 msgid "Nothing to import."
 msgstr ""
 
-#: src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:109, src/Admin/Views/Settings/EventfulColorScheme.php:305
+#: src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:109, src/Admin/Views/Settings/EventfulColorScheme.php:325
 msgid "Content"
 msgstr ""
 
@@ -265,357 +265,357 @@ msgid ""
 "                                    plugin. Enjoy!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:551
+#: src/Admin/HelpPage/Help.php:561
 msgid "Create Layout"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:559
+#: src/Admin/HelpPage/Help.php:569
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:570
+#: src/Admin/HelpPage/Help.php:580
 msgid "Documentation"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:572
+#: src/Admin/HelpPage/Help.php:582
 msgid "Explore Eventful plugin capabilities in our enriched documentation."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:579
+#: src/Admin/HelpPage/Help.php:589
 msgid "Technical Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:581
+#: src/Admin/HelpPage/Help.php:591
 msgid "For personalized assistance, reach out to our skilled support team for prompt help."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:588
+#: src/Admin/HelpPage/Help.php:598
 msgid "Hire Us!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:590
+#: src/Admin/HelpPage/Help.php:600
 msgid "We are available for freelance work for any WordPress, React, NextJS projects. Click to contact us."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:599, src/Admin/HelpPage/Help.php:1132
+#: src/Admin/HelpPage/Help.php:609, src/Admin/HelpPage/Help.php:1142
 msgid "Our Users Love Eventful!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:606, src/Admin/HelpPage/Help.php:1139
+#: src/Admin/HelpPage/Help.php:616, src/Admin/HelpPage/Help.php:1149
 msgid "I am loving the layout options for The Events Calendar. I’m using this plugin for clients who want more control over their layouts but don’t want to always come through a developer to get small changes. It’s doing the job wonderfully. I am also impressed with the fast and responsive support.<br>Thanks guys, keep it up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:611, src/Admin/HelpPage/Help.php:614, src/Admin/HelpPage/Help.php:1144, src/Admin/HelpPage/Help.php:1147
+#: src/Admin/HelpPage/Help.php:621, src/Admin/HelpPage/Help.php:624, src/Admin/HelpPage/Help.php:1154, src/Admin/HelpPage/Help.php:1157
 msgid "Bird House Digital"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:625, src/Admin/HelpPage/Help.php:1158
+#: src/Admin/HelpPage/Help.php:635, src/Admin/HelpPage/Help.php:1168
 msgid "After experiencing issues with the module that I couldn’t resolve, the team offered to help and take direct action on my site, and they took the time to do so. Everything is back to normal now, and I’m very happy about that.<br>Thanks again to the Themeatelier team for their follow-up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:630, src/Admin/HelpPage/Help.php:633, src/Admin/HelpPage/Help.php:1163, src/Admin/HelpPage/Help.php:1166
+#: src/Admin/HelpPage/Help.php:640, src/Admin/HelpPage/Help.php:643, src/Admin/HelpPage/Help.php:1173, src/Admin/HelpPage/Help.php:1176
 msgid "Robin"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:644, src/Admin/HelpPage/Help.php:1177
+#: src/Admin/HelpPage/Help.php:654, src/Admin/HelpPage/Help.php:1187
 msgid "I recently started using this plugin and ran into a few minor issues. I contacted the support team and they quickly provided a solution. Many thanks for the assistance and for the nice work with this plugin, very easy to set up!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:649, src/Admin/HelpPage/Help.php:652, src/Admin/HelpPage/Help.php:1182, src/Admin/HelpPage/Help.php:1185
+#: src/Admin/HelpPage/Help.php:659, src/Admin/HelpPage/Help.php:662, src/Admin/HelpPage/Help.php:1192, src/Admin/HelpPage/Help.php:1195
 msgid "Whitelily85"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:695
+#: src/Admin/HelpPage/Help.php:705
 msgid "FEATURES"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:696
+#: src/Admin/HelpPage/Help.php:706
 msgid "Lite"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:697
+#: src/Admin/HelpPage/Help.php:707
 msgid "PRO"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:702
+#: src/Admin/HelpPage/Help.php:712
 msgid "All Free Version Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:708
+#: src/Admin/HelpPage/Help.php:718
 msgid "Layout Presets (Carousel, Slider, Grid, Minimal List, Timeline, Ticker Carousel, Center Carousel, Multi-row Carousel, Masonry, List, + Timeline style variants)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:709, src/Admin/HelpPage/Help.php:717, src/Admin/HelpPage/Help.php:726, src/Admin/HelpPage/Help.php:734, src/Admin/HelpPage/Help.php:768, src/Admin/HelpPage/Help.php:776, src/Admin/HelpPage/Help.php:810
+#: src/Admin/HelpPage/Help.php:719, src/Admin/HelpPage/Help.php:727, src/Admin/HelpPage/Help.php:736, src/Admin/HelpPage/Help.php:744, src/Admin/HelpPage/Help.php:778, src/Admin/HelpPage/Help.php:786, src/Admin/HelpPage/Help.php:820
 msgid "New"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:716
+#: src/Admin/HelpPage/Help.php:726
 msgid "Timeline Layout Styles"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:718, src/Admin/HelpPage/Help.php:744, src/Admin/HelpPage/Help.php:752, src/Admin/HelpPage/Help.php:760, src/Admin/HelpPage/Help.php:794, src/Admin/HelpPage/Help.php:802, src/Admin/HelpPage/Help.php:811, src/Admin/HelpPage/Help.php:935
+#: src/Admin/HelpPage/Help.php:728, src/Admin/HelpPage/Help.php:754, src/Admin/HelpPage/Help.php:762, src/Admin/HelpPage/Help.php:770, src/Admin/HelpPage/Help.php:804, src/Admin/HelpPage/Help.php:812, src/Admin/HelpPage/Help.php:821, src/Admin/HelpPage/Help.php:945
 msgid "Hot"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:725
+#: src/Admin/HelpPage/Help.php:735
 msgid "Timeline Customization (Date Badge Color, Line Thickness & Color, Event Dot Color, Month/Year Separator)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:733
+#: src/Admin/HelpPage/Help.php:743
 msgid "Pre-made Templates for Quick Setup"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:743
+#: src/Admin/HelpPage/Help.php:753
 msgid "Filter By Event Types (Latest, Featured, Specific)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:751
+#: src/Admin/HelpPage/Help.php:761
 msgid "Events View By (Upcoming, Past, All)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:754
+#: src/Admin/HelpPage/Help.php:764
 msgid "Upcoming Only"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:755
+#: src/Admin/HelpPage/Help.php:765
 msgid "All options"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:759
+#: src/Admin/HelpPage/Help.php:769
 msgid "Filter Order By (ID, Title, Event Start Date, Slug, Random, ASC, DESC, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:767, src/Admin/Views/Generator/EventfulFilterPost.php:140
+#: src/Admin/HelpPage/Help.php:777, src/Admin/Views/Generator/EventfulFilterPost.php:140
 msgid "Hide Free Events"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:775, src/Admin/Views/Generator/EventfulFilterPost.php:146
+#: src/Admin/HelpPage/Help.php:785, src/Admin/Views/Generator/EventfulFilterPost.php:146
 msgid "Hide Events Without Featured Images"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:782
+#: src/Admin/HelpPage/Help.php:792
 msgid "Advanced Live Search & Sort By Keyword"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:787
+#: src/Admin/HelpPage/Help.php:797
 msgid "Advanced Live Filter By Category & Tags"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:793
+#: src/Admin/HelpPage/Help.php:803
 msgid "Advanced Live Filter By Venue, Organizer & Event Type (Time Based)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:801
+#: src/Admin/HelpPage/Help.php:811
 msgid "Filter By Timeframe & Month"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:809
+#: src/Admin/HelpPage/Help.php:819
 msgid "Ajax Live Filter Type (Button, Dropdown, Radio, Checkbox)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:817
+#: src/Admin/HelpPage/Help.php:827
 msgid "Filter by Event Date & Time Range"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:825
+#: src/Admin/HelpPage/Help.php:835
 msgid "Event Item Same Height"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:832
+#: src/Admin/HelpPage/Help.php:842
 msgid "Event Item Border, Radius, Box Shadow, Background, Inner Padding, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:839
+#: src/Admin/HelpPage/Help.php:849
 msgid "Event Content Position (Default, Right, Left, Overlay)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:846
+#: src/Admin/HelpPage/Help.php:856
 msgid "List Layout Image Position (Left, Right)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:853
+#: src/Admin/HelpPage/Help.php:863
 msgid "Event Image Custom Dimensions and Retina Ready Supported"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:860
+#: src/Admin/HelpPage/Help.php:870
 msgid "Replace Default/Featured Event Image with First Resource (Image, Video, Audio)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:867
+#: src/Admin/HelpPage/Help.php:877
 msgid "Enable Event Image Lazy Load"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:874
+#: src/Admin/HelpPage/Help.php:884
 msgid "Zoom In, Zoom Out, and Grayscale Modes for Event Images"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:883
+#: src/Admin/HelpPage/Help.php:893
 msgid "Event Title (HTML Tag, Character Limit, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:890
+#: src/Admin/HelpPage/Help.php:900
 msgid "Event Meta (Venue, Price, Event Time, Organizer, Taxonomy, Series Archive)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:897
+#: src/Admin/HelpPage/Help.php:907
 msgid "Event Meta Icon"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:904
+#: src/Admin/HelpPage/Help.php:914
 msgid "Event Meta Styles (Separator, Margin, Meta Between Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:911
+#: src/Admin/HelpPage/Help.php:921
 msgid "Event Content (Display Type, Margin, HTML Tags)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:918
+#: src/Admin/HelpPage/Help.php:928
 msgid "Event Read More Button (Type, Label, Color, Border, Padding)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:925
+#: src/Admin/HelpPage/Help.php:935
 msgid "Custom Fields as Event Content Fields"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:934
+#: src/Admin/HelpPage/Help.php:944
 msgid "Social Share (Facebook, Twitter, LinkedIn, Pinterest, WhatsApp, Email, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:942
+#: src/Admin/HelpPage/Help.php:952
 msgid "Social Share (Icon Shape, Alignment, Margin)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:949
+#: src/Admin/HelpPage/Help.php:959
 msgid "Social Share Custom Icon Color"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:958
+#: src/Admin/HelpPage/Help.php:968
 msgid "Pagination Type (Load More, Ajax Number, Infinite Scroll, No Ajax)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:965
+#: src/Admin/HelpPage/Help.php:975
 msgid "Separate Mobile Pagination Type"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:972
+#: src/Admin/HelpPage/Help.php:982
 msgid "Number Type Pagination (Ajax)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:979
+#: src/Admin/HelpPage/Help.php:989
 msgid "Pagination Settings (Color, Alignment, Items Per Page, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:988
+#: src/Admin/HelpPage/Help.php:998
 msgid "Carousel Mode (Standard, Center, Ticker, Multi-row)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:995
+#: src/Admin/HelpPage/Help.php:1005
 msgid "Powerful Carousel Settings (AutoPlay, AutoPlay Speed, Carousel Speed, Pause on Hover, Infinite Loop, Carousel Direction, etc.)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1002
+#: src/Admin/HelpPage/Help.php:1012
 msgid "Carousel Transition Effect (Slide, Fade, Coverflow, Cube, Flip)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1009
+#: src/Admin/HelpPage/Help.php:1019
 msgid "Navigation Arrows Positions"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1016
+#: src/Admin/HelpPage/Help.php:1026
 msgid "Navigation Arrows Icon Variants"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1023
+#: src/Admin/HelpPage/Help.php:1033
 msgid "Adaptive Carousel Height, Tab & Key Navigation, Touch Swipe, Mouse Drag, Mouse Wheel"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1031
+#: src/Admin/HelpPage/Help.php:1041
 msgid "Detail Page Link Type (Popup, Single Page, None)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1032
+#: src/Admin/HelpPage/Help.php:1042
 msgid "Single Page, None"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1033, src/Admin/Views/Generator/EventfulFilterPost.php:471
+#: src/Admin/HelpPage/Help.php:1043, src/Admin/Views/Generator/EventfulFilterPost.php:471
 msgid "All"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1036
+#: src/Admin/HelpPage/Help.php:1046
 msgid "Customize Popup Type, Max Width, Max Height, Color, Background, Close Button, etc."
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1041
+#: src/Admin/HelpPage/Help.php:1051
 msgid "Content Field Drag and Drop Sorting for the Detail Page"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1048
+#: src/Admin/HelpPage/Help.php:1058
 msgid "Advanced Typography for All Elements (800+ Google Fonts)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1053
+#: src/Admin/HelpPage/Help.php:1063
 msgid "Global Color Scheme"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1065
+#: src/Admin/HelpPage/Help.php:1075
 msgid "Gutenberg Block"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1070
+#: src/Admin/HelpPage/Help.php:1080
 msgid "Compatible With Elementor"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1075
+#: src/Admin/HelpPage/Help.php:1085
 msgid "Multilingual Support (WPML & Polylang)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1080
+#: src/Admin/HelpPage/Help.php:1090
 msgid "RTL Language Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1085
+#: src/Admin/HelpPage/Help.php:1095
 msgid "Multisite Compatible"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1092
+#: src/Admin/HelpPage/Help.php:1102
 msgid "Events Schema SEO Support"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1097
+#: src/Admin/HelpPage/Help.php:1107
 msgid "Tools (Export / Import)"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1106
+#: src/Admin/HelpPage/Help.php:1116
 msgid "Upgrade To PRO & Enjoy Advanced Features!"
 msgstr ""
 
 #. translators: %s: Number of people using Eventful (e.g., 1300+).
-#: src/Admin/HelpPage/Help.php:1110
+#: src/Admin/HelpPage/Help.php:1120
 msgid "Already, %s people are using Eventful on their websites to create beautiful event showcases, why won’t you!"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1115
+#: src/Admin/HelpPage/Help.php:1125
 msgid "Upgrade to Pro Now!"
 msgstr ""
 
 #. translators: %s: Refund Policy link.
-#: src/Admin/HelpPage/Help.php:1120
+#: src/Admin/HelpPage/Help.php:1130
 msgid "14-Day No-Questions-Asked %s"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1120
+#: src/Admin/HelpPage/Help.php:1130
 msgid "Refund Policy"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1123
+#: src/Admin/HelpPage/Help.php:1133
 msgid "See All Features"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1124
+#: src/Admin/HelpPage/Help.php:1134
 msgid "Pro Live Demo"
 msgstr ""
 
-#: src/Admin/HelpPage/Help.php:1131
+#: src/Admin/HelpPage/Help.php:1141
 msgid "NO NEED TO TAKE OUR WORD FOR IT"
 msgstr ""
 
@@ -716,7 +716,7 @@ msgctxt "list view stock sold out"
 msgid "Sold out"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:687
+#: src/Frontend/Helpers/EventfulLoopHtml.php:694
 msgid "No events found based on your criteria."
 msgstr ""
 
@@ -1129,19 +1129,19 @@ msgstr ""
 msgid "Set colors for navigation icons, background, border, and hover states."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:307, src/Admin/Views/Generator/EventfulCarousel.php:364, src/Admin/Views/Generator/EventfulDisplay.php:178, src/Admin/Views/Generator/EventfulDisplay.php:188, src/Admin/Views/Generator/EventfulFilterPost.php:636, src/Admin/Views/Generator/EventfulFilterPost.php:638, src/Admin/Views/Settings/EventfulColorScheme.php:70, src/Admin/Views/Settings/EventfulColorScheme.php:92, src/Admin/Views/Settings/EventfulColorScheme.php:114, src/Admin/Views/Settings/EventfulColorScheme.php:129, src/Admin/Views/Settings/EventfulColorScheme.php:148, src/Admin/Views/Settings/EventfulColorScheme.php:242, src/Admin/Views/Settings/EventfulColorScheme.php:264, src/Admin/Views/Settings/EventfulColorScheme.php:279, src/Admin/Views/Settings/EventfulColorScheme.php:338, src/Admin/Views/Settings/EventfulColorScheme.php:354, src/Admin/Views/Settings/EventfulColorScheme.php:377, src/Admin/Views/Settings/EventfulColorScheme.php:390, src/Admin/Views/Settings/EventfulColorScheme.php:405, src/Admin/Views/Settings/EventfulColorScheme.php:420, src/Admin/Views/Settings/EventfulColorScheme.php:434, src/Admin/Framework/fields/background/background.php:280, src/Admin/Framework/fields/border/border.php:138
+#: src/Admin/Views/Generator/EventfulCarousel.php:307, src/Admin/Views/Generator/EventfulCarousel.php:364, src/Admin/Views/Generator/EventfulDisplay.php:178, src/Admin/Views/Generator/EventfulDisplay.php:188, src/Admin/Views/Generator/EventfulFilterPost.php:636, src/Admin/Views/Generator/EventfulFilterPost.php:638, src/Admin/Views/Settings/EventfulColorScheme.php:70, src/Admin/Views/Settings/EventfulColorScheme.php:92, src/Admin/Views/Settings/EventfulColorScheme.php:114, src/Admin/Views/Settings/EventfulColorScheme.php:129, src/Admin/Views/Settings/EventfulColorScheme.php:148, src/Admin/Views/Settings/EventfulColorScheme.php:242, src/Admin/Views/Settings/EventfulColorScheme.php:264, src/Admin/Views/Settings/EventfulColorScheme.php:279, src/Admin/Views/Settings/EventfulColorScheme.php:358, src/Admin/Views/Settings/EventfulColorScheme.php:374, src/Admin/Views/Settings/EventfulColorScheme.php:397, src/Admin/Views/Settings/EventfulColorScheme.php:410, src/Admin/Views/Settings/EventfulColorScheme.php:425, src/Admin/Views/Settings/EventfulColorScheme.php:440, src/Admin/Views/Settings/EventfulColorScheme.php:454, src/Admin/Framework/fields/background/background.php:280, src/Admin/Framework/fields/border/border.php:138
 msgid "Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:308, src/Admin/Views/Generator/EventfulDisplay.php:179, src/Admin/Views/Generator/EventfulDisplay.php:189, src/Admin/Views/Generator/EventfulFilterPost.php:637, src/Admin/Views/Generator/EventfulFilterPost.php:639, src/Admin/Views/Settings/EventfulColorScheme.php:71, src/Admin/Views/Settings/EventfulColorScheme.php:93, src/Admin/Views/Settings/EventfulColorScheme.php:115, src/Admin/Views/Settings/EventfulColorScheme.php:130, src/Admin/Views/Settings/EventfulColorScheme.php:149, src/Admin/Views/Settings/EventfulColorScheme.php:243, src/Admin/Views/Settings/EventfulColorScheme.php:280, src/Admin/Views/Settings/EventfulColorScheme.php:339, src/Admin/Views/Settings/EventfulColorScheme.php:355, src/Admin/Views/Settings/EventfulColorScheme.php:391, src/Admin/Views/Settings/EventfulColorScheme.php:406, src/Admin/Framework/fields/border/border.php:147, src/Admin/Framework/fields/typography/typography.php:393
+#: src/Admin/Views/Generator/EventfulCarousel.php:308, src/Admin/Views/Generator/EventfulDisplay.php:179, src/Admin/Views/Generator/EventfulDisplay.php:189, src/Admin/Views/Generator/EventfulFilterPost.php:637, src/Admin/Views/Generator/EventfulFilterPost.php:639, src/Admin/Views/Settings/EventfulColorScheme.php:71, src/Admin/Views/Settings/EventfulColorScheme.php:93, src/Admin/Views/Settings/EventfulColorScheme.php:115, src/Admin/Views/Settings/EventfulColorScheme.php:130, src/Admin/Views/Settings/EventfulColorScheme.php:149, src/Admin/Views/Settings/EventfulColorScheme.php:243, src/Admin/Views/Settings/EventfulColorScheme.php:280, src/Admin/Views/Settings/EventfulColorScheme.php:359, src/Admin/Views/Settings/EventfulColorScheme.php:375, src/Admin/Views/Settings/EventfulColorScheme.php:411, src/Admin/Views/Settings/EventfulColorScheme.php:426, src/Admin/Framework/fields/border/border.php:147, src/Admin/Framework/fields/typography/typography.php:393
 msgid "Hover Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:309, src/Admin/Views/Generator/EventfulDisplay.php:175, src/Admin/Views/Generator/EventfulDisplay.php:953, src/Admin/Views/Generator/EventfulDisplay.php:1771, src/Admin/Views/Generator/EventfulFilterPost.php:455, src/Admin/Views/Settings/EventfulColorScheme.php:52, src/Admin/Views/Settings/EventfulColorScheme.php:72, src/Admin/Views/Settings/EventfulColorScheme.php:94, src/Admin/Views/Settings/EventfulColorScheme.php:131, src/Admin/Views/Settings/EventfulColorScheme.php:171, src/Admin/Views/Settings/EventfulColorScheme.php:193, src/Admin/Views/Settings/EventfulColorScheme.php:244, src/Admin/Views/Settings/EventfulColorScheme.php:281, src/Admin/Views/Settings/EventfulColorScheme.php:356
+#: src/Admin/Views/Generator/EventfulCarousel.php:309, src/Admin/Views/Generator/EventfulDisplay.php:175, src/Admin/Views/Generator/EventfulDisplay.php:953, src/Admin/Views/Generator/EventfulDisplay.php:1771, src/Admin/Views/Generator/EventfulFilterPost.php:455, src/Admin/Views/Settings/EventfulColorScheme.php:52, src/Admin/Views/Settings/EventfulColorScheme.php:72, src/Admin/Views/Settings/EventfulColorScheme.php:94, src/Admin/Views/Settings/EventfulColorScheme.php:131, src/Admin/Views/Settings/EventfulColorScheme.php:171, src/Admin/Views/Settings/EventfulColorScheme.php:193, src/Admin/Views/Settings/EventfulColorScheme.php:244, src/Admin/Views/Settings/EventfulColorScheme.php:281, src/Admin/Views/Settings/EventfulColorScheme.php:376
 msgid "Background"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulCarousel.php:310, src/Admin/Views/Generator/EventfulDisplay.php:954, src/Admin/Views/Generator/EventfulDisplay.php:1772, src/Admin/Views/Settings/EventfulColorScheme.php:73, src/Admin/Views/Settings/EventfulColorScheme.php:95, src/Admin/Views/Settings/EventfulColorScheme.php:132, src/Admin/Views/Settings/EventfulColorScheme.php:194, src/Admin/Views/Settings/EventfulColorScheme.php:245, src/Admin/Views/Settings/EventfulColorScheme.php:282, src/Admin/Views/Settings/EventfulColorScheme.php:357
+#: src/Admin/Views/Generator/EventfulCarousel.php:310, src/Admin/Views/Generator/EventfulDisplay.php:954, src/Admin/Views/Generator/EventfulDisplay.php:1772, src/Admin/Views/Settings/EventfulColorScheme.php:73, src/Admin/Views/Settings/EventfulColorScheme.php:95, src/Admin/Views/Settings/EventfulColorScheme.php:132, src/Admin/Views/Settings/EventfulColorScheme.php:194, src/Admin/Views/Settings/EventfulColorScheme.php:245, src/Admin/Views/Settings/EventfulColorScheme.php:282, src/Admin/Views/Settings/EventfulColorScheme.php:377
 msgid "Hover Background"
 msgstr ""
 
@@ -1417,7 +1417,7 @@ msgstr ""
 msgid "Custom lets you fully control the layout. Pre-made Templates provide ready-to-use designs you can customize."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:215, src/Admin/Views/Generator/EventfulDisplay.php:276, src/Admin/Views/Generator/EventfulDisplay.php:315, src/Admin/Views/Generator/EventfulDisplay.php:1181, src/Admin/Views/Generator/EventfulFilterPost.php:42, src/Admin/Views/Generator/EventfulFilterPost.php:178, src/Admin/Views/Generator/EventfulFilterPost.php:189, src/Admin/Views/Generator/EventfulFilterPost.php:211, src/Admin/Views/Generator/EventfulFilterPost.php:226, src/Admin/Views/Generator/EventfulFilterPost.php:248, src/Admin/Views/Generator/EventfulFilterPost.php:378, src/Admin/Views/Generator/EventfulTypography.php:43, src/Admin/Views/Settings/EventfulAccessibility.php:34, src/Admin/Views/Settings/EventfulAdvanced.php:42, src/Admin/Views/Settings/EventfulColorScheme.php:46, src/Admin/Views/Settings/EventfulColorScheme.php:90, src/Admin/Views/Settings/EventfulColorScheme.php:165, src/Admin/Views/Settings/EventfulColorScheme.php:215, src/Admin/Views/Settings/EventfulColorScheme.php:233, src/Admin/Views/Settings/EventfulColorScheme.php:300, src/Admin/Views/Settings/EventfulColorScheme.php:374
+#: src/Admin/Views/Generator/EventfulDisplay.php:215, src/Admin/Views/Generator/EventfulDisplay.php:276, src/Admin/Views/Generator/EventfulDisplay.php:315, src/Admin/Views/Generator/EventfulDisplay.php:1181, src/Admin/Views/Generator/EventfulFilterPost.php:42, src/Admin/Views/Generator/EventfulFilterPost.php:178, src/Admin/Views/Generator/EventfulFilterPost.php:189, src/Admin/Views/Generator/EventfulFilterPost.php:211, src/Admin/Views/Generator/EventfulFilterPost.php:226, src/Admin/Views/Generator/EventfulFilterPost.php:248, src/Admin/Views/Generator/EventfulFilterPost.php:378, src/Admin/Views/Generator/EventfulTypography.php:43, src/Admin/Views/Settings/EventfulAccessibility.php:34, src/Admin/Views/Settings/EventfulAdvanced.php:42, src/Admin/Views/Settings/EventfulColorScheme.php:46, src/Admin/Views/Settings/EventfulColorScheme.php:90, src/Admin/Views/Settings/EventfulColorScheme.php:165, src/Admin/Views/Settings/EventfulColorScheme.php:215, src/Admin/Views/Settings/EventfulColorScheme.php:233, src/Admin/Views/Settings/EventfulColorScheme.php:299, src/Admin/Views/Settings/EventfulColorScheme.php:320, src/Admin/Views/Settings/EventfulColorScheme.php:394
 msgid "Open Docs"
 msgstr ""
 
@@ -2953,7 +2953,7 @@ msgstr ""
 msgid "Minimal List"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulLayout.php:64
+#: src/Admin/Views/Generator/EventfulLayout.php:64, src/Admin/Views/Settings/EventfulColorScheme.php:293
 msgid "Timeline"
 msgstr ""
 
@@ -3037,7 +3037,7 @@ msgstr ""
 msgid "Show a month and year label on the timeline line between event groups."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:83
+#: src/Admin/Views/Generator/EventfulTimeline.php:83, src/Admin/Views/Settings/EventfulColorScheme.php:298
 msgid "Timeline Colors"
 msgstr ""
 
@@ -3049,31 +3049,31 @@ msgstr ""
 msgid "Background color for the month and year badge (for example, \"Jun 2026\") shown above each event group."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:97
+#: src/Admin/Views/Generator/EventfulTimeline.php:96
 msgid "Timeline Line Thickness"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:98
+#: src/Admin/Views/Generator/EventfulTimeline.php:97
 msgid "Controls the thickness of the timeline line."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:109
+#: src/Admin/Views/Generator/EventfulTimeline.php:108
 msgid "Timeline Line Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:110
+#: src/Admin/Views/Generator/EventfulTimeline.php:109
 msgid "Color of the vertical line that runs through the timeline and connects every event."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:117
+#: src/Admin/Views/Generator/EventfulTimeline.php:115
 msgid "Event Dot Color"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTimeline.php:118
+#: src/Admin/Views/Generator/EventfulTimeline.php:116
 msgid "Color of the round dot marker shown next to each event on the timeline line."
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulTypography.php:28, src/Admin/Views/Settings/EventfulColorScheme.php:368
+#: src/Admin/Views/Generator/EventfulTypography.php:28, src/Admin/Views/Settings/EventfulColorScheme.php:388
 msgid "Typography"
 msgstr ""
 
@@ -3349,95 +3349,111 @@ msgstr ""
 msgid "Set text and background colors for numbered carousel pagination, including hover styles."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:293
-msgid "Single Event Popup"
-msgstr ""
-
 #: src/Admin/Views/Settings/EventfulColorScheme.php:299
-msgid "Popup Content Text Colors"
+msgid "Customize the colors used in the timeline view, including the date badge, timeline line, and event dot to match your design."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:300
-msgid "Define individual text colors for popup title, meta, and content fields."
+#: src/Admin/Views/Settings/EventfulColorScheme.php:301
+msgid "Date Badge"
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:302
+msgid "Timeline Line"
 msgstr ""
 
 #: src/Admin/Views/Settings/EventfulColorScheme.php:303
-msgid "Meta"
+msgid "Event Dot"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:304
-msgid "Meta Hover"
-msgstr ""
-
-#: src/Admin/Views/Settings/EventfulColorScheme.php:318
-msgid "Popup Background Color"
+#: src/Admin/Views/Settings/EventfulColorScheme.php:313
+msgid "Single Event Popup"
 msgstr ""
 
 #: src/Admin/Views/Settings/EventfulColorScheme.php:319
+msgid "Popup Content Text Colors"
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:320
+msgid "Define individual text colors for popup title, meta, and content fields."
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:323
+msgid "Meta"
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:324
+msgid "Meta Hover"
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:338
+msgid "Popup Background Color"
+msgstr ""
+
+#: src/Admin/Views/Settings/EventfulColorScheme.php:339
 msgid "Set the background color of the popup window."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:326
+#: src/Admin/Views/Settings/EventfulColorScheme.php:346
 msgid "Popup Overlay Color"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:327
+#: src/Admin/Views/Settings/EventfulColorScheme.php:347
 msgid "Choose the overlay color and transparency behind the popup."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:334
+#: src/Admin/Views/Settings/EventfulColorScheme.php:354
 msgid "Popup Close Button Colors"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:335
+#: src/Admin/Views/Settings/EventfulColorScheme.php:355
 msgid "Set the normal and hover colors for the popup close icon."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:350
+#: src/Admin/Views/Settings/EventfulColorScheme.php:370
 msgid "Popup Navigation Colors"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:351
+#: src/Admin/Views/Settings/EventfulColorScheme.php:371
 msgid "Customize the text and background colors for popup navigation controls."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:373
+#: src/Admin/Views/Settings/EventfulColorScheme.php:393
 msgid "Section Title Color"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:374
+#: src/Admin/Views/Settings/EventfulColorScheme.php:394
 msgid "Set the text color for section headings."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:386
+#: src/Admin/Views/Settings/EventfulColorScheme.php:406
 msgid "Event Title Colors"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:387
+#: src/Admin/Views/Settings/EventfulColorScheme.php:407
 msgid "Set normal and hover colors for event titles."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:401
+#: src/Admin/Views/Settings/EventfulColorScheme.php:421
 msgid "Event Meta Field Colors"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:402
+#: src/Admin/Views/Settings/EventfulColorScheme.php:422
 msgid "Set normal and hover colors for event meta information."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:416
+#: src/Admin/Views/Settings/EventfulColorScheme.php:436
 msgid "Event Content Color"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:417
+#: src/Admin/Views/Settings/EventfulColorScheme.php:437
 msgid "Set the main text color for event descriptions."
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:430
+#: src/Admin/Views/Settings/EventfulColorScheme.php:450
 msgid "Event Custom Field Color"
 msgstr ""
 
-#: src/Admin/Views/Settings/EventfulColorScheme.php:431
+#: src/Admin/Views/Settings/EventfulColorScheme.php:451
 msgid "Set the text color for custom event fields."
 msgstr ""
 

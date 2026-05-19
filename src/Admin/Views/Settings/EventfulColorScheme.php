@@ -290,6 +290,26 @@ class EventfulColorScheme
 					),
 					array(
 						'type'    => 'subheading',
+						'content' => esc_html__('Timeline', 'eventful'),
+					),
+					array(
+						'id'       => 'timeline_colors',
+						'type'     => 'color_group',
+						'title'      => esc_html__('Timeline Colors', 'eventful'),
+						'title_help' => '<div class="eventful-info-desc">' . esc_html__('Customize the colors used in the timeline view, including the date badge, timeline line, and event dot to match your design.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/color-scheme/#single-event-popup') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
+						'options'  => array(
+							'date_badge'       => esc_html__('Date Badge', 'eventful'),
+							'timeline_line'        => esc_html__('Timeline Line', 'eventful'),
+							'event_dot'  => esc_html__('Event Dot', 'eventful'),
+						),
+						'default'  => array(
+							'date_badge'       => '#1e1e2f',
+							'timeline_line'        => '#1e1e2f',
+							'event_dot'  => '#1e1e2f',
+						),
+					),
+					array(
+						'type'    => 'subheading',
 						'content' => esc_html__('Single Event Popup', 'eventful'),
 					),
 					array(

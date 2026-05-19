@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.1 - 19 May 2026 =
+* Added: Timeline global colors option.
+
 = 2.2.0 - 19 May 2026 =
 * Added: Vertical Timeline layout with month/year separator, timeline line and dot color controls, and date badge color.
 * Added: Carousel Style sub-picker (Standard available free; Ticker, Center, and Multi Row available in Pro).

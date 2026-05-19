@@ -661,11 +661,18 @@ class EventfulLoopHtml
 		$item_style_var .= "--eventful_event_background_color: $eventful_event_background_color;--eventful_event_background_hover_color: $eventful_event_background_hover_color;--eventful_featured_event_background_color: $eventful_featured_event_background_color;--eventful_featured_event_background_hover_color: $eventful_featured_event_background_hover_color;--margin_between_event: {$margin_between_event}px;";
 
 		if ('timeline' === $layout_preset) {
-			$timeline_date_badge_color = EventfulFunctions::eventful_metabox_value('date_badge_color', $options, '#1e1e2f');
+			$g_option = get_option('eventful_settings');
+			$timeline_colors = isset($g_option['timeline_colors']) ? $g_option['timeline_colors'] : '';
+			$timeline_colors_date_badge = !empty($timeline_colors['date_badge']) ? $timeline_colors['date_badge'] : '#1e1e2f';
+			$timeline_colors_timeline_line = !empty($timeline_colors['timeline_line']) ? $timeline_colors['timeline_line'] : '#1e1e2f';
+			$timeline_colors_event_dot = !empty($timeline_colors['event_dot']) ? $timeline_colors['event_dot'] : '#1e1e2f';
+			print_r($timeline_colors);
+
+			$timeline_date_badge_color = !empty($options['date_badge_color']) ? $options['date_badge_color'] : $timeline_colors_date_badge;
 			$timeline_line_thickness   = EventfulFunctions::eventful_metabox_value('timeline_line_thickness', $options, array('all' => 5));
-			$timeline_line_thickness   = isset($timeline_line_thickness['all']) ? $timeline_line_thickness['all'] . 'px' : '5px';
-			$timeline_line_color       = EventfulFunctions::eventful_metabox_value('timeline_line_color', $options, '#1e1e2f');
-			$timeline_event_dot_color  = EventfulFunctions::eventful_metabox_value('event_dot_color', $options, '#1e1e2f');
+			$timeline_line_thickness   = !empty($timeline_line_thickness['all']) ? $timeline_line_thickness['all'] . 'px' : '5px';
+			$timeline_line_color       = !empty($options['timeline_line_color']) ? $options['timeline_line_color'] : $timeline_colors_timeline_line;
+			$timeline_event_dot_color  = !empty($options['event_dot_color']) ? $options['event_dot_color'] : $timeline_colors_event_dot;
 			$item_style_var .= "--date_badge_color: {$timeline_date_badge_color};--timeline_line_thickness: {$timeline_line_thickness};--timeline_line_color: {$timeline_line_color};--event_dot_color: {$timeline_event_dot_color};";
 		}
 

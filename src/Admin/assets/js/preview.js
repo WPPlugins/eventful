@@ -1181,6 +1181,115 @@ jQuery(document).ready(function ($) {
   eventful_myScript();
 });
 
+// ─── Same-height equalization (admin live preview) ──────────────────────────
+// Equalizes `.eventful__item` heights row-by-row inside every
+// `.ta-eventful-section.eventful_same_height` section. Each section is bound
+// independently with its own image-load + resize debounce so re-renders of the
+// preview can't double-bind handlers.
+jQuery(function ($) {
+  "use strict";
+
+  function eventful_waitImagesLoaded(imgs, cb) {
+    if (!imgs || !imgs.length) { cb(); return; }
+    var remaining = imgs.length;
+    var done = function () { if (--remaining <= 0) cb(); };
+    imgs.forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) {
+        done();
+      } else if (typeof MutationObserver !== "undefined" &&
+                 (!img.getAttribute("src") || /^data:/.test(img.getAttribute("src")))) {
+        var observer = new MutationObserver(function () {
+          var src = img.getAttribute("src");
+          if (src && !/^data:/.test(src)) {
+            observer.disconnect();
+            if (img.complete && img.naturalWidth > 0) {
+              done();
+            } else {
+              $(img).one("load.esh error.esh", done);
+            }
+          }
+        });
+        observer.observe(img, { attributes: true, attributeFilter: ["src"] });
+      } else if (!img.complete) {
+        $(img).one("load.esh error.esh", done);
+      }
+    });
+  }
+
+  function eventful_equalize_section($section) {
+    var $items = $section.find(".eventful__item:visible");
+    if (!$items.length) return;
+    setSameHeight($items, $section[0]);
+  }
+
+  function same_height_item() {
+    $(".ta-eventful-section.eventful_same_height").each(function () {
+      var $section = $(this);
+      if ($section.data("eventfulSameHeightBound")) {
+        eventful_equalize_section($section);
+        return;
+      }
+      $section.data("eventfulSameHeightBound", true);
+
+      var runFor = function () { eventful_equalize_section($section); };
+
+      eventful_waitImagesLoaded(
+        $section.find("img").toArray(),
+        runFor
+      );
+
+      var sid = $section.data("sid") || $section.attr("id") || Math.random();
+      var resizeTimer;
+      $(window).on("resize.eventful_same_height_" + sid, function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(runFor, 150);
+      });
+    });
+  }
+  same_height_item();
+  $(window).on("load.eventful_same_height", function () {
+    same_height_item();
+  });
+
+  function setSameHeight(items, scope) {
+    var $items = $(items);
+    $items.css("height", "");
+
+    var scopeTop = 0;
+    if (scope && scope.getBoundingClientRect) {
+      scopeTop = scope.getBoundingClientRect().top;
+    }
+
+    var rows = [];
+    var tolerance = 4;
+    $items.each(function () {
+      var top = this.getBoundingClientRect().top - scopeTop;
+      var placed = false;
+      for (var i = 0; i < rows.length; i++) {
+        if (Math.abs(rows[i].top - top) <= tolerance) {
+          rows[i].items.push(this);
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) rows.push({ top: top, items: [this] });
+    });
+
+    rows.forEach(function (row) {
+      var maxH = 0;
+      row.items.forEach(function (el) {
+        var h = el.getBoundingClientRect().height;
+        if (h > maxH) maxH = h;
+      });
+      if (maxH > 0) {
+        row.items.forEach(function (el) {
+          $(el).outerHeight(maxH);
+        });
+      }
+    });
+  }
+});
+
 // ─── Vertical timeline scroll-driven progress fill ──────────────────────────
 // Updates `--timeline-progress` on each vertical `.layout_timeline` so the
 // `::after` overlay (defined in _timeline.scss) fills from top to bottom

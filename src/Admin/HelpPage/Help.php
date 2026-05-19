@@ -510,7 +510,17 @@ class Help
                                     </div>
                                 </div>
 
-                                <div class="play_list_item" data-video_id="aJ05gBjA_Kc">
+                                <div class="play_list_item" data-video_id="dHd5Ca1geRA">
+                                    <div class="play_list_item_img">
+                                        Event Timeline
+                                    </div>
+                                    <div class="play_list_item_content">
+                                        <div class="title">
+Eventful Timeline Layout Tutorial | Create Beautiful Event Timelines</div>
+                                        <span>2.41</span>
+                                    </div>
+                                </div>
+<div class="play_list_item" data-video_id="aJ05gBjA_Kc">
                                     <div class="play_list_item_img">
                                         Event Grid
                                     </div>
@@ -1228,7 +1238,7 @@ class Help
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
-                                <img src="<?php echo esc_url( EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/darkify.gif' ); ?>" alt="Darkify - WordPress Dark Mode Plugin">
+                                <img src="<?php echo esc_url( EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/dark-sun.svg' ); ?>" alt="Darkify - WordPress Dark Mode Plugin">
                                 <h4>Darkfiy - WordPress Dark Mode Plugin</h4>
                                 <p>Darkify – is an extremely advanced dark mode plugin for any WordPress website. The plugin has the option to enable a dark mode switcher for the front end and also WordPress admin.</p>
                             </a>

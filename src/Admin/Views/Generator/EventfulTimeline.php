@@ -88,7 +88,6 @@ class EventfulTimeline
 						'type'       => 'color',
 						'title'      => esc_html__('Date Badge Color', 'eventful'),
 						'subtitle'   => esc_html__('Background color for the month and year badge (for example, "Jun 2026") shown above each event group.', 'eventful'),
-						'default'    => '#1e1e2f',
 						'dependency' => array('eventful_layout_preset|timeline_show_month_separator', 'any|==', 'timeline|true', true),
 					),
 					array(
@@ -108,7 +107,6 @@ class EventfulTimeline
 						'type'       => 'color',
 						'title'      => esc_html__('Timeline Line Color', 'eventful'),
 						'subtitle'   => esc_html__('Color of the vertical line that runs through the timeline and connects every event.', 'eventful'),
-						'default'    => '#1e1e2f',
 						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
 					),
 					array(
@@ -116,7 +114,6 @@ class EventfulTimeline
 						'type'       => 'color',
 						'title'      => esc_html__('Event Dot Color', 'eventful'),
 						'subtitle'   => esc_html__('Color of the round dot marker shown next to each event on the timeline line.', 'eventful'),
-						'default'    => '#1e1e2f',
 						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
 					),
 				),
