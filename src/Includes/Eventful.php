@@ -97,12 +97,21 @@ class Eventful
         load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
     }
 
-    public function eventful_redirect_to($plugin)
+    public function eventful_set_redirect_transient( $plugin )
     {
-        if (EVENTFUL_BASENAME === $plugin) {
-            $redirect_url = admin_url('edit.php?post_type=eventful&page=eventful#get-start');
-            wp_safe_redirect($redirect_url);
-            exit;
+        if ( EVENTFUL_BASENAME === $plugin ) {
+            set_transient( 'eventful_activation_redirect', true, 30 );
+        }
+    }
+
+    public function eventful_redirect_on_admin_init()
+    {
+        if ( get_transient( 'eventful_activation_redirect' ) ) {
+            delete_transient( 'eventful_activation_redirect' );
+            if ( ! is_network_admin() && ! isset( $_GET['activate-multi'] ) ) {
+                wp_safe_redirect( admin_url( 'edit.php?post_type=eventful&page=eventful#get-start' ) );
+                exit;
+            }
         }
     }
 
@@ -294,7 +303,8 @@ class Eventful
     private function init_actions()
     {
         add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
-        add_action('activated_plugin', [$this, 'eventful_redirect_to']);
+        add_action('activated_plugin', [$this, 'eventful_set_redirect_transient']);
+        add_action('admin_init', [$this, 'eventful_redirect_on_admin_init']);
         add_action('plugins_loaded', [$this, 'init']);
 
         add_filter('manage_eventful_posts_columns', [$this, 'filter_eventful_admin_column']);

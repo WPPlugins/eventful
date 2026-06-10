@@ -1,15 +1,15 @@
 ===  Events Slider, Events Carousel, Events Grid, Events Timeline and Events Filter Bar for The Events Calendar – Eventful ===
 Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
-Tags: events, events grid, the events calendar, event calendar, events timeline
-Requires at least: 5.0
+Tags: events slider, events carousel, the events calendar, event calendar, events timeline
+Requires at least: 5.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Display events in sliders, carousels and grids with a filter bar. Eventful is a flexible addon for The Events Calendar with shortcode & block support.
+Events slider, carousel, grid, list & timeline with filter bar. Eventful is a The Events Calendar addon with Gutenberg block & shortcode support.
 == Description ==
 Eventful is an add-on for [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) that lets you showcase your events using modern, responsive layouts designed for real-world event websites.
 
@@ -210,6 +210,10 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.2 - 23 May 2026 =
+* Fixed: Activation redirect used `wp_safe_redirect() + exit` inside the `activated_plugin` hook, causing activation errors when activated programmatically (e.g. WP-CLI or automated tools).
+* Fixed: DB update script included via relative path, which could fail on servers where PHP resolves includes from the WordPress root instead of the plugin directory.
+
 = 2.2.1 - 19 May 2026 =
 * Added: Timeline global colors option.
 

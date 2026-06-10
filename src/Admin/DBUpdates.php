@@ -77,7 +77,7 @@ class DBUpdates
 
         foreach (self::$updates as $version => $path) {
             if (version_compare($installed_version, $version, '<')) {
-                include $path;
+                include __DIR__ . '/' . $path;
                 update_option('eventful_version', $version);
             }
         }

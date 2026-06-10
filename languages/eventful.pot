@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-19 14:28+0000\n"
+"POT-Creation-Date: 2026-05-23 04:46+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -26,7 +26,7 @@ msgstr ""
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:136, src/Includes/Eventful.php:211, src/Admin/HelpPage/Help.php:1070
+#: src/Admin/Admin.php:136, src/Includes/Eventful.php:220, src/Admin/HelpPage/Help.php:1070
 msgid "Shortcode"
 msgstr ""
 
@@ -111,39 +111,39 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: src/Includes/Eventful.php:151
+#: src/Includes/Eventful.php:160
 msgid "Eventful plugin requires installing The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:152
+#: src/Includes/Eventful.php:161
 msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:153, src/Admin/HelpPage/Help.php:258
+#: src/Includes/Eventful.php:162, src/Admin/HelpPage/Help.php:258
 msgid "Install Now"
 msgstr ""
 
-#: src/Includes/Eventful.php:141
+#: src/Includes/Eventful.php:150
 msgid "Eventful plugin requires activate The Events Calendar plugin"
 msgstr ""
 
-#: src/Includes/Eventful.php:142
+#: src/Includes/Eventful.php:151
 msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
 msgstr ""
 
-#: src/Includes/Eventful.php:143
+#: src/Includes/Eventful.php:152
 msgid "Activate Now"
 msgstr ""
 
-#: src/Includes/Eventful.php:210, src/Admin/Views/Generator/EventfulDisplay.php:539, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:66, src/Admin/Views/Settings/EventfulColorScheme.php:322
+#: src/Includes/Eventful.php:219, src/Admin/Views/Generator/EventfulDisplay.php:539, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:66, src/Admin/Views/Settings/EventfulColorScheme.php:322
 msgid "Title"
 msgstr ""
 
-#: src/Includes/Eventful.php:212
+#: src/Includes/Eventful.php:221
 msgid "Layout"
 msgstr ""
 
-#: src/Includes/Eventful.php:213
+#: src/Includes/Eventful.php:222
 msgid "Date"
 msgstr ""
 
