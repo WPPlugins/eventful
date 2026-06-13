@@ -5,7 +5,7 @@ Tags: events slider, events carousel, the events calendar, event calendar, event
 Requires at least: 5.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.3 - 13 June 2026 =
+* Added: Generator tabs and sub-tabs now remember the last selected tab and restore it when you return.
+
 = 2.2.2 - 23 May 2026 =
 * Fixed: Activation redirect used `wp_safe_redirect() + exit` inside the `activated_plugin` hook, causing activation errors when activated programmatically (e.g. WP-CLI or automated tools).
 * Fixed: DB update script included via relative path, which could fail on servers where PHP resolves includes from the WordPress root instead of the plugin directory.

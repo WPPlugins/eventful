@@ -715,11 +715,11 @@ Eventful Timeline Layout Tutorial | Create Beautiful Event Timelines</div>
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">
-                                        <?php echo esc_html__('Layout Presets (Carousel, Slider, Grid, Minimal List, Timeline, Ticker Carousel, Center Carousel, Multi-row Carousel, Masonry, List, + Timeline style variants)', 'eventful'); ?>
+                                        <?php echo esc_html__('Layout Presets (Carousel, Slider, Grid, Minimal List, Timeline, Ticker Carousel, Center Carousel, Multi-row Carousel, Masonry, List, Timeline, Table style variants)', 'eventful'); ?>
                                         <i class="themeatelier-new"><?php echo esc_html__('New', 'eventful'); ?></i>
                                     </span>
                                     <span class="themeatelier-free"><b>5</b></span>
-                                    <span class="themeatelier-pro"><b>14</b></span>
+                                    <span class="themeatelier-pro"><b>15</b></span>
                                 </li>
                                 <li class="themeatelier-body">
                                     <span class="themeatelier-title">

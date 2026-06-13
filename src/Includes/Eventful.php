@@ -109,7 +109,7 @@ class Eventful
         if ( get_transient( 'eventful_activation_redirect' ) ) {
             delete_transient( 'eventful_activation_redirect' );
             if ( ! is_network_admin() && ! isset( $_GET['activate-multi'] ) ) {
-                wp_safe_redirect( admin_url( 'edit.php?post_type=eventful&page=eventful#get-start' ) );
+                wp_safe_redirect( admin_url( 'edit.php?post_type=eventful' ) );
                 exit;
             }
         }

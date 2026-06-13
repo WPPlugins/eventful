@@ -1777,16 +1777,23 @@
   //
   $.fn.eventful_field_group_field_section_tab = function () {
     return this.each(function () {
-      var $this = $(this),
-        $links = $this.find(".eventful-section_tab-nav a"),
+      var $this = $(this);
+
+      // Avoid re-binding when the section is reloaded.
+      if ($this.data("eventful-section_tab-init")) {
+        return;
+      }
+      $this.data("eventful-section_tab-init", true);
+
+      var $links = $this.find(".eventful-section_tab-nav a"),
         $contents = $this.find(".eventful-section_tab-content");
 
-      $contents.eq(0).eventful_reload_script();
-      $links.on("click", function (e) {
-        e.preventDefault();
+      var postId = $("#post_ID").val() || "default";
+      var tabIndex = $(".eventful-field-section_tab").index($this);
+      var storageKey = "eventful_active_section_tab_" + postId + "_" + tabIndex;
 
-        var $link = $(this),
-          index = $link.index(),
+      var activate = function (index) {
+        var $link = $links.eq(index),
           $content = $contents.eq(index);
 
         $link
@@ -1795,7 +1802,28 @@
           .removeClass("eventful-section_tab-active");
         $content.eventful_reload_script();
         $content.removeClass("hidden").siblings().addClass("hidden");
+      };
+
+      $links.on("click", function (e) {
+        e.preventDefault();
+
+        var index = $(this).index();
+
+        activate(index);
+
+        try { sessionStorage.setItem(storageKey, index); } catch (e) {}
       });
+
+      var savedIndex = 0;
+      try {
+        var stored = sessionStorage.getItem(storageKey);
+        if (stored !== null) {
+          savedIndex = parseInt(stored, 10) || 0;
+        }
+      } catch (e) {}
+      if (savedIndex >= $links.length) savedIndex = 0;
+
+      activate(savedIndex);
     });
   };
 

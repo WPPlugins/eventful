@@ -839,7 +839,7 @@ class EventfulDisplay
 															),
 															array(
 																'id'      => 'post_content_type',
-																'type'    => 'select',
+																'type'    => 'button_set',
 																'title'   => esc_html__('Content Display Type', 'eventful'),
 																'desc' => esc_html__('Select how the event content should be displayed.', 'eventful'),
 																'options' => array(

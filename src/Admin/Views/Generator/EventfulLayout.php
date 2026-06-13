@@ -76,6 +76,12 @@ class EventfulLayout
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/',
 								'pro_only'        => true,
 							),
+							'table_layout'  => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/table.svg',
+								'text'  => esc_html__('Table', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-table/',
+								'pro_only'        => true,
+							),
 						),
 						'default' => 'carousel_layout',
 					),
