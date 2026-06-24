@@ -21,6 +21,7 @@ use ThemeAtelier\Eventful\Admin\Preview\Preview;
 use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulSettings;
 use ThemeAtelier\Eventful\Admin\Views\EventfulTools;
+use ThemeAtelier\Eventful\Admin\Views\EventfulReplaceLayout;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Admin\Helpers\ThemeAtelier_Offer_Banner;
 
@@ -67,6 +68,7 @@ class Admin
         EventfulMetaboxes::page_builders_metabox('eventful_page_builders_metabox');
         EventfulMetaboxes::promotional_metabox('eventful_promotional_metabox');
         EventfulSettings::settings('eventful_settings');
+        EventfulReplaceLayout::settings('eventful_replace_layout');
         EventfulTools::settings('eventful_tools');
 
         $active_plugins = get_option('active_plugins');
@@ -94,6 +96,14 @@ class Admin
         );
         add_submenu_page(
             'edit.php?post_type=eventful',
+            esc_html__('Replace Layout', 'eventful'),
+            esc_html__('Replace Layout', 'eventful'),
+            'manage_options', // More permissive for testing
+            'eventful-replace-layout',
+            array($this, 'eventful_replace_layout')
+        );
+        add_submenu_page(
+            'edit.php?post_type=eventful',
             esc_html__('Tools', 'eventful'),
             esc_html__('Tools', 'eventful'),
             'manage_options', // More permissive for testing
@@ -105,6 +115,7 @@ class Admin
     }
 
     public function eventful_settings() {}
+    public function eventful_replace_layout() {}
     public function eventful_tools() {}
 
     /**

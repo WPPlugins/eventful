@@ -78,6 +78,14 @@ class ThemeAtelier_Offer_Banner {
 				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mid_year_2026',
 			),
 
+			'independence_day_sale'     => array(
+				'id'    => 'independence_day_2026',
+				'start' => strtotime( '2026-07-01 00:00:00' ),
+				'end'   => strtotime( '2026-07-31 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/independence-day-sale.svg',
+				'link'  => 'http://themeatelier.net/deals/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=independence_day_2026',
+			),
+
 			
 		);
 

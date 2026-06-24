@@ -18,19 +18,19 @@
             $('#menu-posts-eventful ul li').each((i, item) => {
                 $(item).removeClass('current');
             })
-            $('#menu-posts-eventful ul li:nth-child(6)').addClass('current');
+            $('#menu-posts-eventful ul li:nth-child(7)').addClass('current');
         }
         if ('lite-to-pro-tab' === tabId) {
             $('#menu-posts-eventful ul li').each((i, item) => {
                 $(item).removeClass('current');
             })
-            $('#menu-posts-eventful ul li:nth-child(7)').addClass('current');
+            $('#menu-posts-eventful ul li:nth-child(8)').addClass('current');
         }
         if (('get-start-tab' === tabId || 'pro-plugins-tab' === tabId)) {
             $('#menu-posts-eventful ul li').each((i, item) => {
                 $(item).removeClass('current');
             })
-            $('#menu-posts-eventful ul li:nth-child(8)').addClass('current');
+            $('#menu-posts-eventful ul li:nth-child(9)').addClass('current');
         }
     })
 
@@ -65,13 +65,13 @@
 
     if ('recommended' === hash) {
         $('.eventful .header_nav_menu a[data-id="recommended-tab"]').trigger('click');
-        $('#menu-posts-eventful ul li:nth-child(6)').removeClass('current');
-        $('#menu-posts-eventful ul li:nth-child(6)').addClass('current');
+        $('#menu-posts-eventful ul li:nth-child(7)').removeClass('current');
+        $('#menu-posts-eventful ul li:nth-child(7)').addClass('current');
     }
     if ('lite-to-pro' === hash) {
         $('.eventful .header_nav_menu a[data-id="lite-to-pro-tab"]').trigger('click');
-        $('#menu-posts-eventful ul li:nth-child(6)').removeClass('current');
-        $('#menu-posts-eventful ul li:nth-child(5)').addClass('current');
+        $('#menu-posts-eventful ul li:nth-child(7)').removeClass('current');
+        $('#menu-posts-eventful ul li:nth-child(6)').addClass('current');
     }
     if ('pro-plugins' === hash) {
         $('.eventful .header_nav_menu a[data-id="pro-plugins-tab"]').trigger('click');

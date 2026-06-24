@@ -295,6 +295,39 @@ top: 4px;
   line-height: 12px;
   border-radius: 2px;
 }
+/* Read-only Replace Layout fields */
+.eventful-replace-layout-readonly .eventful-field input[type="text"],
+.eventful-replace-layout-readonly .eventful-field input[type="checkbox"],
+.eventful-replace-layout-readonly .eventful-field select,
+.eventful-replace-layout-readonly .eventful-field textarea,
+.eventful-replace-layout-readonly .eventful-field input[type="radio"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  background-color: #f5f5f5;
+}
+
+.eventful-replace-layout-readonly .eventful-field .wp-picker-container {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.eventful-replace-layout-readonly .eventful-field.eventful-field-switcher .eventful-switcher {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.eventful-replace-layout-readonly .eventful-field-select .select2-container,
+.eventful-replace-layout-readonly .eventful-field-select .chosen-container {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.eventful-replace-layout-readonly .eventful-save-button {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
 .eventful-field-color.pro_only .eventful-fieldset .wp-picker-container::after {
   right: -30px;
   top: 8px;

@@ -434,7 +434,7 @@ class EventfulFunctions
 								$venue_name = $venue_link;
 							}
 
-							$venue_details = trim(implode(', ', array_filter([$venue_name, $venue_address])));
+							$venue_details = trim(implode(', ', array_filter([$venue_name, $venue_address, $venue_city, $venue_state, $venue_zip, $venue_country])));
 
 							if (!empty($venue_details)) {
 								if (!empty($google_map_link && $meta_venue_map_link)) {

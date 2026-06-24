@@ -8,6 +8,7 @@ use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Admin\Eventful_Element_Shortcode_Block;
+use ThemeAtelier\Eventful\Includes\Eventful_Replace_Layout;
 
 /**
  * The core plugin class.
@@ -67,6 +68,7 @@ class Eventful
     {
         new Admin(EVENTFUL_BASENAME, EVENTFUL_VERSION);
         new Frontend();
+        new Eventful_Replace_Layout();
         $this->load_dependencies();
         $this->init_filters();
         $this->init_actions();

@@ -5,7 +5,7 @@ Tags: events slider, events carousel, the events calendar, event calendar, event
 Requires at least: 5.7
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.4 - 24 June 2026 =
+* Fixed: Event Meta Fields → Venue — City, State, Country, and Postal Code fields now display correctly in layouts when selected. Previously these fields were retrieved from the database but not included in the output.
+
 = 2.2.3 - 13 June 2026 =
 * Added: Generator tabs and sub-tabs now remember the last selected tab and restore it when you return.
 

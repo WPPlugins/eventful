@@ -289,6 +289,6 @@ class EventfulQueryInside
 				}
 			}
 		}
-		return $args;
+		return apply_filters('eventful_query_args', $args, $view_options, $id, $layout_preset, $on_screen);
 	}
 }

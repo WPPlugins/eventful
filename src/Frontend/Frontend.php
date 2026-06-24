@@ -337,6 +337,7 @@ class Frontend
 		// Preset Layouts.
 		$layout        	= get_post_meta($eventful_gl_id, 'eventful_layouts', true);
 		$options  		= get_post_meta($eventful_gl_id, 'eventful_view_options', true);
+		$options		= apply_filters('eventful_view_options', $options, $eventful_gl_id);
 
 		$section_title 	= get_the_title($eventful_gl_id);
 		ob_start();
