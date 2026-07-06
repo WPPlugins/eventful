@@ -58,13 +58,19 @@ class EventfulFunctions
 	 */
 	public static function eventful_limit_text($text, $limit, $ellipsis = '...')
 	{
-		$word_arr = explode(' ', $text);
-		if (count($word_arr) > $limit) {
-			$words = implode(' ', array_slice($word_arr, 0, $limit)) . $ellipsis;
-			return $words;
-		} else {
+		$text  = self::eventful_clean_text($text);
+		$limit = (int) $limit;
+
+		if ($limit < 1 || '' === $text) {
 			return $text;
 		}
+
+		$word_arr = preg_split('/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY);
+		if (count($word_arr) > $limit) {
+			return implode(' ', array_slice($word_arr, 0, $limit)) . $ellipsis;
+		}
+
+		return $text;
 	}
 
 	/**
@@ -77,12 +83,72 @@ class EventfulFunctions
 	 */
 	public static function limit_content_chr($text, $limit, $ellipsis = '...')
 	{
-		$length = $limit;
-		if (strlen($text) < $length + 10) {
-			return $text; // don't cut if too short.
+		$text  = self::eventful_clean_text($text);
+		$limit = (int) $limit;
+
+		if ($limit < 1 || '' === $text) {
+			return $text;
 		}
-		$visible = substr($text, 0, $length);
-		return $visible . $ellipsis;
+
+		// Multibyte-safe length so accented/non-latin characters count as one.
+		if (function_exists('mb_strlen')) {
+			if (mb_strlen($text) <= $limit) {
+				return $text; // Already within the limit, nothing to trim.
+			}
+			$visible = mb_substr($text, 0, $limit);
+		} else {
+			if (strlen($text) <= $limit) {
+				return $text;
+			}
+			$visible = substr($text, 0, $limit);
+		}
+
+		// Avoid cutting a word in half: step back to the last whole word when
+		// the cut lands inside one (skip if the limit is shorter than a word).
+		$last_space = function_exists('mb_strrpos') ? mb_strrpos($visible, ' ') : strrpos($visible, ' ');
+		if (false !== $last_space && $last_space > 0) {
+			$visible = function_exists('mb_substr') ? mb_substr($visible, 0, $last_space) : substr($visible, 0, $last_space);
+		}
+
+		return rtrim($visible) . $ellipsis;
+	}
+
+	/**
+	 * Normalise raw post content into clean, visible plain text.
+	 *
+	 * Mirrors the core excerpt pipeline: drop shortcodes, strip the blocks that
+	 * should not appear in a preview, render the remaining blocks, then remove
+	 * every tag and HTML/block comment. This guarantees character/word limits
+	 * are applied to real text and never to markup such as `<img class="align…`
+	 * or `<!-- wp:tribe/event-… -->`.
+	 *
+	 * @param string $text Raw content.
+	 * @return string Clean, single-spaced plain text.
+	 */
+	private static function eventful_clean_text($text)
+	{
+		if (!is_string($text) || '' === $text) {
+			return '';
+		}
+
+		$text = strip_shortcodes($text);
+
+		if (function_exists('excerpt_remove_footnotes')) {
+			$text = excerpt_remove_footnotes($text);
+		}
+		if (function_exists('excerpt_remove_blocks')) {
+			$text = excerpt_remove_blocks($text);
+		}
+		if (function_exists('do_blocks')) {
+			$text = do_blocks($text);
+		}
+
+		// wp_strip_all_tags() also removes HTML comments (block delimiters).
+		$text = wp_strip_all_tags($text, true);
+		// Collapse any remaining runs of whitespace into single spaces.
+		$text = preg_replace('/\s+/u', ' ', $text);
+
+		return trim($text);
 	}
 
 	/**
