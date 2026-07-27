@@ -43,7 +43,6 @@ class Admin
         $this->suffix      = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG || defined('WP_DEBUG') && WP_DEBUG ? '' : '.min';
         $this->plugin_name = $plugin_name;
         $this->version = $version;
-        // $this->eventful_support_submenu();
 
         add_action('admin_menu', array($this, 'eventful_support_submenu'));
         add_action('init', array($this, 'register_eventful_post_type'));

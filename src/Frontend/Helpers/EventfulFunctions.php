@@ -968,8 +968,6 @@ class EventfulFunctions
 				$query_string = parse_url($permalink, PHP_URL_QUERY);
 				$query_params = empty($query_string) ? array() : (array) explode('&', $query_string);
 
-				// $button = '<form method="get" action="' . esc_url( $permalink . $button_anchor ) . '">';
-
 				$html['link'] = '<a href="' . esc_url($permalink . $button_anchor) . '">' . $button_label . '</a>';
 			}
 		}

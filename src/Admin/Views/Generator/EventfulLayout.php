@@ -82,6 +82,12 @@ class EventfulLayout
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-table/',
 								'pro_only'        => true,
 							),
+							'accordion'  => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/accordion.svg',
+								'text'  => esc_html__('Accordion', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-accordion/',
+								'pro_only'        => true,
+							),
 						),
 						'default' => 'carousel_layout',
 					),

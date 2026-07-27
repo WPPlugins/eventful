@@ -62,31 +62,13 @@ class ThemeAtelier_Offer_Banner {
 
 		// Define offer durations.
 		$offers = array(
-			'growth_sale'     => array(
-				'id'    => 'may_2026',
-				'start' => strtotime( '2026-05-01 00:00:00' ),
-				'end'   => strtotime( '2026-05-31 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/growth-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=may_2026',
+			'mega_sale'     => array(
+				'id'    => 'mega_2026',
+				'start' => strtotime( '2026-08-01 00:00:00' ),
+				'end'   => strtotime( '2026-08-31 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
 			),
-
-			'mid_year_sale'     => array(
-				'id'    => 'mid_year_2026',
-				'start' => strtotime( '2026-06-01 00:00:00' ),
-				'end'   => strtotime( '2026-06-30 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mid-year-mega-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mid_year_2026',
-			),
-
-			'independence_day_sale'     => array(
-				'id'    => 'independence_day_2026',
-				'start' => strtotime( '2026-07-01 00:00:00' ),
-				'end'   => strtotime( '2026-07-31 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/independence-day-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=independence_day_2026',
-			),
-
-			
 		);
 
 		$active_offers = array();

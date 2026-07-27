@@ -3,9 +3,9 @@ Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
 Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
-Tested up to: 7.0
+Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,10 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.6 - 27 July 2026 =
+* Tested: WordPress 7.0.2 compatibility.
+* Cleanup: Removed unused build dependencies, and dead/commented-out code with no impact on existing functionality.
+
 = 2.2.5 - 06 July 2026 =
 * Fixed: Content with Limit (characters/words) no longer outputs raw markup such as block comments (`<!-- wp:tribe/event-… -->`) or unclosed tags (`<img class="align…`). Truncation now counts visible, rendered text, cuts on word boundaries, is multibyte-safe, and only appends the ellipsis when content is actually shortened — consistent across Grid, List, Masonry, Timeline, and Table layouts.
 

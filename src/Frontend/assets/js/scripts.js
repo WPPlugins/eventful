@@ -718,12 +718,10 @@ jQuery(document).ready(function ($) {
                   person.term_id = term_id;
                 }
               });
-              // if ($.inArray(taxonomy, tax_list) == -1) {
               selected_term_list.push({
                 taxonomy,
                 term_id,
               });
-              //  }
               if (
                 selected_term_list[selected_tax_length - 1]["term_id"] ==
                   "all" &&
@@ -869,12 +867,10 @@ jQuery(document).ready(function ($) {
                       person.term_id = term_id;
                     }
                   });
-                  // if ($.inArray(taxonomy, tax_list) == -1) {
                   selected_term_list.push({
                     taxonomy,
                     term_id,
                   });
-                  //  }
                   if (
                     selected_term_list[selected_tax_length - 1]["term_id"] ==
                       "all" &&
