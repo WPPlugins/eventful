@@ -334,7 +334,7 @@ class EventfulFunctions
 	 * same request hit memory instead of MySQL. Nothing is cached across requests,
 	 * so filter counts stay accurate the moment an event changes.
 	 *
-	 * @since 2.2.8
+	 * @since 2.2.7
 	 *
 	 * @param array $args WP_Query/get_posts arguments.
 	 * @return array List of post IDs.
@@ -372,7 +372,7 @@ class EventfulFunctions
 	 * request. Asking only for IDs returns the same number at a fraction of the
 	 * cost, and the result is memoized for the current request.
 	 *
-	 * @since 2.2.8
+	 * @since 2.2.7
 	 *
 	 * @param array $args WP_Query/tribe_get_events arguments.
 	 * @return int Number of matching events.

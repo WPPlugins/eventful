@@ -367,9 +367,14 @@ class EventfulLiveFilter
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
 		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
 		$settings            = array(); //phpcs:ignore
-		parse_str($_POST['data'], $settings); //phpcs:ignore
-		$layout                       = $settings['eventful_layouts'];
-		$options                 	= $settings['eventful_view_options'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview (a stale page, a bot, a direct call). Reading it unguarded
+		// raises "Undefined array key" on PHP 8 and passing null to parse_str()
+		// is deprecated on 8.1, so fall back to an empty query string.
+		$posted_data         = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; //phpcs:ignore
+		parse_str($posted_data, $settings); //phpcs:ignore
+		$layout                       = isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
+		$options                 	= isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
 		$query_args                   = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id);
 		$query_args['fields']         = 'ids';
 		$event_limit                   = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;

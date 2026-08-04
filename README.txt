@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.8 - 04 August 2026 =
+* Fixed: The live filter bar no longer raises "Undefined array key" warnings on PHP 8 when its AJAX endpoint is reached without the expected form data — for example from a stale page, a direct request, or a bot. The request now falls back to empty settings instead of erroring.
+
 = 2.2.7 - 04 August 2026 =
 * Fixed: Live search no longer overloads the database. Typing in the search field fired four AJAX requests per keystroke, so a few characters put a dozen or more query-heavy requests on the server at once — enough to exhaust the database connection pool and briefly show "Error establishing a database connection" mid-search. Searches are now debounced and each new request cancels the one it replaces.
 * Fixed: Event counts are no longer calculated by loading every matching event into memory. Totals for the results grid, the pagination bar and the front-end layout now run as ID-only queries, cutting both query time and memory use on every page view and AJAX request.
