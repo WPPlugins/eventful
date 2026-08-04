@@ -322,6 +322,84 @@ class EventfulFunctions
 	}
 
 	/**
+	 * Run an ID-only post query and memoize the result for the current request.
+	 *
+	 * The live filter and the AJAX search endpoints re-run the *same* expensive
+	 * query many times per request (once for the base set, then once per filter
+	 * group and once per term to build the counts). Each of those queries carries
+	 * the full `post__in` set plus the meta/tax joins, so re-running them is what
+	 * turns a single keystroke into dozens of heavy database round trips.
+	 *
+	 * Results are keyed on the query arguments, so identical queries within the
+	 * same request hit memory instead of MySQL. Nothing is cached across requests,
+	 * so filter counts stay accurate the moment an event changes.
+	 *
+	 * @since 2.2.8
+	 *
+	 * @param array $args WP_Query/get_posts arguments.
+	 * @return array List of post IDs.
+	 */
+	public static function eventful_get_ids($args)
+	{
+		static $ids_cache = array();
+
+		$args                           = is_array($args) ? $args : array();
+		$args['fields']                 = 'ids';
+		$args['no_found_rows']          = true;
+		$args['ignore_sticky_posts']    = true;
+		$args['update_post_meta_cache'] = false;
+		$args['update_post_term_cache'] = false;
+
+		$cache_key = md5(maybe_serialize($args));
+		if (isset($ids_cache[$cache_key])) {
+			return $ids_cache[$cache_key];
+		}
+
+		$ids                   = get_posts($args);
+		$ids                   = is_array($ids) ? array_map('intval', $ids) : array();
+		$ids_cache[$cache_key] = $ids;
+
+		return $ids;
+	}
+
+	/**
+	 * Count the events matching a query without loading them.
+	 *
+	 * `count( tribe_get_events( $args ) )` with `posts_per_page => -1` hydrates
+	 * every matching event — post objects, post meta and term relationships — for
+	 * the sole purpose of producing an integer. On a calendar with a few thousand
+	 * events that is several megabytes and a fistful of slow queries per AJAX
+	 * request. Asking only for IDs returns the same number at a fraction of the
+	 * cost, and the result is memoized for the current request.
+	 *
+	 * @since 2.2.8
+	 *
+	 * @param array $args WP_Query/tribe_get_events arguments.
+	 * @return int Number of matching events.
+	 */
+	public static function eventful_count_events($args)
+	{
+		static $count_cache = array();
+
+		$args                           = is_array($args) ? $args : array();
+		$args['fields']                 = 'ids';
+		$args['no_found_rows']          = true;
+		$args['update_post_meta_cache'] = false;
+		$args['update_post_term_cache'] = false;
+
+		$cache_key = md5(maybe_serialize($args));
+		if (isset($count_cache[$cache_key])) {
+			return $count_cache[$cache_key];
+		}
+
+		$events                  = tribe_get_events($args);
+		$count                   = is_array($events) ? count($events) : 0;
+		$count_cache[$cache_key] = $count;
+
+		return $count;
+	}
+
+	/**
 	 * Thumb Sized function
 	 *
 	 * @param array   $event_thumb_setting Thumbnails options array.

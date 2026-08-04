@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.0.2
 Requires PHP: 7.4
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,14 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.7 - 04 August 2026 =
+* Fixed: Live search no longer overloads the database. Typing in the search field fired four AJAX requests per keystroke, so a few characters put a dozen or more query-heavy requests on the server at once — enough to exhaust the database connection pool and briefly show "Error establishing a database connection" mid-search. Searches are now debounced and each new request cancels the one it replaces.
+* Fixed: Event counts are no longer calculated by loading every matching event into memory. Totals for the results grid, the pagination bar and the front-end layout now run as ID-only queries, cutting both query time and memory use on every page view and AJAX request.
+* Fixed: The live filter bar no longer runs a separate database query for every term in every filter group on each request. Repeated identical queries are reused within a request.
+* Fixed: If a request fails server-side, the error page is no longer injected into the results area — the currently displayed events stay on screen instead.
+* Fixed: Event Meta Fields → Event Time → Date Format — selecting "Custom" now reveals the Custom Date Format input, so a custom PHP date format can actually be entered. The field was registered but never displayed.
+* Updated: Date Format and Custom Date Format fields now show their labels in the Event Meta Fields settings.
+
 = 2.2.6 - 27 July 2026 =
 * Tested: WordPress 7.0.2 compatibility.
 * Cleanup: Removed unused build dependencies, and dead/commented-out code with no impact on existing functionality.

@@ -416,8 +416,50 @@ jQuery(document).ready(function ($) {
           ta_eventful_lang = $(eventful_Wrapper_ID).data("lang"),
           eventful_hash_url = Array(),
           eventful_last_filter = "";
+
+        // Every filter change fires four AJAX requests (grid, both pagination
+        // bars and the filter bar), and each of those runs several unbounded
+        // event queries in PHP. Firing that set on every keystroke means a short
+        // search term puts dozens of query-heavy requests on the server at the
+        // same time, which is enough to exhaust the database connection pool on
+        // shared hosting. Keep at most one request of each kind alive: a new one
+        // aborts the request it supersedes.
+        var eventful_xhr = {};
+        var eventful_search_timer = null;
+        var eventful_last_keyword = null;
+        var eventful_search_delay = 400;
+
+        function eventful_ajax_send(request_key, settings) {
+          if (eventful_xhr[request_key]) {
+            eventful_xhr[request_key].abort();
+          }
+          var xhr = jQuery.ajax(settings);
+          eventful_xhr[request_key] = xhr;
+          xhr.always(function () {
+            if (eventful_xhr[request_key] === xhr) {
+              delete eventful_xhr[request_key];
+            }
+          });
+          return xhr;
+        }
+
+        // A request that lands while the database is unreachable — or while PHP
+        // is out of workers or memory — answers with a full WordPress error page
+        // instead of a markup fragment. Injecting that into the results
+        // container is what makes the "Error establishing a database connection"
+        // notice flash on screen mid-search, so discard those responses and
+        // leave the currently rendered results alone.
+        function eventful_is_error_response(data) {
+          if (typeof data !== "string") {
+            return false;
+          }
+          return /Error establishing a database connection|There has been a critical error|wp-die-message|<html[\s>]/i.test(
+            data,
+          );
+        }
+
         function eventful_ajax_action(selected_term_list = null) {
-          jQuery.ajax({
+          eventful_ajax_send("event_order", {
             url: ajaxurl,
             type: "POST",
             data: {
@@ -432,6 +474,7 @@ jQuery(document).ready(function ($) {
             },
             success: function (data) {
               if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
 
@@ -482,7 +525,7 @@ jQuery(document).ready(function ($) {
             ".ta-eventful-pagination-data",
             eventful_Wrapper_ID,
           ).data("endingtext");
-          jQuery.ajax({
+          eventful_ajax_send("event_pagination_bar_mobile", {
             url: ajaxurl,
             type: "POST",
             data: {
@@ -498,6 +541,7 @@ jQuery(document).ready(function ($) {
             },
             success: function (data) {
               if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -522,7 +566,7 @@ jQuery(document).ready(function ($) {
               }
             },
           });
-          jQuery.ajax({
+          eventful_ajax_send("event_pagination_bar", {
             url: ajaxurl,
             type: "POST",
             data: {
@@ -538,6 +582,7 @@ jQuery(document).ready(function ($) {
             },
             success: function (data) {
               if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -572,7 +617,7 @@ jQuery(document).ready(function ($) {
             $(".reset_search_filter", eventful_Wrapper_ID).hide();
           }
 
-          jQuery.ajax({
+          eventful_ajax_send("live_filter_reset", {
             url: ajaxurl,
             type: "POST",
             data: {
@@ -588,6 +633,7 @@ jQuery(document).ready(function ($) {
             },
             success: function (data) {
               if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data.animate({
                 opacity: 0.5,
@@ -636,19 +682,33 @@ jQuery(document).ready(function ($) {
 
         // Ajax post search.
         var is_pagination_url_change = false;
+        // Searching is debounced so a burst of typing produces one round of
+        // requests once the visitor pauses, instead of one round per character.
+        // Keystrokes that do not change the term (arrows, modifiers, tabbing)
+        // are ignored outright.
         $("input.eventful-search-field", eventful_Wrapper_ID).on(
           "keyup",
           function () {
             var that = $(this);
-            keyword = that.val();
-            eventful_last_filter = "keyword";
-            var eventful_search_arr = { keyword, keyword };
-            eventful_live_filter_reset(selected_term_list);
-            eventful_hash_update_arr(keyword, eventful_search_arr, "keyword");
-            eventful_ajax_action(selected_term_list);
-            eventful_pagination_action();
-            is_pagination_url_change = false;
-            eventful_hash_update_arr("page", { page: "" }, "page");
+            var current_keyword = that.val();
+
+            if (current_keyword === eventful_last_keyword) {
+              return;
+            }
+            eventful_last_keyword = current_keyword;
+
+            clearTimeout(eventful_search_timer);
+            eventful_search_timer = setTimeout(function () {
+              keyword = current_keyword;
+              eventful_last_filter = "keyword";
+              var eventful_search_arr = { keyword, keyword };
+              eventful_live_filter_reset(selected_term_list);
+              eventful_hash_update_arr(keyword, eventful_search_arr, "keyword");
+              eventful_ajax_action(selected_term_list);
+              eventful_pagination_action();
+              is_pagination_url_change = false;
+              eventful_hash_update_arr("page", { page: "" }, "page");
+            }, eventful_search_delay);
           },
         );
 
@@ -666,8 +726,13 @@ jQuery(document).ready(function ($) {
             // Reset the input value
             $input.val("");
 
+            // Drop any search still waiting on the debounce timer, otherwise it
+            // would fire straight after the reset and restore the old results.
+            clearTimeout(eventful_search_timer);
+
             // Reset global keyword and other filters
             keyword = "";
+            eventful_last_keyword = "";
             eventful_last_filter = "keyword";
             var eventful_search_arr = { keyword: "" };
 

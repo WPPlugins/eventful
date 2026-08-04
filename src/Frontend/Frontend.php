@@ -186,14 +186,12 @@ class Frontend
 		$query_args                       = EventfulQueryInside::get_filtered_content($options, $views_id, $layout_preset);
 		$event_limit                       = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
 		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
 		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = EventfulFunctions::eventful_get_ids($new_query_args);
 		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
 		$new_query_args['posts_per_page'] = $event_limit;
-		$total_posts                      = count(tribe_get_events($new_query_args));
+		$total_posts                      = EventfulFunctions::eventful_count_events($new_query_args);
 		$event_offset   = 0;
 
 		$event_limit                       = $total_posts;
@@ -250,14 +248,13 @@ class Frontend
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$query_args          = EventfulQueryInside::get_filtered_content($options, $views_id, $layout_preset);
 		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
 		$event_limit                       = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
 		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = EventfulFunctions::eventful_get_ids($new_query_args);
 		$query_args         = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['lang'] = '';
 		$query_args['posts_per_page'] = -1;
-		$events_found          = count(tribe_get_events($query_args));
+		$events_found          = EventfulFunctions::eventful_count_events($query_args);
 		EventfulLoopHtml::eventful_pagination_bar($events_found, $options, $layout, $views_id, $paged);
 		die();
 	}
@@ -279,15 +276,10 @@ class Frontend
 		$layout              = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$query_args          = EventfulQueryInside::get_filtered_content($options, $views_id, $layout_preset, 'on_mobile');
-		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
-		$event_limit                       = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
-		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
 		$query_event_ids                   = array('');
 		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['posts_per_page'] = -1;
-		$events_found  = count(tribe_get_events($query_args));
+		$events_found  = EventfulFunctions::eventful_count_events($query_args);
 		EventfulLoopHtml::eventful_pagination_bar($events_found, $options, $layout, $views_id, $paged, 'on_mobile');
 		die();
 	}
@@ -311,10 +303,9 @@ class Frontend
 		$query_args             = EventfulQueryInside::get_filtered_content($options, $views_id, $layout_preset);
 
 		$new_query_args                   = $query_args;
-		$new_query_args['fields']         = 'ids';
 		$event_limit                       = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
 		$new_query_args['posts_per_page'] = $event_limit;
-		$query_event_ids                   = get_posts($new_query_args);
+		$query_event_ids                   = EventfulFunctions::eventful_get_ids($new_query_args);
 		$query_args                       = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 
 		$eventful_query                        = new \WP_Query($query_args);

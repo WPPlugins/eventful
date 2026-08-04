@@ -701,7 +701,7 @@ class EventfulDisplay
 																	array(
 																		'id'    => 'event_meta_fildes_date_format',
 																		'type'    => 'select',
-																		'title' => ' ',
+																		'title' => esc_html__('Date Format', 'eventful'),
 																		'class' => 'event_meta_fildes_date_format',
 																		'options' => array(
 																			'j F, Y g:i A' => esc_html__('Default (01 January 2025 12:00 AM)', 'eventful'),
@@ -719,17 +719,17 @@ class EventfulDisplay
 																			'custom' => esc_html__('Custom', 'eventful'),
 																		),
 																		'default'   => esc_html__('j F, Y g:i A', 'eventful'),
-																		'desc' => esc_html__('To define format, check ', 'eventful') . '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank" rel="noopener noreferrer nofollow"><em>' . esc_html__('this doc', 'eventful') . '</em></a>.',
+																		
 																		'dependency' => array('select_event_fildes', '==', 'event_time'),
 																	),
 																	array(
 																		'id'    => 'event_meta_fildes_custom_date_format',
 																		'type'  => 'text',
-																		'title' => ' ',
+																		'title' => esc_html__('Custom Date Format', 'eventful'),
 																		'placeholder' => esc_html__('j F, Y g:i A', 'eventful'),
 																		'default'   => esc_html__('j F, Y g:i A', 'eventful'),
-																		'desc' => esc_html__('To define format, check', 'eventful') . '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank" rel="noopener noreferrer nofollow"><em>' . esc_html__('this doc', 'eventful') . '</em></a>.',
-																		'dependency' => array('select_event_fildes|event_fildes_date_format', '==|==', 'event_time|custom'),
+																		'desc' => esc_html__('To define format, check ', 'eventful') . '<a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank" rel="noopener noreferrer nofollow"><em>' . esc_html__('this doc', 'eventful') . '</em></a>.',
+																		'dependency' => array('select_event_fildes|event_meta_fildes_date_format', '==|==', 'event_time|custom'),
 																	),
 
 																	array(

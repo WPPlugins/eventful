@@ -180,7 +180,7 @@ class EventfulLiveFilter
 		$query_args['fields']         = 'ids';
 		$event_limit                   = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
 		$query_args['posts_per_page'] = $event_limit;
-		$query_post_ids               = get_posts($query_args);
+		$query_post_ids               = EventfulFunctions::eventful_get_ids($query_args);
 		$is_term_intersect            = true;
 
 		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_post_ids, $eventful_lang, $options);
@@ -242,7 +242,7 @@ class EventfulLiveFilter
 							$filter_option = 'post_tag';
 						}
 
-						$all_post_ids = get_posts($query_args);
+						$all_post_ids = EventfulFunctions::eventful_get_ids($query_args);
 						$event_limit = count($all_post_ids);
 						$url_last_filter = isset($_GET['slf']) ? wp_unslash(sanitize_text_field($_GET['slf'])) : '';
 
@@ -259,7 +259,7 @@ class EventfulLiveFilter
 										}
 									}
 									$new_query['tax_query'] = $tax_query;
-									$all_post_ids           = get_posts($new_query);
+									$all_post_ids           = EventfulFunctions::eventful_get_ids($new_query);
 									$event_limit             = count($all_post_ids);
 								}
 							}
@@ -275,7 +275,7 @@ class EventfulLiveFilter
 									}
 								}
 								$new_query['tax_query'] = $tax_query;
-								$all_post_ids           = get_posts($new_query);
+								$all_post_ids           = EventfulFunctions::eventful_get_ids($new_query);
 								$event_limit             = count($all_post_ids);
 							}
 						}
@@ -322,7 +322,7 @@ class EventfulLiveFilter
 													'field' => 'term_id',
 													'terms' => $term,
 												));
-												$count_post_ids = get_posts($count_query);
+												$count_post_ids = EventfulFunctions::eventful_get_ids($count_query);
 												$term_post_count = count(array_intersect($count_post_ids, $all_post_ids));
 											}
 											if (!$hide_empty || ($hide_empty && $term_post_count > 0)) {
@@ -374,7 +374,7 @@ class EventfulLiveFilter
 		$query_args['fields']         = 'ids';
 		$event_limit                   = isset($options['eventful_event_limit']) && !empty($options['eventful_event_limit']) ? $options['eventful_event_limit'] : 10000;
 		$query_args['posts_per_page'] = $event_limit;
-		$query_post_ids               = get_posts($query_args);
+		$query_post_ids               = EventfulFunctions::eventful_get_ids($query_args);
 		$is_term_intersect = true;
 
 		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_post_ids, $eventful_lang, $options);

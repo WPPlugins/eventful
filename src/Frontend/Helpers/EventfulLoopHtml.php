@@ -534,7 +534,10 @@ class EventfulLoopHtml
 			$query_args       = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id, $layout_preset);
 			$eventful_query        = tribe_get_events($query_args);
 			$query_args['posts_per_page'] = -1;
-			$events_found = count(tribe_get_events($query_args));
+			// Count via IDs only — hydrating every event (plus its meta and terms)
+			// just to call count() on the result is what makes this the heaviest
+			// query on the page.
+			$events_found = EventfulFunctions::eventful_count_events($query_args);
 		}
 		// Pagination.
 		$show_pagination = isset($options['show_post_pagination']) ? $options['show_post_pagination'] : true;

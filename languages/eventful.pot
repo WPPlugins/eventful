@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-27 10:25+0000\n"
+"POT-Creation-Date: 2026-08-04 06:14+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -732,56 +732,56 @@ msgstr ""
 msgid "Import JSON File To Upload"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:507, src/Frontend/templates/theme/grid/theme-one.php:190, src/Frontend/templates/theme/grid/theme-three.php:150, src/Frontend/templates/theme/grid/theme-two.php:161, src/Frontend/templates/theme/minimal-list/theme-three.php:77, src/Frontend/templates/theme/minimal-list/theme-two.php:158
+#: src/Frontend/Helpers/EventfulFunctions.php:585, src/Frontend/templates/theme/grid/theme-one.php:190, src/Frontend/templates/theme/grid/theme-three.php:150, src/Frontend/templates/theme/grid/theme-two.php:161, src/Frontend/templates/theme/minimal-list/theme-three.php:77, src/Frontend/templates/theme/minimal-list/theme-two.php:158
 msgid " + Google Map"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:837, src/Admin/Views/Generator/EventfulDisplay.php:1053
+#: src/Frontend/Helpers/EventfulFunctions.php:915, src/Admin/Views/Generator/EventfulDisplay.php:1053
 msgid "Facebook"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:838, src/Admin/Views/Generator/EventfulDisplay.php:1054
+#: src/Frontend/Helpers/EventfulFunctions.php:916, src/Admin/Views/Generator/EventfulDisplay.php:1054
 msgid "Twitter"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:839, src/Admin/Views/Generator/EventfulDisplay.php:1055
+#: src/Frontend/Helpers/EventfulFunctions.php:917, src/Admin/Views/Generator/EventfulDisplay.php:1055
 msgid "LinkedIn"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:840, src/Admin/Views/Generator/EventfulDisplay.php:1056
+#: src/Frontend/Helpers/EventfulFunctions.php:918, src/Admin/Views/Generator/EventfulDisplay.php:1056
 msgid "Email"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:841, src/Admin/Views/Generator/EventfulDisplay.php:1057
+#: src/Frontend/Helpers/EventfulFunctions.php:919, src/Admin/Views/Generator/EventfulDisplay.php:1057
 msgid "WhatsApp"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:947
+#: src/Frontend/Helpers/EventfulFunctions.php:1025
 msgid "%s ticket left"
 msgid_plural "(%s tickets left)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:945
+#: src/Frontend/Helpers/EventfulFunctions.php:1023
 msgid "%s spot left"
 msgid_plural "%s spots left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:963
+#: src/Frontend/Helpers/EventfulFunctions.php:1041
 msgid "Buy Now"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:960
+#: src/Frontend/Helpers/EventfulFunctions.php:1038
 msgid "RSVP Now"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulFunctions.php:911
+#: src/Frontend/Helpers/EventfulFunctions.php:989
 msgctxt "list view stock sold out"
 msgid "Sold out"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:694
+#: src/Frontend/Helpers/EventfulLoopHtml.php:697
 msgid "No events found based on your criteria."
 msgstr ""
 
@@ -1886,6 +1886,10 @@ msgstr ""
 msgid "Start Date Time With End Date Time"
 msgstr ""
 
+#: src/Admin/Views/Generator/EventfulDisplay.php:704
+msgid "Date Format"
+msgstr ""
+
 #: src/Admin/Views/Generator/EventfulDisplay.php:707
 msgid "Default (01 January 2025 12:00 AM)"
 msgstr ""
@@ -1938,16 +1942,16 @@ msgstr ""
 msgid "j F, Y g:i A"
 msgstr ""
 
-#: src/Admin/Views/Generator/EventfulDisplay.php:722
-msgid "To define format, check "
-msgstr ""
-
-#: src/Admin/Views/Generator/EventfulDisplay.php:722, src/Admin/Views/Generator/EventfulDisplay.php:731
-msgid "this doc"
+#: src/Admin/Views/Generator/EventfulDisplay.php:728
+msgid "Custom Date Format"
 msgstr ""
 
 #: src/Admin/Views/Generator/EventfulDisplay.php:731
-msgid "To define format, check"
+msgid "To define format, check "
+msgstr ""
+
+#: src/Admin/Views/Generator/EventfulDisplay.php:731
+msgid "this doc"
 msgstr ""
 
 #: src/Admin/Views/Generator/EventfulDisplay.php:739
