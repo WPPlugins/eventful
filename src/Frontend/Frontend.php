@@ -114,13 +114,15 @@ class Frontend
 		if ('eventful' === $the_current_post_type) {
 			// CSS Files.
 			wp_enqueue_style('eventful-icofont');
-			wp_enqueue_style('swiper-bundle');
+			wp_enqueue_style('eventful-swiper-bundle');
 			wp_enqueue_style('eventful-grid');
 			wp_enqueue_style('eventful-style');
 
 			// JS Files.
-			wp_enqueue_script('swiper-bundle');
-			wp_enqueue_script('eventful-script', EVENTFUL_DIR_URL . 'src/Admin/assets/js/preview' . $this->suffix . '.js', array('eventful-swiper', 'eventful-bxslider'), EVENTFUL_VERSION, true);
+			wp_enqueue_script('eventful-swiper-bundle');
+			wp_enqueue_script('eventful-bxslider');
+			wp_enqueue_script('eventful-lazy');
+			wp_enqueue_script('eventful-script');
 		}
 	}
 
@@ -132,11 +134,11 @@ class Frontend
 	public function register_all_scripts()
 	{
 		wp_register_style('eventful-icofont', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/jquery.bxslider' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('eventful-swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('eventful-bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/jquery.bxslider' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 
 		wp_register_style('eventful-grid', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array('swiper-bundle'), EVENTFUL_VERSION, 'all');
+		wp_register_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array('eventful-swiper-bundle'), EVENTFUL_VERSION, 'all');
 
 		$g_option         = get_option('eventful_settings');
 		$eventful_custom_css  = isset($g_option['eventful_custom_css']) ? $g_option['eventful_custom_css'] : '';
@@ -144,8 +146,8 @@ class Frontend
 			wp_add_inline_style('eventful-style', $eventful_custom_css);
 		}
 
-		wp_register_script('swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
-		wp_register_script('bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+		wp_register_script('eventful-swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
+		wp_register_script('eventful-bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-lazy', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-script', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_localize_script(

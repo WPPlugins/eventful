@@ -417,10 +417,20 @@ class EventfulFunctions
 			$thumb_id = get_post_thumbnail_id($slide_id);
 		}
 
-		if (function_exists('wc_placeholder_img_src')) {
-			$placeholder_img = wc_placeholder_img_src();
-		} else {
-			$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+		// Events with no featured image render no <img> at all by default. The bundled
+		// placeholder is 600x450 (4:3) and can never be resized to the configured crop —
+		// the resizer rejects anything outside wp-content/uploads — so it rendered several
+		// times taller than real thumbnails. In a carousel the .swiper-wrapper flex row is
+		// sized by its tallest slide, so one placeholder inflated every slide and left a
+		// large empty area under the normal cards.
+		// Return a URL from this filter to restore a placeholder.
+		$placeholder_img = '';
+		if (apply_filters('eventful_show_no_thumb_placeholder', false)) {
+			if (function_exists('wc_placeholder_img_src')) {
+				$placeholder_img = wc_placeholder_img_src();
+			} else {
+				$placeholder_img = EVENTFUL_DIR_URL . 'src/Frontend/assets/img/placeholder.png';
+			}
 		}
 		$placeholder_img = apply_filters('eventful_no_thumb_placeholder', $placeholder_img);
 

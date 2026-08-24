@@ -74,7 +74,7 @@ class Eventful_Element_Shortcode_Block
         /**
          * Register element editor script for backend.
          */
-        wp_enqueue_script('swiper-bundle');
+        wp_enqueue_script('eventful-swiper-bundle');
         wp_enqueue_script('eventful-lazy');
         wp_enqueue_script('eventful-script');
     }
@@ -89,7 +89,7 @@ class Eventful_Element_Shortcode_Block
          * Register element editor script for backend.
          */
         wp_enqueue_style('eventful-icofont');
-        wp_enqueue_style('swiper-bundle');
+        wp_enqueue_style('eventful-swiper-bundle');
         wp_enqueue_style('eventful-grid');
         wp_enqueue_style('eventful-style');
     }

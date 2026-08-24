@@ -1175,7 +1175,7 @@ h2.eventful__section_title {
   padding-top: 60px;
 }
 
-.swiper-container {
+.ta-eventful-swiper {
   position: var(--nav-position);
   overflow: hidden;
 }
@@ -1342,7 +1342,6 @@ h2.eventful__section_title {
   margin-left: var(--margin_between_event);
 }
 
-/* ─── Timeline Month/Year Separator ─────────────────────────────────────────── */
 .layout_timeline .timeline-month-separator {
   width: 100%;
   display: flex;
@@ -1363,12 +1362,12 @@ h2.eventful__section_title {
   line-height: 1.4;
   display: inline-block;
 }
+
 .layout_timeline.style_02 .timeline-month-separator,
 .layout_timeline.style_03 .timeline-month-separator {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
 }
 
-/* ─── Timeline Layout ────────────────────────────────────────────────────────── */
 .layout_timeline {
   position: relative;
 }
@@ -1455,13 +1454,15 @@ h2.eventful__section_title {
 }
 .layout_timeline.style_02 .timeline_layout.timeline-right {
   padding-left: 30px;
-  margin-top: 80px;
 }
 .layout_timeline.style_02 .timeline_layout::before {
   right: 8px;
 }
 .layout_timeline.style_02 .timeline_layout::after {
   left: 100%;
+}
+.layout_timeline.style_02 .timeline_layout.timeline-right {
+  margin-top: 80px;
 }
 .layout_timeline.style_02 .timeline_layout.timeline-right::before {
   left: 8px;
@@ -1573,7 +1574,6 @@ h2.eventful__section_title {
   }
 }
 
-/* ─── Horizontal Timeline ────────────────────────────────────────────────────── */
 .horizontal_timeline .layout_timeline::after {
   content: "";
   display: block;
@@ -1653,8 +1653,7 @@ h2.eventful__section_title {
   height: auto;
   position: relative;
 }
-.horizontal_timeline .layout_timeline .timeline_layout.timeline-left,
-.horizontal_timeline .layout_timeline .timeline_layout.timeline-right {
+.horizontal_timeline .layout_timeline .timeline_layout.timeline-left, .horizontal_timeline .layout_timeline .timeline_layout.timeline-right {
   padding: 0 !important;
 }
 .horizontal_timeline .layout_timeline .timeline_layout .eventful__item {
@@ -1774,45 +1773,32 @@ h2.eventful__section_title {
   margin: 0 0 35px;
 }
 
-/* ─── Timeline Pre-Made Theme Shared Styles ──────────────────────────────────── */
-.timeline_layout .eventful__item.timeline-theme-one,
-.timeline_layout .eventful__item.timeline-theme-two,
-.timeline_layout .eventful__item.timeline-theme-three {
+.timeline_layout .eventful__item.timeline-theme-one, .timeline_layout .eventful__item.timeline-theme-two, .timeline_layout .eventful__item.timeline-theme-three {
   overflow: hidden;
   border-radius: var(--eventful_event_border_radius, 4px);
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__image,
-.timeline_layout .eventful__item.timeline-theme-two .event__image,
-.timeline_layout .eventful__item.timeline-theme-three .event__image {
+.timeline_layout .eventful__item.timeline-theme-one .event__image, .timeline_layout .eventful__item.timeline-theme-two .event__image, .timeline_layout .eventful__item.timeline-theme-three .event__image {
   overflow: hidden;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__image img,
-.timeline_layout .eventful__item.timeline-theme-two .event__image img,
-.timeline_layout .eventful__item.timeline-theme-three .event__image img {
+.timeline_layout .eventful__item.timeline-theme-one .event__image img, .timeline_layout .eventful__item.timeline-theme-two .event__image img, .timeline_layout .eventful__item.timeline-theme-three .event__image img {
   width: 100%;
   height: auto;
   object-fit: cover;
   transition: transform 0.3s ease;
   display: block;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__image a:hover img,
-.timeline_layout .eventful__item.timeline-theme-two .event__image a:hover img,
-.timeline_layout .eventful__item.timeline-theme-three .event__image a:hover img {
+.timeline_layout .eventful__item.timeline-theme-one .event__image a:hover img, .timeline_layout .eventful__item.timeline-theme-two .event__image a:hover img, .timeline_layout .eventful__item.timeline-theme-three .event__image a:hover img {
   transform: scale(1.05);
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-two .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-three .event__wrapper {
+.timeline_layout .eventful__item.timeline-theme-one .event__wrapper, .timeline_layout .eventful__item.timeline-theme-two .event__wrapper, .timeline_layout .eventful__item.timeline-theme-three .event__wrapper {
   padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .timeline_layout .eventful__item.timeline-theme-one .event__title h2,
-.timeline_layout .eventful__item.timeline-theme-two .event__title h2,
-.timeline_layout .eventful__item.timeline-theme-three .event__title h2,
-.timeline_layout .eventful__item.timeline-theme-one .event__title a,
-.timeline_layout .eventful__item.timeline-theme-two .event__title a,
+.timeline_layout .eventful__item.timeline-theme-one .event__title a, .timeline_layout .eventful__item.timeline-theme-two .event__title h2,
+.timeline_layout .eventful__item.timeline-theme-two .event__title a, .timeline_layout .eventful__item.timeline-theme-three .event__title h2,
 .timeline_layout .eventful__item.timeline-theme-three .event__title a {
   font-size: 18px;
   line-height: 26px;
@@ -1823,16 +1809,12 @@ h2.eventful__section_title {
   transition: color 0.3s;
 }
 .timeline_layout .eventful__item.timeline-theme-one .event__title h2:hover,
-.timeline_layout .eventful__item.timeline-theme-two .event__title h2:hover,
-.timeline_layout .eventful__item.timeline-theme-three .event__title h2:hover,
-.timeline_layout .eventful__item.timeline-theme-one .event__title a:hover,
-.timeline_layout .eventful__item.timeline-theme-two .event__title a:hover,
+.timeline_layout .eventful__item.timeline-theme-one .event__title a:hover, .timeline_layout .eventful__item.timeline-theme-two .event__title h2:hover,
+.timeline_layout .eventful__item.timeline-theme-two .event__title a:hover, .timeline_layout .eventful__item.timeline-theme-three .event__title h2:hover,
 .timeline_layout .eventful__item.timeline-theme-three .event__title a:hover {
   color: var(--non_featured, #555555);
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__meta,
-.timeline_layout .eventful__item.timeline-theme-two .event__meta,
-.timeline_layout .eventful__item.timeline-theme-three .event__meta {
+.timeline_layout .eventful__item.timeline-theme-one .event__meta, .timeline_layout .eventful__item.timeline-theme-two .event__meta, .timeline_layout .eventful__item.timeline-theme-three .event__meta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1840,9 +1822,7 @@ h2.eventful__section_title {
   font-size: 13px;
   color: #777777;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_category,
-.timeline_layout .eventful__item.timeline-theme-two .event__meta .event_category,
-.timeline_layout .eventful__item.timeline-theme-three .event__meta .event_category {
+.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_category, .timeline_layout .eventful__item.timeline-theme-two .event__meta .event_category, .timeline_layout .eventful__item.timeline-theme-three .event__meta .event_category {
   border: 1px solid var(--non_featured, #555555);
   color: var(--non_featured, #555555);
   padding: 2px 8px;
@@ -1850,75 +1830,50 @@ h2.eventful__section_title {
   font-size: 12px;
   line-height: 1.4;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_date,
-.timeline_layout .eventful__item.timeline-theme-two .event__meta .event_date,
-.timeline_layout .eventful__item.timeline-theme-three .event__meta .event_date {
+.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_date, .timeline_layout .eventful__item.timeline-theme-two .event__meta .event_date, .timeline_layout .eventful__item.timeline-theme-three .event__meta .event_date {
   display: flex;
   align-items: center;
   gap: 3px;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_date i,
-.timeline_layout .eventful__item.timeline-theme-two .event__meta .event_date i,
-.timeline_layout .eventful__item.timeline-theme-three .event__meta .event_date i {
+.timeline_layout .eventful__item.timeline-theme-one .event__meta .event_date i, .timeline_layout .eventful__item.timeline-theme-two .event__meta .event_date i, .timeline_layout .eventful__item.timeline-theme-three .event__meta .event_date i {
   margin-right: 2px;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__content,
-.timeline_layout .eventful__item.timeline-theme-two .event__content,
-.timeline_layout .eventful__item.timeline-theme-three .event__content {
+.timeline_layout .eventful__item.timeline-theme-one .event__content, .timeline_layout .eventful__item.timeline-theme-two .event__content, .timeline_layout .eventful__item.timeline-theme-three .event__content {
   font-size: 14px;
   line-height: 1.6;
   color: #666666;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__venue,
-.timeline_layout .eventful__item.timeline-theme-two .event__venue,
-.timeline_layout .eventful__item.timeline-theme-three .event__venue {
+.timeline_layout .eventful__item.timeline-theme-one .event__venue, .timeline_layout .eventful__item.timeline-theme-two .event__venue, .timeline_layout .eventful__item.timeline-theme-three .event__venue {
   font-size: 13px;
   color: #888888;
   display: flex;
   align-items: flex-start;
   gap: 5px;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__venue i,
-.timeline_layout .eventful__item.timeline-theme-two .event__venue i,
-.timeline_layout .eventful__item.timeline-theme-three .event__venue i {
+.timeline_layout .eventful__item.timeline-theme-one .event__venue i, .timeline_layout .eventful__item.timeline-theme-two .event__venue i, .timeline_layout .eventful__item.timeline-theme-three .event__venue i {
   margin-top: 2px;
   flex-shrink: 0;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons {
+.timeline_layout .eventful__item.timeline-theme-one .event__buttons, .timeline_layout .eventful__item.timeline-theme-two .event__buttons, .timeline_layout .eventful__item.timeline-theme-three .event__buttons {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons.event_price_right_side,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons.event_price_right_side,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons.event_price_right_side,
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons.event_price_left_side,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons.event_price_left_side,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons.event_price_left_side {
+.timeline_layout .eventful__item.timeline-theme-one .event__buttons.event_price_right_side, .timeline_layout .eventful__item.timeline-theme-one .event__buttons.event_price_left_side, .timeline_layout .eventful__item.timeline-theme-two .event__buttons.event_price_right_side, .timeline_layout .eventful__item.timeline-theme-two .event__buttons.event_price_left_side, .timeline_layout .eventful__item.timeline-theme-three .event__buttons.event_price_right_side, .timeline_layout .eventful__item.timeline-theme-three .event__buttons.event_price_left_side {
   justify-content: space-between;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price {
+.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price, .timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price, .timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price {
   font-size: 14px;
   font-weight: 700;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price i,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price i,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price i {
+.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price i, .timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price i, .timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price i {
   margin-right: 3px;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price a,
-.timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price a,
-.timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price a {
+.timeline_layout .eventful__item.timeline-theme-one .event__buttons .event_price a, .timeline_layout .eventful__item.timeline-theme-two .event__buttons .event_price a, .timeline_layout .eventful__item.timeline-theme-three .event__buttons .event_price a {
   display: none;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__btn,
-.timeline_layout .eventful__item.timeline-theme-two .event__btn,
-.timeline_layout .eventful__item.timeline-theme-three .event__btn {
+.timeline_layout .eventful__item.timeline-theme-one .event__btn, .timeline_layout .eventful__item.timeline-theme-two .event__btn, .timeline_layout .eventful__item.timeline-theme-three .event__btn {
   display: inline-block;
   border: 1px solid var(--non_featured, #555555);
   background: transparent;
@@ -1929,62 +1884,44 @@ h2.eventful__section_title {
   transition: all 0.3s;
   text-decoration: none;
 }
-.timeline_layout .eventful__item.timeline-theme-one .event__btn:hover,
-.timeline_layout .eventful__item.timeline-theme-two .event__btn:hover,
-.timeline_layout .eventful__item.timeline-theme-three .event__btn:hover {
+.timeline_layout .eventful__item.timeline-theme-one .event__btn:hover, .timeline_layout .eventful__item.timeline-theme-two .event__btn:hover, .timeline_layout .eventful__item.timeline-theme-three .event__btn:hover {
   background-color: var(--non_featured, #555555);
   color: #ffffff;
 }
-.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__meta .event_category,
-.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__meta .event_category,
-.timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__meta .event_category {
+.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__meta .event_category, .timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__meta .event_category, .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__meta .event_category {
   border-color: var(--featured, #222222);
   color: var(--featured, #222222);
 }
 .timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__title h2 a:hover,
-.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__title h2 a:hover,
-.timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__title h2 a:hover,
-.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__title a:hover,
-.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__title a:hover,
+.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__title a:hover, .timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__title h2 a:hover,
+.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__title a:hover, .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__title h2 a:hover,
 .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__title a:hover {
   color: var(--featured, #222222);
 }
-.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__btn,
-.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__btn,
-.timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__btn {
+.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__btn, .timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__btn, .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__btn {
   border-color: var(--featured, #222222);
 }
-.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__btn:hover,
-.timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__btn:hover,
-.timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__btn:hover {
+.timeline_layout .eventful__item.timeline-theme-one.eventful_featured .event__btn:hover, .timeline_layout .eventful__item.timeline-theme-two.eventful_featured .event__btn:hover, .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__btn:hover {
   background-color: var(--featured, #222222);
 }
-.timeline_layout .eventful__item.timeline-theme-one.content_center .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-two.content_center .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-three.content_center .event__wrapper {
+.timeline_layout .eventful__item.timeline-theme-one.content_center .event__wrapper, .timeline_layout .eventful__item.timeline-theme-two.content_center .event__wrapper, .timeline_layout .eventful__item.timeline-theme-three.content_center .event__wrapper {
   align-items: center;
   text-align: center;
 }
-.timeline_layout .eventful__item.timeline-theme-one.content_center .event__meta,
-.timeline_layout .eventful__item.timeline-theme-two.content_center .event__meta,
-.timeline_layout .eventful__item.timeline-theme-three.content_center .event__meta,
-.timeline_layout .eventful__item.timeline-theme-one.content_center .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-two.content_center .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-three.content_center .event__buttons {
+.timeline_layout .eventful__item.timeline-theme-one.content_center .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-one.content_center .event__wrapper .event__buttons, .timeline_layout .eventful__item.timeline-theme-two.content_center .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-two.content_center .event__wrapper .event__buttons, .timeline_layout .eventful__item.timeline-theme-three.content_center .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-three.content_center .event__wrapper .event__buttons {
   justify-content: center;
 }
-.timeline_layout .eventful__item.timeline-theme-one.content_right .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-two.content_right .event__wrapper,
-.timeline_layout .eventful__item.timeline-theme-three.content_right .event__wrapper {
+.timeline_layout .eventful__item.timeline-theme-one.content_right .event__wrapper, .timeline_layout .eventful__item.timeline-theme-two.content_right .event__wrapper, .timeline_layout .eventful__item.timeline-theme-three.content_right .event__wrapper {
   align-items: flex-end;
   text-align: right;
 }
-.timeline_layout .eventful__item.timeline-theme-one.content_right .event__meta,
-.timeline_layout .eventful__item.timeline-theme-two.content_right .event__meta,
-.timeline_layout .eventful__item.timeline-theme-three.content_right .event__meta,
-.timeline_layout .eventful__item.timeline-theme-one.content_right .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-two.content_right .event__buttons,
-.timeline_layout .eventful__item.timeline-theme-three.content_right .event__buttons {
+.timeline_layout .eventful__item.timeline-theme-one.content_right .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-one.content_right .event__wrapper .event__buttons, .timeline_layout .eventful__item.timeline-theme-two.content_right .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-two.content_right .event__wrapper .event__buttons, .timeline_layout .eventful__item.timeline-theme-three.content_right .event__wrapper .event__meta,
+.timeline_layout .eventful__item.timeline-theme-three.content_right .event__wrapper .event__buttons {
   justify-content: flex-end;
 }
 .timeline_layout .eventful__item.timeline-theme-two {
@@ -2055,5 +1992,3 @@ h2.eventful__section_title {
 .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__wrapper {
   border-top-color: var(--featured, #222222);
 }
-
-/*# sourceMappingURL=eventful.css.map */

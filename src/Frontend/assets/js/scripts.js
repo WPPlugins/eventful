@@ -125,7 +125,7 @@ jQuery(document).ready(function ($) {
                   .wrapAll('<div class="swiper-slide"></div>');
                 fade_items.eq(i - 1).css(style, 0);
               }
-              eventfulSwiper = new Swiper(
+              eventfulSwiper = new EventfulSwiper(
                 "#" + eventful_container_id + " .ta-eventful-carousel",
                 {
                   speed: eventfulCarouselData.speed,
@@ -205,7 +205,7 @@ jQuery(document).ready(function ($) {
                 },
               );
             } else {
-              eventfulSwiper = new Swiper(
+              eventfulSwiper = new EventfulSwiper(
                 "#" + eventful_container_id + " .ta-eventful-carousel",
                 {
                   speed: eventfulCarouselData.speed,
@@ -1340,7 +1340,7 @@ jQuery(function ($) {
 // ─── Vertical timeline scroll-driven progress fill ──────────────────────────
 // Updates `--timeline-progress` on each vertical `.layout_timeline` so the
 // `::after` overlay (defined in _timeline.scss) fills from top to bottom
-// as the user scrolls. The horizontal timeline (.swiper-container) is skipped.
+// as the user scrolls. The horizontal timeline (.ta-eventful-swiper) is skipped.
 // When inside `.eventful_preview_box` (admin live preview), scroll and viewport
 // dimensions are taken from that container, not from window.
 (function () {
@@ -1405,7 +1405,7 @@ jQuery(function ($) {
 
   function refresh() {
     var nodes = document.querySelectorAll(
-      ".layout_timeline:not(.swiper-container)"
+      ".layout_timeline:not(.ta-eventful-swiper)"
     );
     timelines = Array.prototype.slice.call(nodes).map(function (el) {
       return { el: el, container: getScrollContainer(el) };
@@ -1484,7 +1484,7 @@ jQuery(function ($) {
 
   function init() {
     var nodes = document.querySelectorAll(
-      ".horizontal_timeline .layout_timeline.swiper-container"
+      ".horizontal_timeline .layout_timeline.ta-eventful-swiper"
     );
     if (!nodes.length) return;
     Array.prototype.forEach.call(nodes, function (container) {

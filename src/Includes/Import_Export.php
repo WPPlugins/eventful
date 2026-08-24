@@ -12,6 +12,8 @@
 
 namespace ThemeAtelier\Eventful\Includes;
 
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+
 // don't call the file directly.
 if (! defined('ABSPATH')) {
 	exit;
@@ -195,5 +197,136 @@ class Import_Export
 		}
 
 		wp_send_json_success($status, 200);
+	}
+
+	/**
+	 * The option keys handled by the settings export/import.
+	 *
+	 * @return array
+	 */
+	public function settings_options()
+	{
+		return (array) apply_filters('eventful_settings_backup_options', array('eventful_settings'));
+	}
+
+	/**
+	 * Verify the tools page request (nonce + capability).
+	 *
+	 * Sends a JSON error and dies when the request is not allowed.
+	 *
+	 * @return void
+	 */
+	private function verify_settings_request()
+	{
+		$nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+
+		if (! wp_verify_nonce($nonce, 'eventful_options_nonce')) {
+			wp_send_json_error(array('message' => esc_html__('Error: Invalid nonce verification.', 'eventful')), 401);
+		}
+
+		if (! current_user_can(EventfulFunctions::eventful_dashboard_capability())) {
+			wp_send_json_error(array('message' => esc_html__('Error: You are not allowed to do this.', 'eventful')), 403);
+		}
+	}
+
+	/**
+	 * Recursively sanitize the imported settings without changing value types.
+	 *
+	 * @param mixed $value The value to sanitize.
+	 * @return mixed
+	 */
+	private function sanitize_settings_deep($value)
+	{
+		if (is_array($value)) {
+			return array_map(array($this, 'sanitize_settings_deep'), $value);
+		}
+
+		if (is_string($value)) {
+			return wp_kses_post($value);
+		}
+
+		return $value;
+	}
+
+	/**
+	 * Export the settings page options by ajax.
+	 *
+	 * @return void
+	 */
+	public function export_settings()
+	{
+		$this->verify_settings_request();
+
+		$export = array(
+			'options'  => array(),
+			'metadata' => array(
+				'type'    => 'eventful_settings',
+				'version' => EVENTFUL_VERSION,
+				'date'    => gmdate('Y/m/d'),
+			),
+		);
+
+		foreach ($this->settings_options() as $option) {
+			$value                       = get_option($option);
+			$export['options'][$option] = is_array($value) ? $value : array();
+		}
+
+		wp_send_json($export, 200);
+	}
+
+	/**
+	 * Import the settings page options by ajax.
+	 *
+	 * @return void
+	 */
+	public function import_settings()
+	{
+		$this->verify_settings_request();
+
+		// Sanitized after the JSON decode below.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$raw  = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
+		$data = json_decode($raw, true);
+
+		if (empty($data) || ! is_array($data)) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__('Error: The file is not a valid Eventful settings export.', 'eventful'),
+				),
+				400
+			);
+		}
+
+		$options = isset($data['options']) && is_array($data['options']) ? $data['options'] : array('eventful_settings' => $data);
+		$allowed = $this->settings_options();
+		$updated = 0;
+
+		foreach ($options as $option => $value) {
+			if (! in_array($option, $allowed, true) || ! is_array($value)) {
+				continue;
+			}
+
+			update_option($option, $this->sanitize_settings_deep($value));
+			$updated++;
+		}
+
+		if (! $updated) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__('Error: No Eventful settings were found in the file.', 'eventful'),
+				),
+				400
+			);
+		}
+
+		// External modules manipulate data here.
+		do_action('eventful_settings_imported', $options);
+
+		wp_send_json_success(
+			array(
+				'message' => esc_html__('Settings imported successfully!', 'eventful'),
+			),
+			200
+		);
 	}
 }

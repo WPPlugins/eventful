@@ -10,7 +10,7 @@
  * Released on: June 28, 2025
  */
 
-var Swiper = (function () {
+var EventfulSwiper = (function () {
   'use strict';
 
   /**

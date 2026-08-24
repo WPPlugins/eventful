@@ -51,9 +51,13 @@ class EventfulTools
         Eventful::createSection(
             $prefix,
             array(
-                'title'  => __('Export', 'eventful'),
-                'icon'   => 'icofont-logout',
+                'title'  => esc_html__('Eventful Views', 'eventful'),
+                'icon'   => 'icofont-exchange',
                 'fields' => array(
+                    array(
+                        'type'    => 'subheading',
+                        'content' => esc_html__('Export', 'eventful'),
+                    ),
                     array(
                         'id'       => 'eventful_what_export',
                         'type'     => 'radio',
@@ -93,19 +97,29 @@ class EventfulTools
                             '' => 'Export',
                         ),
                     ),
+                    array(
+                        'type'    => 'subheading',
+                        'content' => esc_html__('Import', 'eventful'),
+                    ),
+                    array(
+                        'class' => 'eventful_import',
+                        'type'  => 'custom_import',
+                        'title' => esc_html__('Import JSON File To Upload', 'eventful'),
+                    ),
                 ),
             )
         );
         Eventful::createSection(
             $prefix,
             array(
-                'title'  => esc_html__('Import', 'eventful'),
-                'icon'   => 'icofont-login',
+                'title'  => esc_html__('Settings', 'eventful'),
+                'icon'   => 'icofont-gear',
                 'fields' => array(
                     array(
-                        'class' => 'eventful_import',
-                        'type'  => 'custom_import',
-                        'title' => esc_html__('Import JSON File To Upload', 'eventful'),
+                        'class' => 'eventful_settings_backup',
+                        'type'  => 'settings_backup',
+                        'title' => esc_html__('Export / Import Settings', 'eventful'),
+                        'desc'  => esc_html__('Back up everything configured on the Eventful Settings page, or restore it from a previously exported JSON file.', 'eventful'),
                     ),
                 ),
             )

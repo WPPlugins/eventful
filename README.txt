@@ -3,9 +3,9 @@ Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
 Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
-Tested up to: 7.0.2
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.8
+Stable tag: 2.2.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,16 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.9 - 24 August 2026 =
+* Added: Tools → Settings — the Eventful settings page can now be exported to a JSON file and imported back, so a configured site can be copied to another install or restored after a change. The export downloads everything configured under Settings; the import asks for confirmation before overwriting and reloads the page once it finishes.
+* Fixed: The carousel showed only its first few events when an Elementor Pro carousel widget was present on the same page — the remaining events kept their dots and arrows but never appeared. The carousel markup still carried a class name from an older Swiper release, which made an Elementor Pro rule intended for its own un-initialised carousels apply permanently and clip every slide past the first screen out of view. The obsolete class is no longer output.
+* Fixed: Adding an Eventful carousel to a page could break other Swiper-based carousels on the same page, such as the Elementor Image Carousel. The plugin bundles its own copy of Swiper, which was overwriting the `Swiper` global that Elementor and other plugins rely on. The bundled copy is now exposed under its own name and no longer touches the shared global, so each carousel runs against the Swiper version it was written for.
+* Fixed: The plugin registered its bundled Swiper and bxSlider under generic script and style names. When another plugin claimed the same names first, WordPress served that plugin's files instead and the carousel silently broke. All bundled libraries and stylesheets now load under plugin-specific names.
+* Fixed: Events with no featured image no longer fall back to a placeholder graphic. The placeholder had a different shape to real event thumbnails and could never be resized to the configured crop, so a single event without an image made every slide in a carousel as tall as the placeholder and left a large empty area beneath the visible cards. Cards without an image now size to their own content. Sites that prefer the old behaviour can restore it with the `eventful_show_no_thumb_placeholder` filter.
+* Fixed: The layout preview screen requested scripts under names that were never registered, so the preview could load without the carousel and lazy-load scripts it depends on.
+* Updated: Tools — the separate Export and Import tabs are now a single "Eventful Views" tab, with the two forms grouped under their own headings. Only the layout changed; exporting and importing views works exactly as before.
+* Tested: WordPress 7.1 compatibility.
+
 = 2.2.8 - 04 August 2026 =
 * Fixed: The live filter bar no longer raises "Undefined array key" warnings on PHP 8 when its AJAX endpoint is reached without the expected form data — for example from a stale page, a direct request, or a bot. The request now falls back to empty settings instead of erroring.
 

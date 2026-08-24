@@ -317,5 +317,9 @@ class Eventful
 
         add_action('wp_ajax_eventful_export_shortcodes', array($import_export, 'export_shortcodes'));
         add_action('wp_ajax_eventful_import_shortcodes', array($import_export, 'import_shortcodes'));
+
+        // Settings Import Export.
+        add_action('wp_ajax_eventful_export_settings', array($import_export, 'export_settings'));
+        add_action('wp_ajax_eventful_import_settings', array($import_export, 'import_settings'));
     }
 }

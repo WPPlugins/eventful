@@ -120,7 +120,7 @@ jQuery(document).ready(function ($) {
                   .wrapAll('<div class="swiper-slide"></div>');
                 fade_items.eq(i - 1).css(style, 0);
               }
-              eventfulSwiper = new Swiper(
+              eventfulSwiper = new EventfulSwiper(
                 "#" + eventful_container_id + " .ta-eventful-carousel",
                 {
                   speed: eventfulCarouselData.speed,
@@ -207,7 +207,7 @@ jQuery(document).ready(function ($) {
                 },
               );
             } else {
-              eventfulSwiper = new Swiper(
+              eventfulSwiper = new EventfulSwiper(
                 "#" + eventful_container_id + " .ta-eventful-carousel",
                 {
                   speed: eventfulCarouselData.speed,

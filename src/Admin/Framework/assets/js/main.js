@@ -4000,3 +4000,109 @@
 		}
 	});
 })(jQuery, window, document);
+
+
+/* Eventful settings export / import (Tools page). */
+(function ($) {
+	"use strict";
+
+	var NONCE_ID = "eventful_options_nonceeventful_tools";
+
+	function eventfulSettingsNonce() {
+		return $("#" + NONCE_ID).val();
+	}
+
+	function eventfulSettingsNotice($wrap, message, isError) {
+		var $result = $wrap.find(".eventful-settings-backup-result");
+		$result
+			.removeClass("eventful-form-success eventful-form-error")
+			.addClass(isError ? "eventful-form-error" : "eventful-form-success")
+			.text(message)
+			.show();
+	}
+
+	function eventfulSettingsErrorMessage(xhr, fallback) {
+		if (xhr && xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) {
+			return xhr.responseJSON.data.message;
+		}
+		return fallback;
+	}
+
+	$(document).on("click", ".eventful-settings-export", function (event) {
+		event.preventDefault();
+
+		var $wrap = $(this).closest(".eventful-settings-backup");
+
+		$.post(ajaxurl, {
+			action: "eventful_export_settings",
+			nonce: eventfulSettingsNonce()
+		})
+			.done(function (resp) {
+				if (!resp) {
+					eventfulSettingsNotice($wrap, "Nothing to export.", true);
+					return;
+				}
+
+				var json = typeof resp === "string" ? resp : JSON.stringify(resp);
+				var blob = new Blob([json], { type: "application/json" });
+				var url = window.URL.createObjectURL(blob);
+				var link = document.createElement("a");
+
+				link.href = url;
+				link.download = "eventful-settings-" + $.now() + ".json";
+				link.click();
+				window.URL.revokeObjectURL(url);
+
+				eventfulSettingsNotice($wrap, "Settings exported successfully!", false);
+			})
+			.fail(function (xhr) {
+				eventfulSettingsNotice($wrap, eventfulSettingsErrorMessage(xhr, "Settings export failed."), true);
+			});
+	});
+
+	$(document).on("click", ".eventful-settings-import", function (event) {
+		event.preventDefault();
+
+		var $wrap = $(this).closest(".eventful-settings-backup");
+		var $file = $wrap.find(".eventful-settings-import-file");
+		var files = $file.prop("files");
+		var file = files && files.length ? files[0] : null;
+
+		if (!file) {
+			eventfulSettingsNotice($wrap, "No exported json file chosen.", true);
+			return;
+		}
+
+		if (!window.confirm("Importing will overwrite your current Eventful settings. Continue?")) {
+			return;
+		}
+
+		var reader = new FileReader();
+
+		reader.onload = function (e) {
+			$.post(ajaxurl, {
+				action: "eventful_import_settings",
+				nonce: eventfulSettingsNonce(),
+				settings: e.target.result
+			})
+				.done(function (resp) {
+					if (resp && resp.success === false) {
+						eventfulSettingsNotice($wrap, eventfulSettingsErrorMessage({ responseJSON: resp }, "Settings import failed."), true);
+						return;
+					}
+
+					eventfulSettingsNotice($wrap, "Settings imported successfully!", false);
+					$file.val("");
+
+					setTimeout(function () {
+						window.location.reload(true);
+					}, 1500);
+				})
+				.fail(function (xhr) {
+					eventfulSettingsNotice($wrap, eventfulSettingsErrorMessage(xhr, "Settings import failed."), true);
+				});
+		};
+
+		reader.readAsText(file);
+	});
+})(jQuery);

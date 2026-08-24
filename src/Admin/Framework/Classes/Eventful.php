@@ -337,6 +337,7 @@ if (! class_exists('Eventful')) {
         'radio',
         'repeater',
         'select',
+        'settings_backup',
         'shortcode',
         'slider',
         'sortable',

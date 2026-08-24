@@ -60,7 +60,7 @@ class Gutenberg_Block_Init
 		 * Register block editor css file enqueue for backend.
 		 */
 		wp_enqueue_style('eventful-icofont');
-		wp_enqueue_style('swiper-bundle');
+		wp_enqueue_style('eventful-swiper-bundle');
 
 		wp_enqueue_style('eventful-grid');
 		wp_enqueue_style('eventful-style');
@@ -107,7 +107,7 @@ class Gutenberg_Block_Init
 		 */
 
 		wp_register_script('eventful-gd-scripts', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts.min.js', array('jquery'), EVENTFUL_VERSION, true);
-		wp_register_style('template_editor_css', EVENTFUL_DIR_URL . 'src/Admin/GutenbergBlock/build/style-index.css', array(), EVENTFUL_VERSION, 'all');
+		wp_register_style('eventful_template_editor_css', EVENTFUL_DIR_URL . 'src/Admin/GutenbergBlock/build/style-index.css', array(), EVENTFUL_VERSION, 'all');
 
 		// Localize script
 		wp_localize_script(
@@ -159,11 +159,11 @@ class Gutenberg_Block_Init
 					),
 				),
 				'editor_script'   	=> array(
-					'swiper-bundle',
+					'eventful-swiper-bundle',
 					'eventful-lazy',
 					'eventful-gd-scripts',
 				),
-				'editor_style'    	=> array('template_editor_css'),
+				'editor_style'    	=> array('eventful_template_editor_css'),
 				'render_callback' 	=> array($this, 'eventful_render_shortcode'),
 			)
 		);
