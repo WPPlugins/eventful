@@ -100,6 +100,13 @@ if ( ! function_exists( 'eventful_export' ) ) {
       die( esc_html__( 'Error: Invalid nonce verification.', 'eventful' ) );
     }
 
+    // A valid nonce is not enough on its own: `unique` names an arbitrary
+    // option, so the caller also has to be allowed to manage plugin settings.
+    $capability = apply_filters( 'eventful_dashboard_capability', 'manage_options' );
+    if ( ! current_user_can( $capability ) ) {
+      die( esc_html__( 'Error: You do not have permission to do that.', 'eventful' ) );
+    }
+
     if ( empty( $unique ) ) {
       die( esc_html__( 'Error: Invalid key.', 'eventful' ) );
     }
@@ -130,12 +137,21 @@ if ( ! function_exists( 'eventful_export' ) ) {
 if ( ! function_exists( 'eventful_import_ajax' ) ) {
   function eventful_import_ajax() {
 
-    $nonce  = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-    $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
-    $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( wp_unslash( trim( $_POST[ 'data' ] ) ), true ) ) : array();
+    $nonce = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
 
     if ( ! wp_verify_nonce( $nonce, 'eventful_backup_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'eventful' ) ) );
+    }
+
+    $unique = ( ! empty( $_POST[ 'unique' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'unique' ] ) ) : '';
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by wp_kses_post_deep() after the JSON decode.
+    $data   = ( ! empty( $_POST[ 'data' ] ) ) ? wp_kses_post_deep( json_decode( trim( wp_unslash( $_POST[ 'data' ] ) ), true ) ) : array();
+
+    // A valid nonce is not enough on its own: `unique` names an arbitrary
+    // option, so the caller also has to be allowed to manage plugin settings.
+    $capability = apply_filters( 'eventful_dashboard_capability', 'manage_options' );
+    if ( ! current_user_can( $capability ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'eventful' ) ) );
     }
 
     if ( empty( $unique ) ) {
@@ -173,6 +189,13 @@ if ( ! function_exists( 'eventful_reset_ajax' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'eventful' ) ) );
     }
 
+    // A valid nonce is not enough on its own: `unique` names an arbitrary
+    // option, so the caller also has to be allowed to manage plugin settings.
+    $capability = apply_filters( 'eventful_dashboard_capability', 'manage_options' );
+    if ( ! current_user_can( $capability ) ) {
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'eventful' ) ) );
+    }
+
     // Success
     delete_option( $unique );
 
@@ -194,13 +217,15 @@ if ( ! function_exists( 'eventful_chosen_ajax' ) ) {
   function eventful_chosen_ajax() {
 
     $nonce = ( ! empty( $_POST[ 'nonce' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'nonce' ] ) ) : '';
-    $type  = ( ! empty( $_POST[ 'type' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'type' ] ) ) : '';
-    $term  = ( ! empty( $_POST[ 'term' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'term' ] ) ) : '';
-    $query = ( ! empty( $_POST[ 'query_args' ] ) ) ? wp_kses_post_deep( $_POST[ 'query_args' ] ) : array();
 
     if ( ! wp_verify_nonce( $nonce, 'eventful_chosen_ajax_nonce' ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'eventful' ) ) );
     }
+
+    $type  = ( ! empty( $_POST[ 'type' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'type' ] ) ) : '';
+    $term  = ( ! empty( $_POST[ 'term' ] ) ) ? sanitize_text_field( wp_unslash( $_POST[ 'term' ] ) ) : '';
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by wp_kses_post_deep().
+    $query = ( ! empty( $_POST[ 'query_args' ] ) ) ? wp_kses_post_deep( wp_unslash( $_POST[ 'query_args' ] ) ) : array();
 
     if ( empty( $type ) || empty( $term ) ) {
       wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'eventful' ) ) );

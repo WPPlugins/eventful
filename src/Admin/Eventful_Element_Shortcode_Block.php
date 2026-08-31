@@ -9,6 +9,9 @@
  */
 
 namespace ThemeAtelier\Eventful\Admin;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Eventful_Element_Shortcode_Block

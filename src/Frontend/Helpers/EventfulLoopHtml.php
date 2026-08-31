@@ -4,6 +4,9 @@ namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The file of query insides.
@@ -239,11 +242,11 @@ class EventfulLoopHtml
 		$big = 999999999; // need an unlikely integer.
 		if ($pages > 1) {
 			$page_current     = max(1, get_query_var('paged'));
-			$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : ''; //phpcs:ignore
+			$filter_url_value = isset($_SERVER['QUERY_STRING']) ? sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING'])) : ''; //phpcs:ignore
 			if (!empty($filter_url_value)) {
-				$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : ''; //phpcs:ignore
+				$shortcode_id = isset($_GET['efp']) ? sanitize_text_field(wp_unslash($_GET['efp'])) : ''; //phpcs:ignore
 				if ($shortcode_id == $views_id) {
-					$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : ''; //phpcs:ignore
+					$eventful_page = isset($_GET['eventful_page']) ? sanitize_text_field(wp_unslash($_GET['eventful_page'])) : ''; //phpcs:ignore
 					if (!empty($eventful_page)) {
 						$page_current = $eventful_page;
 					}
@@ -669,7 +672,6 @@ class EventfulLoopHtml
 			$timeline_colors_date_badge = !empty($timeline_colors['date_badge']) ? $timeline_colors['date_badge'] : '#1e1e2f';
 			$timeline_colors_timeline_line = !empty($timeline_colors['timeline_line']) ? $timeline_colors['timeline_line'] : '#1e1e2f';
 			$timeline_colors_event_dot = !empty($timeline_colors['event_dot']) ? $timeline_colors['event_dot'] : '#1e1e2f';
-			print_r($timeline_colors);
 
 			$timeline_date_badge_color = !empty($options['date_badge_color']) ? $options['date_badge_color'] : $timeline_colors_date_badge;
 			$timeline_line_thickness   = EventfulFunctions::eventful_metabox_value('timeline_line_thickness', $options, array('all' => 5));

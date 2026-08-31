@@ -283,8 +283,9 @@ class Import_Export
 	{
 		$this->verify_settings_request();
 
-		// Sanitized after the JSON decode below.
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		// Sanitized after the JSON decode below; the nonce and capability are
+		// checked by verify_settings_request() at the top of this method.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
 		$raw  = isset($_POST['settings']) ? wp_unslash($_POST['settings']) : '';
 		$data = json_decode($raw, true);
 

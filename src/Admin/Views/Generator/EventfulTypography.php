@@ -32,7 +32,14 @@ class EventfulTypography
 					array(
 						 'type'    => 'notice',
 						 'style'   => 'info',
-						 'content' => __('In this section, you can customize the typography settings for various elements of your event showcase. Check <a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'custom-typography-and-styling/') . '"><b>Demo →</b></a> and <a target="_blank" href="'. esc_url(EVENTFUL_DEMO_URL . 'demo/typography/') . '"><b>Docs →</b></a> for guidance on using these typography options effectively.', 'eventful'),
+						 'content' => sprintf(
+							/* translators: 1: opening tag of the demo link, 2: closing tag of the demo link, 3: opening tag of the docs link, 4: closing tag of the docs link. */
+							__('In this section, you can customize the typography settings for various elements of your event showcase. Check %1$sDemo →%2$s and %3$sDocs →%4$s for guidance on using these typography options effectively.', 'eventful'),
+							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'custom-typography-and-styling/') . '"><b>',
+							'</b></a>',
+							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'demo/typography/') . '"><b>',
+							'</b></a>'
+						),
 						 'class'  => 'eventful-info-box',
 					),
 					array(

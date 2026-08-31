@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.9
+Stable tag: 2.2.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,14 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.2.10 - 31 August 2026 =
+* Security: AJAX requests are now always verified. Every AJAX endpoint checked its security token only when one was sent, so a request that simply left the token out skipped verification entirely. The token is now required and a request without a valid one is rejected.
+* Security: The admin preview and admin filter endpoints now check user permissions. They rebuild a layout from settings sent with the request, but only verified a token — any logged-in user could reach them. They now also require permission to manage Eventful views, and are no longer registered for logged-out visitors at all.
+* Security: The live filter bar output is now escaped and passed through an allow-list before it is printed. Filter labels, the "All" text, term names, taxonomy names and term IDs were written into the markup unescaped, so text supplied with a request could be reflected into the page as HTML. The AJAX response and the front-end template now sanitise identically.
+* Security: The settings export, import and reset endpoints now check user permissions. Each names the option it acts on, so they now require permission to manage plugin settings in addition to a valid token.
+* Fixed: Switching away from a tab in View Options no longer leaves that tab's fields on screen underneath the tab you switched to. The tab switcher only hid the section it had opened last, so a section made visible any other way was never hidden again.
+* Fixed: The admin preview endpoints no longer raise "Undefined array key" warnings on PHP 8 when reached without the expected form data.
+
 = 2.2.9 - 24 August 2026 =
 * Added: Tools → Settings — the Eventful settings page can now be exported to a JSON file and imported back, so a configured site can be copied to another install or restored after a change. The export downloads everything configured under Settings; the import asks for confirmation before overwriting and reloads the page once it finishes.
 * Fixed: The carousel showed only its first few events when an Elementor Pro carousel widget was present on the same page — the remaining events kept their dots and arrows but never appeared. The carousel markup still carried a class name from an older Swiper release, which made an Elementor Pro rule intended for its own un-initialised carousels apply permanently and clip every slide past the first screen out of view. The obsolete class is no longer output.

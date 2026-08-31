@@ -1,5 +1,8 @@
 <?php
 namespace EventfulAppSero;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Appsero Insights
@@ -310,7 +313,9 @@ class Insights {
     private function is_local_server() {
         return false;
 
-        $is_local = in_array( $_SERVER['REMOTE_ADDR'], array( '127.0.0.1', '::1' ) );
+        // Local change: REMOTE_ADDR is absent on CLI and cron requests.
+        $remote_addr = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $is_local = in_array( $remote_addr, array( '127.0.0.1', '::1' ), true );
 
         return apply_filters( 'appsero_is_local', $is_local );
     }
@@ -361,8 +366,10 @@ class Insights {
             return;
         }
 
-        $optin_url  = add_query_arg( $this->client->slug . '_tracker_optin', 'true' );
-        $optout_url = add_query_arg( $this->client->slug . '_tracker_optout', 'true' );
+        // Local change: these links toggle tracking, so they carry a nonce that
+        // handle_optin_optout() verifies.
+        $optin_url  = wp_nonce_url( add_query_arg( $this->client->slug . '_tracker_optin', 'true' ), $this->client->slug . '_tracker_optin' );
+        $optout_url = wp_nonce_url( add_query_arg( $this->client->slug . '_tracker_optout', 'true' ), $this->client->slug . '_tracker_optout' );
 
         if ( empty( $this->notice ) ) {
             $notice = sprintf( $this->client->eventful_trans( 'Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information.' ), $this->client->name );
@@ -398,17 +405,28 @@ class Insights {
      */
     public function handle_optin_optout() {
 
-        if ( isset( $_GET[ $this->client->slug . '_tracker_optin' ] ) && $_GET[ $this->client->slug . '_tracker_optin' ] == 'true' ) {
-            $this->optin();
+        // Local change: verify the nonce added by the notice, and require the
+        // capability needed to manage plugins before toggling tracking.
+        foreach ( array( 'optin', 'optout' ) as $action ) {
+            $key = $this->client->slug . '_tracker_' . $action;
 
-            wp_safe_redirect( remove_query_arg( $this->client->slug . '_tracker_optin' ) );
-            exit;
-        }
+            if ( ! isset( $_GET[ $key ] ) || 'true' !== $_GET[ $key ] ) {
+                continue;
+            }
 
-        if ( isset( $_GET[ $this->client->slug . '_tracker_optout' ] ) && $_GET[ $this->client->slug . '_tracker_optout' ] == 'true' ) {
-            $this->optout();
+            if ( ! current_user_can( 'manage_options' ) ) {
+                return;
+            }
 
-            wp_safe_redirect( remove_query_arg( $this->client->slug . '_tracker_optout' ) );
+            $nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+
+            if ( ! wp_verify_nonce( $nonce, $key ) ) {
+                return;
+            }
+
+            $this->$action();
+
+            wp_safe_redirect( remove_query_arg( array( $key, '_wpnonce' ) ) );
             exit;
         }
     }
@@ -451,7 +469,8 @@ class Insights {
     public function get_post_count( $post_type ) {
         global $wpdb;
 
-        return (int) $wpdb->get_var( "SELECT count(ID) FROM $wpdb->posts WHERE post_type = '$post_type' and post_status = 'publish'");
+        // Local change: the post type is bound rather than interpolated.
+        return (int) $wpdb->get_var( $wpdb->prepare( "SELECT count(ID) FROM $wpdb->posts WHERE post_type = %s and post_status = 'publish'", $post_type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**
@@ -465,7 +484,8 @@ class Insights {
         $server_data = array();
 
         if ( isset( $_SERVER['SERVER_SOFTWARE'] ) && ! empty( $_SERVER['SERVER_SOFTWARE'] ) ) {
-            $server_data['software'] = $_SERVER['SERVER_SOFTWARE'];
+            // Local change: unslash and sanitize the header before it is sent upstream.
+        $server_data['software'] = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
         }
 
         if ( function_exists( 'phpversion' ) ) {
@@ -706,13 +726,24 @@ class Insights {
      */
     public function uninstall_reason_submission() {
 
+        // Local change: this endpoint reports site data upstream, so it now
+        // requires the nonce printed with the modal and the capability needed to
+        // deactivate a plugin.
+        if ( ! check_ajax_referer( $this->client->slug . '_deactivate_reason', 'nonce', false ) ) {
+            wp_send_json_error();
+        }
+
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+            wp_send_json_error();
+        }
+
         if ( ! isset( $_POST['reason_id'] ) ) {
             wp_send_json_error();
         }
 
         $data                = $this->get_tracking_data();
-        $data['reason_id']   = sanitize_text_field( $_POST['reason_id'] );
-        $data['reason_info'] = isset( $_REQUEST['reason_info'] ) ? trim( stripslashes( $_REQUEST['reason_info'] ) ) : '';
+        $data['reason_id']   = sanitize_text_field( wp_unslash( $_POST['reason_id'] ) );
+        $data['reason_info'] = isset( $_REQUEST['reason_info'] ) ? trim( sanitize_text_field( wp_unslash( $_REQUEST['reason_info'] ) ) ) : '';
 
         $this->client->send_request( $data, 'deactivate' );
 
@@ -867,7 +898,8 @@ class Insights {
                 url: ajaxurl,
                 type: 'POST',
                 data: {
-                    action: '<?php echo $this->client->slug; ?>_submit-uninstall-reason',
+                    action: '<?php echo esc_js( $this->client->slug ); ?>_submit-uninstall-reason',
+                    nonce: '<?php echo esc_js( wp_create_nonce( $this->client->slug . '_deactivate_reason' ) ); ?>',
                     reason_id: (0 === $radio.length) ? 'none' : $radio.val(),
                     reason_info: (0 !== $input.length) ? $input.val().trim() : ''
                 },

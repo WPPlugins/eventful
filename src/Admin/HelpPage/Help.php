@@ -63,10 +63,33 @@ class Help
     /**
      * Help page construct function.
      */
+    /**
+     * Pick the best icon the plugins API returned for a plugin.
+     *
+     * The API reports the current icon and its revision, so this replaces the
+     * hand-built ps.w.org URL that went stale whenever an icon was re-uploaded.
+     *
+     * @param object $pl Plugin entry from the plugins API.
+     * @return string Icon URL, or an empty string when the API offered none.
+     */
+    private static function get_plugin_icon($pl)
+    {
+        $icons = isset($pl->icons) ? (array) $pl->icons : array();
+
+        foreach (array('2x', '1x', 'svg', 'default') as $size) {
+            if (! empty($icons[$size])) {
+                return $icons[$size];
+            }
+        }
+
+        return '';
+    }
+
     public function __construct()
     {
         add_action('eventful_recommended_page_menu', array($this, 'help_admin_menu'), 80);
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
         $page   = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
         if ('eventful' !== $page) {
             return;
@@ -143,7 +166,7 @@ class Help
      */
     public function themeatelier_plugins_info_api_help_page()
     {
-        $plugins_arr = get_transient('themeatelier_plugins');
+        $plugins_arr = get_transient('themeatelier_plugins_v2');
         if (false === $plugins_arr) {
             $args    = (object) array(
                 'author'   => 'themeatelier',
@@ -160,6 +183,7 @@ class Help
                     'num_ratings',
                     'short_description',
                     'author',
+                    'icons',
                 ),
             );
             $request = array(
@@ -189,12 +213,15 @@ class Help
                                 'rating'            => $pl->rating,
                                 'num_ratings'       => $pl->num_ratings,
                                 'short_description' => $pl->short_description,
+                                // The API knows the current icon (and its revision);
+                                // hand-building a ps.w.org URL went stale and 404'd.
+                                'icon'              => self::get_plugin_icon($pl),
                             );
                         }
                     }
                 }
 
-                set_transient('themeatelier_plugins', $plugins_arr, 24 * HOUR_IN_SECONDS);
+                set_transient('themeatelier_plugins_v2', $plugins_arr, 24 * HOUR_IN_SECONDS);
             }
         }
 
@@ -204,21 +231,13 @@ class Help
 
             foreach ($plugins_arr as $plugin) {
                 $plugin_slug = $plugin['slug'];
-                $image_type  = 'png';
                 if (isset(self::$plugins[$plugin_slug])) {
                     $plugin_file = self::$plugins[$plugin_slug];
                 } else {
                     $plugin_file = $plugin_slug . '.php';
                 }
 
-                switch ($plugin_slug) {
-                    case 'postify':
-                        $image_type = 'jpg';
-                        break;
-                    case 'darkify':
-                        $image_type = 'gif?rev=3301202';
-                        break;
-                }
+                $plugin_icon = ! empty($plugin['icon']) ? $plugin['icon'] : '';
 
                 $details_link = network_admin_url('plugin-install.php?tab=plugin-information&amp;plugin=' . $plugin['slug'] . '&amp;TB_iframe=true&amp;width=600&amp;height=550');
 ?>
@@ -229,8 +248,9 @@ class Help
                                 <a class="thickbox" title="<?php echo esc_attr($plugin['name']); ?>"
                                     href="<?php echo esc_url($details_link); ?>">
                                     <?php echo esc_html($plugin['name']); ?>
-                                    <img src="<?php echo esc_url('https://ps.w.org/' . $plugin_slug . '/assets/icon-256x256.' . $image_type); ?>"
-                                        class="plugin-icon" />
+                                    <?php if ($plugin_icon) { ?>
+                                        <img src="<?php echo esc_url($plugin_icon); ?>" class="plugin-icon" alt="" />
+                                    <?php } ?>
                                 </a>
                             </h3>
                         </div>

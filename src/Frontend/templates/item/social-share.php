@@ -10,6 +10,9 @@
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 $template_style   = isset($options['template_style']) ? $options['template_style'] : 'custom';
 $eventful_event_social_share   = EventfulFunctions::eventful_metabox_value('eventful_event_social_share', $sorter);

@@ -14,6 +14,9 @@
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 $event_content = isset($options['event_content']) ? $options['event_content'] : '';
 $event_thumb_left_meta = !empty($options['event_thumb_left_meta']) ? $options['event_thumb_left_meta'] : 'date';

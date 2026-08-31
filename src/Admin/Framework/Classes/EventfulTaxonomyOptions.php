@@ -36,6 +36,7 @@ if ( ! class_exists( 'EVENTFUL_Taxonomy_Options' ) ) {
       $this->args       = apply_filters( "eventful_{$this->unique}_args", wp_parse_args( $params['args'], $this->args ), $this );
       $this->sections   = apply_filters( "eventful_{$this->unique}_sections", $params['sections'], $this );
       $this->taxonomies = ( is_array( $this->args['taxonomy'] ) ) ? $this->args['taxonomy'] : array_filter( (array) $this->args['taxonomy'] );
+      // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
       $this->taxonomy   = ( ! empty( $_REQUEST[ 'taxonomy' ] ) ) ? sanitize_text_field( wp_unslash( $_REQUEST[ 'taxonomy' ] ) ) : '';
       $this->pre_fields = $this->pre_fields( $this->sections );
 
@@ -168,6 +169,12 @@ if ( ! class_exists( 'EVENTFUL_Taxonomy_Options' ) ) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
+      // Deliberately left slashed and unflattened. Each value is sanitized
+      // field by field below by the callback registered for its field type,
+      // and update_post_meta()/update_option() unslash once on the way in --
+      // unslashing here as well would strip a level of escaping from custom
+      // CSS/JS and quoted font stacks on every save.
+      // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
       $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
 
       if ( ! empty( $request ) ) {

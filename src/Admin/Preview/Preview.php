@@ -15,6 +15,9 @@ namespace ThemeAtelier\Eventful\Admin\Preview;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The admin preview.
@@ -50,16 +53,12 @@ class Preview
 	private function eventful_preview_action()
 	{
 		add_action('wp_ajax_admin_event_grid_ajax', array($this, 'admin_event_grid_ajax'));
-		add_action('wp_ajax_nopriv_admin_event_grid_ajax', array($this, 'admin_event_grid_ajax'));
 
 		add_action('wp_ajax_admin_event_pagination_bar', array($this, 'admin_event_pagination_bar'));
-		add_action('wp_ajax_nopriv_admin_event_pagination_bar', array($this, 'admin_event_pagination_bar'));
 
 		add_action('wp_ajax_admin_event_pagination_bar_mobile', array($this, 'admin_event_pagination_bar_mobile'));
-		add_action('wp_ajax_nopriv_admin_event_pagination_bar_mobile', array($this, 'admin_event_pagination_bar_mobile'));
 
 		add_action('wp_ajax_admin_event_order', array($this, 'admin_event_order'));
-		add_action('wp_ajax_nopriv_admin_event_order', array($this, 'admin_event_order'));
 
 		add_shortcode('eventful', array($this, 'eventful_shortcode_render'));
 
@@ -72,21 +71,27 @@ class Preview
 	 */
 	public static function admin_event_grid_ajax()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
+		EventfulFunctions::eventful_verify_admin_capability();
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang       = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 
 		$settings = array();
-		parse_str($_POST['data'], $settings); // phpcs:ignore
-		$view_options       = $settings['eventful_view_options'];
-		$layout         	= $settings['eventful_layouts'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview. Reading it unguarded raises "Undefined array key" on PHP 8 and
+		// passing null to parse_str() is deprecated on 8.1.
+		$posted_data = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; // phpcs:ignore
+		parse_str($posted_data, $settings); // phpcs:ignore
+		$view_options       = isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
+		$layout         	= isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$layout_preset 		= isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$event_content_sorter              = isset($view_options['event_content_sorter']) ? $view_options['event_content_sorter'] : '';
 		$query_args                       = EventfulQueryInside::get_filtered_content($view_options, $views_id, $layout_preset);
@@ -143,20 +148,26 @@ class Preview
 	 */
 	public static function admin_event_pagination_bar()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
+		EventfulFunctions::eventful_verify_admin_capability();
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$settings 			 = array();
-		parse_str($_POST['data'], $settings); // phpcs:ignore
-		$view_options         = $settings['eventful_view_options'];
-		$layout         	= $settings['eventful_layouts'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview. Reading it unguarded raises "Undefined array key" on PHP 8 and
+		// passing null to parse_str() is deprecated on 8.1.
+		$posted_data = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; // phpcs:ignore
+		parse_str($posted_data, $settings); // phpcs:ignore
+		$view_options         = isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
+		$layout         	= isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$pagination_type     = isset($view_options['event_pagination_type']) ? $view_options['event_pagination_type'] : '';
 		$pagination_type     = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
@@ -180,20 +191,26 @@ class Preview
 	 */
 	public static function admin_event_pagination_bar_mobile()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
+		EventfulFunctions::eventful_verify_admin_capability();
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$settings = array();
-		parse_str($_POST['data'], $settings); // phpcs:ignore
-		$view_options         = $settings['eventful_view_options'];
-		$layout         	= $settings['eventful_layouts'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview. Reading it unguarded raises "Undefined array key" on PHP 8 and
+		// passing null to parse_str() is deprecated on 8.1.
+		$posted_data = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; // phpcs:ignore
+		parse_str($posted_data, $settings); // phpcs:ignore
+		$view_options         = isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
+		$layout         	= isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$pagination_type     = isset($view_options['event_pagination_type']) ? $view_options['event_pagination_type'] : '';
 		$pagination_type     = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
@@ -217,20 +234,26 @@ class Preview
 	 */
 	public static function admin_event_order()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
+		EventfulFunctions::eventful_verify_admin_capability();
 		$views_id               = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword                = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy               = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id                = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang               = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
-		$selected_term_list     = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list     = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 
 		$settings = array();
-		parse_str($_POST['data'], $settings); // phpcs:ignore
-		$view_options         = $settings['eventful_view_options'];
-		$layout         = $settings['eventful_layouts'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview. Reading it unguarded raises "Undefined array key" on PHP 8 and
+		// passing null to parse_str() is deprecated on 8.1.
+		$posted_data = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; // phpcs:ignore
+		parse_str($posted_data, $settings); // phpcs:ignore
+		$view_options         = isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
+		$layout         = isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$layout_preset          = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$pagination_type        = isset($view_options['event_pagination_type']) ? $view_options['event_pagination_type'] : '';
 		$pagination_type_mobile = isset($view_options['event_pagination_type_mobile']) ? $view_options['event_pagination_type_mobile'] : '';
@@ -260,13 +283,22 @@ class Preview
 		if (! wp_verify_nonce($nonce, 'eventful_metabox_nonce')) {
 			return;
 		}
+		// A valid nonce alone is not enough: this renders a preview out of
+		// view settings taken straight from the request body.
+		if (! current_user_can(EventfulFunctions::eventful_dashboard_capability())) {
+			return;
+		}
 
 		$settings = array();
-		parse_str($_POST['data'], $settings); // phpcs:ignore
-		$event_id            = $settings['post_ID'];
+		// `data` is absent whenever this endpoint is reached outside the admin
+		// preview. Reading it unguarded raises "Undefined array key" on PHP 8 and
+		// passing null to parse_str() is deprecated on 8.1.
+		$posted_data = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; // phpcs:ignore
+		parse_str($posted_data, $settings); // phpcs:ignore
+		$event_id            = isset($settings['post_ID']) ? $settings['post_ID'] : '';
 		// Preset Layouts.
-		$options  			= $settings['eventful_view_options'];
-		$layouts            = $settings['eventful_layouts'];
+		$options  			= isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
+		$layouts            = isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$enqueue_fonts             = array();
 		// Google fonts.
 		$section_title_typography           = isset($options['section_title_typography']) ? $options['section_title_typography'] : '';
@@ -312,7 +344,16 @@ class Preview
 
 		// Enqueue Google fonts.
 		if (! empty($enqueue_fonts)) {
-			echo '<link rel="stylesheet" href="' . esc_url( 'https://fonts.googleapis.com/css?family=' . implode( '|', array_merge( ...$enqueue_fonts ) ) ) . '" media="all">';
+			// Registered and printed rather than echoed, so the handle goes through
+			// the normal styles API. wp_enqueue_style() alone cannot be used here:
+			// this is an AJAX fragment, so there is no wp_head() to print it.
+			$eventful_fonts_url = add_query_arg(
+				'family',
+				implode('|', array_merge(...$enqueue_fonts)),
+				'https://fonts.googleapis.com/css'
+			);
+			wp_register_style('eventful-preview-fonts', $eventful_fonts_url, array(), EVENTFUL_VERSION, 'all');
+			wp_print_styles('eventful-preview-fonts');
 		}
 ?>
 		<div class="eventful_preview_header">
@@ -327,7 +368,20 @@ class Preview
 		EventfulLoopHtml::eventful_html_show($options, $layouts, $event_id, $section_title);
 
 		?>
-		<script src="<?php echo esc_url(EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $this->main . '.js'); ?>" id="eventful-script-js"></script>
+		<?php
+		// Printed rather than enqueued: this is an AJAX fragment, so there is no
+		// wp_footer() for wp_enqueue_script() to hook into.
+		//
+		// Registered with NO dependencies on purpose. In an admin-ajax request
+		// nothing is marked done yet, so declaring 'jquery' here would make
+		// wp_print_scripts() emit jQuery into this fragment as well. The response
+		// is injected with .html(), which runs those tags, so a second jQuery would
+		// replace the page's instance and take every jQuery plugin registered
+		// against it with it -- that is what stopped $.fn.bxSlider (ticker mode)
+		// from existing by the time preview.js ran. jQuery is already on the page.
+		wp_register_script('eventful-preview', EVENTFUL_PLUGINS_URL . '/src/Admin/assets/js/preview' . $this->main . '.js', array(), EVENTFUL_VERSION, true);
+		wp_print_scripts('eventful-preview');
+		?>
 
 <?php
 		die();

@@ -14,6 +14,9 @@
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 $event_content = isset($options['event_content']) ? $options['event_content'] : '';
 $content_element = !empty($options['content_element']) ? $options['content_element'] : '';

@@ -184,7 +184,9 @@ if (! class_exists('EventfulImageResizer')) {
 				}
 				return $image;
 			} catch (\Exception $ex) {
-				error_log('EventfulImageResizer.process() error: ' . $ex->getMessage());
+				if (defined('WP_DEBUG') && WP_DEBUG) {
+					error_log('EventfulImageResizer.process() error: ' . $ex->getMessage()); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- debug builds only.
+				}
 				if ($this->throwOnError) {
 					// Bubble up exception.
 					throw $ex;

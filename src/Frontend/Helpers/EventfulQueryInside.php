@@ -3,6 +3,9 @@
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The file of query insides.
@@ -47,11 +50,13 @@ class EventfulQueryInside
 		$event_per_page   = (!$show_pagination) ? $event_limit : $event_per_page;
 
 		$paged            = (get_query_var('paged')) ? get_query_var('paged') : 1;
-		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
+		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING'])) : '';
 		if (!empty($filter_url_value)) {
-			$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+			$shortcode_id = isset($_GET['efp']) ? sanitize_text_field(wp_unslash($_GET['efp'])) : '';
 			if ($shortcode_id == $id) {
-				$eventful_page = isset($_GET['eventful_page']) ? wp_unslash(sanitize_text_field($_GET['eventful_page'])) : '1';
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+				$eventful_page = isset($_GET['eventful_page']) ? sanitize_text_field(wp_unslash($_GET['eventful_page'])) : '1';
 				if (!empty($eventful_page)) {
 					$paged = $eventful_page;
 				}
@@ -246,9 +251,10 @@ class EventfulQueryInside
 			}
 		}
 
-		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
+		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING'])) : '';
 		if (!empty($filter_url_value)) {
-			$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+			$shortcode_id = isset($_GET['efp']) ? sanitize_text_field(wp_unslash($_GET['efp'])) : '';
 			if ($shortcode_id == $id) {
 				$url_args           = $args;
 				$url_args['fields'] = 'ids';
@@ -257,7 +263,8 @@ class EventfulQueryInside
 				$taxonomies          = get_object_taxonomies($eventful_post_type);
 				$tax_settings_by_url = array();
 				foreach ($taxonomies as $taxonomy) {
-					$filter_url_value = isset($_GET["tx_$taxonomy"]) ? wp_unslash(sanitize_text_field($_GET["tx_$taxonomy"])) : '';
+					// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+					$filter_url_value = isset($_GET["tx_$taxonomy"]) ? sanitize_text_field(wp_unslash($_GET["tx_$taxonomy"])) : '';
 					if (!empty($filter_url_value)) {
 						if (strpos($filter_url_value, ',') !== false) {
 							$filter_url_value = explode(',', $filter_url_value);
@@ -283,6 +290,7 @@ class EventfulQueryInside
 					$args['post__in'] = $url_post_ids;
 				}
 
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
 				$final_search_url_value = isset($_GET['eventful_keyword']) ? sanitize_text_field(wp_unslash($_GET['eventful_keyword'])) : '';
 				if (!empty($final_search_url_value)) {
 					$args['s'] = $final_search_url_value;

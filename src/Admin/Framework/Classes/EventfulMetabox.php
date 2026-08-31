@@ -312,6 +312,12 @@ if (!class_exists('EventfulMetabox')) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach.
+      // Deliberately left slashed and unflattened. Each value is sanitized
+      // field by field below by the callback registered for its field type,
+      // and update_post_meta()/update_option() unslash once on the way in --
+      // unslashing here as well would strip a level of escaping from custom
+      // CSS/JS and quoted font stacks on every save.
+      // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
       $request = (!empty($_POST[$this->unique])) ? $_POST[$this->unique] : array();
 
       if (!empty($request)) {

@@ -328,7 +328,6 @@ if (! class_exists('Eventful')) {
         'license',
         'link',
         'link_color',
-        'map',
         'media',
         'preview',
         'notice',

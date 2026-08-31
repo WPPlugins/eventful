@@ -65,7 +65,12 @@ class EventfulDetailSettings
 					array(
 						 'type'    => 'notice',
 						 'style'   => 'info',
-						 'content' => __('Unlock advanced popup settings such as Single & Multiple Popups, Show/Hide draggable popup fields, custom width & height, color controls, and many more customization options by <a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'pricing/') . '"><b><u>upgrading to Pro</u></b></a>. ', 'eventful'),
+						 'content' => sprintf(
+							/* translators: 1: opening tag of the pricing link, 2: closing tag of the pricing link. */
+							__('Unlock advanced popup settings such as Single & Multiple Popups, Show/Hide draggable popup fields, custom width & height, color controls, and many more customization options by %1$supgrading to Pro%2$s. ', 'eventful'),
+							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'pricing/') . '"><b><u>',
+							'</u></b></a>'
+						),
 						 'class'  => 'eventful-info-box',
 					),
 				), // End of fields array.

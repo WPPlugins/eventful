@@ -41,7 +41,6 @@
  *     03. 16. Field: icon
  *     03. 17. Field: image_select
  *     03. 18. Field: link_color
- *     03. 19. Field: map
  *     03. 20. Field: media
  *     03. 21. Field: palette
  *     03. 22. Field: repeater
@@ -1933,54 +1932,6 @@
 .eventful-field-link_color .eventful--title {
   color: #777;
   margin-bottom: 5px;
-}
-
-/**
- * 03. 19. Field: map
- */
-.eventful-field-map input {
-  width: 100%;
-}
-.eventful-field-map input[type="text"].ui-autocomplete-loading {
-  background-position-x: calc(100% - (100% - 5px));
-}
-.eventful-field-map .eventful--map-search + .eventful--map-osm-wrap {
-  margin-top: 10px;
-}
-.eventful-field-map .eventful--map-osm-wrap {
-  position: relative;
-  padding: 5px;
-  border: 1px solid #eee;
-  background-color: #fff;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
-}
-.eventful-field-map .eventful--map-osm {
-  position: relative;
-  z-index: 1;
-  min-height: 250px;
-}
-.eventful-field-map .eventful--map-inputs {
-  margin-top: 10px;
-  display: flex;
-  justify-content: space-between;
-}
-.eventful-field-map .eventful--map-input {
-  flex: 1;
-}
-.eventful-field-map .eventful--map-input:last-child {
-  padding-right: 10px;
-}
-.eventful-field-map label {
-  display: block;
-  color: #777;
-  font-size: 12px;
-  margin: 0 0 2px 0;
-}
-
-.eventful-map-ui-autocomplate {
-  z-index: 999999;
-  border-radius: 4px;
-  overflow: hidden;
 }
 
 /**

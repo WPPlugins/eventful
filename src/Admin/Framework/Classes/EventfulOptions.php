@@ -213,6 +213,9 @@ if (! class_exists('EventfulOptions')) {
 
       // XSS ok.
       // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
+      // Read into a local only; the nonce carried in this payload is verified
+      // below, before any of it is saved.
+      // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
       $response  = ($ajax && ! empty($_POST['data'])) ? json_decode(wp_unslash(trim($_POST['data'])), true) : $_POST;
 
       // Set variables.

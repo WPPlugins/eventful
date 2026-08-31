@@ -4,6 +4,9 @@ namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The file of live filter.
@@ -52,7 +55,7 @@ class EventfulLiveFilter
 	public static function eventful_filter_style($number_of_columns, $taxonomy_types_index, $btn_type, $ajax_filter_icon, $taxonomy, $label, $all_text, $align = 'center', $show_count = false, $term = null, $name = null, $p_count = null, $id = '', $pre_selected = '', $pre_checked = '')
 	{
 		if ($show_count) {
-			$event_count_markup = '<span class="eventful-count">(' . $p_count . ')</span>';
+			$event_count_markup = '<span class="eventful-count">(' . esc_html($p_count) . ')</span>';
 		} else {
 			$event_count_markup = '';
 		}
@@ -77,11 +80,13 @@ class EventfulLiveFilter
 		$is_selected      = $pre_selected;
 		$checked          = $pre_checked;
 		$selected         = $pre_selected;
-		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
+		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING'])) : '';
 		if (!empty($filter_url_value)) {
-			$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+			$shortcode_id = isset($_GET['efp']) ? sanitize_text_field(wp_unslash($_GET['efp'])) : '';
 			if ($shortcode_id == $id) {
-				$filter_url_value = isset($_GET["tx_$taxonomy"]) ? wp_unslash(sanitize_text_field($_GET["tx_$taxonomy"])) : '';
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+				$filter_url_value = isset($_GET["tx_$taxonomy"]) ? sanitize_text_field(wp_unslash($_GET["tx_$taxonomy"])) : '';
 				if (!empty($filter_url_value)) {
 					if (strpos($filter_url_value, ',') !== false) {
 						$filter_url_value = explode(',', $filter_url_value);
@@ -111,8 +116,8 @@ class EventfulLiveFilter
 		$selected = $pre_selected;
 
 		if ('fl_btn' === $btn_type) {
-			$all_label  = !empty($all_text) ? '<div><i class="' . esc_attr($ajax_filter_icon) . '"></i>' . $all_text . '</div>' : '';
-			$all_button = !empty($all_text) ? '<div class="fl_radio"><label><input checked type="radio" name="' . $taxonomy . '" data-taxonomy="' . $taxonomy . '" value="all">' . $all_label . '</label></div>' : '';
+			$all_label  = !empty($all_text) ? '<div><i class="' . esc_attr($ajax_filter_icon) . '"></i>' . esc_html($all_text) . '</div>' : '';
+			$all_button = !empty($all_text) ? '<div class="fl_radio"><label><input checked type="radio" name="' . esc_attr($taxonomy) . '" data-taxonomy="' . esc_attr($taxonomy) . '" value="all">' . $all_label . '</label></div>' : '';
 
 			$first_item = '<form class="eventful__filter_by eventful__bar ' . esc_attr(EventfulLoopHtml::eventful_post_responsive_columns($layout = "", $number_of_columns)) . ' fl_button filter-' . esc_attr($taxonomy) . '" 
 				style="
@@ -128,7 +133,7 @@ class EventfulLiveFilter
 			}
 			$first_item .= $all_button;
 
-			$push_item  = '<div class="fl_radio"><label><input ' . $is_checked . ' name="' . $taxonomy . '" type="radio" ' . $checked . ' data-taxonomy="' . $taxonomy . '" value="' . $term . '"><div>' . $name . $event_count_markup . '</div></label></div>';
+			$push_item  = '<div class="fl_radio"><label><input ' . esc_attr($is_checked) . ' name="' . esc_attr($taxonomy) . '" type="radio" ' . esc_attr($checked) . ' data-taxonomy="' . esc_attr($taxonomy) . '" value="' . esc_attr($term) . '"><div>' . esc_html($name) . $event_count_markup . '</div></label></div>';
 		}
 		$filter_output = array(
 			'first_item' => $first_item,
@@ -165,15 +170,15 @@ class EventfulLiveFilter
 	 */
 	public static function eventful_live_filter_reset()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
 		$eventful_gl_id      = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$eventful_lang       = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$last_filter         = isset($_POST['last_filter']) ? sanitize_text_field(wp_unslash($_POST['last_filter'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : ''; //phpcs:ignore
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : ''; //phpcs:ignore
 
 		$options                 	= get_post_meta($eventful_gl_id, 'eventful_view_options', true);
 		$query_args                   = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id);
@@ -244,7 +249,8 @@ class EventfulLiveFilter
 
 						$all_post_ids = EventfulFunctions::eventful_get_ids($query_args);
 						$event_limit = count($all_post_ids);
-						$url_last_filter = isset($_GET['slf']) ? wp_unslash(sanitize_text_field($_GET['slf'])) : '';
+						// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+						$url_last_filter = isset($_GET['slf']) ? sanitize_text_field(wp_unslash($_GET['slf'])) : '';
 
 						if (! empty($selected_term_list) && is_array($selected_term_list)) {
 							if ($last_filter == $filter_option && 'AND' === $relation) {
@@ -345,7 +351,7 @@ class EventfulLiveFilter
 					}
 					$index++;
 				}
-				echo $output; //phpcs:ignore
+				echo wp_kses($output, EventfulFunctions::eventful_filter_bar_allowed_tags());
 			}
 		}
 	}
@@ -355,9 +361,10 @@ class EventfulLiveFilter
 	 */
 	public static function eventful_admin_live_filter_reset()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
+		EventfulFunctions::eventful_verify_admin_capability();
 		$eventful_gl_id      = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
@@ -365,7 +372,8 @@ class EventfulLiveFilter
 		$eventful_lang   	 = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$last_filter         = isset($_POST['last_filter']) ? sanitize_text_field(wp_unslash($_POST['last_filter'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$settings            = array(); //phpcs:ignore
 		// `data` is absent whenever this endpoint is reached outside the admin
 		// preview (a stale page, a bot, a direct call). Reading it unguarded
@@ -409,10 +417,12 @@ class EventfulLiveFilter
 
 
 		$final_keyword    = '';
-		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? wp_unslash($_SERVER['QUERY_STRING']) : '';
+		$filter_url_value = isset($_SERVER['QUERY_STRING']) ? sanitize_text_field(wp_unslash($_SERVER['QUERY_STRING'])) : '';
 		if (!empty($filter_url_value)) {
-			$shortcode_id = isset($_GET['efp']) ? wp_unslash(sanitize_text_field($_GET['efp'])) : '';
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
+			$shortcode_id = isset($_GET['efp']) ? sanitize_text_field(wp_unslash($_GET['efp'])) : '';
 			if ($shortcode_id == $sid) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
 				$final_keyword = isset($_GET['eventful_keyword']) ? sanitize_text_field(wp_unslash($_GET['eventful_keyword'])) : '';
 			}
 		}

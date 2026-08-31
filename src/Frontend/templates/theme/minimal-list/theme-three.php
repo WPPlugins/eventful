@@ -14,6 +14,9 @@
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 $list_content_postion = !empty($options['list_template']) ? $options['list_template'] : 'left_thumb';
 $event_content = isset($options['event_content']) ? $options['event_content'] : '';

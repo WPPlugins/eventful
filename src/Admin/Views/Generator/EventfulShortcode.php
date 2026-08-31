@@ -22,6 +22,7 @@ class EventfulShortcode
 	 */
 	public static function section($prefix)
 	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
 		if (isset($_GET['post'])) {
 			Eventful::createSection(
 				$prefix,

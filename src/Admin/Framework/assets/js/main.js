@@ -203,8 +203,7 @@
     return this.each(function () {
       var $nav = $(this),
         $links = $nav.find("a"),
-        $sections = $nav.parent().find(".eventful-section"),
-        $last;
+        $sections = $nav.parent().find(".eventful-section");
 
       var postId = $("#post_ID").val() || "default";
       var storageKey = "eventful_active_tab_" + postId;
@@ -218,16 +217,16 @@
           $links.removeClass("eventful-active");
           $link.addClass("eventful-active");
 
-          if ($last !== undefined) {
-            $last.addClass("hidden");
-          }
+          // Hide every section, then reveal the requested one. Tracking only the
+          // previously clicked section left any section that became visible some
+          // other way (initial state, a second init, a programmatic reveal) stuck
+          // on screen underneath the active tab.
+          $sections.addClass("hidden");
 
           var $section = $sections.eq(index);
 
           $section.removeClass("hidden");
           $section.eventful_reload_script();
-
-          $last = $section;
 
           try { sessionStorage.setItem(storageKey, index); } catch (e) {}
         });
@@ -606,7 +605,7 @@
               rel: "stylesheet",
               id: "eventful-codemirror-" + data_editor.theme + "-css",
               href:
-                data_editor.cdnURL + "/theme/" + data_editor.theme + ".min.css",
+                data_editor.cdnURL + "/theme/" + data_editor.theme + ".css",
               type: "text/css",
               media: "all",
             });
@@ -614,7 +613,7 @@
             EVENTFUL.vars.code_themes.push(data_editor.theme);
           }
 
-          CodeMirror.modeURL = data_editor.cdnURL + "/mode/%N/%N.min.js";
+          CodeMirror.modeURL = data_editor.cdnURL + "/mode/%N/%N.js";
           CodeMirror.autoLoadMode(code_editor, data_editor.mode);
 
           code_editor.on("change", function (editor, event) {
@@ -1139,134 +1138,6 @@
         $this.find("input").val("").trigger("change");
         $(this).addClass("hidden");
       });
-    });
-  };
-
-  //
-  // Field: map
-  //
-  $.fn.eventful_field_map = function () {
-    return this.each(function () {
-      if (typeof L === "undefined") {
-        return;
-      }
-
-      var $this = $(this),
-        $map = $this.find(".eventful--map-osm"),
-        $search_input = $this.find(".eventful--map-search input"),
-        $latitude = $this.find(".eventful--latitude"),
-        $longitude = $this.find(".eventful--longitude"),
-        $zoom = $this.find(".eventful--zoom"),
-        map_data = $map.data("map");
-
-      var mapInit = L.map($map.get(0), map_data);
-
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      }).addTo(mapInit);
-
-      var mapMarker = L.marker(map_data.center, { draggable: true }).addTo(
-        mapInit
-      );
-
-      var update_latlng = function (data) {
-        $latitude.val(data.lat);
-        $longitude.val(data.lng);
-        $zoom.val(mapInit.getZoom());
-      };
-
-      mapInit.on("click", function (data) {
-        mapMarker.setLatLng(data.latlng);
-        update_latlng(data.latlng);
-      });
-
-      mapInit.on("zoom", function () {
-        update_latlng(mapMarker.getLatLng());
-      });
-
-      mapMarker.on("drag", function () {
-        update_latlng(mapMarker.getLatLng());
-      });
-
-      if (!$search_input.length) {
-        $search_input = $(
-          '[data-depend-id="' +
-            $this.find(".eventful--address-field").data("address-field") +
-            '"]'
-        );
-      }
-
-      var cache = {};
-
-      $search_input.autocomplete({
-        source: function (request, response) {
-          var term = request.term;
-
-          if (term in cache) {
-            response(cache[term]);
-            return;
-          }
-
-          $.get(
-            "https://nominatim.openstreetmap.org/search",
-            {
-              format: "json",
-              q: term,
-            },
-            function (results) {
-              var data;
-
-              if (results.length) {
-                data = results.map(function (item) {
-                  return {
-                    value: item.display_name,
-                    label: item.display_name,
-                    lat: item.lat,
-                    lon: item.lon,
-                  };
-                }, "json");
-              } else {
-                data = [
-                  {
-                    value: "no-data",
-                    label: "No Results.",
-                  },
-                ];
-              }
-
-              cache[term] = data;
-              response(data);
-            }
-          );
-        },
-        select: function (event, ui) {
-          if (ui.item.value === "no-data") {
-            return false;
-          }
-
-          var latLng = L.latLng(ui.item.lat, ui.item.lon);
-
-          mapInit.panTo(latLng);
-          mapMarker.setLatLng(latLng);
-          update_latlng(latLng);
-        },
-        create: function (event, ui) {
-          $(this)
-            .autocomplete("widget")
-            .addClass("eventful-map-ui-autocomplate");
-        },
-      });
-
-      var input_update_latlng = function () {
-        var latLng = L.latLng($latitude.val(), $longitude.val());
-
-        mapInit.panTo(latLng);
-        mapMarker.setLatLng(latLng);
-      };
-
-      $latitude.on("change", input_update_latlng);
-      $longitude.on("change", input_update_latlng);
     });
   };
 
@@ -3679,7 +3550,6 @@
         $this.children(".eventful-field-icon").eventful_field_icon();
         $this.children(".eventful-field-link").eventful_field_link();
         $this.children(".eventful-field-media").eventful_field_media();
-        $this.children(".eventful-field-map").eventful_field_map();
         $this.children(".eventful-field-repeater").eventful_field_repeater();
         $this.children(".eventful-field-slider").eventful_field_slider();
         $this.children(".eventful-field-sortable").eventful_field_sortable();

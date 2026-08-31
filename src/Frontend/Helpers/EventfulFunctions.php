@@ -3,6 +3,9 @@
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 use TEC\Events_Pro\Custom_Tables\V1\Models\Series_Relationship;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The file functions.
@@ -782,6 +785,111 @@ class EventfulFunctions
 	}
 
 	/**
+	 * Reject an AJAX request that failed verification.
+	 *
+	 * @since 4.0.0
+	 * @param string $message Reason to return to the caller.
+	 * @return void
+	 */
+	public static function eventful_ajax_denied($message = '')
+	{
+		if ('' === $message) {
+			$message = esc_html__('Your session has expired. Please reload the page and try again.', 'eventful');
+		}
+
+		wp_send_json_error(array('message' => $message), 403);
+	}
+
+	/**
+	 * Verify the caller may manage Eventful views.
+	 *
+	 * The admin AJAX endpoints rebuild a layout from settings supplied in the
+	 * request, so a valid nonce is not enough on its own. Call this straight after
+	 * the nonce check in each of those handlers.
+	 *
+	 * @since 4.0.0
+	 * @return void
+	 */
+	public static function eventful_verify_admin_capability()
+	{
+		if (! current_user_can(self::eventful_dashboard_capability())) {
+			self::eventful_ajax_denied(esc_html__('You are not allowed to do this.', 'eventful'));
+		}
+	}
+
+	/**
+	 * Sanitize the selected filter term list sent with an AJAX request.
+	 *
+	 * The payload is an array of array( 'taxonomy' => string, 'term_id' => string|array ),
+	 * and it feeds straight into the tax/meta query, so every leaf is sanitized here
+	 * rather than relying on the query builder further down.
+	 *
+	 * @since 4.0.0
+	 * @param mixed $raw Unslashed value straight off the request.
+	 * @return array
+	 */
+	public static function eventful_sanitize_term_list($raw)
+	{
+		if (! is_array($raw)) {
+			return array();
+		}
+
+		$clean = array();
+
+		foreach ($raw as $key => $tax_type) {
+			if (! is_array($tax_type) || ! isset($tax_type['taxonomy'], $tax_type['term_id'])) {
+				continue;
+			}
+
+			// term_id arrives either as a comma separated string or as an array,
+			// depending on the filter style; both shapes are kept intact.
+			$term_id = is_array($tax_type['term_id'])
+				? array_map('sanitize_text_field', $tax_type['term_id'])
+				: sanitize_text_field($tax_type['term_id']);
+
+			$clean[$key] = array(
+				'taxonomy' => sanitize_text_field($tax_type['taxonomy']),
+				'term_id'  => $term_id,
+			);
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Allowed HTML for the live filter bar markup.
+	 *
+	 * Shared by the template and by the AJAX response so both paths sanitize the
+	 * same way. The AJAX path used to `echo $output` raw, which turned a filter
+	 * label supplied in the request into stored/reflected HTML.
+	 *
+	 * @since 4.0.0
+	 * @return array
+	 */
+	public static function eventful_filter_bar_allowed_tags()
+	{
+		return array(
+			'form'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
+			'div'    => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
+			'i'      => array('class' => array()),
+			'p'      => array('class' => array()),
+			'label'  => array('class' => array(), 'for' => array()),
+			'span'   => array('class' => array()),
+			'select' => array('id' => array(), 'class' => array(), 'data-taxonomy' => array()),
+			'option' => array('value' => array(), 'selected' => array(), 'data-taxonomy' => array()),
+			'input'  => array(
+				'id'            => array(),
+				'class'         => array(),
+				'type'          => array(),
+				'name'          => array(),
+				'value'         => array(),
+				'checked'       => array(),
+				'data-taxonomy' => array(),
+			),
+		);
+	}
+
+	/**
 	 * This is just a tiny wrapper function for the class above so that there is no
 	 * need to change any code in your own WP themes. Usage is still the same :)
 	 *
@@ -1030,8 +1138,10 @@ class EventfulFunctions
 
 						$number = number_format_i18n($stock);
 						if ('rsvp' === $type) {
+							/* translators: %s: number of RSVP spots remaining. */
 							$text = _n('%s spot left', '%s spots left', $stock, 'eventful');
 						} else {
+							/* translators: %s: number of tickets remaining. */
 							$text = _n('%s ticket left', '(%s tickets left)', $stock, 'eventful');
 						}
 
@@ -1053,7 +1163,7 @@ class EventfulFunctions
 				}
 
 				$permalink    = get_the_permalink($event_id);
-				$query_string = parse_url($permalink, PHP_URL_QUERY);
+				$query_string = wp_parse_url($permalink, PHP_URL_QUERY);
 				$query_params = empty($query_string) ? array() : (array) explode('&', $query_string);
 
 				$html['link'] = '<a href="' . esc_url($permalink . $button_anchor) . '">' . $button_label . '</a>';

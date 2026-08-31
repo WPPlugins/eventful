@@ -24,6 +24,9 @@ use ThemeAtelier\Eventful\Admin\Views\EventfulTools;
 use ThemeAtelier\Eventful\Admin\Views\EventfulReplaceLayout;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Admin\Helpers\ThemeAtelier_Offer_Banner;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 class Admin
 {
@@ -244,14 +247,14 @@ class Admin
 
         $screen = get_current_screen();
         if ('eventful' === $screen->post_type || 'eventful_page_eventful-tools' === $screen->id || 'eventful_page_eventful-settings' === $screen->id) {
-            $text = sprintf(
+            $text = '<i>' . sprintf(
                 /* translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link */
-                __('<i>Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊</i>', 'eventful'),
+                __('Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊', 'eventful'),
                 '<strong>',
                 '</strong>',
                 '<span class="greet-footer-text-star">★★★★★</span> <a href="https://wordpress.org/support/plugin/eventful/reviews/#new-post" target="_blank">',
                 '</a>'
-            );
+            ) . '</i>';
         }
 
         return $text;

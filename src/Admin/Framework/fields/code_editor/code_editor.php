@@ -11,7 +11,8 @@ if ( ! class_exists( 'EventfulField_code_editor' ) ) {
   class EventfulField_code_editor extends EventfulFields {
 
     public $version = '6.65.7';
-    public $cdn_url = 'https://cdn.jsdelivr.net/npm/codemirror@';
+    // Bundled locally: wordpress.org does not allow loading assets from a CDN.
+    public $cdn_url = '';
 
     public function __construct( $field, $value = '', $unique = '', $where = '', $parent = '' ) {
       parent::__construct( $field, $value, $unique, $where, $parent );
@@ -24,7 +25,7 @@ if ( ! class_exists( 'EventfulField_code_editor' ) ) {
         'lineNumbers'   => true,
         'theme'         => 'default',
         'mode'          => 'htmlmixed',
-        'cdnURL'        => $this->cdn_url . $this->version,
+        'cdnURL'        => untrailingslashit( EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/vendor/codemirror' ),
       );
 
       $settings = ( ! empty( $this->field['settings'] ) ) ? $this->field['settings'] : array();
@@ -38,18 +39,19 @@ if ( ! class_exists( 'EventfulField_code_editor' ) ) {
 
     public function enqueue() {
 
+      // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
       $page = ( ! empty( $_GET[ 'page' ] ) ) ? sanitize_text_field( wp_unslash( $_GET[ 'page' ] ) ) : '';
 
       // Do not loads CodeMirror in revslider page.
       if ( in_array( $page, array( 'revslider' ) ) ) { return; }
 
       if ( ! wp_script_is( 'eventful-codemirror' ) ) {
-        wp_enqueue_script( 'eventful-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.js' ), array( 'eventful' ), $this->version, true );
-        wp_enqueue_script( 'eventful-codemirror-loadmode', esc_url( $this->cdn_url . $this->version .'/addon/mode/loadmode.min.js' ), array( 'eventful-codemirror' ), $this->version, true );
+        wp_enqueue_script( 'eventful-codemirror', esc_url( EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/vendor/codemirror/lib/codemirror.js' ), array( 'eventful' ), $this->version, true );
+        wp_enqueue_script( 'eventful-codemirror-loadmode', esc_url( EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/vendor/codemirror/addon/mode/loadmode.js' ), array( 'eventful-codemirror' ), $this->version, true );
       }
 
       if ( ! wp_style_is( 'eventful-codemirror' ) ) {
-        wp_enqueue_style( 'eventful-codemirror', esc_url( $this->cdn_url . $this->version .'/lib/codemirror.min.css' ), array(), $this->version );
+        wp_enqueue_style( 'eventful-codemirror', esc_url( EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/vendor/codemirror/lib/codemirror.css' ), array(), $this->version );
       }
 
     }

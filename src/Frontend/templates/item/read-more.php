@@ -10,6 +10,9 @@
  */
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 $template_style   = isset($options['template_style']) ? $options['template_style'] : 'custom';
 $eventful_event_content = isset($event_content_setting['eventful_event_content']) ? $event_content_setting['eventful_event_content'] : '';

@@ -13,6 +13,9 @@
 namespace ThemeAtelier\Eventful\Admin\ElementBlock;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Elementor Eventful ShortCode Widget.
@@ -149,7 +152,18 @@ class Eventful_Shortcode_Widget extends \Elementor\Widget_Base
 			$section_title 	= get_the_title($eventful_gl_id);
 			EventfulLoopHtml::eventful_html_show($options, $layout, $eventful_gl_id, $section_title);
 ?>
-			<script src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts.js'); ?>"></script>
+			<?php
+			// The Elementor editor renders this outside the normal enqueue cycle,
+			// so the script is printed directly.
+			//
+			// A dedicated handle with NO dependencies, rather than reusing the
+			// front-end one: that handle depends on jQuery, and when this renders
+			// over AJAX nothing is marked done yet, so wp_print_scripts() would
+			// emit a second jQuery and drop every jQuery plugin already
+			// registered against the page's instance (bxSlider among them).
+			wp_register_script('eventful-elementor-preview', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts.js', array(), EVENTFUL_VERSION, true);
+			wp_print_scripts('eventful-elementor-preview');
+			?>
 <?php
 		} else {
 			echo do_shortcode('[eventful id="' . $eventful_gl_id . '"]');

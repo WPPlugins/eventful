@@ -20,6 +20,9 @@ use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLiveFilter;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The Frontend class to manage all public facing stuffs.
@@ -170,8 +173,8 @@ class Frontend
 	 */
 	public static function event_grid_ajax()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
@@ -179,7 +182,8 @@ class Frontend
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang       = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$layout        		 = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset 		 = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$options  			 = get_post_meta($views_id, 'eventful_view_options', true);
@@ -237,14 +241,15 @@ class Frontend
 	 */
 	public static function event_pagination_bar()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$eventful_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$options        	 = get_post_meta($views_id, 'eventful_view_options', true);
 		$layout              = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -266,14 +271,15 @@ class Frontend
 	 */
 	public static function event_pagination_bar_mobile()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
 		$views_id            = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword             = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$eventful_lang            = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
 		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
-		$selected_term_list  = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$options        	 = get_post_meta($views_id, 'eventful_view_options', true);
 		$layout              = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset       = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
@@ -291,13 +297,14 @@ class Frontend
 	 */
 	public static function event_order()
 	{
-		if (isset($_POST['nonce']) && !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'eventful_nonce')) {
-			return false;
+		if (! check_ajax_referer('eventful_nonce', 'nonce', false)) {
+			EventfulFunctions::eventful_ajax_denied();
 		}
 		$views_id               = isset($_POST['id']) ? absint($_POST['id']) : '';
 		$keyword                = isset($_POST['keyword']) ? sanitize_text_field(wp_unslash($_POST['keyword'])) : '';
 		$eventful_lang               = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
-		$selected_term_list     = isset($_POST['term_list']) ? wp_unslash($_POST['term_list']) : '';
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
+		$selected_term_list     = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$layout                 = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset          = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$options           		= get_post_meta($views_id, 'eventful_view_options', true);

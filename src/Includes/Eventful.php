@@ -9,6 +9,9 @@ use ThemeAtelier\Eventful\Frontend\Frontend;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Admin\Eventful_Element_Shortcode_Block;
 use ThemeAtelier\Eventful\Includes\Eventful_Replace_Layout;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The core plugin class.
@@ -110,6 +113,7 @@ class Eventful
     {
         if ( get_transient( 'eventful_activation_redirect' ) ) {
             delete_transient( 'eventful_activation_redirect' );
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
             if ( ! is_network_admin() && ! isset( $_GET['activate-multi'] ) ) {
                 wp_safe_redirect( admin_url( 'edit.php?post_type=eventful' ) );
                 exit;

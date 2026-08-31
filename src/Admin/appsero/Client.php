@@ -1,6 +1,9 @@
 <?php
 
 namespace EventfulAppSero;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Appsero Client
@@ -180,7 +183,10 @@ class Client
      */
     public function is_local_server()
     {
-        return in_array($_SERVER['REMOTE_ADDR'], array('127.0.0.1', '::1'));
+        // Local change: REMOTE_ADDR is absent on CLI and cron requests.
+        $remote_addr = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+
+        return in_array($remote_addr, array('127.0.0.1', '::1'), true);
     }
 
     /**

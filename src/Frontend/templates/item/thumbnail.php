@@ -1,6 +1,9 @@
 <?php
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Item thumbnail

@@ -15,6 +15,9 @@
  */
 
 namespace ThemeAtelier\Eventful\Admin\Helpers;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The Helpers class to manage all public facing stuffs.

@@ -10,6 +10,9 @@
  */
 
 namespace ThemeAtelier\Eventful\Includes;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * Register all actions and filters for the plugin.

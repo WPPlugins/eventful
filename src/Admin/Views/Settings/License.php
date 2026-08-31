@@ -14,6 +14,9 @@
  namespace ThemeAtelier\Eventful\Admin\Views\Settings;
 
  use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 class License
 {

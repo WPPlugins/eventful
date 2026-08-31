@@ -1,6 +1,10 @@
 <?php
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLiveFilter;
+use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  *  Shuffle filter bar file
@@ -80,23 +84,7 @@ if (is_array($advanced_filter)) {
 			$margin_between_filter_half = $margin_between_filter / 2;
 		?>
 			<div class="eventful__filter_bar ta-row" style="--margin_between_event: <?php echo esc_attr( $margin_between_filter ); ?>px;--margin_between_event_half: <?php echo esc_attr( $margin_between_filter_half ); ?>px;">
-				<?php $allowed_tags = array(
-					'div'   => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
-					'i'     => array('class' => array()),
-					'form'  => array('class' => array(), 'style' => array(), 'data-taxonomy' => array()),
-					'select' => array('id' => array(), 'data-taxonomy' => array()),
-					'option' => array('value' => array(), 'data-taxonomy' => array()),
-					'input' => array(
-						'type' => array(),
-						'name' => array(),
-						'value' => array(),
-						'checked' => array(),
-						'data-taxonomy' => array(),
-					),
-					'label' => array(),
-					'span'  => array('class' => array()),
-					'p'     => array(),
-				);
+				<?php $allowed_tags = EventfulFunctions::eventful_filter_bar_allowed_tags();
 
 				echo wp_kses($filter_bar, $allowed_tags); ?>
 			</div>

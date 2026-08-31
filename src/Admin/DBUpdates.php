@@ -12,6 +12,9 @@
  */
 
 namespace ThemeAtelier\Eventful\Admin;
+if (!defined('ABSPATH')) {
+	die;
+} // Cannot access directly.
 
 /**
  * The admin class
