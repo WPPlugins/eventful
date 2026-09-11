@@ -46,8 +46,13 @@ if (is_array($advanced_filter)) {
 	}
 	$live_filter_align   = !empty($ajax_filter_options['eventful_live_filter_align']) ? $ajax_filter_options['eventful_live_filter_align'] : 'center';
 
-	$keyword = isset($eventful_advanced_filter[0]) ? $eventful_advanced_filter[0] : '';
-	$filter_option = isset($eventful_advanced_filter[1]) ? $eventful_advanced_filter[1] : '';
+	// Membership, not position. `eventful_advanced_filter` is a checkbox list,
+	// so reading [0] and [1] only lined up when the two ticked happened to be
+	// these two in this order: ticking "Advanced Filtering" alone put
+	// 'filter_option' in slot 0 and read it as the keyword filter.
+	$filter_by     = is_array($eventful_advanced_filter) ? $eventful_advanced_filter : array();
+	$keyword       = in_array('keyword', $filter_by, true) ? 'keyword' : '';
+	$filter_option = in_array('filter_option', $filter_by, true) ? 'filter_option' : '';
 
 	$show_hide_button = '';
 	if ($keyword && $filter_option && $show_hide_filter_button && $add_filter_post) {

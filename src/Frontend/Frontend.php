@@ -79,32 +79,57 @@ class Frontend
 
 		$this->suffix = (defined('SCRIPT_DEBUG') && SCRIPT_DEBUG) || (defined('WP_DEBUG') && WP_DEBUG) ? '' : '.min';
 
-		add_action('wp_footer', function () {
-			global $eventful_google_fonts;
+		add_action('wp_footer', [self::class, 'load_font_family']);
+	}
 
-			if (empty($eventful_google_fonts)) {
-				return;
-			}
+	/**
+	 * Enqueue the Google Fonts stylesheet for the typography this render used.
+	 *
+	 * Was an anonymous closure on `wp_footer`, which meant only that hook could
+	 * ever reach it. The admin preview builds its own document and never fires
+	 * `wp_footer`, so its headings fell back to the theme's font while the front
+	 * end showed the configured one — the same layout rendered in two typefaces.
+	 * A named static method is callable from both.
+	 *
+	 * Timing is the whole trick: the global is filled while the templates
+	 * render, so this only has anything to enqueue once that has happened. On
+	 * the front end `wp_footer` guarantees it; in the preview the markup is
+	 * rendered before the document's <head> is printed, which gives the same
+	 * ordering.
+	 *
+	 * @return void
+	 */
+	public static function load_font_family()
+	{
+		global $eventful_google_fonts;
 
-			// Remove duplicates.
-			$fonts = array_unique($eventful_google_fonts);
+		if (empty($eventful_google_fonts)) {
+			return;
+		}
 
-			// Build the Google Fonts URL.
-			$google_fonts_url = add_query_arg(
-				array(
-					'family'  => implode('|', $fonts),
-					'display' => 'swap', // optional, but recommended.
-				),
-				'https://fonts.googleapis.com/css'
-			);
+		// Remove duplicates.
+		$fonts = array_unique($eventful_google_fonts);
 
-			wp_enqueue_style(
-				'eventful-google-fonts',
-				esc_url($google_fonts_url),
-				array(),
-				EVENTFUL_VERSION
-			);
-		});
+		// Build the Google Fonts URL.
+		$google_fonts_url = add_query_arg(
+			array(
+				'family'  => implode('|', $fonts),
+				'display' => 'swap', // optional, but recommended.
+			),
+			'https://fonts.googleapis.com/css'
+		);
+
+		wp_enqueue_style(
+			'eventful-google-fonts',
+			// esc_url_raw, not esc_url: this URL is handed to WordPress, which
+			// escapes it itself when it prints the <link>. esc_url() encodes the
+			// separators as &#038; first, so the printed href came out doubled —
+			// "…:700&#038;&#038;ver=2.4.0#038;display=swap" — with the stray #
+			// turning the rest into a fragment and dropping display=swap.
+			esc_url_raw($google_fonts_url),
+			array(),
+			EVENTFUL_VERSION
+		);
 	}
 
 	/**
@@ -114,7 +139,19 @@ class Frontend
 	{
 		$current_screen        = get_current_screen();
 		$the_current_post_type = is_object($current_screen) ? $current_screen->post_type : '';
-		if ('eventful' === $the_current_post_type) {
+
+		// The React admin is a single top-level page, so its screen carries no
+		// post type — the `eventful` check alone left the layout editor without
+		// the styles it renders with on the front end. That is what made the
+		// icon picker draw 2,106 empty boxes: the glyphs need the icofont
+		// stylesheet enqueued below, and it was never reaching this screen.
+		// The classic screens still match on post type.
+		$is_react_admin = is_object($current_screen)
+			&& \ThemeAtelier\Eventful\Admin\Assets::PAGE_SLUG === $current_screen->id
+			|| ( is_object($current_screen)
+				&& 'toplevel_page_' . \ThemeAtelier\Eventful\Admin\Assets::PAGE_SLUG === $current_screen->id );
+
+		if ('eventful' === $the_current_post_type || $is_react_admin) {
 			// CSS Files.
 			wp_enqueue_style('eventful-icofont');
 			wp_enqueue_style('eventful-swiper-bundle');

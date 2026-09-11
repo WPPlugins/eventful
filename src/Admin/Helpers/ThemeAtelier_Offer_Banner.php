@@ -62,18 +62,18 @@ class ThemeAtelier_Offer_Banner {
 
 		// Define offer durations.
 		$offers = array(
-			'mega_sale'     => array(
-				'id'    => 'mega_2026',
-				'start' => strtotime( '2026-08-01 00:00:00' ),
-				'end'   => strtotime( '2026-08-31 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
-			),
-
 			'mega_sale_v2'     => array(
 				'id'    => 'mega_v2_2026',
 				'start' => strtotime( '2026-09-01 00:00:00' ),
 				'end'   => strtotime( '2026-09-30 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
+			),
+
+			'mega_sale_oct'     => array(
+				'id'    => 'mega_oct_2026',
+				'start' => strtotime( '2026-10-01 00:00:00' ),
+				'end'   => strtotime( '2026-10-31 23:59:59' ),
 				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
 				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
 			),

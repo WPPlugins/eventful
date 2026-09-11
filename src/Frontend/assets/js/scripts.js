@@ -1302,38 +1302,60 @@ jQuery(function ($) {
     var $items = $(items);
     $items.css("height", "");
 
-    var scopeTop = 0;
-    if (scope && scope.getBoundingClientRect) {
-      scopeTop = scope.getBoundingClientRect().top;
-    }
-
-    var rows = [];
-    var tolerance = 4;
-    $items.each(function () {
-      var top = this.getBoundingClientRect().top - scopeTop;
-      var placed = false;
-      for (var i = 0; i < rows.length; i++) {
-        if (Math.abs(rows[i].top - top) <= tolerance) {
-          rows[i].items.push(this);
-          placed = true;
-          break;
-        }
+    // Tops and heights are read from layout (offsetTop / offsetHeight), not from
+    // getBoundingClientRect(), which returns the transformed box. A carousel
+    // transforms a card's ancestors (the Swiper wrapper is translated, and
+    // center mode scales the side cards), so a visual measurement could lock a
+    // card shorter than its own content and clip it. Layout ignores transforms.
+    var layoutTop = function (el) {
+      var top = 0;
+      while (el) {
+        top += el.offsetTop;
+        el = el.offsetParent;
       }
-      if (!placed) rows.push({ top: top, items: [this] });
-    });
+      return top;
+    };
+    var layoutHeight = function (el) {
+      // offsetHeight is rounded; keep the fractional box height whenever it
+      // agrees (no transform in play), so equalized cards never lose a subpixel.
+      var h = el.offsetHeight;
+      var r = el.getBoundingClientRect().height;
+      return Math.abs(r - h) < 1 ? Math.max(r, h) : h;
+    };
+    var scopeTop = scope && scope.offsetParent !== undefined ? layoutTop(scope) : 0;
 
-    rows.forEach(function (row) {
+    // Rows are equalized top to bottom, re-reading the tops after each one.
+    // Where cards stack inside a column (Multi Row carousels), a second-row
+    // card sits wherever the card above it ends, so grouping every card up
+    // front scattered one visual row across several "rows" by the first row's
+    // natural heights. Once the row above is equalized, the next lines up.
+    var tolerance = 4; // px
+    var remaining = $items.toArray();
+    while (remaining.length) {
+      var tops = [];
+      var minTop = Infinity;
+      for (var i = 0; i < remaining.length; i++) {
+        tops[i] = layoutTop(remaining[i]) - scopeTop;
+        if (tops[i] < minTop) minTop = tops[i];
+      }
+      var row = [];
+      var rest = [];
+      for (var j = 0; j < remaining.length; j++) {
+        (Math.abs(tops[j] - minTop) <= tolerance ? row : rest).push(remaining[j]);
+      }
+
       var maxH = 0;
-      row.items.forEach(function (el) {
-        var h = el.getBoundingClientRect().height;
+      row.forEach(function (el) {
+        var h = layoutHeight(el);
         if (h > maxH) maxH = h;
       });
       if (maxH > 0) {
-        row.items.forEach(function (el) {
+        row.forEach(function (el) {
           $(el).outerHeight(maxH);
         });
       }
-    });
+      remaining = rest;
+    }
   }
 });
 

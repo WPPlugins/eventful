@@ -9,7 +9,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAdvanced;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulAccessibility;
 use ThemeAtelier\Eventful\Admin\Views\Settings\EventfulColorScheme;
@@ -36,7 +36,7 @@ class EventfulSettings
 	{
 
 		$capability = EventfulFunctions::eventful_dashboard_capability(); // TODO: filter is not working.
-		Eventful::createOptions(
+		SchemaRegistry::createOptions(
 			$prefix,
 			array(
 				'menu_title'       => esc_html__('Settings', 'eventful'),
@@ -56,6 +56,5 @@ class EventfulSettings
 		EventfulCustomCSS::section($prefix);
 		EventfulAdvanced::section($prefix);
 		EventfulAccessibility::section($prefix);
-		// License::section($prefix);
 	}
 }

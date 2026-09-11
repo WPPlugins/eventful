@@ -1,3 +1,12 @@
+/**
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * Built from src/Frontend/assets/js/scripts.js by tools/build-preview-js.js.
+ * Edit the front-end script and re-run `npm run build:preview`; editing this
+ * file directly is how the admin preview drifted out of step with the front end
+ * in the first place.
+ */
+
 document.querySelectorAll(".event_meta_address").forEach((address) => {
   const spans = address.querySelectorAll("span");
 
@@ -9,24 +18,28 @@ document.querySelectorAll(".event_meta_address").forEach((address) => {
     }
   });
 });
+function isGutenbergEditor() {
+  return (
+    typeof wp !== "undefined" && wp.data && wp.data.select("core/block-editor")
+  );
+}
 
 jQuery(document).ready(function ($) {
   "use strict";
-  $(document)
-    .off("click", ".show_hide_filter")
-    .on("click", ".show_hide_filter", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
 
-      const $filterBar = $(".eventful__filter_bar");
-      $filterBar.toggleClass("active");
+  $(".show_hide_filter").on("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
 
-      const isActive = $filterBar.hasClass("active");
-      const showHtml = $(this).data("show_button");
-      const hideHtml = $(this).data("hide_button");
+    $(".eventful__filter_bar").toggleClass("active");
 
-      $(this).html(isActive ? hideHtml : showHtml);
-    });
+    // Toggle button text
+    const isActive = $(".eventful__filter_bar").hasClass("active");
+    const showHtml = $(this).data("show_button");
+    const hideHtml = $(this).data("hide_button");
+
+    $(this).html(isActive ? hideHtml : showHtml);
+  });
 
   var eventful_myScript = function () {
     if ($(".ta-container").length > 0) {
@@ -35,6 +48,7 @@ jQuery(document).ready(function ($) {
           eventful_container_id = eventful_container.attr("id"),
           eventful_Wrapper_ID = "#" + eventful_container_id,
           eventful_sid = $(eventful_Wrapper_ID).data("sid"), // The Shortcode ID.
+          layout_preset = $(eventful_Wrapper_ID).data("layout"),
           eventfulCarousel = $(
             "#" + eventful_container_id + " .ta-eventful-carousel",
           ),
@@ -126,14 +140,7 @@ jQuery(document).ready(function ($) {
                   speed: eventfulCarouselData.speed,
                   slidesPerView: 1,
                   spaceBetween: eventfulCarouselData.spaceBetween,
-                  loop:
-                    eventfulCarouselData.slidesRow.lg_desktop > "1" ||
-                    eventfulCarouselData.slidesRow.desktop > "1" ||
-                    eventfulCarouselData.slidesRow.tablet > "1" ||
-                    eventfulCarouselData.slidesRow.mobile_landscape > "1" ||
-                    eventfulCarouselData.slidesRow.mobile > "1"
-                      ? false
-                      : eventfulCarouselData.loop,
+                  loop: eventfulCarouselData.loop,
                   effect: eventfulCarouselData.effect,
                   slidesPerGroup: eventfulCarouselData.slideToScroll.mobile,
                   preloadImages: false,
@@ -213,14 +220,7 @@ jQuery(document).ready(function ($) {
                   speed: eventfulCarouselData.speed,
                   slidesPerView: eventfulCarouselData.slidesPerView.mobile,
                   spaceBetween: eventfulCarouselData.spaceBetween,
-                  loop:
-                    eventfulCarouselData.slidesRow.lg_desktop > "1" ||
-                    eventfulCarouselData.slidesRow.desktop > "1" ||
-                    eventfulCarouselData.slidesRow.tablet > "1" ||
-                    eventfulCarouselData.slidesRow.mobile_landscape > "1" ||
-                    eventfulCarouselData.slidesRow.mobile > "1"
-                      ? false
-                      : eventfulCarouselData.loop,
+                  loop: eventfulCarouselData.loop,
                   effect: eventfulCarouselData.effect,
                   slidesPerGroup: eventfulCarouselData.slideToScroll.mobile,
                   preloadImages: false,
@@ -425,15 +425,55 @@ jQuery(document).ready(function ($) {
           ta_eventful_lang = $(eventful_Wrapper_ID).data("lang"),
           eventful_hash_url = Array(),
           eventful_last_filter = "";
+
+        // Every filter change fires four AJAX requests (grid, both pagination
+        // bars and the filter bar), and each of those runs several unbounded
+        // event queries in PHP. Firing that set on every keystroke means a short
+        // search term puts dozens of query-heavy requests on the server at the
+        // same time, which is enough to exhaust the database connection pool on
+        // shared hosting. Keep at most one request of each kind alive: a new one
+        // aborts the request it supersedes.
+        var eventful_xhr = {};
+        var eventful_search_timer = null;
+        var eventful_last_keyword = null;
+        var eventful_search_delay = 400;
+
+        function eventful_ajax_send(request_key, settings) {
+          if (eventful_xhr[request_key]) {
+            eventful_xhr[request_key].abort();
+          }
+          var xhr = jQuery.ajax(settings);
+          eventful_xhr[request_key] = xhr;
+          xhr.always(function () {
+            if (eventful_xhr[request_key] === xhr) {
+              delete eventful_xhr[request_key];
+            }
+          });
+          return xhr;
+        }
+
+        // A request that lands while the database is unreachable — or while PHP
+        // is out of workers or memory — answers with a full WordPress error page
+        // instead of a markup fragment. Injecting that into the results
+        // container is what makes the "Error establishing a database connection"
+        // notice flash on screen mid-search, so discard those responses and
+        // leave the currently rendered results alone.
+        function eventful_is_error_response(data) {
+          if (typeof data !== "string") {
+            return false;
+          }
+          return /Error establishing a database connection|There has been a critical error|wp-die-message|<html[\s>]/i.test(
+            data,
+          );
+        }
+
         function eventful_ajax_action(selected_term_list = null) {
-          var _data = $("form#post").serialize();
-          jQuery.ajax({
+          eventful_ajax_send("event_order", {
             url: ajaxurl,
             type: "POST",
             data: {
               action: "admin_event_order",
               id: eventful_sid,
-              data: _data,
               lang: ta_eventful_lang,
               keyword: keyword,
               taxonomy: taxonomy,
@@ -442,6 +482,8 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
 
@@ -492,14 +534,12 @@ jQuery(document).ready(function ($) {
             ".ta-eventful-pagination-data",
             eventful_Wrapper_ID,
           ).data("endingtext");
-          var _data = $("form#post").serialize();
-          jQuery.ajax({
+          eventful_ajax_send("event_pagination_bar_mobile", {
             url: ajaxurl,
             type: "POST",
             data: {
               action: "admin_event_pagination_bar_mobile",
               id: eventful_sid,
-              data: _data,
               lang: ta_eventful_lang,
               keyword: keyword,
               taxonomy: taxonomy,
@@ -509,6 +549,8 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -533,13 +575,12 @@ jQuery(document).ready(function ($) {
               }
             },
           });
-          jQuery.ajax({
+          eventful_ajax_send("event_pagination_bar", {
             url: ajaxurl,
             type: "POST",
             data: {
               action: "admin_event_pagination_bar",
               id: eventful_sid,
-              data: _data,
               lang: ta_eventful_lang,
               keyword: keyword,
               taxonomy: taxonomy,
@@ -549,6 +590,8 @@ jQuery(document).ready(function ($) {
               term_list: selected_term_list,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data;
               $(
@@ -556,8 +599,6 @@ jQuery(document).ready(function ($) {
                 eventful_Wrapper_ID,
               ).html($newElements);
               if (Pagination_Type == "ajax_load_more") {
-                console.log("LoadMore");
-
                 $(".eventful-load-more", eventful_Wrapper_ID)
                   .removeClass("finished")
                   .removeClass("eventful-hide")
@@ -584,13 +625,12 @@ jQuery(document).ready(function ($) {
           } else {
             $(".reset_search_filter", eventful_Wrapper_ID).hide();
           }
-          var _data = $("form#post").serialize();
-          jQuery.ajax({
+
+          eventful_ajax_send("live_filter_reset", {
             url: ajaxurl,
             type: "POST",
             data: {
               action: "eventful_admin_live_filter_reset",
-              data: _data,
               id: eventful_sid,
               lang: ta_eventful_lang,
               keyword: keyword,
@@ -601,6 +641,8 @@ jQuery(document).ready(function ($) {
               last_filter: eventful_last_filter,
             },
             success: function (data) {
+              if (isGutenbergEditor()) return;
+              if (eventful_is_error_response(data)) return;
               var $data = $(data);
               var $newElements = $data.animate({
                 opacity: 0.5,
@@ -649,19 +691,33 @@ jQuery(document).ready(function ($) {
 
         // Ajax post search.
         var is_pagination_url_change = false;
+        // Searching is debounced so a burst of typing produces one round of
+        // requests once the visitor pauses, instead of one round per character.
+        // Keystrokes that do not change the term (arrows, modifiers, tabbing)
+        // are ignored outright.
         $("input.eventful-search-field", eventful_Wrapper_ID).on(
           "keyup",
           function () {
             var that = $(this);
-            keyword = that.val();
-            eventful_last_filter = "keyword";
-            var eventful_search_arr = { keyword, keyword };
-            eventful_live_filter_reset(selected_term_list);
-            eventful_hash_update_arr(keyword, eventful_search_arr, "keyword");
-            eventful_ajax_action(selected_term_list);
-            eventful_pagination_action();
-            is_pagination_url_change = false;
-            eventful_hash_update_arr("page", { page: "" }, "page");
+            var current_keyword = that.val();
+
+            if (current_keyword === eventful_last_keyword) {
+              return;
+            }
+            eventful_last_keyword = current_keyword;
+
+            clearTimeout(eventful_search_timer);
+            eventful_search_timer = setTimeout(function () {
+              keyword = current_keyword;
+              eventful_last_filter = "keyword";
+              var eventful_search_arr = { keyword, keyword };
+              eventful_live_filter_reset(selected_term_list);
+              eventful_hash_update_arr(keyword, eventful_search_arr, "keyword");
+              eventful_ajax_action(selected_term_list);
+              eventful_pagination_action();
+              is_pagination_url_change = false;
+              eventful_hash_update_arr("page", { page: "" }, "page");
+            }, eventful_search_delay);
           },
         );
 
@@ -679,8 +735,13 @@ jQuery(document).ready(function ($) {
             // Reset the input value
             $input.val("");
 
+            // Drop any search still waiting on the debounce timer, otherwise it
+            // would fire straight after the reset and restore the old results.
+            clearTimeout(eventful_search_timer);
+
             // Reset global keyword and other filters
             keyword = "";
+            eventful_last_keyword = "";
             eventful_last_filter = "keyword";
             var eventful_search_arr = { keyword: "" };
 
@@ -790,6 +851,7 @@ jQuery(document).ready(function ($) {
         selected_term_list = $.grep(selected_term_list, function (e, i) {
           return e.term_id.length;
         });
+
         selected_term_list = selected_term_list
           .map(JSON.stringify)
           .reverse() // convert to JSON string the array content, then reverse it (to check from end to beginning)
@@ -858,7 +920,6 @@ jQuery(document).ready(function ($) {
             eventful_pagination_action(selected_term_list);
           },
         );
-
         // Filter by taxonomy.
         $(eventful_Wrapper_ID).on(
           "change",
@@ -1031,14 +1092,12 @@ jQuery(document).ready(function ($) {
                     ).length;
                   }
                   page = current_page;
-                  var _data = $("form#post").serialize();
                   $.ajax({
                     url: ajaxurl,
                     type: "post",
                     data: {
                       page: page,
                       id: eventful_sid,
-                      data: _data,
                       action: "admin_event_grid_ajax",
                       lang: ta_eventful_lang,
                       keyword: keyword,
@@ -1177,11 +1236,11 @@ jQuery(document).ready(function ($) {
   eventful_myScript();
 });
 
-// ─── Same-height equalization (admin live preview) ──────────────────────────
+// ─── Same-height equalization ───────────────────────────────────────────────
 // Equalizes `.eventful__item` heights row-by-row inside every
 // `.ta-eventful-section.eventful_same_height` section. Each section is bound
-// independently with its own image-load + resize debounce so re-renders of the
-// preview can't double-bind handlers.
+// independently with its own image-load + resize debounce so multiple
+// shortcodes on the same page can't interfere with each other.
 jQuery(function ($) {
   "use strict";
 
@@ -1243,6 +1302,7 @@ jQuery(function ($) {
     });
   }
   same_height_item();
+  // Re-equalize once the full page (fonts, late images) is settled.
   $(window).on("load.eventful_same_height", function () {
     same_height_item();
   });
@@ -1251,51 +1311,73 @@ jQuery(function ($) {
     var $items = $(items);
     $items.css("height", "");
 
-    var scopeTop = 0;
-    if (scope && scope.getBoundingClientRect) {
-      scopeTop = scope.getBoundingClientRect().top;
-    }
-
-    var rows = [];
-    var tolerance = 4;
-    $items.each(function () {
-      var top = this.getBoundingClientRect().top - scopeTop;
-      var placed = false;
-      for (var i = 0; i < rows.length; i++) {
-        if (Math.abs(rows[i].top - top) <= tolerance) {
-          rows[i].items.push(this);
-          placed = true;
-          break;
-        }
+    // Tops and heights are read from layout (offsetTop / offsetHeight), not from
+    // getBoundingClientRect(), which returns the transformed box. A carousel
+    // transforms a card's ancestors (the Swiper wrapper is translated, and
+    // center mode scales the side cards), so a visual measurement could lock a
+    // card shorter than its own content and clip it. Layout ignores transforms.
+    var layoutTop = function (el) {
+      var top = 0;
+      while (el) {
+        top += el.offsetTop;
+        el = el.offsetParent;
       }
-      if (!placed) rows.push({ top: top, items: [this] });
-    });
+      return top;
+    };
+    var layoutHeight = function (el) {
+      // offsetHeight is rounded; keep the fractional box height whenever it
+      // agrees (no transform in play), so equalized cards never lose a subpixel.
+      var h = el.offsetHeight;
+      var r = el.getBoundingClientRect().height;
+      return Math.abs(r - h) < 1 ? Math.max(r, h) : h;
+    };
+    var scopeTop = scope && scope.offsetParent !== undefined ? layoutTop(scope) : 0;
 
-    rows.forEach(function (row) {
+    // Rows are equalized top to bottom, re-reading the tops after each one.
+    // Where cards stack inside a column (Multi Row carousels), a second-row
+    // card sits wherever the card above it ends, so grouping every card up
+    // front scattered one visual row across several "rows" by the first row's
+    // natural heights. Once the row above is equalized, the next lines up.
+    var tolerance = 4; // px
+    var remaining = $items.toArray();
+    while (remaining.length) {
+      var tops = [];
+      var minTop = Infinity;
+      for (var i = 0; i < remaining.length; i++) {
+        tops[i] = layoutTop(remaining[i]) - scopeTop;
+        if (tops[i] < minTop) minTop = tops[i];
+      }
+      var row = [];
+      var rest = [];
+      for (var j = 0; j < remaining.length; j++) {
+        (Math.abs(tops[j] - minTop) <= tolerance ? row : rest).push(remaining[j]);
+      }
+
       var maxH = 0;
-      row.items.forEach(function (el) {
-        var h = el.getBoundingClientRect().height;
+      row.forEach(function (el) {
+        var h = layoutHeight(el);
         if (h > maxH) maxH = h;
       });
       if (maxH > 0) {
-        row.items.forEach(function (el) {
+        row.forEach(function (el) {
           $(el).outerHeight(maxH);
         });
       }
-    });
+      remaining = rest;
+    }
   }
 });
 
 // ─── Vertical timeline scroll-driven progress fill ──────────────────────────
 // Updates `--timeline-progress` on each vertical `.layout_timeline` so the
 // `::after` overlay (defined in _timeline.scss) fills from top to bottom
-// as the user scrolls. The horizontal timeline (.swiper-container) is skipped.
+// as the user scrolls. The horizontal timeline (.ta-eventful-swiper) is skipped.
 // When inside `.eventful_preview_box` (admin live preview), scroll and viewport
 // dimensions are taken from that container, not from window.
 (function () {
   "use strict";
 
-  var timelines = []; // array of { el, container } — container null for front-end
+  var timelines = []; // array of { el, container } — container is null for front-end
   var ticking = false;
 
   function getScrollContainer(el) {
@@ -1322,6 +1404,9 @@ jQuery(function ($) {
       vh = window.innerHeight || document.documentElement.clientHeight;
     }
 
+    // Start filling once the top of the timeline crosses 75% down the viewport;
+    // finish once the bottom passes 25% down. The 50%-of-viewport "active band"
+    // tracks the user's reading focus rather than the raw scroll position.
     var startOffset = vh * 0.75;
     var endOffset = vh * 0.25;
     var travel = rect.height + startOffset - endOffset;
@@ -1351,7 +1436,7 @@ jQuery(function ($) {
 
   function refresh() {
     var nodes = document.querySelectorAll(
-      ".layout_timeline:not(.swiper-container)"
+      ".layout_timeline:not(.ta-eventful-swiper)"
     );
     timelines = Array.prototype.slice.call(nodes).map(function (el) {
       return { el: el, container: getScrollContainer(el) };
@@ -1363,6 +1448,8 @@ jQuery(function ($) {
     refresh();
     if (!timelines.length) return;
 
+    // Attach scroll listener to each unique preview-box container found,
+    // plus window for any front-end (non-preview) timelines.
     var attached = [];
     for (var i = 0; i < timelines.length; i++) {
       var c = timelines[i].container;
@@ -1373,6 +1460,7 @@ jQuery(function ($) {
     }
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
+    // Re-measure after images/fonts load — the timeline height grows.
     window.addEventListener("load", function () {
       refresh();
       request();
@@ -1388,7 +1476,13 @@ jQuery(function ($) {
 
 // ─── Horizontal timeline Swiper-driven progress fill ────────────────────────
 // Updates `--timeline-progress-x` on each `.horizontal_timeline .layout_timeline`
-// based on the underlying Swiper instance's `progress` (0..1).
+// based on the underlying Swiper instance's `progress` (0..1). The CSS rule in
+// _timeline.scss reads that var as the width of the ::after fill.
+//
+// Swiper attaches itself to the container element asynchronously (the carousel
+// init IIFE earlier in this file runs on document ready). We poll briefly for
+// `container.swiper` to appear, then subscribe to its `progress`/`slideChange`
+// events for reactive updates.
 (function () {
   "use strict";
 
@@ -1404,7 +1498,7 @@ jQuery(function ($) {
 
   function attach(container) {
     var tries = 0;
-    var maxTries = 40;
+    var maxTries = 40; // ~2s at 50ms intervals
     (function poll() {
       if (container.swiper && typeof container.swiper.on === "function") {
         container.swiper.on("progress", function () { update(container); });
@@ -1421,7 +1515,7 @@ jQuery(function ($) {
 
   function init() {
     var nodes = document.querySelectorAll(
-      ".horizontal_timeline .layout_timeline.swiper-container"
+      ".horizontal_timeline .layout_timeline.ta-eventful-swiper"
     );
     if (!nodes.length) return;
     Array.prototype.forEach.call(nodes, function (container) {

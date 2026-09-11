@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -22,10 +22,10 @@ class EventfulDisplay
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
-				'title'  => esc_html__('DISPLAY OPTIONS', 'eventful'),
+				'title'  => esc_html__('Display Options', 'eventful'),
 				'icon'   => 'icofont-listine-dots',
 				'class'   => 'display_options',
 				'fields' => array(
@@ -36,6 +36,10 @@ class EventfulDisplay
 								'title' => esc_html__('General', 'eventful'),
 								'icon'  => 'icofont-gears',
 								'fields' => array(
+									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Section Title', 'eventful'),
+									),
 									array(
 										'id'         => 'section_title',
 										'type'       => 'switcher',
@@ -49,7 +53,7 @@ class EventfulDisplay
 										'id'              => 'section_title_margin',
 										'type'            => 'spacing',
 										'title'      => esc_html__('Section Title Margin', 'eventful'),
-										'subtitle' => esc_html__('Set margin for the section title.', 'eventful'),
+										'subtitle' => esc_html__('Space around the heading above the events.', 'eventful'),
 										'units'           => array(
 											'px',
 										),
@@ -66,6 +70,10 @@ class EventfulDisplay
 											'true',
 											true,
 										),
+									),
+									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Columns & Spacing', 'eventful'),
 									),
 									array(
 										'id'       => 'eventful_number_of_columns',
@@ -88,7 +96,7 @@ class EventfulDisplay
 										'id'              => 'margin_between_event',
 										'type'            => 'spacing',
 										'title'      => esc_html__('Margin Between Columns', 'eventful'),
-										'subtitle' => esc_html__('Set margin between columns (items).', 'eventful'),
+										'subtitle' => esc_html__('Space between one event and the next.', 'eventful'),
 										'all'             => true,
 										'all_icon'        => '<i class="icofont-drag"></i>',
 										'units'           => array(
@@ -103,7 +111,7 @@ class EventfulDisplay
 										'id'         => 'item_same_height',
 										'type'       => 'switcher',
 										'title'      => esc_html__('Same Height', 'eventful'),
-										'subtitle' => esc_html__('Enable to make all items/slides the same height as the tallest one.', 'eventful'),
+										'subtitle' => esc_html__('Give every event in a row the same height, however much text each one has.', 'eventful'),
 										'default'    => false,
 										'text_on'  => esc_html__('Enabled', 'eventful'),
 										'text_off' => esc_html__('Disabled', 'eventful'),
@@ -112,6 +120,10 @@ class EventfulDisplay
 										'dependency' => array('eventful_layout_preset', 'any', 'carousel_layout,grid_layout,filter_layout,large_with_small', true),
 									),
 
+									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Event Box', 'eventful'),
+									),
 									array(
 										'id'       => 'eventful_event_border',
 										'type'     => 'border',
@@ -160,7 +172,7 @@ class EventfulDisplay
 										'id'       => 'eventful_event_inner_padding',
 										'type'     => 'spacing',
 										'title'    => esc_html__('Inner Padding', 'eventful'),
-										'subtitle' => esc_html__('Set inner padding for item.', 'eventful'),
+										'subtitle' => esc_html__('Space between an event\'s border and its contents.', 'eventful'),
 										'default'  => array(
 											'top'    => '0',
 											'right'  => '0',
@@ -193,7 +205,7 @@ class EventfulDisplay
 										'id'         => 'show_preloader',
 										'type'       => 'switcher',
 										'title'      => esc_html__('Preloader', 'eventful'),
-										'subtitle' => esc_html__('Items will be hidden until page load completed.', 'eventful'),
+										'subtitle' => esc_html__('Show a spinner in place of the events while a filter or page change loads.', 'eventful'),
 										'text_on'    => esc_html__('Enabled', 'eventful'),
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 100,
@@ -228,24 +240,24 @@ class EventfulDisplay
 										'class'    => 'content_template_style',
 										'options'  => array(
 											'default'     => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/default.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/default.svg',
 												'text'  => esc_html__('Default', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#default',
 											),
 											'on_right'     => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/event-right.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/event-right.svg',
 												'text'  => esc_html__('Right', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#default',
 												'pro_only' => true,
 											),
 											'on_left'     => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/event-left.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/event-left.svg',
 												'text'  => esc_html__('Left', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#default',
 												'pro_only' => true,
 											),
 											'overlay'     => array(
-												'image'    => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/overlay.svg',
+												'image'    => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/overlay.svg',
 												'text'     => esc_html__('Overlay', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/#overlay',
 												'pro_only' => true,
@@ -291,12 +303,12 @@ class EventfulDisplay
 										'subtitle' => esc_html__('Set a position for the event content.', 'eventful'),
 										'options'    => array(
 											'left_thumb'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/left.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/left.svg',
 												'text'  => esc_html__('Left Image', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/#left-image',
 											),
 											'right_thumb' => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/right.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/right.svg',
 												'text'  => esc_html__('Right Image', 'eventful'),
 												'option_demo_url' => EVENTFUL_DEMO_URL . 'events-minimal-list/#right-image',
 												'pro_only' => true,
@@ -1075,22 +1087,22 @@ class EventfulDisplay
 																'desc' => esc_html__('Choose the shape of social media icons.', 'eventful'),
 																'options' => array(
 																	'efp_circle'    => array(
-																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/circle-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/circle-icon.png',
 																		'text' => esc_html__('Circle', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'efp_rounded'   => array(
-																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/round-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/round-icon.png',
 																		'text' => esc_html__('Rounded', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'efp_square'    => array(
-																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/square-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/square-icon.png',
 																		'text' => esc_html__('Square', 'eventful'),
 																		'option_demo_url' => '',
 																	),
 																	'icon_only' => array(
-																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/only-icon.png',
+																		'image'       => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/only-icon.png',
 																		'text' => esc_html__('Icon only', 'eventful'),
 																		'option_demo_url' => '',
 																	),
@@ -1545,6 +1557,10 @@ class EventfulDisplay
 										'dependency' => array('eventful_layout_preset|show_post_pagination', 'not-any|==', 'carousel_layout,filter_layout|true', true),
 									),
 									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Labels', 'eventful'),
+									),
+									array(
 										'id'         => 'load_more_button_text',
 										'type'       => 'text',
 										'title'      => esc_html__('Load More Button Label', 'eventful'),
@@ -1556,7 +1572,7 @@ class EventfulDisplay
 										'id'         => 'load_more_ending_message',
 										'type'       => 'text',
 										'title'      => esc_html__('Ending Message', 'eventful'),
-										'subtitle' => esc_html__('Message shown when there are no more events to load.', 'eventful'),
+										'subtitle' => esc_html__('Shown once every event has been loaded and there is nothing left to fetch.', 'eventful'),
 										'default'    => esc_html__('No more events available', 'eventful'),
 										'dependency' => array('eventful_layout_preset|show_post_pagination', '!=|==', 'carousel_layout|true', true),
 									),
@@ -1593,7 +1609,7 @@ class EventfulDisplay
 										'id'         => 'post_per_page',
 										'type'       => 'spinner',
 										'title'      => esc_html__('Items Per Page', 'eventful'),
-										'subtitle' => esc_html__('This value should be lesser than the Limit set in the Filter Events tab.', 'eventful'),
+										'subtitle' => esc_html__('How many events one page shows before pagination takes over. Keep it below the Limit set in the Filter Events tab.', 'eventful'),
 										'sanitize'   => 'eventful_sanitize_number_field',
 										'default'    => 12,
 										'dependency' => array('eventful_layout_preset|show_post_pagination', '!=|==', 'carousel_layout|true', true),

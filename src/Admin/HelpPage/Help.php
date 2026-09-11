@@ -89,6 +89,11 @@ class Help
     {
         add_action('eventful_recommended_page_menu', array($this, 'help_admin_menu'), 80);
 
+        // Registered before the screen check below: a REST request carries no
+        // `page` query arg, so hooking these after the early return would leave
+        // the React Get Help screen with no endpoints to call.
+        add_action('rest_api_init', array($this, 'register_rest_routes'));
+
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
         $page   = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
         if ('eventful' !== $page) {
@@ -104,6 +109,260 @@ class Help
      * @static
      * @return self Main instance
      */
+
+    /**
+     * REST routes backing the React Get Help screen.
+     *
+     * Mirrors the endpoints Domain For Sale's Get Help screen uses, under this
+     * plugin's own namespace. The classic screen renders the same data as HTML
+     * from themeatelier_plugins_info_api_help_page(); these serve it as JSON so
+     * React can render the Recommended tab and drive install/activate without
+     * leaving the page.
+     *
+     * @return void
+     */
+    public function register_rest_routes()
+    {
+        $ns = \ThemeAtelier\Eventful\Admin\Rest\AbstractRestController::NS;
+
+        register_rest_route($ns, '/help/recommended-plugins', array(
+            'methods'             => 'GET',
+            'callback'            => array($this, 'get_recommended_plugins'),
+            'permission_callback' => function () {
+                return current_user_can('install_plugins');
+            },
+        ));
+
+        register_rest_route($ns, '/help/install-plugin', array(
+            'methods'             => 'POST',
+            'callback'            => array($this, 'install_plugin'),
+            'permission_callback' => function () {
+                return current_user_can('install_plugins');
+            },
+        ));
+
+        register_rest_route($ns, '/help/activate-plugin', array(
+            'methods'             => 'POST',
+            'callback'            => array($this, 'activate_plugin_handler'),
+            'permission_callback' => function () {
+                return current_user_can('activate_plugins');
+            },
+        ));
+    }
+
+    /**
+     * Best available icon URL for one WordPress.org plugin result.
+     *
+     * The API returns `icons` as a map keyed by rendition — `svg` when the
+     * plugin ships a vector, then `2x`/`1x` bitmaps, with `default` being the
+     * directory's generic fallback. Preferred in that order; anything that is
+     * not an https URL on WordPress.org's own asset host is dropped rather than
+     * rendered, so a malformed API response cannot point an <img> at an
+     * arbitrary third-party host.
+     *
+     * @param object $pl One entry from the query_plugins response.
+     * @return string Icon URL, or '' when none is usable.
+     */
+    protected static function pick_icon($pl)
+    {
+        $icons = isset($pl->icons) ? (array) $pl->icons : array();
+
+        foreach (array('svg', '2x', '1x', 'default') as $size) {
+            if (empty($icons[$size]) || ! is_string($icons[$size])) {
+                continue;
+            }
+
+            $url  = $icons[$size];
+            $host = wp_parse_url($url, PHP_URL_HOST);
+
+            if ('https' !== wp_parse_url($url, PHP_URL_SCHEME) || ! is_string($host)) {
+                continue;
+            }
+
+            // substr rather than str_ends_with(): the plugin header declares
+            // PHP 7.4 support, and str_ends_with() landed in 8.0.
+            foreach (array('w.org', 'wordpress.org') as $allowed) {
+                if ($host === $allowed || substr($host, - (strlen($allowed) + 1)) === '.' . $allowed) {
+                    return esc_url_raw($url);
+                }
+            }
+        }
+
+        return '';
+    }
+
+    /**
+     * ThemeAtelier's free plugins, with this site's install/active state.
+     *
+     * @return \WP_REST_Response
+     */
+    public function get_recommended_plugins()
+    {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        $plugins_arr = get_transient('eventful_recommended_plugins_v1');
+
+        if (false === $plugins_arr) {
+            $args    = (object) array(
+                'author'   => 'themeatelier',
+                'per_page' => '120',
+                'page'     => '1',
+                'fields'   => array(
+                    'slug'              => true,
+                    'name'              => true,
+                    'version'           => true,
+                    'active_installs'   => true,
+                    'rating'            => true,
+                    'num_ratings'       => true,
+                    'short_description' => true,
+                    'icons'             => true,
+                ),
+            );
+            $request = array(
+                'action'  => 'query_plugins',
+                'timeout' => 30,
+                'request' => serialize($args),
+            );
+
+            $response = wp_remote_post('https://api.wordpress.org/plugins/info/1.0/', array('body' => $request));
+
+            if (is_wp_error($response)) {
+                // Nothing cached and the directory is unreachable: report it
+                // rather than caching an empty list for a day.
+                return new \WP_REST_Response(array(), 200);
+            }
+
+            $plugins_arr = array();
+            // Only stdClass is allowed (the WordPress.org API's own response
+            // shape); blocks PHP object-injection via other classes.
+            $plugins = unserialize(wp_remote_retrieve_body($response), array('allowed_classes' => array('stdClass'))); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
+
+            if (isset($plugins->plugins) && count($plugins->plugins) > 0) {
+                foreach ($plugins->plugins as $pl) {
+                    if (in_array($pl->slug, self::$not_show_plugin_list, true)) {
+                        continue;
+                    }
+
+                    $plugins_arr[] = array(
+                        'slug'              => $pl->slug,
+                        'name'              => html_entity_decode($pl->name, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                        'version'           => $pl->version,
+                        'active_installs'   => $pl->active_installs,
+                        'rating'            => $pl->rating,
+                        'num_ratings'       => $pl->num_ratings,
+                        'short_description' => html_entity_decode($pl->short_description, ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                        'icon'              => self::pick_icon($pl),
+                    );
+                }
+            }
+
+            set_transient('eventful_recommended_plugins_v1', $plugins_arr, 24 * HOUR_IN_SECONDS);
+        }
+
+        if (! is_array($plugins_arr) || count($plugins_arr) === 0) {
+            return new \WP_REST_Response(array(), 200);
+        }
+
+        array_multisort(array_column($plugins_arr, 'active_installs'), SORT_DESC, $plugins_arr);
+
+        $result = array();
+
+        foreach ($plugins_arr as $plugin) {
+            $slug        = $plugin['slug'];
+            $plugin_file = isset(self::$plugins[$slug]) ? self::$plugins[$slug] : $slug . '.php';
+            $basename    = $slug . '/' . $plugin_file;
+
+            $is_installed = file_exists(WP_PLUGIN_DIR . '/' . $basename);
+            $is_active    = $is_installed && is_plugin_active($basename);
+
+            $result[] = array(
+                'slug'              => $slug,
+                'name'              => $plugin['name'],
+                'version'           => $plugin['version'],
+                'active_installs'   => $plugin['active_installs'],
+                'rating'            => $plugin['rating'],
+                'num_ratings'       => $plugin['num_ratings'],
+                'short_description' => $plugin['short_description'],
+                'icon'              => $plugin['icon'],
+                'is_installed'      => $is_installed,
+                'is_active'         => $is_active,
+                'details_url'       => network_admin_url('plugin-install.php?tab=plugin-information&plugin=' . $slug . '&TB_iframe=true&width=600&height=550'),
+            );
+        }
+
+        return new \WP_REST_Response($result, 200);
+    }
+
+    /**
+     * Install one plugin from the WordPress.org directory.
+     *
+     * @param \WP_REST_Request $request The request.
+     * @return \WP_REST_Response
+     */
+    public function install_plugin(\WP_REST_Request $request)
+    {
+        $slug = sanitize_key($request->get_param('slug'));
+
+        if (! $slug) {
+            return new \WP_REST_Response(array('success' => false, 'message' => __('Invalid plugin slug.', 'eventful')), 400);
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+        require_once ABSPATH . 'wp-admin/includes/class-wp-ajax-upgrader-skin.php';
+
+        $api = plugins_api('plugin_information', array('slug' => $slug, 'fields' => array('sections' => false)));
+
+        if (is_wp_error($api)) {
+            return new \WP_REST_Response(array('success' => false, 'message' => $api->get_error_message()), 400);
+        }
+
+        $skin     = new \WP_Ajax_Upgrader_Skin();
+        $upgrader = new \Plugin_Upgrader($skin);
+        $result   = $upgrader->install($api->download_link);
+
+        if (is_wp_error($result)) {
+            return new \WP_REST_Response(array('success' => false, 'message' => $result->get_error_message()), 400);
+        }
+
+        if (false === $result) {
+            return new \WP_REST_Response(array('success' => false, 'message' => $skin->get_error_messages()), 400);
+        }
+
+        return new \WP_REST_Response(array('success' => true), 200);
+    }
+
+    /**
+     * Activate one already-installed plugin.
+     *
+     * @param \WP_REST_Request $request The request.
+     * @return \WP_REST_Response
+     */
+    public function activate_plugin_handler(\WP_REST_Request $request)
+    {
+        $slug = sanitize_key($request->get_param('slug'));
+
+        if (! $slug) {
+            return new \WP_REST_Response(array('success' => false, 'message' => __('Invalid plugin slug.', 'eventful')), 400);
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+        $plugin_file = isset(self::$plugins[$slug]) ? $slug . '/' . self::$plugins[$slug] : $slug . '/' . $slug . '.php';
+
+        if (! file_exists(WP_PLUGIN_DIR . '/' . $plugin_file)) {
+            return new \WP_REST_Response(array('success' => false, 'message' => __('Plugin file not found.', 'eventful')), 400);
+        }
+
+        $result = activate_plugin($plugin_file);
+
+        if (is_wp_error($result)) {
+            return new \WP_REST_Response(array('success' => false, 'message' => $result->get_error_message()), 400);
+        }
+
+        return new \WP_REST_Response(array('success' => true), 200);
+    }
+
     public static function instance()
     {
         if (is_null(self::$_instance)) {

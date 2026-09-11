@@ -18,7 +18,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
 if (! defined('ABSPATH')) {
@@ -41,7 +41,7 @@ class EventfulReplaceLayout
 	{
 		$capability = EventfulFunctions::eventful_dashboard_capability();
 
-		Eventful::createOptions(
+		SchemaRegistry::createOptions(
 			$prefix,
 			array(
 				'menu_title'       => esc_html__('Replace Layout', 'eventful'),
@@ -59,7 +59,7 @@ class EventfulReplaceLayout
 			)
 		);
 
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'fields' => array_merge(

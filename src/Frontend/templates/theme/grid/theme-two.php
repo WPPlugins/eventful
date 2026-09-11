@@ -147,7 +147,7 @@ EventfulFunctions::eventful_thumb_meta(
     $theme_style,
     $options
 );
-echo wp_kses_post( ob_get_clean() );
+echo ob_get_clean(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin-built markup; escaped inside eventful_thumb_meta().
 
 echo '</div>';
 echo '<div class="event__wrapper">';

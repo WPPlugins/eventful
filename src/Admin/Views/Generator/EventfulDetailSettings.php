@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -22,12 +22,16 @@ class EventfulDetailSettings
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'title'  => esc_html__('Detail Page Settings', 'eventful'),
 				'icon'   => 'icofont-external-link',
 				'fields' => array(
+					array(
+						'type'    => 'subheading',
+						'content' => esc_html__('Where The Event Opens', 'eventful'),
+					),
 					array(
 						'id'       => 'eventful_page_link_type',
 						'type'     => 'radio',
@@ -57,7 +61,7 @@ class EventfulDetailSettings
 					array(
 						'id'      => 'eventful_link_rel',
 						'type'    => 'checkbox',
-						'title'      => esc_html__('Add rel="nofollow" to item links', 'eventful'),
+						'title'      => esc_html__('Mark Links As Nofollow', 'eventful'),
 						'subtitle' => esc_html__('Check this to add rel="nofollow" to event links.', 'eventful'),
 						'default' => 'false',
 						'dependency' => array('eventful_page_link_type', '==', 'single_page'),

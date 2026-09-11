@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.2.10
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,26 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.3.0 - 11 September 2026 =
+* Added: A completely rebuilt admin. Layouts, Settings, Replace Layout, Tools and Get Help have been redesigned from the ground up, replacing the options framework the plugin shipped with before. Every setting keeps the name and the value it already had, so existing layouts open with their configuration intact and render exactly as they did.
+* Added: Layout previews now open in a resizable pane inside the editor, at desktop, tablet or mobile width, or in a tab of their own. The preview shows your unsaved edits without publishing them.
+* Added: All Layouts gained bulk actions, and a layout can be duplicated, sent to trash and restored from the list.
+* Added: The icon setting now opens a searchable picker showing every icon the plugin can draw, instead of asking for a class name typed from memory.
+* Improved: Moving between Layouts, Settings, Tools and Get Help no longer reloads the page. Links to the old screens still work and land in the right place.
+* Improved: The header menu now groups All Layouts and Add New Layout under Layouts, with Replace Layout, Settings, Tools and Get Help alongside.
+* Improved: The section you had open is remembered when you come back to a screen.
+* Improved: Filter Type now explains what each option does, and switching one on opens its settings straight away.
+* Improved: Settings that are part of Eventful Pro are marked as such and can no longer be switched on in the free plugin, so a setting never looks like it applied when it did not.
+* Improved: Other plugins' notices no longer appear over the Eventful screens.
+* Improved: The layout editor gives the title field the full width of the screen.
+* Fixed: The layout preview now filters and paginates the way the front end does. The preview ran an older copy of the front-end script, so filter buttons and pagination links inside it did nothing; it is now generated from the front-end script so the two cannot drift apart again.
+* Fixed: Using a filter inside the preview no longer empties the filter bar. The endpoint that redraws it rebuilt it from settings the standalone preview had no way to send, so it came back with no filters in it.
+* Fixed: The icon picker shows its icons again. Its typeface was only being loaded on the old screens, so the picker opened as a grid of empty boxes.
+* Fixed: An empty, unlabelled box no longer appears beneath the layout title.
+* Fixed: Filtering — enabling more than one filter type no longer hides every filter panel, and enabling none no longer shows all of them. The front end reads each type independently, which is now what the settings screen shows.
+* Fixed: Plugin updates now record what they have done correctly. A site with no recorded version was stamped with a fixed version number whether it was a fresh install or an old one, so a new site was told it had migrations to run and an older site skipped the ones below that number. A step that cannot be read no longer advances the version past itself, so an interrupted update resumes instead of skipping.
+* Removed: The Codestar-derived options framework, which nothing renders now that the admin is React. Settings, layouts and their stored values are untouched.
+
 = 2.2.10 - 31 August 2026 =
 * Security: AJAX requests are now always verified. Every AJAX endpoint checked its security token only when one was sent, so a request that simply left the token out skipped verification entirely. The token is now required and a request without a valid one is rejected.
 * Security: The admin preview and admin filter endpoints now check user permissions. They rebuild a layout from settings sent with the request, but only verified a token — any logged-in user could reach them. They now also require permission to manage Eventful views, and are no longer registered for logged-out visitors at all.

@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 /**
  * The Filter Event Meta-box configurations.
@@ -29,7 +29,7 @@ class EventfulFilterPost
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'title'  => esc_html__('Filter Events', 'eventful'),
@@ -198,6 +198,7 @@ class EventfulFilterPost
 							),
 							'disabled'    => array(
 								'text'	=> esc_html__('Disabled', 'eventful'),
+								'pro_only' => true,
 							),
 						),
 						'default'	=> 'default',
@@ -224,11 +225,25 @@ class EventfulFilterPost
 						'class'    => 'eventful_column_2 eventful_advanced_filter',
 						'title'    => esc_html__('Filter Type', 'eventful'),
 						'title_help' => '<div class="eventful-info-label">' . esc_html__('Filter Type', 'eventful') . '</div> <div>' . __('Enable <b>Keyword Search</b> to let users filter events by search terms and display a search bar. Enable <b>Advanced Filtering</b> to add powerful filters such as taxonomies, venues, organizers, event type, timeframe, month, and more.', 'eventful') . '</div> <a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'ajax-live-filter/?ref=1') . '">' . esc_html__('Demo', 'eventful') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/filter-events/?ref=1') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
-						'subtitle' => esc_html__('Select the filtering options you want to enable for event filtering.', 'eventful'),
+						'subtitle' => esc_html__('Turn on the ways visitors can narrow this listing. Each one you enable adds its own settings below. They work together — enabling two gives visitors both.', 'eventful'),
+						// Each option describes what it does, so the control renders as
+						// rows rather than three bare tickboxes whose labels are the only
+						// clue. Matches Eventful Pro. `event_start_end` keeps its lock:
+						// the schema layer reads the "(Pro)" suffix and marks it, exactly
+						// as it did while the label was the only marker.
 						'options'  => array(
-							'keyword'      		=> esc_html__('Keyword Search', 'eventful'),
-							'filter_option'     => esc_html__('Advanced Filtering', 'eventful'),
-							'event_start_end'   => esc_html__('Event Date & Time (Pro)', 'eventful'),
+							'keyword'         => array(
+								'text' => esc_html__('Keyword Search', 'eventful'),
+								'desc' => esc_html__('A search box visitors type into, and a fixed keyword to narrow the listing before they do.', 'eventful'),
+							),
+							'filter_option'   => array(
+								'text' => esc_html__('Advanced Filtering', 'eventful'),
+								'desc' => esc_html__('Filter controls built from your event data — categories and tags, and more in Pro.', 'eventful'),
+							),
+							'event_start_end' => array(
+								'text' => esc_html__('Event Date & Time (Pro)', 'eventful'),
+								'desc' => esc_html__('Restrict the listing to one date, one year, or a period you choose.', 'eventful'),
+							),
 						),
 					),
 					array(
@@ -298,7 +313,14 @@ class EventfulFilterPost
 								),
 							),
 						),
-						'dependency' => array('eventful_advanced_filter', 'not-any', 'filter_option,event_start_end'),
+						// Shown when its own filter type is on. This rule used to read
+						// "not either of the other two", which is how a set of radio
+						// buttons would be written — but `eventful_advanced_filter` is a
+						// checkbox list, and the front end enables each key
+						// independently (EventfulQueryInside loops the array; the live
+						// filter does in_array()). So ticking two types hid both of
+						// their panels, and ticking none showed both.
+						'dependency' => array('eventful_advanced_filter', 'any', 'keyword'),
 					),
 					array(
 						'id'         => 'eventful_filter_options',
@@ -373,8 +395,9 @@ class EventfulFilterPost
 											),
 											array(
 												'id'      => 'filter_option_operator',
+												'subtitle' => esc_html__('How several selections combine: ANY shows events matching one of them, ALL only events matching every one.', 'eventful'),
 												'type'    => 'select',
-												'title'   => esc_html__('Operator', 'eventful'),
+												'title'   => esc_html__('Match', 'eventful'),
 												'title_help' => '<div class="eventful-info-contnet">' . esc_html__('IN - Show events which associate with one or more terms', 'eventful') . '<br>' . esc_html__('AND - Show events which match all terms', 'eventful') . '<br>' . esc_html__('NOT IN - Show events which don\'t match the terms', 'eventful') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/filter-events/?ref=1#advanced-filtering-venue-organizer-taxonomy') . '">' . esc_html__('Open Docs', 'eventful') . '</a>',
 												'dependency' => array('filter_option', 'not-any', 'event_type_time,venue,organizer'),
 												'options' => array(
@@ -407,24 +430,24 @@ class EventfulFilterPost
 														'class'    => 'filter_type',
 														'options' => array(
 															'fl_btn'  => array(
-																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/button.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/filter-type/button.svg',
 																'text'  => esc_html__('Button', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'events-carousel/#button',
 															),
 															'fl_dropdown'      => array(
-																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/dropdown.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/filter-type/dropdown.svg',
 																'text'  => esc_html__('Dropdown', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'ajax-live-filter/',
 																'pro_only'        => true,
 															),
 															'fl_radio'  => array(
-																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/filter-type/radio.svg',
 																'text'  => esc_html__('Radio', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'events-list/',
 																'pro_only'        => true,
 															),
 															'fl_checkbox'  => array(
-																'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/filter-type/radio.svg',
+																'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/filter-type/radio.svg',
 																'text'  => esc_html__('Checkbox', 'eventful'),
 																'option_demo_url' => EVENTFUL_DEMO_URL . 'center-carousel/#checkbox',
 																'pro_only'        => true,
@@ -563,7 +586,7 @@ class EventfulFilterPost
 								), // Fields array.
 							),
 						), // Accordions end.
-						'dependency' => array('eventful_advanced_filter', 'not-any', 'event_start_end,keyword'),
+						'dependency' => array('eventful_advanced_filter', 'any', 'filter_option'),
 					),
 					array(
 						'id'       => 'advance_filter_reset_button',

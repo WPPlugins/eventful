@@ -10,7 +10,7 @@
 namespace ThemeAtelier\Eventful\Admin\Views;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (! defined('ABSPATH')) {
     die;
@@ -27,7 +27,7 @@ class EventfulTools
     public static function settings($prefix)
     {
         $capability = EventfulFunctions::eventful_dashboard_capability();
-        Eventful::createOptions(
+        SchemaRegistry::createOptions(
             $prefix,
             array(
                 'menu_title'       => esc_html__('Tools', 'eventful'),
@@ -48,7 +48,7 @@ class EventfulTools
                 'sticky_header'  => false,
             )
         );
-        Eventful::createSection(
+        SchemaRegistry::createSection(
             $prefix,
             array(
                 'title'  => esc_html__('Eventful Views', 'eventful'),
@@ -109,7 +109,7 @@ class EventfulTools
                 ),
             )
         );
-        Eventful::createSection(
+        SchemaRegistry::createSection(
             $prefix,
             array(
                 'title'  => esc_html__('Settings', 'eventful'),

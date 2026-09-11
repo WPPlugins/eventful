@@ -13,7 +13,11 @@
 
 namespace ThemeAtelier\Eventful\Admin;
 
+use ThemeAtelier\Eventful\Admin\Assets;
 use ThemeAtelier\Eventful\Admin\DBUpdates;
+use ThemeAtelier\Eventful\Admin\Rest\LayoutsRest;
+use ThemeAtelier\Eventful\Admin\Rest\SettingsRest;
+use ThemeAtelier\Eventful\Admin\Rest\ToolsRest;
 use ThemeAtelier\Eventful\Admin\Eventful_Duplicator;
 use ThemeAtelier\Eventful\Admin\Helpers\ReviewNotice;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
@@ -48,6 +52,16 @@ class Admin
         $this->version = $version;
 
         add_action('admin_menu', array($this, 'eventful_support_submenu'));
+        // The React admin: its own top-level menu, the redirects that keep
+        // every old bookmark working, the asset loader and the REST
+        // controllers that feed it. Mirrors Eventful Pro exactly.
+        add_action('admin_menu', array($this, 'register_admin_menu'));
+        add_action('admin_init', array($this, 'redirect_classic_screens_to_spa'));
+        add_action('admin_head', array($this, 'suppress_admin_notices'));
+        new Assets();
+        new SettingsRest();
+        new LayoutsRest();
+        new ToolsRest();
         add_action('init', array($this, 'register_eventful_post_type'));
         add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
         add_action('after_setup_theme', array($this, 'initialize_metabox_configs'));
@@ -127,8 +141,12 @@ class Admin
     {
         // Review notice CSS
         wp_enqueue_style('eventful-review-notice', EVENTFUL_DIR_URL . 'src/Admin/assets/css/review-notice' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-        wp_enqueue_style('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/css/eventful-admin' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-        wp_enqueue_script('eventful-admin', EVENTFUL_DIR_URL . 'src/Admin/assets/js/eventful-admin' . $this->suffix . '.js', array(), EVENTFUL_VERSION, true);
+        // The classic admin's stylesheet and script used to load here too. Both
+        // only ever addressed the options framework's DOM — #eventful_layouts,
+        // .eventful-metabox, the section-tab nav, the #eventful-show-preview
+        // button and the theme_style_* <select> image swap — none of which
+        // exists now that the framework is gone and React renders these screens.
+        // They were still being downloaded on every admin page to match nothing.
     }
 
 
@@ -258,5 +276,226 @@ class Admin
         }
 
         return $text;
+    }
+
+    public function register_admin_menu()
+    {
+        $capability = EventfulFunctions::eventful_dashboard_capability();
+
+        add_menu_page(
+            esc_html__('Eventful', 'eventful'),
+            esc_html__('Eventful', 'eventful'),
+            $capability,
+            Assets::PAGE_SLUG,
+            array($this, 'render_react_app'),
+            'dashicons-calendar-alt',
+            26
+        );
+
+        // Replaces the duplicate first item WordPress generates for a top-level
+        // menu by reusing the parent slug.
+        add_submenu_page(
+            Assets::PAGE_SLUG,
+            esc_html__('All Layouts', 'eventful'),
+            esc_html__('All Layouts', 'eventful'),
+            $capability,
+            Assets::PAGE_SLUG,
+            array($this, 'render_react_app')
+        );
+
+        $routes = array(
+            'views/new'      => esc_html__('Add New Layout', 'eventful'),
+            'replace-layout' => esc_html__('Replace Layout', 'eventful'),
+            'settings'       => esc_html__('Settings', 'eventful'),
+            'tools'          => esc_html__('Tools', 'eventful'),
+            'help'           => esc_html__('Get Help', 'eventful'),
+        );
+
+        foreach ($routes as $route => $title) {
+            add_submenu_page(
+                Assets::PAGE_SLUG,
+                $title,
+                $title,
+                $capability,
+                Assets::PAGE_SLUG . '#/' . $route,
+                array($this, 'render_react_app')
+            );
+        }
+    }
+    public function render_react_app()
+    {
+        // The mount point carries a plain-HTML skeleton of the toolbar and the
+        // section rail — the two things every screen draws in the same place.
+        // Without it the pane is blank from the moment the page arrives until
+        // the bundle has downloaded, parsed and mounted, which is the pause
+        // this fills. React replaces the whole subtree on mount, so nothing
+        // here has to agree with any particular screen's contents; it only has
+        // to occupy the same shape.
+        //
+        // Inline styles rather than classes: the app stylesheet is what styles
+        // these elements once React takes over, but this markup has to be
+        // correct on its own before any of the app's CSS has been parsed.
+        echo '<div id="' . esc_attr(Assets::ROOT_ID) . '">'
+            . '<div style="display:flex;height:calc(100vh - 32px);background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:20px 20px 0 0;overflow:hidden;">'
+                . '<div style="width:230px;flex-shrink:0;border-right:1px solid #e5e7eb;padding:16px 12px;">'
+                    . str_repeat(
+                        '<div style="height:34px;margin-bottom:6px;border-radius:6px;background:#f1f3f5;"></div>',
+                        7
+                    )
+                . '</div>'
+                . '<div style="flex:1;min-width:0;display:flex;flex-direction:column;">'
+                    . '<div style="height:61px;flex-shrink:0;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 16px;">'
+                        . '<div style="height:14px;width:140px;border-radius:4px;background:#f1f3f5;"></div>'
+                    . '</div>'
+                    . '<div style="flex:1;padding:24px 16px;">'
+                        . str_repeat(
+                            '<div style="height:52px;margin-bottom:14px;border-radius:6px;background:#f6f7f8;"></div>',
+                            5
+                        )
+                    . '</div>'
+                . '</div>'
+            . '</div>'
+        . '</div>';
+    }
+    /**
+     * Which SPA routes are finished enough to send people to.
+     *
+     * The React admin is being built screen by screen. Until a screen exists,
+     * the classic one is still the real one, and redirecting to a placeholder
+     * would take a working editor away from someone who has layouts to edit —
+     * their settings would look lost even though nothing had been touched.
+     *
+     * So the redirect is driven by this list rather than by the routes merely
+     * existing. Phase 4 adds a key here as each page lands; when every key is
+     * present the behaviour matches Eventful Pro's exactly, and this method
+     * can go.
+     *
+     * Filterable so a site can opt into the new screens early, or stay on the
+     * classic ones after they ship.
+     *
+     * @return string[] Route keys: 'views', 'views/new', 'editor',
+     *                  'settings', 'tools', 'help'.
+     */
+    public function spa_migrated_routes(): array
+    {
+        // Every screen has a React implementation now, so the classic ones
+        // hand over. The list stays because it is what makes the handover
+        // reversible: a site can drop a route to fall back, and the filter is
+        // the supported way to do it.
+        $migrated = array('views', 'views/new', 'editor', 'settings', 'tools', 'help');
+
+        return (array) \apply_filters('eventful_spa_migrated_routes', $migrated);
+    }
+
+    /**
+     * Whether one route may take over from its classic screen.
+     *
+     * @param string $route The route key.
+     * @return bool
+     */
+    protected function spa_route_ready($route): bool
+    {
+        return \in_array($route, $this->spa_migrated_routes(), true);
+    }
+
+    public function redirect_classic_screens_to_spa()
+    {
+        if (defined('DOING_AJAX') && DOING_AJAX) {
+            return;
+        }
+
+        if (! current_user_can(EventfulFunctions::eventful_dashboard_capability())) {
+            return;
+        }
+
+        $spa = admin_url('admin.php?page=' . Assets::PAGE_SLUG);
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $classic = isset($_GET['classic']) ? sanitize_key(wp_unslash($_GET['classic'])) : '';
+        if ($classic) {
+            return;
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+
+        // The framework's option pages, by their historical slugs.
+        $page_routes = array(
+            'eventful-settings' => 'settings',
+            'eventful-tools'    => 'tools',
+            'eventful-help'     => 'help',
+        );
+
+        if (isset($page_routes[$page]) && $this->spa_route_ready($page_routes[$page])) {
+            wp_safe_redirect($spa . '#/' . $page_routes[$page]);
+            exit;
+        }
+
+        global $pagenow;
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $post_type = isset($_GET['post_type']) ? sanitize_key(wp_unslash($_GET['post_type'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $action    = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
+
+        if ('edit.php' === $pagenow && 'eventful' === $post_type && $this->spa_route_ready('views')) {
+            wp_safe_redirect($spa . '#/views');
+            exit;
+        }
+
+        if ('post-new.php' === $pagenow && 'eventful' === $post_type && $this->spa_route_ready('views/new')) {
+            wp_safe_redirect($spa . '#/views/new');
+            exit;
+        }
+
+        // Only the edit action: trash, restore and the rest are left to
+        // WordPress, which handles them and redirects on its own.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ('post.php' === $pagenow && isset($_GET['post']) && ('' === $action || 'edit' === $action)
+            && $this->spa_route_ready('editor')) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $post_id = (int) $_GET['post'];
+            if ('eventful' === get_post_type($post_id)) {
+                wp_safe_redirect($spa . '#/views/' . $post_id);
+                exit;
+            }
+        }
+    }
+
+    /**
+     * Clear third-party admin notices from this plugin's own screens.
+     *
+     * The React admin draws a full-page application — a header, its own nav,
+     * cards laid out to a grid. WordPress prints every registered notice above
+     * all of that, and on a site running a few plugins from the same author
+     * that is a stack of opt-in prompts, sale banners and unrelated warnings
+     * pushing the actual screen below the fold. The screenshot that prompted
+     * this had four of them before the app began.
+     *
+     * Scoped to this plugin's page only. A notice is how WordPress tells
+     * someone something important, and silencing them site-wide would be a
+     * plugin deciding it knows better; on its own screen, where it controls
+     * the layout, it is housekeeping. Every notice still shows everywhere else,
+     * including this plugin's own — the review prompt, the offer banner and the
+     * Appsero opt-in all appear on Dashboard, Plugins and the rest.
+     *
+     * Matches Eventful Pro, which does the same on its screen.
+     *
+     * @return void
+     */
+    public function suppress_admin_notices()
+    {
+        // Read-only screen targeting; no state changes, so no nonce applies.
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+
+        if (Assets::PAGE_SLUG !== $page) {
+            return;
+        }
+
+        remove_all_actions('admin_notices');
+        remove_all_actions('all_admin_notices');
+        remove_all_actions('network_admin_notices');
+        remove_all_actions('user_admin_notices');
     }
 }

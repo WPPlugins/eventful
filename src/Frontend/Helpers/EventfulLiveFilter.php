@@ -4,6 +4,7 @@ namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
+use ThemeAtelier\Eventful\Admin\Preview\Preview;
 if (!defined('ABSPATH')) {
 	die;
 } // Cannot access directly.
@@ -375,12 +376,16 @@ class EventfulLiveFilter
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
 		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
 		$settings            = array(); //phpcs:ignore
-		// `data` is absent whenever this endpoint is reached outside the admin
-		// preview (a stale page, a bot, a direct call). Reading it unguarded
-		// raises "Undefined array key" on PHP 8 and passing null to parse_str()
-		// is deprecated on 8.1, so fall back to an empty query string.
+		// The standalone preview document has no `form#post` for preview.js to
+		// serialize, so `data` arrives empty and this handler used to rebuild the
+		// filter bar from an empty options array — no keyword box and no filter
+		// bars, which is what made Advanced Filtering look broken. Every other
+		// admin preview endpoint already resolves its settings through
+		// Preview::ajax_settings(), which falls back to the parked draft and then
+		// to saved meta; this one was missed because it lives here rather than in
+		// Preview.php.
 		$posted_data         = isset($_POST['data']) ? wp_unslash($_POST['data']) : ''; //phpcs:ignore
-		parse_str($posted_data, $settings); //phpcs:ignore
+		$settings = Preview::ajax_settings($eventful_gl_id, $posted_data);
 		$layout                       = isset($settings['eventful_layouts']) ? $settings['eventful_layouts'] : array();
 		$options                 	= isset($settings['eventful_view_options']) ? $settings['eventful_view_options'] : array();
 		$query_args                   = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id);

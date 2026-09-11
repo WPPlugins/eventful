@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -24,7 +24,7 @@ class EventfulShortcode
 	{
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
 		if (isset($_GET['post'])) {
-			Eventful::createSection(
+			SchemaRegistry::createSection(
 				$prefix,
 				array(
 					'fields' => array(

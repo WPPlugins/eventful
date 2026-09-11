@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -22,7 +22,7 @@ class EventfulCarousel
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'title'  => esc_html__('Carousel Controls', 'eventful'),
@@ -39,7 +39,7 @@ class EventfulCarousel
 									array(
 										'id'         => 'eventful_slides_to_scroll',
 										'type'       => 'column',
-										'title'      => esc_html__('Slide To Scroll', 'eventful'),
+										'title'      => esc_html__('Slides To Scroll', 'eventful'),
 										'desc'   => esc_html__('Number of event(s) to scroll at a time.', 'eventful'),
 										'title_help' => '<i class="icofont-imac"></i> <b>' . esc_html__('Large Desktop', 'eventful') . '</b> - ' . esc_html__('width', 'eventful') . ' &gt; 1200px<br>' . '<i class="icofont-monitor"></i> <b>' . esc_html__('Desktop', 'eventful') . '</b> - ' . esc_html__('width', 'eventful') . ' &gt; 992px<br>' . '<i class="icofont-laptop-alt"></i> <b>' . esc_html__('Tablet', 'eventful') . '</b> - ' . esc_html__('width', 'eventful') . ' &gt; 768px<br>' . '<i class="icofont-ipad"></i> <b>' . esc_html__('Mobile Landscape', 'eventful') . '</b> - ' . esc_html__('width', 'eventful') . ' &gt; 576px<br>' . '<i class="icofont-android-tablet"></i> <b>' . esc_html__('Mobile', 'eventful') . '</b> - ' . esc_html__('width', 'eventful') . ' &lt;= 576px',
 										'unit'       => false,
@@ -51,6 +51,10 @@ class EventfulCarousel
 											'mobile'     => '1',
 										),
 										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
+									),
+									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Playback', 'eventful'),
 									),
 									array(
 										'id'         => 'eventful_autoplay',
@@ -93,7 +97,7 @@ class EventfulCarousel
 										'id'         => 'eventful_pause_hover',
 										'type'       => 'switcher',
 										'title'      => esc_html__('Pause on Hover', 'eventful'),
-										'subtitle' => esc_html__('Pause the carousel animation when the mouse hovers over it.', 'eventful'),
+										'subtitle' => esc_html__('Stop the carousel while the pointer is over it, so a visitor can read without it moving on.', 'eventful'),
 										'text_on'    => esc_html__('Enabled', 'eventful'),
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
@@ -104,7 +108,7 @@ class EventfulCarousel
 										'id'         => 'eventful_infinite_loop',
 										'type'       => 'switcher',
 										'title'      => esc_html__('Infinite Loop', 'eventful'),
-										'subtitle' => esc_html__('Enable continuous looping of carousel slides.', 'eventful'),
+										'subtitle' => esc_html__('Run the carousel continuously, rejoining the first event after the last.', 'eventful'),
 										'text_on'    => esc_html__('Enabled', 'eventful'),
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
@@ -112,10 +116,14 @@ class EventfulCarousel
 										'dependency' => array('eventful_layout_preset', '!=', 'ticker', 'any'),
 									),
 									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Loading', 'eventful'),
+									),
+									array(
 										'id'         => 'eventful_lazy_load',
 										'type'       => 'switcher',
 										'title'      => esc_html__('Lazy Load', 'eventful'),
-										'subtitle' => esc_html__('Load images only when they are about to enter the viewport for better performance.', 'eventful'),
+										'subtitle' => esc_html__('Load each event\'s image only as it comes into view, which lightens the first paint.', 'eventful'),
 										'text_on'    => esc_html__('Enabled', 'eventful'),
 										'text_off'   => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
@@ -128,6 +136,10 @@ class EventfulCarousel
 										'title'      => esc_html__('Preloader Color', 'eventful'),
 										'subtitle' => esc_html__('Set the color of the image preloader shown while slides are loading.', 'eventful'),
 										'dependency' => array('eventful_layout_preset|eventful_slide_effect|eventful_lazy_load', '!=|not-any|==', 'ticker|cube,flip|true', 'any'),
+									),
+									array(
+										'type'    => 'subheading',
+										'content' => esc_html__('Movement', 'eventful'),
 									),
 									array(
 										'id'       => 'eventful_carousel_direction',
@@ -165,26 +177,26 @@ class EventfulCarousel
 										'subtitle' => esc_html__('Select how slides transition between each other (e.g., fade, cube, or flip).', 'eventful'),
 										'options'    => array(
 											'slide'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/slider.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/slider.svg',
 												'text'  => esc_html__('Slide', 'eventful'),
 											),
 											'fade'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/fade.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/fade.svg',
 												'text'  => esc_html__('Fade', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'coverflow'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/coverflow.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/coverflow.svg',
 												'text'  => esc_html__('Cover Flow', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'cube'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/cube.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/cube.svg',
 												'text'  => esc_html__('Cube', 'eventful'),
 												'pro_only'	=> true,
 											),
 											'flip'  => array(
-												'image' => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/flip.svg',
+												'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/flip.svg',
 												'text'  => esc_html__('Flip', 'eventful'),
 												'pro_only'	=> true,
 											),

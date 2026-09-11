@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Settings;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -19,7 +19,7 @@ class EventfulCustomCSS
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'title'  => esc_html__('Custom CSS & JS', 'eventful'),

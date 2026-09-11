@@ -463,6 +463,9 @@ h2.eventful__section_title {
 .eventful .eventful__item__social-share {
   margin: var(--event_social_share_margin);
   text-align: var(--social_position);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 .eventful .eventful__item__social-share a {
   display: inline-flex;
@@ -475,7 +478,6 @@ h2.eventful__section_title {
   text-decoration: none;
   font-size: 16px;
   background-color: #55acee;
-  margin: 0 2.5px;
 }
 .eventful .eventful__item__social-share a.eventful-twitter {
   background-color: #55acee;
@@ -1992,3 +1994,5 @@ h2.eventful__section_title {
 .timeline_layout .eventful__item.timeline-theme-three.eventful_featured .event__wrapper {
   border-top-color: var(--featured, #222222);
 }
+
+/*# sourceMappingURL=eventful.css.map */

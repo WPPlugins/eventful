@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulLayout;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulFilterPost;
 use ThemeAtelier\Eventful\Admin\Views\Generator\EventfulDisplay;
@@ -32,7 +32,7 @@ class EventfulMetaboxes
 		 * @param string $prefix The metabox main Key.
 		 * @return void
 		 */
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			'eventful_live_preview',
 			array(
 				'title'             => __('Live Preview', 'eventful'),
@@ -42,7 +42,7 @@ class EventfulMetaboxes
 				'context'           => 'normal',
 			)
 		);
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			'eventful_live_preview',
 			array(
 				'fields' => array(
@@ -52,7 +52,7 @@ class EventfulMetaboxes
 				),
 			)
 		);
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			$prefix,
 			array(
 				'title'        => esc_html__('Eventful', 'eventful'),
@@ -74,7 +74,7 @@ class EventfulMetaboxes
 	 */
 	public static function option_metabox($prefix)
 	{
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			$prefix,
 			array(
 				'title'        	=> esc_html__('View Options', 'eventful'),
@@ -100,7 +100,7 @@ class EventfulMetaboxes
 	 */
 	public static function shortcode_metabox($prefix)
 	{
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			$prefix,
 			array(
 				'title'        => esc_html__('How to use', 'eventful'),
@@ -120,7 +120,7 @@ class EventfulMetaboxes
 	 * @return void
 	 */
 	public static function page_builders_metabox( $prefix ) {
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			$prefix,
 			array(
 				'title'        => __( 'Page Builders', 'eventful' ),
@@ -130,7 +130,7 @@ class EventfulMetaboxes
 			)
 		);
 
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'fields' => array(
@@ -151,7 +151,7 @@ class EventfulMetaboxes
 	 * @return void
 	 */
 	public static function promotional_metabox( $prefix ) {
-		Eventful::createMetabox(
+		SchemaRegistry::createMetabox(
 			$prefix,
 			array(
 				'title'        => __( 'Additional Features in Pro', 'eventful' ),
@@ -161,7 +161,7 @@ class EventfulMetaboxes
 			)
 		);
 
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'fields' => array(

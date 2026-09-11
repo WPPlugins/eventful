@@ -2,7 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
-use ThemeAtelier\Eventful\Admin\Framework\Classes\Eventful;
+use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
 	die;
@@ -21,7 +21,7 @@ class EventfulTimeline
 	 */
 	public static function section($prefix)
 	{
-		Eventful::createSection(
+		SchemaRegistry::createSection(
 			$prefix,
 			array(
 				'title'  => esc_html__('Timeline Controls', 'eventful'),
@@ -35,30 +35,30 @@ class EventfulTimeline
 						'subtitle' => esc_html__('Choose a design style for the vertical timeline layout.', 'eventful'),
 						'options'  => array(
 							'style_01' => array(
-								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/timeline.svg',
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/timeline.svg',
 								'text'            => esc_html__('Style 01', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/#vertical_style_01',
 							),
 							'style_02' => array(
-								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/vertical-timeline-2.svg',
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-2.svg',
 								'text'            => esc_html__('Style 02', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/#vertical_style_02',
 								'pro_only'        => true,
 							),
 							'style_03' => array(
-								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/vertical-timeline-3.svg',
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-3.svg',
 								'text'            => esc_html__('Style 03', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/#vertical_style_03',
 								'pro_only'        => true,
 							),
 							'style_04' => array(
-								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/vertical-timeline-4.svg',
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-4.svg',
 								'text'            => esc_html__('Style 04', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/#vertical_style_04',
 								'pro_only'        => true,
 							),
 							'style_05' => array(
-								'image'           => EVENTFUL_DIR_URL . 'src/Admin/Framework/assets/img/vertical-timeline-5.svg',
+								'image'           => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/vertical-timeline-5.svg',
 								'text'            => esc_html__('Style 05', 'eventful'),
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'vertical-timeline/#vertical_style_05',
 								'pro_only'        => true,
