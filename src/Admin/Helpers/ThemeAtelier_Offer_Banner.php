@@ -62,21 +62,30 @@ class ThemeAtelier_Offer_Banner {
 
 		// Define offer durations.
 		$offers = array(
-			'mega_sale_v2'     => array(
-				'id'    => 'mega_v2_2026',
-				'start' => strtotime( '2026-09-01 00:00:00' ),
-				'end'   => strtotime( '2026-09-30 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
+			'halloween_deal'     => array(
+				'id'    => 'halloween_deal_2026',
+				'start' => strtotime( '2026-10-19 00:00:00' ),
+				'end'   => strtotime( '2026-11-05 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/halloween-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=halloween_deal_2026',
 			),
 
-			'mega_sale_oct'     => array(
-				'id'    => 'mega_oct_2026',
-				'start' => strtotime( '2026-10-01 00:00:00' ),
-				'end'   => strtotime( '2026-10-31 23:59:59' ),
-				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/mega-sale.svg',
-				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=mega_2026',
+			'black_friday_deal'     => array(
+				'id'    => 'black_friday_deal_2026',
+				'start' => strtotime( '2026-11-06 00:00:00' ),
+				'end'   => strtotime( '2026-12-15 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/black-friday-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=black_friday_deal_2026',
 			),
+
+			'christmas_deal'     => array(
+				'id'    => 'christmas_deal_2026',
+				'start' => strtotime( '2026-12-20 00:00:00' ),
+				'end'   => strtotime( '2027-01-15 23:59:59' ),
+				'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/img/christmas-sale.svg',
+				'link'  => 'https://wpeventful.com/pricing/?utm_source=eventful_plugin&utm_medium=offer_banner&utm_campaign=christmas_deal_2026',
+			),
+
 		);
 
 		$active_offers = array();

@@ -192,10 +192,10 @@ class Eventful_Replace_Layout
             }
             // Natural chronological order — mirrors The Events Calendar's default.
             $clean['orderby']  = 'meta_value';
-            $clean['meta_key'] = '_EventStartDate';
+            $clean['meta_key'] = '_EventStartDate'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
             $clean['order']    = 'ASC';
             // Show upcoming events only (matches TEC archive default behaviour).
-            $clean['meta_query'] = array(
+            $clean['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
                 'relation' => 'AND',
                 array(
                     'key'     => '_EventStartDate',
@@ -216,7 +216,7 @@ class Eventful_Replace_Layout
                 }
             }
             // Show upcoming events only (all other shortcode filters are ignored).
-            $clean['meta_query'] = array(
+            $clean['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
                 'relation' => 'AND',
                 array(
                     'key'     => '_EventStartDate',
@@ -233,7 +233,7 @@ class Eventful_Replace_Layout
             foreach ($this->context as $key => $value) {
                 if ('tax_query' === $key) {
                     $existing          = isset($args['tax_query']) && is_array($args['tax_query']) ? $args['tax_query'] : array();
-                    $args['tax_query'] = array_merge($existing, $value);
+                    $args['tax_query'] = array_merge($existing, $value); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
                 } else {
                     $args[$key] = $value;
                 }

@@ -337,22 +337,20 @@ class Admin
         // correct on its own before any of the app's CSS has been parsed.
         echo '<div id="' . esc_attr(Assets::ROOT_ID) . '">'
             . '<div style="display:flex;height:calc(100vh - 32px);background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin:20px 20px 0 0;overflow:hidden;">'
-                . '<div style="width:230px;flex-shrink:0;border-right:1px solid #e5e7eb;padding:16px 12px;">'
-                    . str_repeat(
-                        '<div style="height:34px;margin-bottom:6px;border-radius:6px;background:#f1f3f5;"></div>',
-                        7
-                    )
-                . '</div>'
+                . '<div style="width:230px;flex-shrink:0;border-right:1px solid #e5e7eb;padding:16px 12px;">';
+        for ($i = 0; $i < 7; $i++) {
+            echo '<div style="height:34px;margin-bottom:6px;border-radius:6px;background:#f1f3f5;"></div>';
+        }
+        echo '</div>'
                 . '<div style="flex:1;min-width:0;display:flex;flex-direction:column;">'
                     . '<div style="height:61px;flex-shrink:0;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 16px;">'
                         . '<div style="height:14px;width:140px;border-radius:4px;background:#f1f3f5;"></div>'
                     . '</div>'
-                    . '<div style="flex:1;padding:24px 16px;">'
-                        . str_repeat(
-                            '<div style="height:52px;margin-bottom:14px;border-radius:6px;background:#f6f7f8;"></div>',
-                            5
-                        )
-                    . '</div>'
+                    . '<div style="flex:1;padding:24px 16px;">';
+        for ($i = 0; $i < 5; $i++) {
+            echo '<div style="height:52px;margin-bottom:14px;border-radius:6px;background:#f6f7f8;"></div>';
+        }
+        echo '</div>'
                 . '</div>'
             . '</div>'
         . '</div>';

@@ -317,8 +317,8 @@ class EventfulFunctions
 						}
 					}
 				}
-				$query_args['tax_query'] = $tax_settings;
-				$query_args['meta_query'] = $meta_settings;
+				$query_args['tax_query'] = $tax_settings; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
+				$query_args['meta_query'] = $meta_settings; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 			}
 		}
 		return $query_args;
@@ -1132,7 +1132,7 @@ class EventfulFunctions
 					 *
 					 * @since 4.10.1
 					 */
-					$threshold = absint(apply_filters('tribe_display_tickets_left_threshold', $threshold, $data, $event_id));
+					$threshold = absint(apply_filters('tribe_display_tickets_left_threshold', $threshold, $data, $event_id)); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
 
 					if (! $threshold || $stock <= $threshold) {
 
@@ -1180,7 +1180,7 @@ class EventfulFunctions
 		 * @param array $types    Ticket and RSVP count array for event
 		 * @param int   $event_id Post Event ID
 		 */
-		$html = apply_filters('tribe_tickets_buy_button', $html, $parts, $types, $event_id);
+		$html = apply_filters('tribe_tickets_buy_button', $html, $parts, $types, $event_id); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
 		$html = implode("\n", $html);
 
 		if ($echo) {

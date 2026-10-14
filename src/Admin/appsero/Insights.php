@@ -232,7 +232,7 @@ class Insights {
             $data['tracking_skipped'] = true;
         }
 
-        return apply_filters( $this->client->slug . '_tracker_data', $data );
+        return apply_filters( $this->client->slug . '_tracker_data', $data ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Bundled Appsero SDK; the hook is prefixed with the plugin slug at runtime.
     }
 
     /**
@@ -317,7 +317,7 @@ class Insights {
         $remote_addr = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
         $is_local = in_array( $remote_addr, array( '127.0.0.1', '::1' ), true );
 
-        return apply_filters( 'appsero_is_local', $is_local );
+        return apply_filters( 'appsero_is_local', $is_local ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
     }
 
     /**
@@ -764,7 +764,7 @@ class Insights {
 
         $this->deactivation_modal_styles();
         $reasons = $this->get_uninstall_reasons();
-        $custom_reasons = apply_filters( 'appsero_custom_deactivation_reasons', [] );
+        $custom_reasons = apply_filters( 'appsero_custom_deactivation_reasons', [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
         ?>
 
 <div class="wd-dr-modal" id="<?php echo esc_attr( $this->client->slug ); ?>-wd-dr-modal">

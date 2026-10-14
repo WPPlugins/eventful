@@ -260,7 +260,7 @@ class Frontend
 		$event_filter = isset($options['event_filter']) ? $options['event_filter'] : 'latest';
 		if ($event_filter === 'feature') {
 			if (!isset($query_args['meta_query']) || !is_array($query_args['meta_query'])) {
-				$query_args['meta_query'] = array();
+				$query_args['meta_query'] = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 			}
 			$query_args['meta_query'][] = array(
 				'key'   => '_tribe_featured',

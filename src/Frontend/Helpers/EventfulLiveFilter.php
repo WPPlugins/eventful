@@ -265,7 +265,7 @@ class EventfulLiveFilter
 											}
 										}
 									}
-									$new_query['tax_query'] = $tax_query;
+									$new_query['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
 									$all_post_ids           = EventfulFunctions::eventful_get_ids($new_query);
 									$event_limit             = count($all_post_ids);
 								}
@@ -281,7 +281,7 @@ class EventfulLiveFilter
 										}
 									}
 								}
-								$new_query['tax_query'] = $tax_query;
+								$new_query['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
 								$all_post_ids           = EventfulFunctions::eventful_get_ids($new_query);
 								$event_limit             = count($all_post_ids);
 							}
@@ -324,7 +324,7 @@ class EventfulLiveFilter
 											$term_post_count = $term_post_count > $event_limit ? $event_limit : $term_post_count;
 											if ($show_count && 'AND' == $relation) {
 												$count_query = $query_args;
-												$count_query['tax_query'] = array(array(
+												$count_query['tax_query'] = array(array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
 													'taxonomy' => $filter_option,
 													'field' => 'term_id',
 													'terms' => $term,

@@ -98,8 +98,7 @@ class Eventful
 
     public function eventful_load_textdomain()
     {
-        load_textdomain('eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters('plugin_locale', get_locale(), 'eventful') . '.mo');
-        load_plugin_textdomain('eventful', false, EVENTFUL_DIR_NAME . '/languages');
+        load_textdomain('eventful', WP_LANG_DIR . '/eventful/languages/eventful' . apply_filters('plugin_locale', get_locale(), 'eventful') . '.mo'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
     }
 
     public function eventful_set_redirect_transient( $plugin )
@@ -183,7 +182,7 @@ class Eventful
     public function define($name, $value)
     {
         if (!defined($name)) {
-            define($name, $value);
+            define($name, $value); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Only ever called with the plugin-prefixed constant names.
         }
     }
 

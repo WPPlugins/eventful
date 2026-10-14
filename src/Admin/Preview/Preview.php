@@ -136,7 +136,7 @@ class Preview
 		$event_filter = isset($view_options['event_filter']) ? $view_options['event_filter'] : 'latest';
 		if ($event_filter === 'feature') {
 			if (!isset($query_args['meta_query']) || !is_array($query_args['meta_query'])) {
-				$query_args['meta_query'] = array();
+				$query_args['meta_query'] = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 			}
 			$query_args['meta_query'][] = array(
 				'key'   => '_tribe_featured',
@@ -331,7 +331,7 @@ class Preview
 		// a template context that does not exist here. A failure in one of them
 		// must not take the preview down, so nothing past this point is trusted.
 		try {
-			do_action('wp_enqueue_scripts');
+			do_action('wp_enqueue_scripts'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
 		} catch (\Throwable $e) {
 			$styles->queue  = $own_styles;
 			$scripts->queue = $own_scripts;
@@ -627,7 +627,7 @@ class Preview
 <body class="eventful-standalone-preview">
 	<?php
 	// The plugin's own renderer output, produced above.
-	echo $html; // phpcs:ignore WordPress.Security.EscapingOutput.OutputNotEscaped
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	wp_print_scripts();
 	?>
 </body>

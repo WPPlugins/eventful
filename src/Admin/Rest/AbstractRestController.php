@@ -837,7 +837,7 @@ abstract class AbstractRestController
     {
         global $wpdb;
 
-        $keys = $wpdb->get_col(
+        $keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- No core API returns this; the query is prepared. Read once per admin request.
             $wpdb->prepare(
                 "SELECT DISTINCT pm.meta_key
                  FROM {$wpdb->postmeta} pm

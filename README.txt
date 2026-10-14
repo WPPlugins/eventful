@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,12 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.4.0 - 14 October 2026 =
+* Added: Calendar layout in the Layout Preset picker, available with Eventful Pro.
+* Improved: The plugin now passes the WordPress.org Plugin Check with no errors. Output is escaped throughout the admin screen and the layout preview, and translations are loaded by WordPress itself, as they are for every plugin hosted on WordPress.org.
+* Improved: The review notice now links to the WordPress.org reviews page without pre-selecting a rating.
+* Tested: WordPress 7.1.3 compatibility.
+
 = 2.3.0 - 11 September 2026 =
 * Added: A completely rebuilt admin. Layouts, Settings, Replace Layout, Tools and Get Help have been redesigned from the ground up, replacing the options framework the plugin shipped with before. Every setting keeps the name and the value it already had, so existing layouts open with their configuration intact and render exactly as they did.
 * Added: Layout previews now open in a resizable pane inside the editor, at desktop, tablet or mobile width, or in a tab of their own. The preview shows your unsaved edits without publishing them.

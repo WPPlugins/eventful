@@ -89,7 +89,6 @@ class DBUpdates
             'posts_per_page'   => 1,
             'fields'           => 'ids',
             'no_found_rows'    => true,
-            'suppress_filters' => true,
         ));
 
         return ! empty($existing);

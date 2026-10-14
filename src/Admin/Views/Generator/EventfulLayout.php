@@ -87,6 +87,12 @@ class EventfulLayout
 								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-accordion/',
 								'pro_only'        => true,
 							),
+							'calendar'  => array(
+								'image' => EVENTFUL_DIR_URL . 'src/Admin/assets/images/fields/calendar.svg',
+								'text'  => esc_html__('Calendar', 'eventful'),
+								'option_demo_url' => EVENTFUL_DEMO_URL . 'events-calendar/',
+								'pro_only'        => true,
+							),
 						),
 						'default' => 'carousel_layout',
 					),

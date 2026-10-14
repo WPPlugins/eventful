@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template files are included from inside a method, so these variables are local, not globals. Their names are part of the theme-override contract.
 
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 if (!defined('ABSPATH')) {
@@ -75,7 +76,7 @@ if ($show_event_content || $show_read_more) {
 	--event_content_text_transform: ' . esc_attr($event_content_text_transform) . ';
 	">';
 	if ($show_event_content) {
-		echo wp_kses(EventfulFunctions::eventful_content($event_content_setting, $options, $eventful_content_type, $event), apply_filters('ta_wp_eventful_allowed_tags', EventfulFunctions::allowed_tags()));
+		echo wp_kses(EventfulFunctions::eventful_content($event_content_setting, $options, $eventful_content_type, $event), apply_filters('ta_wp_eventful_allowed_tags', EventfulFunctions::allowed_tags())); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
 	}
 	if ('text_link' === $read_more_type && $show_read_more) {
 		self::eventful_readmore($sorter, $options, $eventful_content_type, $event);

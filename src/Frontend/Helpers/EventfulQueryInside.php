@@ -106,7 +106,7 @@ class EventfulQueryInside
 			if (!empty($exclude_post_list) && !empty($include_posts)) {
 				$include_posts = array_diff($include_posts, $exclude_post_list);
 			} elseif (!empty($exclude_post_list)) {
-				$args['post__not_in'] = ($exclude_post_list);
+				$args['post__not_in'] = ($exclude_post_list); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Excludes only a small, user-chosen set of events.
 			}
 			// Include specific event.
 			if (!empty($include_posts)) {
@@ -141,7 +141,7 @@ class EventfulQueryInside
 		} else {
 			$meta_key = '_EventEndDate';
 		}
-		$args['meta_key']    = '_EventStartDate';
+		$args['meta_key']    = '_EventStartDate'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
 		$meta_query = array(
 			'relation' => 'AND',
 
@@ -181,7 +181,7 @@ class EventfulQueryInside
 		}
 
 		// Assign back
-		$args['meta_query'] = $meta_query;
+		$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 
 		$advanced_filters    = isset($view_options['eventful_advanced_filter']) && !empty($view_options['eventful_advanced_filter']) ? $view_options['eventful_advanced_filter'] : '';
 		if ($advanced_filters) {
@@ -234,7 +234,7 @@ class EventfulQueryInside
 						if (count($tax_settings) > 1) {
 							$tax_settings['relation'] = 'AND';
 						}
-						$args = array_merge($args, array('tax_query' => $tax_settings));
+						$args = array_merge($args, array('tax_query' => $tax_settings)); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
 						break;
 					case 'keyword':
 						$keyword_value = isset($view_options['eventful_filter_by_keyword']['eventful_set_event_keyword']) && !empty($view_options['eventful_filter_by_keyword']['eventful_set_event_keyword']) ? $view_options['eventful_filter_by_keyword']['eventful_set_event_keyword'] : '';
@@ -286,7 +286,7 @@ class EventfulQueryInside
 						$url_args['posts_per_page'] = '10000';
 					}
 					$url_post_ids     = get_posts($url_args);
-					$args             = array_merge($args, array('tax_query' => $tax_settings_by_url));
+					$args             = array_merge($args, array('tax_query' => $tax_settings_by_url)); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Filtering events by taxonomy is the core feature; the query is paginated.
 					$args['post__in'] = $url_post_ids;
 				}
 

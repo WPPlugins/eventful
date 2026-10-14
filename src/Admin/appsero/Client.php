@@ -117,7 +117,7 @@ class Client
      */
     public function endpoint()
     {
-        $endpoint = apply_filters('appsero_endpoint', 'https://api.appsero.com');
+        $endpoint = apply_filters('appsero_endpoint', 'https://api.appsero.com'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Invokes a core / third-party hook, or a public hook kept unchanged for backward compatibility.
 
         return trailingslashit($endpoint);
     }
