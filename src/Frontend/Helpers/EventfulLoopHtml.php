@@ -621,6 +621,7 @@ class EventfulLoopHtml
 					'blur'       => '8',
 					'spread'     => '-2',
 					'color'      => 'rgb(187, 187, 187)',
+					'style'      => 'outset',
 				)
 			);
 			$box_shadow_h             = EventfulFunctions::eventful_metabox_value('horizontal', $eventful_event_box_shadow);
@@ -628,7 +629,11 @@ class EventfulLoopHtml
 			$box_shadow_blur          = EventfulFunctions::eventful_metabox_value('blur', $eventful_event_box_shadow);
 			$box_shadow_spread        = EventfulFunctions::eventful_metabox_value('spread', $eventful_event_box_shadow);
 			$box_shadow_color         = EventfulFunctions::eventful_metabox_value('color', $eventful_event_box_shadow);
-			$box_shadow_style         = 'outset' === $eventful_event_box_shadow['style'] ? '' : $eventful_event_box_shadow['style'];
+			// Shortcodes saved before the box-shadow field had a style, and the default array
+			// above, carry no `style` key at all — read it the same guarded way as the values
+			// above. "outset" is the CSS default, so it is emitted as no keyword.
+			$_box_shadow_style        = EventfulFunctions::eventful_metabox_value('style', $eventful_event_box_shadow, 'outset');
+			$box_shadow_style         = 'outset' === $_box_shadow_style ? '' : $_box_shadow_style;
 			$box_shadow_margin_top    = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread - $box_shadow_v + 0.5 * $box_shadow_blur);
 			$box_shadow_margin_right  = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread + $box_shadow_h + 0.5 * $box_shadow_blur);
 			$box_shadow_margin_bottom = 'inset' === $box_shadow_style ? '0' : ($box_shadow_spread + $box_shadow_v + 0.5 * $box_shadow_blur);

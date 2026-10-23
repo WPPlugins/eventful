@@ -6,7 +6,6 @@ use ThemeAtelier\Eventful\Admin\GutenbergBlock\Gutenberg_Block_Init;
 use ThemeAtelier\Eventful\Includes\Loader;
 use ThemeAtelier\Eventful\Admin\Admin;
 use ThemeAtelier\Eventful\Frontend\Frontend;
-use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Admin\Eventful_Element_Shortcode_Block;
 use ThemeAtelier\Eventful\Includes\Eventful_Replace_Layout;
 if (!defined('ABSPATH')) {
@@ -118,57 +117,6 @@ class Eventful
                 exit;
             }
         }
-    }
-
-    public function init()
-    {
-        if (!class_exists('Tribe__Events__Main')) {
-            add_action('admin_notices', [$this, 'tribe_event_main_fail_load']);
-
-            return;
-        }
-    }
-    function print_error($message)
-    {
-        if (!$message) {
-            return;
-        }
-        echo '<div class="error">' . wp_kses_post($message) . '</div>';
-    }
-
-    function tribe_event_main_fail_load()
-    {
-        $screen = get_current_screen();
-        if (isset($screen->parent_file) && 'plugins.php' === $screen->parent_file && 'update' === $screen->id) {
-            return;
-        }
-
-        $plugin = 'the-events-calendar/the-events-calendar.php';
-
-        if (EventfulFunctions::is_the_events_calendar_installed()) {
-            if (!current_user_can('activate_plugins')) {
-                return;
-            }
-
-            $activation_url = wp_nonce_url('plugins.php?action=activate&amp;plugin=' . $plugin . '&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_' . $plugin);
-
-            $message = '<h3>' . esc_html__('Eventful plugin requires activate The Events Calendar plugin', 'eventful') . '</h3>';
-            $message .= '<p>' . esc_html__('Activate The Events Calendar plugin to start using all of Eventful plugin’s features.', 'eventful') . '</p>';
-            $message .= '<p>' . sprintf('<a href="%s" class="button-primary">%s</a>', $activation_url, esc_html__('Activate Now', 'eventful')) . '</p>';
-        } else {
-            if (!current_user_can('install_plugins')) {
-                return;
-            }
-
-            $install_url = wp_nonce_url(self_admin_url('update.php?action=install-plugin&plugin=the-events-calendar'), 'install-plugin_the-events-calendar');
-
-            $message = '<h3>' . esc_html__('Eventful plugin requires installing The Events Calendar plugin', 'eventful') . '</h3>';
-            $message .= '<p>' . esc_html__('Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features.', 'eventful') . '</p>';
-            $message .= '<p>' . sprintf('<a href="%s" class="button-primary">%s</a>', $install_url, esc_html__('Install Now', 'eventful')) . '</p>';
-        }
-
-
-        $this->print_error($message);
     }
 
     /**
@@ -310,7 +258,6 @@ class Eventful
         add_action('plugins_loaded', [$this, 'eventful_load_textdomain']);
         add_action('activated_plugin', [$this, 'eventful_set_redirect_transient']);
         add_action('admin_init', [$this, 'eventful_redirect_on_admin_init']);
-        add_action('plugins_loaded', [$this, 'init']);
 
         add_filter('manage_eventful_posts_columns', [$this, 'filter_eventful_admin_column']);
         add_action('manage_eventful_posts_custom_column', [$this, 'display_eventful_admin_fields'], 10, 2);

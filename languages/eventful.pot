@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-14 14:01+0000\n"
+"POT-Creation-Date: 2026-10-23 03:20+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,15 +14,59 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/Admin/Admin.php:107, src/Admin/Admin.php:108, src/Admin/Admin.php:309, src/Admin/Views/EventfulSettings.php:42, src/Admin/Views/EventfulTools.php:115
+#: eventful.php:176
+msgid "Eventful plugin requires installing The Events Calendar plugin"
+msgstr ""
+
+#: eventful.php:177
+msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
+msgstr ""
+
+#: eventful.php:180, src/Admin/HelpPage/Help.php:537
+msgid "Install Now"
+msgstr ""
+
+#: eventful.php:172
+msgid "Eventful plugin requires activate The Events Calendar plugin"
+msgstr ""
+
+#: eventful.php:173
+msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
+msgstr ""
+
+#: eventful.php:174
+msgid "Activate Now"
+msgstr ""
+
+#: eventful.php:166
+msgid "Eventful plugin requires The Events Calendar plugin to finish loading"
+msgstr ""
+
+#: eventful.php:167
+msgid "The Events Calendar is active but did not load. Update The Events Calendar and check its notices for the WordPress, PHP or Event Tickets version it needs."
+msgstr ""
+
+#: eventful.php:168
+msgid "Go to Plugins"
+msgstr ""
+
+#: eventful.php:197
+msgid "Eventful: this layout is hidden because The Events Calendar is not active or did not load. Only administrators see this message."
+msgstr ""
+
+#: eventful.php:207, eventful.php:217
+msgid "Eventful requires The Events Calendar, which is not active or did not load."
+msgstr ""
+
+#: src/Admin/Admin.php:107, src/Admin/Admin.php:108, src/Admin/Admin.php:311, src/Admin/Views/EventfulSettings.php:42, src/Admin/Views/EventfulTools.php:115
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Admin.php:115, src/Admin/Admin.php:116, src/Admin/Admin.php:308, src/Admin/Views/EventfulReplaceLayout.php:47, src/Admin/Views/EventfulReplaceLayout.php:57
+#: src/Admin/Admin.php:115, src/Admin/Admin.php:116, src/Admin/Admin.php:310, src/Admin/Views/EventfulReplaceLayout.php:47, src/Admin/Views/EventfulReplaceLayout.php:57
 msgid "Replace Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:123, src/Admin/Admin.php:124, src/Admin/Admin.php:310, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
+#: src/Admin/Admin.php:123, src/Admin/Admin.php:124, src/Admin/Admin.php:312, src/Admin/Views/EventfulTools.php:33, src/Admin/Views/EventfulTools.php:42
 msgid "Tools"
 msgstr ""
 
@@ -30,15 +74,15 @@ msgstr ""
 msgid "Eventful Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:167, src/Includes/Eventful.php:225, src/Admin/HelpPage/Help.php:1349
+#: src/Admin/Admin.php:167, src/Includes/Eventful.php:173, src/Admin/HelpPage/Help.php:1349
 msgid "Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:168, src/Admin/Admin.php:286, src/Admin/Admin.php:287, src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:49, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:69, src/Admin/Helpers/ReviewNotice.php:70, src/Admin/Views/EventfulMetaboxes.php:58, src/Admin/Views/EventfulSettings.php:51
+#: src/Admin/Admin.php:168, src/Admin/Admin.php:288, src/Admin/Admin.php:289, src/Admin/ElementBlock/Eventful_Shortcode_Widget.php:49, src/Admin/Helpers/ReviewNotice.php:66, src/Admin/Helpers/ReviewNotice.php:69, src/Admin/Helpers/ReviewNotice.php:70, src/Admin/Views/EventfulMetaboxes.php:58, src/Admin/Views/EventfulSettings.php:51
 msgid "Eventful"
 msgstr ""
 
-#: src/Admin/Admin.php:169, src/Admin/Admin.php:299, src/Admin/Admin.php:300
+#: src/Admin/Admin.php:169, src/Admin/Admin.php:301, src/Admin/Admin.php:302
 msgid "All Layouts"
 msgstr ""
 
@@ -46,7 +90,7 @@ msgstr ""
 msgid "Add Layout"
 msgstr ""
 
-#: src/Admin/Admin.php:171, src/Admin/Admin.php:172, src/Admin/Admin.php:307
+#: src/Admin/Admin.php:171, src/Admin/Admin.php:172, src/Admin/Admin.php:309
 msgid "Add New Layout"
 msgstr ""
 
@@ -82,28 +126,28 @@ msgstr ""
 msgid "Eventful Shortcode"
 msgstr ""
 
-#: src/Admin/Admin.php:229
+#: src/Admin/Admin.php:231
 msgid "Add New"
 msgstr ""
 
-#: src/Admin/Admin.php:230
+#: src/Admin/Admin.php:232
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Admin.php:233
+#: src/Admin/Admin.php:235
 msgid "Go Pro!"
 msgstr ""
 
-#: src/Admin/Admin.php:250, src/Admin/HelpPage/Help.php:844
+#: src/Admin/Admin.php:252, src/Admin/HelpPage/Help.php:844
 msgid "Live Demo"
 msgstr ""
 
 #. translators: 1: start strong tag, 2: close strong tag. 3: start link 4: close link
-#: src/Admin/Admin.php:270
+#: src/Admin/Admin.php:272
 msgid "Enjoying %1$sEventful?%2$s Please rate us %3$sWordPress.org%4$s. Your positive feedback will help us grow more. Thank you! 😊"
 msgstr ""
 
-#: src/Admin/Admin.php:311, src/Admin/HelpPage/Help.php:410, src/Admin/HelpPage/Help.php:411
+#: src/Admin/Admin.php:313, src/Admin/HelpPage/Help.php:410, src/Admin/HelpPage/Help.php:411
 msgid "Get Help"
 msgstr ""
 
@@ -119,39 +163,15 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#: src/Includes/Eventful.php:165
-msgid "Eventful plugin requires installing The Events Calendar plugin"
-msgstr ""
-
-#: src/Includes/Eventful.php:166
-msgid "Install and activate The Events Calendar plugin to start using all of Eventful plugin’s features."
-msgstr ""
-
-#: src/Includes/Eventful.php:167, src/Admin/HelpPage/Help.php:537
-msgid "Install Now"
-msgstr ""
-
-#: src/Includes/Eventful.php:155
-msgid "Eventful plugin requires activate The Events Calendar plugin"
-msgstr ""
-
-#: src/Includes/Eventful.php:156
-msgid "Activate The Events Calendar plugin to start using all of Eventful plugin’s features."
-msgstr ""
-
-#: src/Includes/Eventful.php:157
-msgid "Activate Now"
-msgstr ""
-
-#: src/Includes/Eventful.php:224, src/Admin/Views/Generator/EventfulDisplay.php:551, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:73, src/Admin/Views/Settings/EventfulColorScheme.php:322
+#: src/Includes/Eventful.php:172, src/Admin/Views/Generator/EventfulDisplay.php:551, src/Admin/Views/Generator/EventfulFilterPost.php:156, src/Admin/Views/Generator/EventfulTypography.php:73, src/Admin/Views/Settings/EventfulColorScheme.php:322
 msgid "Title"
 msgstr ""
 
-#: src/Includes/Eventful.php:226
+#: src/Includes/Eventful.php:174
 msgid "Layout"
 msgstr ""
 
-#: src/Includes/Eventful.php:227
+#: src/Includes/Eventful.php:175
 msgid "Date"
 msgstr ""
 
@@ -929,7 +949,7 @@ msgctxt "list view stock sold out"
 msgid "Sold out"
 msgstr ""
 
-#: src/Frontend/Helpers/EventfulLoopHtml.php:699
+#: src/Frontend/Helpers/EventfulLoopHtml.php:704
 msgid "No events found based on your criteria."
 msgstr ""
 

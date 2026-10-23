@@ -5,7 +5,7 @@ Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,12 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 
 
 == Changelog ==
+= 2.4.1 - 23 October 2026 =
+* Fix: Fatal error "Call to undefined function tribe_get_events()" when The Events Calendar is missing, inactive or fails to load. Eventful now shows a notice instead.
+* Improvement: The Events Calendar is now declared as a required plugin (WordPress 6.5+).
+* Fix: Duplicate "Eventful" admin menu.
+* Fix: "Undefined array key style" PHP warning on layouts with Box-Shadow enabled.
+
 = 2.4.0 - 14 October 2026 =
 * Added: Calendar layout in the Layout Preset picker, available with Eventful Pro.
 * Improved: The plugin now passes the WordPress.org Plugin Check with no errors. Output is escaped throughout the admin screen and the layout preview, and translations are loaded by WordPress itself, as they are for every plugin hosted on WordPress.org.

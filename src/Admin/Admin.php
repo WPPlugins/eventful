@@ -187,7 +187,9 @@ class Admin
                 'description'     => esc_html__('Eventful Shortcode', 'eventful'),
                 'public'          => false,
                 'show_ui'         => true,
-                'show_in_menu'    => true,
+                // The React admin's menu (register_admin_menu) is the only
+                // one; its screens replace the classic list, as in Pro.
+                'show_in_menu'    => false,
                 'menu_icon'       => 'dashicons-calendar',
                 'hierarchical'    => false,
                 'query_var'       => false,
