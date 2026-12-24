@@ -23,17 +23,13 @@ if (! defined('WP_UNINSTALL_PLUGIN')) {
  */
 function eventful_delete_plugin_data()
 {
-
-	// Delete offer banner related option keys.
-
-    // Delete plugin option settings.
+    // Eventful's own options.
     $options = [
-        'eventful_settings',
         'eventful_version',
         'eventful_db_version',
         'eventful_first_version',
         'eventful_activation_date',
-        'ta_eventful_settings',
+        'eventful_email_signup',
         'themeatelier_offer_banner_dismissed_new_year_2026',
     ];
 
@@ -42,24 +38,44 @@ function eventful_delete_plugin_data()
         delete_site_option($option_name); // Delete multisite option.
     }
 
-    $eventful_posts = get_posts([
-        'post_type'      => 'eventful',
-        'numberposts'    => -1,
-        'post_status'    => 'any,trash,auto-draft',
-        'fields'         => 'ids',
-    ]);
-    $meta_keys = [
-        'eventful_layouts',
-        'eventful_view_options',
-        'eventful_display_shortcode',
-    ];
-    foreach ($eventful_posts as $post_id) {
-        // Delete specified meta keys
-        foreach ($meta_keys as $meta_key) {
-            delete_post_meta($post_id, $meta_key);
-        }
-        wp_delete_post($post_id, true);
+    // Usage-tracking schedule left by older versions.
+    wp_clear_scheduled_hook('eventful_tracker_send_event');
+
+    // Layouts and the global settings are shared with Eventful Pro; leave
+    // them while it is still installed (active or not).
+    if (eventful_is_pro_installed()) {
+        return;
     }
+
+    // Everything Free and Pro share: settings, Replace Layout and Tools
+    // options, layouts, per-user screen settings and notice dismissals,
+    // transients, the Events List widget, and Eventful's own calendar data
+    // (Standalone mode: events, venues, organizers, event categories, menu
+    // items pointing to them, the migration mapping table, capabilities and
+    // Calendar Mode options). The Events Calendar's data is never touched.
+    if (!class_exists('ThemeAtelier\\EventfulCore\\Uninstall', false)) {
+        require_once __DIR__ . '/core/src/Uninstall.php';
+    }
+    \ThemeAtelier\EventfulCore\Uninstall::load(__DIR__ . '/core');
+    \ThemeAtelier\EventfulCore\Uninstall::delete_shared_data();
+}
+
+/**
+ * Whether Eventful Pro is installed, active or not.
+ *
+ * @return bool
+ */
+function eventful_is_pro_installed()
+{
+    if (!function_exists('get_plugins')) {
+        require_once ABSPATH . 'wp-admin/includes/plugin.php';
+    }
+    foreach (get_plugins() as $plugin_data) {
+        if (isset($plugin_data['TextDomain']) && 'eventful-pro' === $plugin_data['TextDomain']) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Load WPTP file.

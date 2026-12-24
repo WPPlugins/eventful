@@ -1,4 +1,6 @@
 <?php
+
+use ThemeAtelier\EventfulCore\Events;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template files are included from inside a method, so these variables are local, not globals. Their names are part of the theme-override contract.
 
 /**
@@ -121,15 +123,11 @@ if ('excerpt' === $template_content_type) {
     $eventful_post_content = force_balance_tags($_trimmed_content);
 }
 
-$google_map_link = tribe_get_map_link($event->ID);
-$venue_details       = tribe_get_venue_details($event->ID);
-if (array_key_exists("linked_name", $venue_details)) {
-    $venue_details = implode(',', $venue_details);
-} else {
-    $venue_details = '';
-}
+$premade_venue   = EventfulFunctions::premade_venue($event, $options);
+$google_map_link = $premade_venue['map_link'];
+$venue_details   = $premade_venue['details'];
 $event_link = get_the_permalink($event->ID);
-$event_price = tribe_get_cost($event->ID, true);
+$event_price = Events::cost($event->ID, true);
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style . ' content_' . $content_alignment) . '" data-id="' . esc_attr($event->ID) . '">';
 echo '<div class="event__image">
@@ -186,9 +184,11 @@ ob_start();
 EventfulFunctions::date($event);
 echo wp_kses_post(apply_filters('eventful_thumb_after_date', ob_get_clean()));
 echo '</div>';
-echo '<div class="event__title"><h2><a href="' . esc_url($event_link) . '">' . wp_kses_post($event_title) . '</a></h2></div>';
+// Title tag from the layout's "Title HTML Tag" setting (default h2), as in the custom template.
+$eventful_title_tag = isset($sorter['eventful_event_title']['event_title_tag']) && in_array($sorter['eventful_event_title']['event_title_tag'], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'), true) ? $sorter['eventful_event_title']['event_title_tag'] : 'h2';
+echo '<div class="event__title"><' . tag_escape($eventful_title_tag) . '><a href="' . esc_url($event_link) . '">' . wp_kses_post($event_title) . '</a></' . tag_escape($eventful_title_tag) . '></div>';
 
-echo '<div class="event__content">' . wp_kses_post($eventful_post_content) . '</div>';
+echo '<div class="event__content' . ('full_content' === $template_content_type ? ' event__content--full' : '') . '">' . wp_kses_post($eventful_post_content) . '</div>';
 if (!empty($venue_details)) {
     if (!empty($google_map_link)) {
         $venue_details .= '<a href="' . esc_url($google_map_link) . '" target="_blank" rel="nofollow noopener">' . esc_html__(' + Google Map', 'eventful') . '</a>';
@@ -202,7 +202,7 @@ if (in_array($event_price_position, ['before_read_more', 'left_side'], true) && 
     echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }
 $read_more_label = !empty($event_read_more_button_label) ? $event_read_more_button_label : esc_html__('Read More', 'eventful');
-echo '<a class="event__btn" target="_self" href="' . esc_url($event_link) . '">' . esc_html($read_more_label) . '</a>';
+echo '<a class="event__btn" target="_self" href="' . esc_url($event_link) . '">' . wp_kses_post(EventfulFunctions::read_more_text($read_more_label, $event)) . '</a>';
 if (in_array($event_price_position, ['after_read_more', 'right_side'], true) && $event_price_display) {
     echo wp_kses_post( EventfulFunctions::event_price_content($event_price, $event->ID) );
 }

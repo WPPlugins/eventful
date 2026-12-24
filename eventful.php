@@ -15,16 +15,14 @@
  * @wordpress-plugin
  * Plugin Name:       Eventful
  * Plugin URI:        https://wpeventful.com/
- * Description:       Showcase events from The Events Calendar in stunning sliders, grids, carousels, and lists — fully customizable and builder-friendly.
- * Version:           2.4.1
+ * Description:       Manage events and show them in sliders, grids, carousels, lists and calendars. Works on its own or with The Events Calendar.
+ * Version:           3.0.3
  * Author:            ThemeAtelier
  * Author URI:        https://themeatelier.net/
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Requires at least: 5.7
  * Requires PHP:      7.4
- * Requires Plugins:  the-events-calendar
- * Tested up to: 	  7.1
  * Text Domain:       eventful
  * Domain Path:       /languages
  */
@@ -35,6 +33,8 @@ if (! defined('WPINC')) {
 }
 
 require __DIR__ . '/vendor/autoload.php';
+// Shared event API (newest bundled copy wins; see core/register.php).
+require_once __DIR__ . '/core/register.php';
 
 use ThemeAtelier\Eventful\Includes\Eventful;
 
@@ -44,7 +44,7 @@ use ThemeAtelier\Eventful\Includes\Eventful;
  * Rename this for your plugin and update it as you release new versions.
  */
 if (! defined('EVENTFUL_VERSION')) {
-	define('EVENTFUL_VERSION', '2.4.1');
+	define('EVENTFUL_VERSION', '3.0.3');
 }
 if (! defined('EVENTFUL_PLUGIN_NAME')) {
 	define('EVENTFUL_PLUGIN_NAME', 'eventful');
@@ -103,6 +103,9 @@ function eventful_run()
 
 	if (! eventful_tec_ready()) {
 		eventful_tec_missing_fallback();
+		// TEC mode with The Events Calendar inactive: keep the Eventful admin
+		// (layouts, settings, Tools, compatibility scan, migration) available.
+		new \ThemeAtelier\Eventful\Admin\Admin(EVENTFUL_BASENAME, EVENTFUL_VERSION);
 		return;
 	}
 	$plugin = new Eventful();
@@ -121,7 +124,7 @@ function eventful_run()
  */
 function eventful_tec_ready()
 {
-	return function_exists('tribe_get_events');
+	return \ThemeAtelier\EventfulCore\Events::is_ready();
 }
 
 /**
@@ -181,6 +184,10 @@ function eventful_tec_missing_notice()
 		}
 	}
 
+	// Standalone needs no other plugin: offer it next to reinstalling TEC.
+	if (class_exists('\\ThemeAtelier\\EventfulCore\\Standalone\\Admin\\Mode_Page')) {
+		$message .= \ThemeAtelier\EventfulCore\Standalone\Admin\Mode_Page::tec_missing_hint();
+	}
 	echo '<div class="notice notice-error is-dismissible">' . wp_kses_post($message) . '</div>';
 }
 
@@ -237,20 +244,27 @@ if (! (is_plugin_active('eventful-pro/eventful-pro.php') || is_plugin_active_for
 }
 
 
-// Appsero init
 /**
- * Initialize the plugin tracker
+ * Remove what the former Appsero usage-tracking SDK stored (the SDK was removed).
+ *
+ * Runs only while something is left, so it is a no-op once the site is clean.
  *
  * @return void
  */
-function eventful_appsero_init_tracker()
+function eventful_remove_appsero_data() // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Uses the plugin's established prefix.
 {
-	if (!class_exists('EventfulAppSero\Insights')) {
-		require_once  EVENTFUL_DIR_PATH . 'src/Admin/appsero/Client.php';
+	$prefix  = 'eventful';
+	$hook    = $prefix . '_tracker_send_event';
+	$options = array('_allow_tracking', '_tracking_notice', '_tracking_last_send', '_tracking_skipped', '_tracker_data');
+	$found   = (bool) wp_next_scheduled($hook);
+	foreach ($options as $suffix) {
+		if (false !== get_option($prefix . $suffix)) {
+			$found = true;
+			delete_option($prefix . $suffix);
+		}
 	}
-	$client = new EventfulAppSero\Client('82e15bff-56c3-4809-bee3-51d69e047387', 'Eventful Events Showcase', __FILE__);
-	// Active insights
-	$client->insights()->init();
+	if ($found) {
+		wp_clear_scheduled_hook($hook);
+	}
 }
-
-eventful_appsero_init_tracker();
+add_action('plugins_loaded', 'eventful_remove_appsero_data');

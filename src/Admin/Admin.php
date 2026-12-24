@@ -18,6 +18,7 @@ use ThemeAtelier\Eventful\Admin\DBUpdates;
 use ThemeAtelier\Eventful\Admin\Rest\LayoutsRest;
 use ThemeAtelier\Eventful\Admin\Rest\SettingsRest;
 use ThemeAtelier\Eventful\Admin\Rest\ToolsRest;
+use ThemeAtelier\Eventful\Admin\Rest\SignupRest;
 use ThemeAtelier\Eventful\Admin\Eventful_Duplicator;
 use ThemeAtelier\Eventful\Admin\Helpers\ReviewNotice;
 use ThemeAtelier\Eventful\Admin\HelpPage\Help;
@@ -52,6 +53,8 @@ class Admin
         $this->version = $version;
 
         add_action('admin_menu', array($this, 'eventful_support_submenu'));
+        // This app has Eventful Core's calendar screens (core/admin-src, D-53).
+        add_filter('eventful_admin_calendar_screens', '__return_true');
         // The React admin: its own top-level menu, the redirects that keep
         // every old bookmark working, the asset loader and the REST
         // controllers that feed it. Mirrors Eventful Pro exactly.
@@ -62,13 +65,23 @@ class Admin
         new SettingsRest();
         new LayoutsRest();
         new ToolsRest();
+        new SignupRest();
         add_action('init', array($this, 'register_eventful_post_type'));
         add_action('admin_enqueue_scripts', array($this, 'admin_scripts'));
         add_action('after_setup_theme', array($this, 'initialize_metabox_configs'));
         new ReviewNotice();
+        // Pro's Standalone settings, shown locked (D-81, D-82).
+        Pro_Locks::init();
         Help::instance();
-        new DBUpdates();
-        new Preview();
+        // Schema/data updates and the layout preview need an event source
+        // (TEC loaded, or Standalone). Without one, the admin still loads —
+        // layouts, settings, Tools, compatibility scan — but changes nothing.
+        if (\ThemeAtelier\EventfulCore\Events::is_ready()) {
+            new DBUpdates();
+        }
+        if (\ThemeAtelier\EventfulCore\Events::is_ready()) {
+            new Preview();
+        }
         new Eventful_Duplicator();
         if (! defined('THEMEATELIER_OFFER_BANNER_LOADED')) {
             define('THEMEATELIER_OFFER_BANNER_LOADED', true);
@@ -298,19 +311,24 @@ class Admin
         // menu by reusing the parent slug.
         add_submenu_page(
             Assets::PAGE_SLUG,
-            esc_html__('All Layouts', 'eventful'),
-            esc_html__('All Layouts', 'eventful'),
+            esc_html__('Events Layout', 'eventful'),
+            esc_html__('Events Layout', 'eventful'),
             $capability,
             Assets::PAGE_SLUG,
             array($this, 'render_react_app')
         );
 
+        // The calendar items: in Standalone Events, Event Categories, Event Tags,
+        // Venues, Organizers (and the items Eventful Pro adds); Migration is
+        // moved before Get Help by Eventful Core when it shows. Events Layout is moved after them
+        // below. Same order as the app's top bar.
+        \ThemeAtelier\EventfulCore\Standalone\Admin\Mode_Page::add_submenu(Assets::PAGE_SLUG);
+
+        // "Add New Layout" lives on the layouts screen (its Add New button), and
+        // Replace Layout is a section of Settings, so neither has an item here.
         $routes = array(
-            'views/new'      => esc_html__('Add New Layout', 'eventful'),
-            'replace-layout' => esc_html__('Replace Layout', 'eventful'),
-            'settings'       => esc_html__('Settings', 'eventful'),
-            'tools'          => esc_html__('Tools', 'eventful'),
-            'help'           => esc_html__('Get Help', 'eventful'),
+            'settings' => esc_html__('Settings', 'eventful'),
+            'tools'    => esc_html__('Tools', 'eventful'),
         );
 
         foreach ($routes as $route => $title) {
@@ -323,6 +341,45 @@ class Admin
                 array($this, 'render_react_app')
             );
         }
+
+        // Get Help is always the last item.
+        add_submenu_page(
+            Assets::PAGE_SLUG,
+            esc_html__('Get Help', 'eventful'),
+            esc_html__('Get Help', 'eventful'),
+            $capability,
+            Assets::PAGE_SLUG . '#/help',
+            array($this, 'render_react_app')
+        );
+
+        self::move_layouts_item();
+    }
+
+    /**
+     * Put Events Layout after the calendar items, right before Settings.
+     *
+     * It is registered first because it reuses the parent slug (so WordPress
+     * adds no duplicate "Eventful" item). WordPress links the top-level menu
+     * to the first item, so "Eventful" opens Events in Standalone mode.
+     *
+     * @return void
+     */
+    private static function move_layouts_item()
+    {
+        global $submenu;
+        if (empty($submenu[Assets::PAGE_SLUG]) || !is_array($submenu[Assets::PAGE_SLUG])) {
+            return;
+        }
+        $items  = array_values($submenu[Assets::PAGE_SLUG]);
+        $slugs  = array_column($items, 2);
+        $from   = array_search(Assets::PAGE_SLUG, $slugs, true);
+        $before = array_search(Assets::PAGE_SLUG . '#/settings', $slugs, true);
+        if (false === $from || false === $before || $before <= $from + 1) {
+            return;
+        }
+        $layouts = array_splice($items, $from, 1);
+        array_splice($items, $before - 1, 0, $layouts);
+        $submenu[Assets::PAGE_SLUG] = $items; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- reordering the plugin's own submenu.
     }
     public function render_react_app()
     {

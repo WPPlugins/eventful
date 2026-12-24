@@ -2,6 +2,9 @@
 
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
+
+use ThemeAtelier\EventfulCore\Ids;
+use ThemeAtelier\EventfulCore\Events;
 use TEC\Events_Pro\Custom_Tables\V1\Models\Series_Relationship;
 if (!defined('ABSPATH')) {
 	die;
@@ -303,7 +306,7 @@ class EventfulFunctions
 					if (strpos($terms, ',') !== false) {
 						$terms = explode(',', $terms);
 					}
-					if (in_array($taxonomy, ['tribe_events_cat', 'post_tag'])) {
+					if (in_array($taxonomy, [Ids::CATEGORY(), Ids::TAG()])) {
 
 
 						if ($taxonomy && $terms) {
@@ -395,7 +398,7 @@ class EventfulFunctions
 			return $count_cache[$cache_key];
 		}
 
-		$events                  = tribe_get_events($args);
+		$events                  = Events::query($args);
 		$count                   = is_array($events) ? count($events) : 0;
 		$count_cache[$cache_key] = $count;
 
@@ -541,9 +544,9 @@ class EventfulFunctions
 						echo wp_kses_post($event_meta_separator);
 					}
 					$meta_venue_settings = isset($each_meta['meta_venue_settings']) ? $each_meta['meta_venue_settings'] : "";
-					$google_map_link = tribe_get_map_link($event->ID); // Google Map Link
+					$google_map_link = Events::map_link($event->ID); // Google Map Link
 
-					if (tribe_get_venue($event->ID, true)) {
+					if (Events::venue($event->ID, true)) {
 						if ($meta_venue_settings) {
 							echo wp_kses_post($meta_tag_start);
 							echo wp_kses($meta_icon, $allowed_html);
@@ -557,25 +560,25 @@ class EventfulFunctions
 								switch ($venue_setting) {
 
 									case 'venue_name':
-										$venue_name = tribe_get_venue($event->ID); // Venue name
+										$venue_name = Events::venue($event->ID); // Venue name
 										break;
 									case 'address':
-										$venue_address = tribe_get_address($event->ID); // Address
+										$venue_address = Events::address($event->ID); // Address
 										break;
 									case 'city':
-										$venue_city = tribe_get_city($event->ID); // City
+										$venue_city = Events::city($event->ID); // City
 										break;
 									case 'country':
-										$venue_country = tribe_get_country($event->ID); // Country
+										$venue_country = Events::country($event->ID); // Country
 										break;
 									case 'state':
-										$venue_state = tribe_get_stateprovince($event->ID); // State
+										$venue_state = Events::state_province($event->ID); // State
 										break;
 									case 'postal_code':
-										$venue_zip = tribe_get_zip($event->ID); // ZIP/Postal Code
+										$venue_zip = Events::zip($event->ID); // ZIP/Postal Code
 										break;
 									case 'phone':
-										$phone = tribe_get_phone($event->ID, true);
+										$phone = Events::phone($event->ID, true);
 
 										if ($phone) {
 											echo '<span>' . esc_html($phone) . '</span>';
@@ -584,7 +587,7 @@ class EventfulFunctions
 								}
 							}
 
-							$venue_link = tribe_get_venue_link($event->ID);
+							$venue_link = Events::venue_link($event->ID);
 
 							// Make venue name a clickable link
 							if (!empty($venue_name) && !empty($venue_link)) {
@@ -608,21 +611,21 @@ class EventfulFunctions
 					if (0 < $i) {
 						echo wp_kses_post($event_meta_separator);
 					}
-					if (tribe_get_organizer($event->ID, true)) {
+					if (Events::organizer($event->ID, true)) {
 						echo wp_kses_post($meta_tag_start);
 						echo wp_kses($meta_icon, $allowed_html);
 ?>
-						<a href="<?php echo esc_url(tribe_get_organizer_website_url($event->ID)); ?>"><?php echo esc_html(tribe_get_organizer($event->ID, true));  ?></a>
+						<a href="<?php echo esc_url(Events::organizer_website_url($event->ID)); ?>"><?php echo esc_html(Events::organizer($event->ID, true));  ?></a>
 					<?php
 						echo wp_kses_post($meta_tag_end);
 					}
 					break;
 				case 'price':
-					if (tribe_get_cost($event->ID)) {
+					if (Events::cost($event->ID)) {
 						echo wp_kses_post($meta_tag_start);
 						echo wp_kses($meta_icon, $allowed_html);
 					?>
-						<span><?php echo esc_html(tribe_get_cost($event->ID, true)) ?></span>
+						<span><?php echo esc_html(Events::cost($event->ID, true)) ?></span>
 					<?php
 						echo wp_kses_post($meta_tag_end);
 					}
@@ -634,21 +637,21 @@ class EventfulFunctions
 					echo wp_kses_post($meta_tag_start);
 					if ('start_date' === $event_date_style) {
 						if ('custom' === $meta_date_format) {
-							$event_date = tribe_get_start_date($event->ID, false, $custom_date_format);
+							$event_date = Events::start_date($event->ID, false, $custom_date_format);
 						} else {
-							$event_date = tribe_get_start_date($event->ID, false, $meta_date_format);
+							$event_date = Events::start_date($event->ID, false, $meta_date_format);
 						}
 					} elseif ('end_date' === $event_date_style) {
 						if ('custom' === $meta_date_format) {
-							$event_date = tribe_get_end_date($event->ID, false, $custom_date_format);
+							$event_date = Events::end_date($event->ID, false, $custom_date_format);
 						} else {
-							$event_date = tribe_get_end_date($event->ID, false, $meta_date_format);
+							$event_date = Events::end_date($event->ID, false, $meta_date_format);
 						}
 					} else {
 						if ('custom' === $meta_date_format) {
-							$event_date = tribe_get_start_date($event->ID, true, $custom_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $custom_date_format);
+							$event_date = Events::start_date($event->ID, true, $custom_date_format) . ' - ' . Events::end_date($event->ID, true, $custom_date_format);
 						} else {
-							$event_date = tribe_get_start_date($event->ID, true, $meta_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $meta_date_format);
+							$event_date = Events::start_date($event->ID, true, $meta_date_format) . ' - ' . Events::end_date($event->ID, true, $meta_date_format);
 						}
 					}
 					echo wp_kses($meta_icon, $allowed_html); ?>
@@ -866,6 +869,26 @@ class EventfulFunctions
 	 * @since 4.0.0
 	 * @return array
 	 */
+	/**
+	 * Read-more button text with the event title for screen readers: "Read More" on screen,
+	 * "Read More about Global Trade Expo" to assistive tech (WCAG 2.4.4/2.4.9, and search
+	 * engines that flag a page full of identical "Read More" links).
+	 *
+	 * @param string           $label The button label (already chosen from the settings).
+	 * @param WP_Post|int|null $event The event.
+	 * @return string Escaped HTML.
+	 */
+	public static function read_more_text($label, $event = null)
+	{
+		$html  = esc_html($label);
+		$title = $event ? wp_strip_all_tags(get_the_title($event)) : '';
+		if ('' !== $title) {
+			/* translators: %s: event title. */
+			$html .= '<span class="eventful-sr-only"> ' . esc_html(sprintf(__('about %s', 'eventful'), $title)) . '</span>';
+		}
+		return $html;
+	}
+
 	public static function eventful_filter_bar_allowed_tags()
 	{
 		return array(
@@ -904,7 +927,17 @@ class EventfulFunctions
 	public static function eventful_resize($url, $width = null, $height = null, $crop = null, $single = true, $upscale = false)
 	{
 		$eventful_resize = EventfulImageResizer::getInstance();
-		return $eventful_resize->process($url, $width, $height, $crop, $single, $upscale);
+		$resized         = $eventful_resize->process($url, $width, $height, $crop, $single, $upscale);
+
+		// The resizer only works on files it can find under wp-content/uploads. Hosts that
+		// rewrite attachment URLs to a CDN on the frontend (WordPress.com, Jetpack Site
+		// Accelerator / Photon) fail that check, and the false return printed as src="".
+		// Admin requests aren't rewritten, which is why the layout preview still worked.
+		// Fall back to the original image so the thumbnail always renders.
+		if (false === $resized && $single) {
+			return $url;
+		}
+		return $resized;
 	}
 
 	public static function is_the_events_calendar_installed()
@@ -942,7 +975,7 @@ class EventfulFunctions
 		// Base icon markup
 		$icon = '';
 		if ($type === 'taxonomy') {
-			if ($taxonomy === 'tribe_events_cat') {
+			if ($taxonomy === Ids::CATEGORY()) {
 				$icon = '<i class="icofont-ui-folder"></i>';
 			} else {
 				$icon = '<i class="icofont-tags"></i>';
@@ -985,21 +1018,21 @@ class EventfulFunctions
 
 				if ('start_date' === $event_date_style) {
 					if ('custom' === $meta_date_format) {
-						$event_date = tribe_get_start_date($event->ID, false, $custom_date_format);
+						$event_date = Events::start_date($event->ID, false, $custom_date_format);
 					} else {
-						$event_date = tribe_get_start_date($event->ID, false, $meta_date_format);
+						$event_date = Events::start_date($event->ID, false, $meta_date_format);
 					}
 				} elseif ('end_date' === $event_date_style) {
 					if ('custom' === $meta_date_format) {
-						$event_date = tribe_get_end_date($event->ID, false, $custom_date_format);
+						$event_date = Events::end_date($event->ID, false, $custom_date_format);
 					} else {
-						$event_date = tribe_get_end_date($event->ID, false, $meta_date_format);
+						$event_date = Events::end_date($event->ID, false, $meta_date_format);
 					}
 				} else {
 					if ('custom' === $meta_date_format) {
-						$event_date = tribe_get_start_date($event->ID, true, $custom_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $custom_date_format);
+						$event_date = self::thumb_date_range($event->ID, $custom_date_format);
 					} else {
-						$event_date = tribe_get_start_date($event->ID, true, $meta_date_format) . ' - ' . tribe_get_end_date($event->ID, true, $meta_date_format);
+						$event_date = self::thumb_date_range($event->ID, $meta_date_format);
 					}
 				}
 
@@ -1007,8 +1040,8 @@ class EventfulFunctions
 	            <span class="date">' . esc_html($event_date) . '</span></span>
 	        ';
 			} else {
-				$day = tribe_get_start_date($event->ID, false, 'd');
-				$month = tribe_get_start_date($event->ID, false, 'M');
+				$day = Events::start_date($event->ID, false, 'd');
+				$month = Events::start_date($event->ID, false, 'M');
 
 				$content = '<span class="meta_wrapper">
 				<span class="day">' . esc_html($day) . '</span><br>
@@ -1016,25 +1049,27 @@ class EventfulFunctions
 				</span>';
 			}
 		} elseif ($type === 'venue') {
-			$venue_id   = tribe_get_venue_id($event->ID);
-			$venue_url  = get_permalink($venue_id);
+			$venue_id   = Events::venue_id($event->ID);
+			// Venue pages exist only with Events Calendar Pro; link only to a real page.
+			$venue_url  = is_post_type_viewable(Ids::VENUE()) ? get_permalink($venue_id) : '';
 			$venue_name = get_the_title($venue_id);
-			$content = '<a href="' . esc_url($venue_url) . '"><span class="meta_wrapper">' . $icon . '' . esc_html($venue_name) . '</span></a>';
+			$inner      = '<span class="meta_wrapper">' . $icon . '' . esc_html($venue_name) . '</span>';
+			$content    = $venue_url ? '<a href="' . esc_url($venue_url) . '">' . $inner . '</a>' : $inner;
 		} elseif ($type === 'organizer') {
-			$organizer   = tribe_get_organizer($event->ID, true);
-			$organizer_web_url   = tribe_get_organizer_website_url($event->ID);
-			$content = '<a href="' . esc_url($organizer_web_url) . '"><span class="meta_wrapper">' . $icon . '' . esc_html($organizer) . '</span></a>';
+			$organizer   = Events::organizer($event->ID, true);
+			$organizer_web_url   = Events::organizer_website_url($event->ID);
+			// No website: plain text instead of a link to the current page.
+			$inner   = '<span class="meta_wrapper">' . $icon . '' . esc_html($organizer) . '</span>';
+			$content = $organizer_web_url ? '<a href="' . esc_url($organizer_web_url) . '">' . $inner . '</a>' : $inner;
 		} elseif ($type === 'social_media') {
-			$permalink = esc_url(get_permalink($event));
-			$title     = esc_attr(get_the_title($event));
 			$content = '<div class="social_media_wrapper">
 							<div class="meta_wrapper">' . $icon . '</div>
 							<ul class="social_media">
-								<li><a href="https://www.facebook.com/sharer/sharer.php?u=' . $permalink . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Facebook', 'eventful') . '" onclick="window.open(this.href, \'facebook-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-facebook"></i></a></li>
-								<li> <a href="https://twitter.com/share?url=' . $permalink . '&text=' . $title . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Twitter', 'eventful') . '" onclick="window.open(this.href, \'twitter-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-twitter"></i> </a></li>
-								<li><a href="https://www.linkedin.com/shareArticle?mini=true&url=' . $permalink . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('LinkedIn', 'eventful') . '" onclick="window.open(this.href, \'linkedin-share\', \'width=550,height=400,left=\'+(screen.availWidth/2-275)+\',top=\'+(screen.availHeight/2-200)); return false;"><i class="icofont-linkedin"></i></a></li>
-								<li><a href="mailto:?subject=' . rawurlencode($title) . '&body=' . rawurlencode($permalink) . '" title="' . esc_attr__('Email', 'eventful') . '"><i class="icofont-envelope"></i></a></li>
-								<li><a href="https://api.whatsapp.com/send?text=' . rawurlencode($title . ' ' . $permalink) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('WhatsApp', 'eventful') . '" onclick="window.open(this.href, \'whatsapp-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"><i class="icofont-whatsapp"></i></a></li>
+								<li><a href="' . esc_url(self::share_url('facebook', $event)) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Facebook', 'eventful') . '" onclick="window.open(this.href, \'facebook-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-facebook"></i></a></li>
+								<li> <a href="' . esc_url(self::share_url('twitter', $event)) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('Twitter', 'eventful') . '" onclick="window.open(this.href, \'twitter-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"> <i class="icofont-twitter"></i> </a></li>
+								<li><a href="' . esc_url(self::share_url('linkedin', $event)) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('LinkedIn', 'eventful') . '" onclick="window.open(this.href, \'linkedin-share\', \'width=550,height=400,left=\'+(screen.availWidth/2-275)+\',top=\'+(screen.availHeight/2-200)); return false;"><i class="icofont-linkedin"></i></a></li>
+								<li><a href="' . esc_url(self::share_url('email', $event)) . '" title="' . esc_attr__('Email', 'eventful') . '"><i class="icofont-envelope"></i></a></li>
+								<li><a href="' . esc_url(self::share_url('whatsapp', $event)) . '" target="_blank" rel="nofollow noopener" title="' . esc_attr__('WhatsApp', 'eventful') . '" onclick="window.open(this.href, \'whatsapp-share\', \'width=450,height=300,left=\'+(screen.availWidth/2-225)+\',top=\'+(screen.availHeight/2-150)); return false;"><i class="icofont-whatsapp"></i></a></li>
 							</ul>
 						</div>';
 		}
@@ -1050,7 +1085,7 @@ class EventfulFunctions
 
 	public static function category($event, $all = false)
 	{
-		$terms = get_the_terms($event->ID, 'tribe_events_cat');
+		$terms = get_the_terms($event->ID, Ids::CATEGORY());
 
 		if (!empty($terms) && !is_wp_error($terms)) {
 
@@ -1078,15 +1113,15 @@ class EventfulFunctions
 	}
 	public static function date($event)
 	{
-		$event_start_date = tribe_get_start_date($event->ID, false, 'g:i a');
-		$event_end_date = tribe_get_end_date($event->ID, false, 'g:i a');
+		$event_start_date = Events::start_date($event->ID, false, 'g:i a');
+		$event_end_date = Events::end_date($event->ID, false, 'g:i a');
 		echo '<span class="event_date"><i class="icofont-clock-time"></i>' . esc_html($event_start_date) . ' - ' . esc_html($event_end_date) . '</span>';
 	}
 
 	public static function eventful_tribe_tickets_buy_button($event_id, $echo = true)
 	{
 		// get an array for ticket and rsvp counts
-		$types = \Tribe__Tickets__Tickets::get_ticket_counts($event_id);
+		$types = Events::ticket_counts($event_id);
 		// if no rsvp or tickets return
 		if (! $types) {
 			return null;
@@ -1121,7 +1156,7 @@ class EventfulFunctions
 				$stock_html = '';
 
 				if ($stock) {
-					$threshold = \Tribe__Settings_Manager::get_option('ticket-display-tickets-left-threshold', 0);
+					$threshold = Events::tickets_option('ticket-display-tickets-left-threshold', 0);
 
 					/**
 					 * Overwrites the threshold to display "# tickets left".
@@ -1190,6 +1225,99 @@ class EventfulFunctions
 		return $html;
 	}
 
+	/**
+	 * Where an event stands right now, for the pre-made templates that show it.
+	 *
+	 * Compared on calendar days in the site's timezone, so an event at 9am
+	 * tomorrow reads "Tomorrow" at 11pm tonight rather than "In 0 days".
+	 *
+	 * @param \WP_Post|int $event The event.
+	 * @return array{key:string,label:string,days:int} `key` is one of ended, live,
+	 *         today, tomorrow or upcoming; `days` counts the calendar days until
+	 *         the start (0 for today, live and ended).
+	 */
+	public static function event_status($event)
+	{
+		$event_id = is_object($event) ? (int) $event->ID : (int) $event;
+		$timezone = wp_timezone();
+		$now      = new \DateTimeImmutable('now', $timezone);
+		$start    = self::event_moment($event_id, 'Start', $timezone);
+		$end      = self::event_moment($event_id, 'End', $timezone);
+		$end      = $end ? $end : $start;
+
+		$status = array('key' => 'upcoming', 'label' => '', 'days' => 0);
+
+		if (!$start) {
+			$status['label'] = esc_html__('Upcoming', 'eventful');
+		} elseif ($end < $now) {
+			$status['key']   = 'ended';
+			$status['label'] = esc_html__('Ended', 'eventful');
+		} elseif ($start <= $now) {
+			$status['key']   = 'live';
+			$status['label'] = esc_html__('Happening Now', 'eventful');
+		} else {
+			$days = (int) $now->setTime(0, 0)->diff($start->setTime(0, 0))->format('%a');
+			$status['days'] = $days;
+			if (0 === $days) {
+				$status['key']   = 'today';
+				$status['label'] = esc_html__('Today', 'eventful');
+			} elseif (1 === $days) {
+				$status['key']   = 'tomorrow';
+				$status['label'] = esc_html__('Tomorrow', 'eventful');
+			} else {
+				/* translators: %d: number of days until the event starts. */
+				$status['label'] = sprintf(esc_html(_n('In %d day', 'In %d days', $days, 'eventful')), $days);
+			}
+		}
+
+		return apply_filters('eventful_event_status', $status, $event_id);
+	}
+
+	/**
+	 * An event's start and end as Unix timestamps, for countdowns.
+	 *
+	 * @param \WP_Post|int $event The event.
+	 * @return array{start:int,end:int} 0 when a date is missing; end falls back to start.
+	 */
+	public static function event_timestamps($event)
+	{
+		$event_id = is_object($event) ? (int) $event->ID : (int) $event;
+		$timezone = wp_timezone();
+		$start    = self::event_moment($event_id, 'Start', $timezone);
+		$end      = self::event_moment($event_id, 'End', $timezone);
+		$start_ts = $start ? $start->getTimestamp() : 0;
+		$end_ts   = $end ? $end->getTimestamp() : $start_ts;
+		return array('start' => $start_ts, 'end' => max($start_ts, $end_ts));
+	}
+
+	/**
+	 * An event's start or end as a date in the given timezone.
+	 *
+	 * The Events Calendar stores both a UTC and a local copy; UTC is preferred
+	 * because it is unambiguous, the local copy covers events saved without it.
+	 *
+	 * @param int           $event_id The event ID.
+	 * @param string        $which    'Start' or 'End'.
+	 * @param \DateTimeZone $timezone The timezone to return the date in.
+	 * @return \DateTimeImmutable|null
+	 */
+	protected static function event_moment($event_id, $which, $timezone)
+	{
+		try {
+			$utc = get_post_meta($event_id, 'Start' === $which ? Ids::META_START_UTC() : Ids::META_END_UTC(), true);
+			if (!empty($utc)) {
+				return (new \DateTimeImmutable($utc, new \DateTimeZone('UTC')))->setTimezone($timezone);
+			}
+			$local = get_post_meta($event_id, 'Start' === $which ? Ids::META_START() : Ids::META_END(), true);
+			if (!empty($local)) {
+				return new \DateTimeImmutable($local, $timezone);
+			}
+		} catch (\Exception $e) {
+			return null;
+		}
+		return null;
+	}
+
 	public static function event_price_content($event_price, $event_id)
 	{
 		if (empty($event_price)) {
@@ -1199,7 +1327,7 @@ class EventfulFunctions
 		$price_html  = '<span class="event_price">';
 		$price_html .= '<span><i class="icofont-air-ticket"></i>' . esc_html($event_price) . '</span>';
 
-		if (class_exists('Tribe__Tickets__Main')) {
+		if (Events::supports('tickets')) {
 			$price_html .= '<span class="ect-ticket-info">';
 			$price_html .= EventfulFunctions::eventful_tribe_tickets_buy_button($event_id, false);
 			$price_html .= '</span>';
@@ -1208,5 +1336,177 @@ class EventfulFunctions
 		$price_html .= '</span>';
 
 		return $price_html;
+	}
+
+    /**
+     * Venue line and map link for the pre-made templates.
+     *
+     * Pre-made templates used to print tribe_get_venue_details() (name plus the full
+     * address) and always add "+ Google Map", ignoring the layout's Meta Fields → Venue
+     * settings. They now follow the same settings as the custom templates: the venue
+     * fields chosen there (venue name, address, city, state, country, postal code, phone)
+     * and the "Show Map Link" switch (on unless it was saved as off, as its default is on).
+     * A layout without a Venue meta field keeps the previous output.
+     *
+     * @param \WP_Post|object $event   The event.
+     * @param array            $options The layout's view options.
+     * @return array{details:string,map_link:string} details is HTML (the venue name is linked).
+     */
+    public static function premade_venue($event, $options)
+    {
+        $groups = isset($options['event_content_sorter']['eventful_event_meta']['eventful_event_fildes_group']) ? (array) $options['event_content_sorter']['eventful_event_meta']['eventful_event_fildes_group'] : array();
+        $venue  = null;
+        foreach ($groups as $group) {
+            if (is_array($group) && isset($group['select_event_fildes']) && 'venue' === $group['select_event_fildes']) {
+                $venue = $group;
+                break;
+            }
+        }
+
+        if (null === $venue || empty($venue['meta_venue_settings'])) {
+            $details = Events::venue_details($event->ID);
+            return array(
+                'details'  => (is_array($details) && array_key_exists('linked_name', $details)) ? implode(',', $details) : '',
+                'map_link' => (string) Events::map_link($event->ID),
+            );
+        }
+
+        if (!Events::venue($event->ID, true)) {
+            return array('details' => '', 'map_link' => '');
+        }
+
+        $parts = array();
+        foreach ((array) $venue['meta_venue_settings'] as $setting) {
+            switch ($setting) {
+                case 'venue_name':
+                    $link    = Events::venue_link($event->ID);
+                    $parts[] = $link ? $link : esc_html(Events::venue($event->ID));
+                    break;
+                case 'address':
+                    $parts[] = esc_html(Events::address($event->ID));
+                    break;
+                case 'city':
+                    $parts[] = esc_html(Events::city($event->ID));
+                    break;
+                case 'state':
+                    $parts[] = esc_html(Events::state_province($event->ID));
+                    break;
+                case 'country':
+                    $parts[] = esc_html(Events::country($event->ID));
+                    break;
+                case 'postal_code':
+                    $parts[] = esc_html(Events::zip($event->ID));
+                    break;
+                case 'phone':
+                    $parts[] = esc_html(Events::phone($event->ID, true));
+                    break;
+            }
+        }
+
+        $show_map = array_key_exists('meta_venue_map_link', $venue) ? !empty($venue['meta_venue_map_link']) : true;
+
+        return array(
+            'details'  => implode(', ', array_filter(array_map('trim', $parts))),
+            'map_link' => $show_map ? (string) Events::map_link($event->ID) : '',
+        );
+    }
+
+	/**
+	 * Share link for one service, with the event's URL and title encoded as query values (PLUGIN-ISSUES #24,
+	 * 2026-11-30). The old links put the raw title into the URL and into window.open() strings, so a title with a
+	 * space, "&", "#" or an apostrophe broke the link or the popup; VK opened an empty form and Digg had a stray "%".
+	 * Returns an unescaped URL: escape it with esc_url() where it is printed.
+	 */
+	public static function share_url($service, $event)
+	{
+		$url   = rawurlencode((string) get_permalink($event));
+		$title = rawurlencode(wp_strip_all_tags(html_entity_decode((string) get_the_title($event), ENT_QUOTES, 'UTF-8')));
+		switch ($service) {
+			case 'facebook':
+				return 'https://www.facebook.com/sharer/sharer.php?u=' . $url;
+			case 'twitter':
+				return 'https://twitter.com/intent/tweet?url=' . $url . '&text=' . $title;
+			case 'linkedIn':
+			case 'linkedin':
+				return 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url;
+			case 'pinterest':
+				$image = (string) get_the_post_thumbnail_url($event, 'large');
+				return 'https://pinterest.com/pin/create/button/?url=' . $url . '&description=' . $title . ('' !== $image ? '&media=' . rawurlencode($image) : '');
+			case 'email':
+				return 'mailto:?subject=' . $title . '&body=' . $url;
+			case 'instagram':
+				return 'https://instagram.com/?url=' . $url . '&text=' . $title;
+			case 'whatsapp':
+				return 'https://api.whatsapp.com/send?text=' . $title . '%20' . $url;
+			case 'reddit':
+				return 'https://reddit.com/submit?url=' . $url . '&title=' . $title;
+			case 'tumblr':
+				return 'https://www.tumblr.com/widgets/share/tool?canonicalUrl=' . $url . '&title=' . $title;
+			case 'digg':
+				return 'https://digg.com/submit?url=' . $url . '&title=' . $title;
+			case 'vk':
+				return 'https://vk.com/share.php?url=' . $url . '&title=' . $title;
+			case 'xing':
+				return 'https://www.xing.com/spi/shares/new?url=' . $url;
+			case 'pocket':
+				return 'https://getpocket.com/edit?url=' . $url;
+		}
+		return '';
+	}
+
+	/**
+	 * A carousel's columns before Swiper starts (PLUGIN-ISSUES #25, 2026-11-30). Swiper sizes the slides only when
+	 * its script runs; until then every slide is 100% wide, so a two- or three-column carousel first showed one big
+	 * card and then jumped (a layout shift). This prints a small style block that gives the slides their real width,
+	 * at the layout's own breakpoints, while the carousel is not yet .swiper-initialized. Standard one-row carousels
+	 * only: ticker, center and multi-row ones lay out differently. Returns '' when it does not apply.
+	 */
+	public static function carousel_pre_size_style($element_id, $mode, $is_center, $rows, $cols, $breakpoints, $gap)
+	{
+		if ('standard' !== $mode || $is_center) {
+			return '';
+		}
+		foreach ((array) $rows as $row) {
+			if ((int) $row > 1) {
+				return '';
+			}
+		}
+		$gap = max(0, (int) $gap);
+		$sel = '#' . preg_replace('/[^A-Za-z0-9_-]/', '', (string) $element_id) . ':not(.swiper-initialized)';
+		$width = function ($n) use ($gap) {
+			$n = max(1, min(8, (int) $n));
+			return 'flex:0 0 calc((100% - ' . (($n - 1) * $gap) . 'px) / ' . $n . ')';
+		};
+		$css  = $sel . '{overflow:hidden}' . $sel . '>.swiper-wrapper{display:flex;gap:' . $gap . 'px}';
+		$css .= $sel . '>.swiper-wrapper>.swiper-slide{' . $width($cols['mobile'] ?? 1) . ';width:auto;margin-right:0}';
+		foreach (array('mobile_landscape', 'tablet', 'desktop', 'lg_desktop') as $key) {
+			$min = (int) ($breakpoints[$key] ?? 0);
+			if ($min > 0) {
+				$css .= '@media (min-width:' . $min . 'px){' . $sel . '>.swiper-wrapper>.swiper-slide{' . $width($cols[$key] ?? 1) . '}}';
+			}
+		}
+		return '<style id="eventful-pre-size-' . esc_attr(preg_replace('/[^A-Za-z0-9_-]/', '', (string) $element_id)) . '">' . $css . '</style>';
+	}
+
+	/**
+	 * Start and end of an event for the date bar on the image (pre-made Template Two). A one-day event repeats only the
+	 * end time, as The Events Calendar does ("December 1 @ 6:30 pm - 9:30 pm"); a one-day all-day event shows its date
+	 * once. Before, both ends carried the full date and the bar broke onto two lines on most cards (2026-11-30).
+	 *
+	 * @param int    $event_id    Event ID.
+	 * @param string $date_format Date format, as for tribe_get_start_date().
+	 * @return string
+	 */
+	public static function thumb_date_range($event_id, $date_format)
+	{
+		$start    = Events::start_date($event_id, true, $date_format);
+		$same_day = Events::start_date($event_id, false, 'Y-m-d') === Events::end_date($event_id, false, 'Y-m-d');
+		if ($same_day && Events::is_all_day($event_id)) {
+			return $start;
+		}
+		if ($same_day) {
+			return $start . ' - ' . Events::end_date($event_id, false, Events::time_format());
+		}
+		return $start . ' - ' . Events::end_date($event_id, true, $date_format);
 	}
 }

@@ -150,6 +150,8 @@ class Assets
             // Where a locked control's "Pro" badge points. One place, so the
             // campaign or path can change without touching the React app.
             'proUrl'    => \apply_filters('eventful_pro_upgrade_url', 'https://wpeventful.com/pricing/'),
+            // The one-time "setup tips by email" card.
+            'signup'    => \ThemeAtelier\Eventful\Admin\Rest\SignupRest::config(),
             'canManage' => \current_user_can(EventfulFunctions::eventful_dashboard_capability()),
             // The settings sidebars, fields stripped. Inlined so the settings
             // screens can draw their nav on the first paint instead of holding

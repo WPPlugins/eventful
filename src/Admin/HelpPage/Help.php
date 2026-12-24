@@ -1400,7 +1400,7 @@ Eventful Timeline Layout Tutorial | Create Beautiful Event Timelines</div>
                             </span>
                             <div class="themeatelier-upgrade-to-pro-btn">
                                 <div class="themeatelier-action-btn">
-                                    <a target="_blank" href="http://wpeventful.com/pricing/" class="chat_btn_primary">
+                                    <a target="_blank" href="https://wpeventful.com/pricing/" class="chat_btn_primary">
                                         <?php echo esc_html__('Upgrade to Pro Now!', 'eventful'); ?>
                                     </a>
                                     <span class="themeatelier-small-paragraph">
@@ -1409,8 +1409,8 @@ Eventful Timeline Layout Tutorial | Create Beautiful Event Timelines</div>
                                         echo sprintf(esc_html__('14-Day No-Questions-Asked %s', 'eventful'), '<a target="_blank" href="https://themeatelier.net/refund-policy/">' . esc_html__('Refund Policy', 'eventful') . '</a>'); ?>
                                     </span>
                                 </div>
-                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/features/"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
-                                <a target="_blank" class="chat_btn_secondary" href="http://wpeventful.com/#demo"><?php echo esc_html__('Pro Live Demo', 'eventful'); ?></a>
+                                <a target="_blank" class="chat_btn_secondary" href="https://wpeventful.com/features/"><?php echo esc_html__('See All Features', 'eventful'); ?></a>
+                                <a target="_blank" class="chat_btn_secondary" href="https://wpeventful.com/#demo"><?php echo esc_html__('Pro Live Demo', 'eventful'); ?></a>
                             </div>
                         </div>
                     </div>
@@ -1532,14 +1532,14 @@ Eventful Timeline Layout Tutorial | Create Beautiful Event Timelines</div>
                                 <p>The ultimate WordPress plugin for domain sales, appraisals, auctions, and marketplace management.</p>
                             </a>
 
-                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/greet-bubble/">
+                            <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://greetplayer.com/">
                                 <div class="box_btn">
                                     View Details
                                     <i class="icofont-long-arrow-right"></i>
                                 </div>
                                 <img src="<?php echo esc_url(EVENTFUL_DIR_URL . 'src/Admin/HelpPage/assets/images/greet-logo.png') ?>" alt="logo">
-                                <h4>Greet Bubble - Video Bubble Plugin for WordPress</h4>
-                                <p>Placing a video on websites can increase the sales of your services or products in a significant way. Greet is a professional video bubble plugin for showing a welcome video on your websites in a great and fun way.</p>
+                                <h4>GreetPlayer – Video Player, Video Bubble & Audio Player Plugin</h4>
+                                <p>Video and audio player, floating video bubble and playlists with call-to-action buttons and built-in analytics.</p>
                             </a>
                             <a target="_blank" class="themeatelier-our-plugin-list-box" href="https://themeatelier.net/downloads/eventful-for-elementor/">
                                 <div class="box_btn">

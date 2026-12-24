@@ -2,6 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 /**
@@ -49,7 +50,7 @@ class EventfulFilterPost
 						'attributes' => array(
 							'style' => 'width: 200px;',
 						),
-						'default' => '_EventStartDate',
+						'default' => Ids::META_START(),
 					),
 					array(
 						'id'          => 'eventful_include_only_posts',
@@ -63,7 +64,7 @@ class EventfulFilterPost
 						'chosen'      => true,
 						'multiple'    => true,
 						'query_args'  => array(
-							'post_type' => 'tribe_events',
+							'post_type' => Ids::EVENT(),
 							'posts_per_page' => -1,
 							'cache_results' => false,
 							'no_found_rows' => true,
@@ -87,7 +88,7 @@ class EventfulFilterPost
 								'ajax'        => false,
 								'placeholder' => esc_html__('Choose events to exclude', 'eventful'),
 								'query_args'  => array(
-									'post_type' => 'tribe_events',
+									'post_type' => Ids::EVENT(),
 									'posts_per_page' => -1,
 									'cache_results' => false,
 									'no_found_rows' => true,
@@ -154,11 +155,11 @@ class EventfulFilterPost
 						'options' => array(
 							'id'           		=> esc_html__('ID', 'eventful'),
 							'title'        		=> esc_html__('Title', 'eventful'),
-							'_EventStartDate'   => esc_html__('Event Start Date', 'eventful'),
+							Ids::META_START()   => esc_html__('Event Start Date', 'eventful'),
 							'post_slug'    		=> esc_html__('Event slug', 'eventful'),
 							'rand'         		=> esc_html__('Random', 'eventful'),
 						),
-						'default' => '_EventStartDate',
+						'default' => Ids::META_START(),
 					),
 					array(
 						'id'         => 'filter_order',
@@ -228,7 +229,7 @@ class EventfulFilterPost
 						'subtitle' => esc_html__('Turn on the ways visitors can narrow this listing. Each one you enable adds its own settings below. They work together — enabling two gives visitors both.', 'eventful'),
 						// Each option describes what it does, so the control renders as
 						// rows rather than three bare tickboxes whose labels are the only
-						// clue. Matches Eventful Pro. `event_start_end` keeps its lock:
+						// clue. Matches Eventful Pro. `event_start_end` and `url_parameter` keep their lock:
 						// the schema layer reads the "(Pro)" suffix and marks it, exactly
 						// as it did while the label was the only marker.
 						'options'  => array(
@@ -243,6 +244,14 @@ class EventfulFilterPost
 							'event_start_end' => array(
 								'text' => esc_html__('Event Date & Time (Pro)', 'eventful'),
 								'desc' => esc_html__('Restrict the listing to one date, one year, or a period you choose.', 'eventful'),
+							),
+							'url_parameter'   => array(
+								'text' => esc_html__('Filter by URL Parameter (Pro)', 'eventful'),
+								'desc' => esc_html__('Narrow the listing by a tag or category named in the page URL, e.g. ?state=hawaii, so one layout serves many pages.', 'eventful'),
+							),
+							'current_terms'   => array(
+								'text' => esc_html__("Match Current Page's Terms (Pro)", 'eventful'),
+								'desc' => esc_html__('Show only the events that share the terms of the page the shortcode is on, so one layout in a single-post template fits every post.', 'eventful'),
 							),
 						),
 					),
@@ -350,6 +359,7 @@ class EventfulFilterPost
 													'event_type_time'	=> esc_html__('Event Type (Time-Based) (Pro)', 'eventful'),
 													'event_timeframe'	=> esc_html__('Event Timeframe (Pro)', 'eventful'),
 													'event_month'	=> esc_html__('Event Month (Pro)', 'eventful'),
+													'event_year'	=> esc_html__('Event Year (Pro)', 'eventful'),
 												),
 												'attributes' => array(
 													'style' => 'width: 220px;',
@@ -364,8 +374,8 @@ class EventfulFilterPost
 												'placeholder'   => esc_html__('Select Category(s)', 'eventful'),
 												'options' => 'categories',
 												'query_args'  => array(
-													'post_type' => 'tribe_events',
-													'taxonomy'  => 'tribe_events_cat',
+													'post_type' => Ids::EVENT(),
+													'taxonomy'  => Ids::CATEGORY(),
 													'posts_per_page'  => -1,
 												),
 												'width'    => '300px',
@@ -383,8 +393,8 @@ class EventfulFilterPost
 												'placeholder'   => esc_html__('Select Tag(s)', 'eventful'),
 												'options'  => 'tags',
 												'query_args'  => array(
-													'post_type' => 'tribe_events',
-													'taxonomy'  => 'post_tag',
+													'post_type' => Ids::EVENT(),
+													'taxonomy'  => Ids::TAG(),
 													'posts_per_page'  => -1,
 												),
 												'width'    => '300px',
@@ -550,6 +560,14 @@ class EventfulFilterPost
 											),
 
 										),
+									),
+									array(
+										'id'       => 'timeframe_include_ongoing',
+										'type'     => 'checkbox',
+										'title'    => esc_html__('Include ongoing multi-day events in timeframe filters', 'eventful'),
+										'label'    => esc_html__('Match events that overlap the period', 'eventful'),
+										'desc'     => esc_html__('Event Timeframe, Event Month and Specific Date, Year or Period normally show only events that start within the period. With this on, an event is included when it overlaps the period.', 'eventful'),
+										'pro_only' => true,
 									),
 									array(
 										'id'       => 'filter_option_columns',

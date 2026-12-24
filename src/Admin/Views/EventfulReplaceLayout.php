@@ -18,6 +18,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 
@@ -62,6 +63,11 @@ class EventfulReplaceLayout
 		SchemaRegistry::createSection(
 			$prefix,
 			array(
+				// Declared, as in Eventful Pro: without an id and a title the
+				// Settings rail showed an empty item with no name.
+				'id'     => 'replace_layout',
+				'title'  => esc_html__('Replace Layout', 'eventful'),
+				'icon'   => 'icofont-exchange',
 				'fields' => array_merge(
 					array(
 						array(
@@ -88,7 +94,7 @@ class EventfulReplaceLayout
 						true
 					),
 					self::page_fields(
-						'post_tag',
+						Ids::TAG(),
 						esc_html__('Event Tag Page', 'eventful'),
 						esc_html__('Pages that list the events sharing a single tag.', 'eventful'),
 						true

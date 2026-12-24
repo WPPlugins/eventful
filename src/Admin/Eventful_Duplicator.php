@@ -51,11 +51,11 @@ class Eventful_Duplicator {
 		 */
 		$event_id = isset( $_GET['post'] ) ? absint( $_GET['post'] ) : absint( $_POST['post'] );
 
-		$capability = apply_filters( 'eventful_ui_permission', 'manage_options' );
-		$show_ui    = current_user_can( $capability ) ? true : false;
-
-		if ( ! $show_ui && get_post_type( $event_id ) !== 'eventful' ) {
-			wp_die( esc_html__( 'No shortcode to duplicate has been supplied!', 'eventful' ) );
+		// Only Eventful layouts, and only for a user who may edit the source and
+		// create layouts (both follow the layout post type's capabilities).
+		$layout_type = get_post_type_object( 'eventful' );
+		if ( 'eventful' !== get_post_type( $event_id ) || ! $layout_type || ! current_user_can( 'edit_post', $event_id ) || ! current_user_can( $layout_type->cap->create_posts ) ) {
+			wp_die( esc_html__( 'No shortcode to duplicate has been supplied!', 'eventful' ), '', array( 'response' => 403 ) );
 		}
 		// And all the original shortcode data then.
 		$event = get_post( $event_id );

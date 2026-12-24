@@ -3,17 +3,19 @@ Contributors: ThemeAtelier, faysal61, shshakib2001, tamimaziz
 Donate link: https://wpeventful.com/pricing/
 Tags: events, events grid, the events calendar, event calendar, events timeline
 Requires at least: 5.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Events slider, carousel, grid, list & timeline with filter bar. Eventful is a The Events Calendar addon with Gutenberg block & shortcode support.
+Events calendar with its own event management, plus event slider, carousel, grid, list & timeline layouts. Works with or without The Events Calendar.
 == Description ==
 Eventful is an add-on for [The Events Calendar](https://wordpress.org/plugins/the-events-calendar/) that lets you showcase your events using modern, responsive layouts designed for real-world event websites.
 
-Display events in sliders, carousels, grids, or lists with an optional filter bar, and customize the look to match your website — no coding required.
+**Standalone mode (beta, new in 3.0.0):** Eventful can also run your calendar without The Events Calendar. Standalone mode and the guided move from The Events Calendar are a beta: make a full backup first. The Events Calendar's data is never changed, so you can return to it at any time.
+
+Display events in sliders, carousels, grids, lists, or vertical timelines with an optional filter bar, and customize the look to match your website — no coding required.
 
 Built specifically for The Events Calendar, Eventful works seamlessly with your existing events and categories while giving you flexible display options that look great on all devices. With support for popular page builders like Elementor and Gutenberg, Eventful makes it easy to highlight upcoming events, workshops, conferences, and community activities in a clean, professional, and engaging way.
 
@@ -25,13 +27,15 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 - Shortcode and block support for flexible placement
 - Lightweight and performance-optimized
 
-[youtube https://youtu.be/bkQ3CtPX5hY]
+[youtube https://youtu.be/6XpgNjex9D0]
 
-**👁️[Live Demo](http://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](http://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
+**👁️[Live Demo](https://wpeventful.com/lite-version-demo/) | 📖[Documentation](https://wpeventful.com/docs/) | 🚀[Upgrade to Pro!](https://wpeventful.com/pricing/) | 👩🏼‍💻[Support](https://wordpress.org/support/plugin/eventful/) | 🌟[Rate This Plugin](https://wordpress.org/support/plugin/eventful/reviews/#new-post)**
 
 == Key Features ==
 * **Multiple Layouts** : Create unlimited events sliders, events carousels, events grids, events minimal list, and vertical timeline layouts across your website
 * **Beautiful Event Templates to Start** : 9+ Professionally Pre-designed event templates to setup your event layout quickly.
+* **Minimal List Templates** : 5 ready-made list designs, including a table-style layout with event type (Virtual / In-Person), title, short description, date, time and a Register link.
+* **Live Layout Preview** : preview your layout while editing at desktop, tablet, or mobile width, including unsaved changes.
 * **Responsive columns** : customize how many events appear on desktop, tablet, and mobile
 * Equalize box height for uniform display
 * Set custom margins between events
@@ -47,8 +51,11 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 * **Hide Free Events:** Easily exclude events that don’t have a price set.
 * **Hide Events Without Featured Images:** Automatically hide events missing a thumbnail for a cleaner layout.
 * Ascending / Descending order option
+* Determine upcoming event status by event start date
 * Advanced Shortcode Generator with 300+ visual customization options
 * Effortless shortcode copy-paste for posts, pages, and builders
+* Manage layouts easily: duplicate, bulk actions, trash and restore
+* Export / import layouts and plugin settings to move them between sites
 * Show / Hide elements:
  - Title, image, description, excerpt
  - Venue, organizer, time, date, category
@@ -58,7 +65,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 * Display full content, excerpt with limit, or short content
 * Read More button: custom text, style, and color
 * Content alignment: Left, Center, Right
-* Full typography control: 840+ Google Fonts, font size, spacing, color, and weight
+* Full typography control: 1,400+ Google Fonts, font size, spacing, color, and weight
 * Unlimited color customization for all elements
 * Image control:
  - Set dimensions (width/height)
@@ -73,7 +80,6 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
  - Touch swipe and mouse drag control
 * 1 arrow style and 3 position options
 * Pagination color, speed, and style options
-* Events Schema SEO Support
 * Global color scheme options for easier branding customization.
 * Events Showcase and Filter bar Block for Gutenberg editor
 * Events Showcase and Filter bar Block Elementor Widget
@@ -81,6 +87,7 @@ Built specifically for The Events Calendar, Eventful works seamlessly with your 
 * Multilingual ready: WPML, Polylang
 * RTL support
 * Multisite compatible
+* Works on WordPress.com and with Jetpack Site Accelerator
 * Accessibility-ready
 * SEO optimized and speed-friendly
 * Supports all major browsers: Chrome, Firefox, Safari, Edge
@@ -111,13 +118,11 @@ Whether you're running a nonprofit, school, church, conference, or local communi
 * **[Events Popup](https://wpeventful.com/event-details-in-popup/)**
 
 ## External services
-Eventful uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
+Eventful works without any outside account or service. It connects to the services below only in the cases described.
 
-Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users.
-
-Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
-
-Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
+* **Google Fonts** (fonts.googleapis.com): if you choose a Google font in a layout, visitors' browsers load that font from Google. No font is loaded if you keep the default. [Google privacy policy](https://policies.google.com/privacy)
+* **WordPress.org Plugin API** (api.wordpress.org): the Help page loads the list of recommended ThemeAtelier plugins. Only the request for the list is sent. [WordPress.org privacy policy](https://wordpress.org/about/privacy/)
+* **wpeventful.com** (our own site): only if you enter your email address in the "Get Eventful setup tips by email" card and click the button. Your server then sends that address, and nothing else about you or your site, so we can email you setup tips, news and offers. You can unsubscribe in every email. If you close the card, nothing is sent and it does not come back. [Terms](https://themeatelier.net/terms-conditions/), [privacy policy](https://themeatelier.net/privacy-policy/)
 
 == OTHER AMAZING PRODUCTS FROM ThemeAtelier ==
 
@@ -129,9 +134,9 @@ Learn more about how [Appsero collects and uses this data](https://appsero.com/p
 
 ➡️ **[Eventful for Elementor – Events Showcase For The Events Calendar and Elementor](https://wordpress.org/plugins/eventful-for-elementor/)** -  Seamlessly showcase events from The Events Calendar in Elementor with customizable widgets and dynamic layouts.
 
-➡️ **[Greet – Video Bubble Warm Welcome Plugin](https://wordpress.org/plugins/greet-bubble/)** - Create engaging video welcome bubbles to greet visitors, boost interaction, and make your WordPress site more memorable.
+➡️ **[GreetPlayer – Video Player, Video Bubble & Audio Player Plugin](https://wordpress.org/plugins/greet-bubble/)** – Add personalized video welcome bubbles, embed customizable video and audio players, organize playlists, and capture visitor leads with interactive calls to action.
 
-➡️ **[Better Chat Support for Messenger](https://wordpress.org/plugins/better-chat-support/)** - Add a customizable Messenger chat bubble to your site for instant conversations, smart pre-filled messages, and availability control.
+➡️ **[Better Chat Support](https://wordpress.org/plugins/better-chat-support/)** – Free live chat for WordPress: visitors chat on your site and you reply from an inbox in wp-admin, plus Messenger, WhatsApp and Telegram buttons.
 
 
 == Installation ==
@@ -159,7 +164,7 @@ Yes. Eventful includes **carousel and slider layouts** so you can showcase upcom
 Yes. Eventful includes a minimal **list layout** that allows you to display events in a clean and simple format. This layout is available in the free version and works great for showing upcoming events in an organized list.
 
 = Can visitors filter events by category or tag? =
-Yes. Eventful allows visitors to **filter events by categories, tags, venues, organizers, and dates**, helping users find the events they are interested in quickly.
+Yes. Eventful allows visitors to **filter events by categories and tags**, and to search events by keyword, helping users find the events they are interested in quickly.
 
 = Does Eventful work with Elementor? =
 Yes. Eventful works perfectly with **Elementor**, allowing you to place event showcases anywhere on your page using shortcodes or widgets.
@@ -171,7 +176,7 @@ Yes. Eventful provides **shortcodes** so you can easily display event layouts in
 Yes. Eventful works with the **WordPress Gutenberg editor** and allows you to embed event showcases within block-based layouts.
 
 = Can I show only upcoming events? =
-Yes. Eventful allows you to display **upcoming events, past events, or specific event categories** depending on your configuration.
+Yes. Eventful displays **upcoming events** by default, and you can narrow them further by category, tag, keyword, or specific events.
 
 = Can I customize the event layout design? =
 Yes. Eventful provides multiple customization options including layout styles, colors, event metadata display, and filtering options.
@@ -186,7 +191,7 @@ Yes. Eventful is built following WordPress coding standards and works with most 
 Yes. [Eventful Pro →](https://wpeventful.com/) includes additional layouts, advanced filtering, more customization options, and enhanced event display features. [Compare Free vs Pro →](https://wpeventful.com/free-vs-pro/)
 
 = Where can I get support for Eventful? =
-You can get support through the [WordPress.org support forum](https://wordpress.org/support/plugin/eventful/) for the free version or through our website for [premium support](http://themeatelier.net/create-support-ticket/).
+You can get support through the [WordPress.org support forum](https://wordpress.org/support/plugin/eventful/) for the free version or through our website for [premium support](https://themeatelier.net/create-support-ticket/).
 
 == Screenshots ==
 1. Event calendar plugin with carousel layout and live filter – display and filter events beautifully.
@@ -194,264 +199,116 @@ You can get support through the [WordPress.org support forum](https://wordpress.
 3. Event grid with category filter – organize events by type, tags, and date.
 4. Minimal event list layouts – clean and professional event listing styles with filter support.
 5. Vertical timeline layout for events – display events chronologically with date badges, timeline line color, dot color, and optional month/year separators.
-6. Manage event layouts easily – generate shortcodes for grid, carousel, slider, and list views.
-7. Powerful event filtering options – filter events by category, tags, date, and keywords.
-8. Customize event layout design – control columns, spacing, colors, and card styles.
-9. Drag-and-drop event template builder – customize event title, image, meta, and content layout.
-10. Pre-made event templates – quickly create event listings with ready-made professional designs.
-11. Advanced carousel settings – autoplay, speed control, infinite loop, and responsive behavior.
-12. Customize carousel navigation – control arrows, position, icons, and styling for event sliders.
-13. Flexible pagination options – choose dots or numbers with full color and dynamic pagination control.
-14. Advanced carousel behavior – enable touch swipe, drag support, keyboard navigation, and adaptive height.
-15. Event detail page control – choose link behavior, popup options, and target settings for event pages.
-16. Full typography control – customize fonts, sizes, spacing, and styles for event titles and content.
-17. Customize event colors easily – control buttons, filters, links, and social icon styles.
-18. Import and export layouts – easily migrate event layouts and shortcodes between websites.
+6. All Layouts dashboard – search, copy shortcodes, import/export and manage every event layout in one place.
+7. Pick a layout preset – Carousel, Slider, Grid, Minimal List and Timeline, each with its own styles.
+8. Live preview inside the editor – see your changes on desktop, tablet and mobile before you publish.
+9. Choose which events to show – upcoming events, order, limit, and hide free or image-less events.
+10. Keyword search and filter bar – let visitors search and filter events by category and tag.
+11. Display options – responsive columns, spacing, border, box-shadow, padding and background colors.
+12. Drag-and-drop event elements – reorder and toggle the thumbnail, title, meta, content and social share.
+13. Pre-made event templates – switch to a ready-made design, with thumbnail size and alignment controls.
+14. Carousel controls – slides to scroll, autoplay, speed, pause on hover, infinite loop and lazy load.
+15. Carousel navigation – show, hide or hide arrows on mobile, with position, size, radius and colors.
+16. Carousel pagination – dots with custom colors and dynamic pagination for large carousels.
+17. Detail page settings – open events on their own page or not at all, in the current or a new tab.
+18. Typography – font, size, line height, text transform and text align for every event element.
+19. Global color scheme – set colors for the filter bar, Read More buttons and links across all layouts.
+20. Tools – export and import your layouts and settings to move them between sites.
 
 
 == Changelog ==
-= 2.4.1 - 23 October 2026 =
-* Fix: Fatal error "Call to undefined function tribe_get_events()" when The Events Calendar is missing, inactive or fails to load. Eventful now shows a notice instead.
-* Improvement: The Events Calendar is now declared as a required plugin (WordPress 6.5+).
-* Fix: Duplicate "Eventful" admin menu.
-* Fix: "Undefined array key style" PHP warning on layouts with Box-Shadow enabled.
+= 3.0.3 - 24 December 2026 =
+* Fixed: Choosing a featured image on Add Event or Edit Event did nothing: "Use this image" closed the media library without setting the image. The chosen image now shows in the form and is saved with the event.
+* Improved: The readme's changelog lists recent releases; older ones are in changelog.txt, so WordPress.org shows the whole changelog again.
 
-= 2.4.0 - 14 October 2026 =
-* Added: Calendar layout in the Layout Preset picker, available with Eventful Pro.
-* Improved: The plugin now passes the WordPress.org Plugin Check with no errors. Output is escaped throughout the admin screen and the layout preview, and translations are loaded by WordPress itself, as they are for every plugin hosted on WordPress.org.
-* Improved: The review notice now links to the WordPress.org reviews page without pre-selecting a rating.
-* Tested: WordPress 7.1.3 compatibility.
+= 3.0.2 - 23 December 2026 =
+* New: An optional card in the Eventful admin to get setup tips by email. Nothing is sent unless you sign up, and closing it hides it for good.
 
-= 2.3.0 - 11 September 2026 =
-* Added: A completely rebuilt admin. Layouts, Settings, Replace Layout, Tools and Get Help have been redesigned from the ground up, replacing the options framework the plugin shipped with before. Every setting keeps the name and the value it already had, so existing layouts open with their configuration intact and render exactly as they did.
-* Added: Layout previews now open in a resizable pane inside the editor, at desktop, tablet or mobile width, or in a tab of their own. The preview shows your unsaved edits without publishing them.
-* Added: All Layouts gained bulk actions, and a layout can be duplicated, sent to trash and restored from the list.
-* Added: The icon setting now opens a searchable picker showing every icon the plugin can draw, instead of asking for a class name typed from memory.
-* Improved: Moving between Layouts, Settings, Tools and Get Help no longer reloads the page. Links to the old screens still work and land in the right place.
-* Improved: The header menu now groups All Layouts and Add New Layout under Layouts, with Replace Layout, Settings, Tools and Get Help alongside.
-* Improved: The section you had open is remembered when you come back to a screen.
-* Improved: Filter Type now explains what each option does, and switching one on opens its settings straight away.
-* Improved: Settings that are part of Eventful Pro are marked as such and can no longer be switched on in the free plugin, so a setting never looks like it applied when it did not.
-* Improved: Other plugins' notices no longer appear over the Eventful screens.
-* Improved: The layout editor gives the title field the full width of the screen.
-* Fixed: The layout preview now filters and paginates the way the front end does. The preview ran an older copy of the front-end script, so filter buttons and pagination links inside it did nothing; it is now generated from the front-end script so the two cannot drift apart again.
-* Fixed: Using a filter inside the preview no longer empties the filter bar. The endpoint that redraws it rebuilt it from settings the standalone preview had no way to send, so it came back with no filters in it.
-* Fixed: The icon picker shows its icons again. Its typeface was only being loaded on the old screens, so the picker opened as a grid of empty boxes.
-* Fixed: An empty, unlabelled box no longer appears beneath the layout title.
-* Fixed: Filtering — enabling more than one filter type no longer hides every filter panel, and enabling none no longer shows all of them. The front end reads each type independently, which is now what the settings screen shows.
-* Fixed: Plugin updates now record what they have done correctly. A site with no recorded version was stamped with a fixed version number whether it was a fresh install or an old one, so a new site was told it had migrations to run and an older site skipped the ones below that number. A step that cannot be read no longer advances the version past itself, so an interrupted update resumes instead of skipping.
-* Removed: The Codestar-derived options framework, which nothing renders now that the admin is React. Settings, layouts and their stored values are untouched.
+= 3.0.1 - 23 December 2026 =
+* Fixed: The move from The Events Calendar was blocked on sites that once used Event Tickets, even after Event Tickets was removed, because old tickets or RSVPs were still in the database. Now the move is blocked only while Event Tickets or Event Tickets Plus is active. Tickets left behind without it only give a warning: the events are copied without them, and that data stays unchanged. Tickets in the trash, and tickets on deleted events, are no longer counted.
+* Fixed: The ticket message said "1 events have" for one event.
+* Improvement: A smaller, cleaner marker before the items of an open menu group (All Events, Categories, Tags).
+* Developer: Eventful Core 0.1.1, so the fixed copy is used when Eventful and Eventful Pro are at different versions.
 
-= 2.2.10 - 31 August 2026 =
-* Security: AJAX requests are now always verified. Every AJAX endpoint checked its security token only when one was sent, so a request that simply left the token out skipped verification entirely. The token is now required and a request without a valid one is rejected.
-* Security: The admin preview and admin filter endpoints now check user permissions. They rebuild a layout from settings sent with the request, but only verified a token — any logged-in user could reach them. They now also require permission to manage Eventful views, and are no longer registered for logged-out visitors at all.
-* Security: The live filter bar output is now escaped and passed through an allow-list before it is printed. Filter labels, the "All" text, term names, taxonomy names and term IDs were written into the markup unescaped, so text supplied with a request could be reflected into the page as HTML. The AJAX response and the front-end template now sanitise identically.
-* Security: The settings export, import and reset endpoints now check user permissions. Each names the option it acts on, so they now require permission to manage plugin settings in addition to a valid token.
-* Fixed: Switching away from a tab in View Options no longer leaves that tab's fields on screen underneath the tab you switched to. The tab switcher only hid the section it had opened last, so a section made visible any other way was never hidden again.
-* Fixed: The admin preview endpoints no longer raise "Undefined array key" warnings on PHP 8 when reached without the expected form data.
+= 3.0.0 - 22 December 2026 =
+* Beta: Standalone mode and the move from The Events Calendar are a beta in 3.0.0. With The Events Calendar active (TEC Compatibility Mode), everything works as in 2.5.
+* New (beta): Standalone mode. Eventful can now run your calendar without The Events Calendar. Choose it under Eventful → Migration. Eventful then manages its own events, venues, organizers and event categories (tags are shared with posts) and shows the calendar pages itself: list, month and day views, single events, category and tag pages, iCal export, calendar links and a read-only REST API.
+* New: A guided move from The Events Calendar: scan, preview, backup reminder, then Eventful copies your events, venues, organizers, categories, tags and comments with all their details, checks every copy, and only then switches. Your calendar addresses stay the same, old links redirect, and your calendar settings (such as the events slug, views and date formats) are copied too. The Events Calendar's own data is never changed, so you can return to it at any time, or roll the migration back. A migration that stops halfway continues where it stopped.
+* New: The move lists pages and widgets that use The Events Calendar's shortcodes or blocks, with edit links, so you can replace them with Eventful layouts.
+* New: Download a diagnostic report for support from Eventful → Migration. It contains no addresses, user names, email addresses, keys, event titles or content.
+* New: WP-CLI commands: wp eventful migrate (preflight, run, status, verify, rollback), wp eventful mode (status, choose, return) and wp eventful diagnostics.
+* Improvement: "Delete all data on uninstall" now also deletes Eventful's own events, venues, organizers and event categories (never The Events Calendar's data). The setting shows a warning.
+* New: Tools → Compatibility scan, a read-only report of how your site uses The Events Calendar (version, add-ons, events, recurring events, theme code that depends on it). Nothing on your site is changed.
+* Improvement: The Events Calendar is no longer required to activate Eventful. With The Events Calendar active, your layouts work exactly as before.
+* Developer: New bundled "Eventful Core" library (core/). When Eventful and Eventful Pro are both installed, the newest copy is used.
+* New: If an Eventful event or category you made yourself already uses the address of one in The Events Calendar, the move lists it first. The copied event keeps the old address, and your item moves to the next free one (a rollback moves it back).
+* New: If an Eventful or Eventful Pro version older than 3.0.0 is active after the move, a notice asks you to update it.
+* Security: In Standalone mode, iCal feeds never include the text of password-protected events.
+* Developer: New filter `eventful_rest_expose_organizer_email` (default true). Return false to hide organizer email addresses from REST responses (Eventful's own routes and /wp/v2) for visitors who cannot edit the organizer.
+* New: The move from The Events Calendar also keeps The Events Calendar Pro's data: venue and organizer categories, venue coordinates, several venues per event, virtual-event settings and the "Moved online" event status, which Eventful Pro shows and edits, and additional fields, which are kept with each event (not shown yet). Sites with recurring events or event series need Eventful Pro to move.
+* Improvement: Layout and settings options that Eventful Pro adds are shown locked with a PRO label, such as Event Year, Match Current Page's Terms, the venue Website and Multi-day Event Date.
+* Fixed: Every Eventful admin screen asked for a bxSlider file that the free plugin does not include (a 404 error).
+* Improvement: On a new site without The Events Calendar, Eventful starts in Standalone mode at once. A site whose mode was set automatically switches to Standalone when The Events Calendar is removed, and back to TEC Compatibility Mode if it is installed again before anything is made in Eventful (filter `eventful_auto_standalone`). With The Events Calendar's events still in the database, Migration offers to copy them into Eventful.
+* New: Preview a layout before you publish it. Add New Layout has Show Preview, Update Preview and Open preview in new tab before the first save, and nothing is saved until you publish.
+* New: Tools has one Export and one Import for layouts, settings, events, venues, organizers, event categories and event tags in a single file. The import lists what the file holds, lets you choose what to import and whether to keep or replace items that already exist, can download missing featured images, and reports what was added, updated or skipped.
+* Improvement: A shorter Eventful menu: Events Layout (was All Layouts), the calendar screens in Standalone mode, Migration (only while The Events Calendar is installed), Settings, Tools and Get Help. Replace Layout is now a section of Settings, and old links still open it.
+* Improvement: The calendar screens are grouped in the WordPress menu: Events opens All Events, Event Categories and Event Tags (with Eventful Pro, Venues and Organizers are groups too). Pointing at a closed group shows its items beside it.
+* Improvement (Standalone): The calendar pages have Eventful's own look (Events → Display → Default stylesheet → Full styles): the events bar, the list, month and day views and the single event page use rounded cards, pills and Eventful's colours. Themes can still change the colours, and "Minimal (layout only)" still leaves the styling to your theme.
+* Improvement: Settings → Events (Standalone mode) is split into General, Display, Date and Time, Currency and Maps.
+* Improvement: The event editor (Standalone mode) has one Publishing card (status, URL slug, event status, categories and tags), category and tag pickers that can add new ones, and venue and organizer fields that show the chosen ones as cards with Edit and Remove.
+* Improvement: The event's Summary is a rich text editor (headings, bold, lists, links, media), and saving an event no longer removes backslashes.
+* Improvement: The admin screens' JavaScript strings are now in the translation files, so the whole admin can be translated.
+* Improvement: The admin screens meet WCAG 2.1 AA: every control has a name and text has enough contrast, in light and dark mode.
+* Fixed: The Eventful Layout block was listed under Uncategorized instead of Eventful in the block inserter.
+* Fixed: Scripts that wait for the page to finish loading did not run when they were added after it had loaded (jQuery 3), in the front end and the layout preview.
 
-= 2.2.9 - 24 August 2026 =
-* Added: Tools → Settings — the Eventful settings page can now be exported to a JSON file and imported back, so a configured site can be copied to another install or restored after a change. The export downloads everything configured under Settings; the import asks for confirmation before overwriting and reloads the page once it finishes.
-* Fixed: The carousel showed only its first few events when an Elementor Pro carousel widget was present on the same page — the remaining events kept their dots and arrows but never appeared. The carousel markup still carried a class name from an older Swiper release, which made an Elementor Pro rule intended for its own un-initialised carousels apply permanently and clip every slide past the first screen out of view. The obsolete class is no longer output.
-* Fixed: Adding an Eventful carousel to a page could break other Swiper-based carousels on the same page, such as the Elementor Image Carousel. The plugin bundles its own copy of Swiper, which was overwriting the `Swiper` global that Elementor and other plugins rely on. The bundled copy is now exposed under its own name and no longer touches the shared global, so each carousel runs against the Swiper version it was written for.
-* Fixed: The plugin registered its bundled Swiper and bxSlider under generic script and style names. When another plugin claimed the same names first, WordPress served that plugin's files instead and the carousel silently broke. All bundled libraries and stylesheets now load under plugin-specific names.
-* Fixed: Events with no featured image no longer fall back to a placeholder graphic. The placeholder had a different shape to real event thumbnails and could never be resized to the configured crop, so a single event without an image made every slide in a carousel as tall as the placeholder and left a large empty area beneath the visible cards. Cards without an image now size to their own content. Sites that prefer the old behaviour can restore it with the `eventful_show_no_thumb_placeholder` filter.
-* Fixed: The layout preview screen requested scripts under names that were never registered, so the preview could load without the carousel and lazy-load scripts it depends on.
-* Updated: Tools — the separate Export and Import tabs are now a single "Eventful Views" tab, with the two forms grouped under their own headings. Only the layout changed; exporting and importing views works exactly as before.
-* Tested: WordPress 7.1 compatibility.
+= 2.5.5 - 9 December 2026 =
+* Security: Removed the bundled Appsero usage-tracking SDK, which fixes CVE-2024-32110 (missing authorization in its opt-in/opt-out handler). Updating also deletes the settings and the weekly scheduled task it left in your database.
+* Tweak: The readme lists the outside services the plugin can contact.
 
-= 2.2.8 - 04 August 2026 =
-* Fixed: The live filter bar no longer raises "Undefined array key" warnings on PHP 8 when its AJAX endpoint is reached without the expected form data — for example from a stale page, a direct request, or a bot. The request now falls back to empty settings instead of erroring.
+= 2.5.4 - 3 December 2026 =
+* Fixed: A layout saved with a Pro filter type (Dropdown, Radio or Checkbox) showed an empty filter bar and PHP warnings when Eventful Pro was not active. The filter now shows as buttons.
+* Tweak: Tested up to WordPress 7.2.
+* Tweak: The Advanced Filtering options now list Filter by URL Parameter, available in Eventful Pro.
+* Tweak: Updated the help page and the readme video.
 
-= 2.2.7 - 04 August 2026 =
-* Fixed: Live search no longer overloads the database. Typing in the search field fired four AJAX requests per keystroke, so a few characters put a dozen or more query-heavy requests on the server at once — enough to exhaust the database connection pool and briefly show "Error establishing a database connection" mid-search. Searches are now debounced and each new request cancels the one it replaces.
-* Fixed: Event counts are no longer calculated by loading every matching event into memory. Totals for the results grid, the pagination bar and the front-end layout now run as ID-only queries, cutting both query time and memory use on every page view and AJAX request.
-* Fixed: The live filter bar no longer runs a separate database query for every term in every filter group on each request. Repeated identical queries are reused within a request.
-* Fixed: If a request fails server-side, the error page is no longer injected into the results area — the currently displayed events stay on screen instead.
-* Fixed: Event Meta Fields → Event Time → Date Format — selecting "Custom" now reveals the Custom Date Format input, so a custom PHP date format can actually be entered. The field was registered but never displayed.
-* Updated: Date Format and Custom Date Format fields now show their labels in the Event Meta Fields settings.
+= 2.5.3 - 1 December 2026 =
+* Improved: Carousels start when they come near the screen instead of all at page load, so pages with several carousels load faster. A carousel in a hidden tab starts when the tab is opened, at its full width.
+* Improved: The icon font now uses font-display: swap, so the page never waits on it before showing text.
+* Security: The Custom CSS & JS code editor now loads Monaco 0.58.0, which includes an updated DOMPurify. Admin build dependencies updated.
 
-= 2.2.6 - 27 July 2026 =
-* Tested: WordPress 7.0.2 compatibility.
-* Cleanup: Removed unused build dependencies, and dead/commented-out code with no impact on existing functionality.
+= 2.5.2 - 30 November 2026 =
+* Fixed: Minimal List Template Three showed an end date on one-day events ("Dec - 01 Dec 2026"). One-day events now show "Dec 2026"; multi-day events keep the range.
+* Fixed: Social share icons ignored the Alignment setting and always sat on the left. Left, Center and Right now work, and Inherit follows the card's text alignment.
+* Fixed: The date bar on Template Two images repeated the full date for one-day events ("December 1 @ 6:30 pm - December 1 @ 9:30 pm") and broke onto two lines. It now reads "December 1 @ 6:30 pm - 9:30 pm"; a one-day all-day event shows its date once.
 
-= 2.2.5 - 06 July 2026 =
-* Fixed: Content with Limit (characters/words) no longer outputs raw markup such as block comments (`<!-- wp:tribe/event-… -->`) or unclosed tags (`<img class="align…`). Truncation now counts visible, rendered text, cuts on word boundaries, is multibyte-safe, and only appends the ellipsis when content is actually shortened — consistent across Grid, List, Masonry, Timeline, and Table layouts.
+= 2.5.1 - 30 November 2026 =
+* Added: Minimal List "Stack on Mobile", with a Breakpoint and an Image Aspect Ratio: the image goes above the text, full width, when the list is narrow. Also Image Height (Auto or Fill card) with Object Fit.
+* Added: Timeline "Fill on Scroll" and "Track Color". The existing Timeline Line Color is now called Fill Color (your saved color is kept).
+* Fixed: Carousels first showed one full-width card and then jumped to their columns when the page loaded. They now have their real columns from the start.
+* Fixed: Pre-made templates ignored the Title HTML Tag setting and always printed an h2. They now use the tag you choose.
+* Fixed: Pre-made templates now follow Meta Fields > Venue Settings and Show Map Link, like custom templates. Turn Show Map Link on to keep the "+ Google Map" link.
+* Fixed: Venue and organizer names link to their pages only when those pages exist.
+* Fixed: Hide Free Events now also hides events with a cost of 0 or the word "Free", not only events with an empty cost.
+* Fixed: Share links broke on event titles with spaces, "&", "#" or apostrophes. Links are now encoded, and the share popup opens the link itself.
+* Fixed: A shortcode with a missing or wrong layout ID showed every event with default settings. It now shows nothing (editors see a note in the page source).
+* Fixed: The popup Read More link had no address, so it did nothing without JavaScript and search engines could not follow it. With the link type set to None, Read More is now plain text instead of an empty link.
+* Fixed: "Fill card" stretched every link in the image area, so a template's category badge could cover the photo.
+* Fixed: The "Vertically center outer" arrow position class was glued to the previous class name.
+* Improvement: Accessibility (WCAG 2.1 AA): filter dropdowns have names, pager arrows are labelled, Read More links name their event for screen readers, and greys meet contrast.
+* Improvement: Readme and Help page corrections (5 Minimal List templates, 1,400+ Google Fonts, https links).
 
-= 2.2.4 - 24 June 2026 =
-* Fixed: Event Meta Fields → Venue — City, State, Country, and Postal Code fields now display correctly in layouts when selected. Previously these fields were retrieved from the database but not included in the output.
+= 2.5.0 - 16 November 2026 =
+* Added: Grid layout Pre-made "Template Four" (Ticket): an event-ticket card with a live status badge (Happening Now, Today, Tomorrow, In 3 days, Ended), date, time and venue, and a tear-off strip with the date, price and a Get Tickets button that changes to "Event Ended" for past events.
+* Added: Minimal List layout Pre-made "Template Five" (Launch Countdown): a live flip-clock (days, hours, minutes, seconds) that ticks down to the start and turns into a pulsing "Live now" badge, then an "Ended" stamp, without reloading the page. Each row also has a "Remind me" button that adds the event to Google Calendar, and a progress bar that fills as the event gets closer.
+* Added: Text Align option in the Typography tab, for the Section Title, Title, Event Meta Fields, Event Content and Read More.
+* Fixed: Grid layout Pre-made template preview images did not show in the layout editor.
+* Fixed: Empty color fields in the layout editor and settings showed a black swatch and "#000000", so unset colors looked like black. They now show "Default".
+* Fixed: The layout editor's status badge showed "Publish" instead of "Published", and it could not be translated.
+* Fixed: The Replace Layout page header was blank.
+* Improvement: Pre-made Grid templates now show the event description in 3 lines. "Full Content" still shows all of it.
+* Improvement: Updated the Grid template preview images.
+* Improvement: Updated plugin screenshots for the new admin panel.
+* Developer: New `eventful_event_status` and `eventful_grid_theme_four_ended_label` filters.
 
-= 2.2.3 - 13 June 2026 =
-* Added: Generator tabs and sub-tabs now remember the last selected tab and restore it when you return.
-
-= 2.2.2 - 23 May 2026 =
-* Fixed: Activation redirect used `wp_safe_redirect() + exit` inside the `activated_plugin` hook, causing activation errors when activated programmatically (e.g. WP-CLI or automated tools).
-* Fixed: DB update script included via relative path, which could fail on servers where PHP resolves includes from the WordPress root instead of the plugin directory.
-
-= 2.2.1 - 19 May 2026 =
-* Added: Timeline global colors option.
-
-= 2.2.0 - 19 May 2026 =
-* Added: Vertical Timeline layout with month/year separator, timeline line and dot color controls, and date badge color.
-* Added: Carousel Style sub-picker (Standard available free; Ticker, Center, and Multi Row available in Pro).
-* Fixed: Load More pagination now correctly continues the left/right alternation for the Timeline layout when events per page is odd.
-* Updated: DB migration to convert legacy `event_type_time` filter data to the unified `eventful_event_type` meta key.
-* Updated: Admin panel CSS for sub-preset layout pickers.
-
-= 2.1.23 - 05 May 2026 =
-* Fixed: `add_filter` incorrectly used instead of `add_action` for the `init` hook, preventing post type registration in some edge cases.
-* Fixed: `add_shortcode()` called with unsupported extra arguments, causing PHP warnings.
-* Fixed: Deprecated `current_time('timestamp')` replaced with `time()` for WordPress 6.x compatibility.
-* Fixed: Update script included via a relative path, which could cause activation errors depending on server configuration.
-* Fixed: `wp_safe_redirect()` incorrectly wrapped in `exit(wp_kses_post(...))`, causing malformed redirect output.
-* Fixed: Double `json_decode()` with `stripslashes()` in the import function, which caused import failures on PHP 8.
-
-= 2.1.22 - 30 April 2026 =
-* Added: Events slider layout including pre-made templates.
-* Added: Content alignment option.
-* Updated: Minor CSS improvements.
-
-= 2.1.21 – 14 April 2026 =
-* Fixed: Issue where the Event "Load More" button loaded a duplicate event.
-
-= 2.1.20 – 14 April 2026 =
-* Added: Option to hide free events (events without price).
-* Added: Option to hide events without featured images.
-* Improved: Query filtering for better event visibility control.
-* Updated: Minor CSS improvements.
-
-= 2.1.19 – 02 April 2026 =
-* Added: Content Display Type, Read More Button Label, and Show/Hide Price options for pre-made templates.
-* Added: Title and Content length (by lines) option for custom templates.
-* Updated: Minor CSS improvements.
-
-= 2.1.18 - 09 March 2026 =
-* Added: Instructional videos to the dashboard.
-
-= 2.1.17 - 05 March 2026 =
-* Added: Minimal List Layout.
-* Added: Three pre-made templates for the Minimal List Layout.
-* Added: Global color scheme options for easier branding customization.
-
-= 2.1.16 - 05 February 2026 =
-* Fixed: Issue with Eventful thumbnail meta attributes.
-
-= 2.1.15 - 29 January 2026 =
-* Added: New option to determine event status by the event start date.
-
-= 2.1.14 - 16 January 2026 =
-* Added: Elementor widget.
-
-= 2.1.13 - 15 January 2026 =
-* Added: Gutenberg block.
-* Removed: Third-party SDK integration.
-* Improved: Internal code structure.
-
-= 2.1.12 - 13 January 2026 =
-* Added: Featured image custom size options.
-
-= 2.1.11 - 21 December 2025 =
-* Updated: Pre-made templates options.
-* Fixed: Export/import issues.
-* Tested: WordPress 6.9 compatibility.
-
-= 2.1.10 - 29 November 2025 =
-* Fixed: Event loading issue.
-
-= 2.1.9 - 28 November 2025 =
-* Added: Pre-made templates option.
-* Added: Eventful shortcode duplicate option.
-* Fixed: Event SEO schema detection issue.
-
-= 2.1.8 - 20 November 2025 =
-* Fixed: Taxonomy filter issue.
-
-= 2.1.7 - 17 November 2025 =
-* Added: Tools export/import option.
-* Improved: SEO schema implementation.
-* Updated: Settings panel styling.
-* Fixed: Default event type (time-based) issue.
-* Security: Sanitized, validated, and escaped all data.
-
-= 2.1.6 - 05 November 2025 =
-* Added: JSON-LD event schema markup.
-* Fixed: Missing composer.json file.
-* Updated: Code improvements and compliance with WordPress Plugin Review Guidelines.
-* Security: Escaped all variables and options before output.
-
-= 2.1.5 - 03 October 2025 =
-* Fixed: Google Fonts loading issue.
-
-= 2.1.4 - 17 September 2025 =
-* Added: Documentation and demo links for all available fields.
-
-= 2.1.3 - 30 August 2025 =
-* Fixed: PHP compatibility issue.
-
-= 2.1.2 - 11 August 2025 =
-* Fixed: Featured events filter.
-
-= 2.1.1 - 06 August 2025 =
-* Added: Marked The Events Calendar as a required plugin.
-
-= 2.1.0 - 05 August 2025 =
-* Added: Clean-up data on deletion.
-* Fixed: Navigation positioning issue.
-* Improved: Advanced filter options.
-* Updated: Setting field titles and descriptions.
-* Updated: Admin panel redesign.
-
-= 2.0.6 - 22 April 2025 =
-* Fixed: Translation-related warning with WordPress 6.8.
-
-= 2.0.5 - 08 April 2025 =
-* Tested: WordPress 6.8 compatibility.
-* Updated: Plugin help page content.
-* Updated: Plugin readme content.
-
-= 2.0.4 - 12 March 2025 =
-* Added: Admin preview feature.
-
-= 2.0.3 - 06 March 2025 =
-* Added: Plugin review notice.
-
-= 2.0.2 - 27 February 2025 =
-* Fixed: Filtering option.
-* Fixed: Translation issue with latest WordPress version.
-* Added: Help and video tutorial tabs.
-* Tested: WordPress 6.7.2 compatibility.
-
-= 2.0.1 - 15 December 2024 =
-* Tested: WordPress 6.7.1 compatibility.
-
-= 2.0.0 - 16 November 2024 =
-* Added: IcoFont support.
-* Fixed: Code structure improvements.
-* Fixed: CSS issues.
-* Updated: WordPress and PHP compatibility.
-
-= 1.0.5 - 06 November 2024 =
-* Fixed: Carousel navigation issue.
-* Fixed: Minor CSS issues.
-
-= 1.0.4 - 17 August 2024 =
-* Updated: Appsero SDK.
-
-= 1.0.3 - 13 June 2024 =
-* Fixed: Plugin URL issue.
-
-= 1.0.2 - 13 June 2024 =
-* Fixed: CodeMirror editor issue.
-* Fixed: Admin panel icon loading issue.
-* Fixed: Conflict with Pro version.
-* Added: Screenshots.
-* Added: FAQ section.
-* Added: Shortcode and layout column support.
-* Updated: Language files.
-
-= 1.0.1 =
-* Added: Language files.
-* Updated: Plugin banner and thumbnail.
-
-= 1.0.0 =
-* Initial release.
+[See changelog for all versions.](https://plugins.svn.wordpress.org/eventful/trunk/changelog.txt)

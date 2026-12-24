@@ -9,12 +9,49 @@ document.querySelectorAll(".event_meta_address").forEach((address) => {
     }
   });
 });
+/**
+ * Run cb once el comes near the screen (300px ahead), or at once without IntersectionObserver.
+ * Carousels start this way, so a page with many of them doesn't start every Swiper at load; a carousel in a hidden tab
+ * starts when the tab is shown (with its real width). Above-the-fold carousels start at once, as before.
+ */
+function eventful_when_visible(el, cb) {
+  if (!el || !("IntersectionObserver" in window)) {
+    cb();
+    return;
+  }
+  var io = new IntersectionObserver(
+    function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          io.disconnect();
+          cb();
+          return;
+        }
+      }
+    },
+    { rootMargin: "300px 0px" },
+  );
+  io.observe(el);
+}
 function isGutenbergEditor() {
   return (
     typeof wp !== "undefined" && wp.data && wp.data.select("core/block-editor")
   );
 }
 
+/**
+ * Run fn when the window has loaded, or at once (next tick) if it already has.
+ * A jQuery 3 `load` handler added after the event never runs, which happens when
+ * scripts are deferred or delayed (optimisation plugins) or a carousel starts
+ * later, when it scrolls into view.
+ */
+function eventful_on_window_load(fn) {
+  if ("complete" === document.readyState) {
+    setTimeout(fn, 0);
+  } else {
+    jQuery(window).on("load", fn);
+  }
+}
 jQuery(document).ready(function ($) {
   "use strict";
 
@@ -376,7 +413,7 @@ jQuery(document).ready(function ($) {
           }
         }
         if (eventfulCarousel.length > 0) {
-          eventful_carousel_init();
+          eventful_when_visible(eventfulCarousel[0], eventful_carousel_init);
         }
         $(
           ".ta-overlay.ta-eventful-post,.ta-content-box.ta-eventful-post",
@@ -488,13 +525,14 @@ jQuery(document).ready(function ($) {
                   $event_wrapper.masonry();
                 });
               } else if (eventfulCarousel.length > 0) {
+                // The carousel may not have started yet (it starts near the screen).
                 if (eventfulCarouselData.mode == "ticker") {
-                  eventfulSwiper.destroySlider();
+                  if (eventfulSwiper) eventfulSwiper.destroySlider();
                   $(".swiper-wrapper", eventful_Wrapper_ID).html($newElements);
                   eventful_carousel_init();
                   eventfulSwiper.reloadSlider();
                 } else {
-                  eventfulSwiper.destroy(true, true);
+                  if (eventfulSwiper) eventfulSwiper.destroy(true, true);
                   $(".swiper-wrapper", eventful_Wrapper_ID).html($newElements);
                   eventful_carousel_init();
                 }
@@ -1189,7 +1227,7 @@ jQuery(document).ready(function ($) {
           eventfulCarouselData.mode == "ticker"
         ) {
           $(".ta-eventful-carousel img").removeAttr("loading");
-          $(window).on("load", function () {
+          eventful_on_window_load(function () {
             $(".ta-eventful-carousel").each(function () {
               var thisdfd = $(this);
               var thisCSS = thisdfd.attr("style");
@@ -1294,7 +1332,7 @@ jQuery(function ($) {
   }
   same_height_item();
   // Re-equalize once the full page (fonts, late images) is settled.
-  $(window).on("load.eventful_same_height", function () {
+  eventful_on_window_load(function () {
     same_height_item();
   });
 
@@ -1515,6 +1553,109 @@ jQuery(function ($) {
     });
   }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+/**
+ * Minimal List — Template Five (Launch Countdown).
+ *
+ * Keeps each row's flip-clock ticking. The template renders the starting values and the
+ * state (counting / live / ended), so this only moves them on: once a second it re-reads
+ * every `.eventful-countdown[data-start]` row, which also picks up rows that arrive later
+ * through pagination, filters or the preview, and does nothing on pages without one.
+ */
+(function () {
+  "use strict";
+
+  var DAY = 86400, HOUR = 3600, MINUTE = 60, FUSE_WINDOW = 30 * DAY;
+
+  function pad(value) {
+    return value < 10 ? "0" + value : String(value);
+  }
+
+  function setText(row, unit, value) {
+    var node = row.querySelector('.event__clock-value[data-unit="' + unit + '"]');
+    if (node && node.textContent !== value) {
+      node.textContent = value;
+    }
+  }
+
+  function tick() {
+    var rows = document.querySelectorAll(".eventful-countdown[data-start]");
+    if (!rows.length) {
+      return;
+    }
+    var now = Math.floor(Date.now() / 1000);
+
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var start = parseInt(row.getAttribute("data-start"), 10) || 0;
+      var end = parseInt(row.getAttribute("data-end"), 10) || start;
+      var state = !start || now > end ? "ended" : now >= start ? "live" : "counting";
+
+      if (row.getAttribute("data-state") !== state) {
+        row.setAttribute("data-state", state);
+      }
+      if (state !== "counting") {
+        row.style.setProperty("--fuse", "1");
+        if (state === "ended") {
+          setText(row, "d", "0");
+          setText(row, "h", "00");
+          setText(row, "m", "00");
+          setText(row, "s", "00");
+        }
+        continue;
+      }
+
+      var left = start - now;
+      setText(row, "d", String(Math.floor(left / DAY)));
+      setText(row, "h", pad(Math.floor((left % DAY) / HOUR)));
+      setText(row, "m", pad(Math.floor((left % HOUR) / MINUTE)));
+      setText(row, "s", pad(left % MINUTE));
+      row.style.setProperty("--fuse", String(Math.max(0.03, 1 - Math.min(left, FUSE_WINDOW) / FUSE_WINDOW)));
+    }
+  }
+
+  tick();
+  window.setInterval(tick, 1000);
+})();
+
+/*
+ * List / Minimal List: Stack on Mobile. The wrapper gets eventful-list-stacked while the list
+ * is no wider than its breakpoint (data-list-stack), so the stylesheet puts the image above the
+ * text. The list itself is measured, not the screen: a list in a narrow column stacks too.
+ */
+(function () {
+  "use strict";
+  function apply(el) {
+    var bp = parseInt(el.getAttribute("data-list-stack"), 10) || 767;
+    el.classList.toggle("eventful-list-stacked", el.getBoundingClientRect().width <= bp);
+  }
+  function init() {
+    var lists = document.querySelectorAll("[data-list-stack]");
+    if (!lists.length) {
+      return;
+    }
+    lists.forEach(apply);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function (entries) {
+        entries.forEach(function (e) {
+          apply(e.target);
+        });
+      });
+      lists.forEach(function (el) {
+        ro.observe(el);
+      });
+    } else {
+      window.addEventListener("resize", function () {
+        lists.forEach(apply);
+      });
+    }
+  }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
   } else {

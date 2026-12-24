@@ -80,6 +80,12 @@ if (! class_exists('EventfulImageResizer')) {
 				if (! $width) {
 					throw new \Exception('$width parameter is required');
 				}
+				// Jetpack Site Accelerator (Photon, on by default on WordPress.com) rewrites
+				// attachment URLs on the frontend to https://i0.wp.com/{host}/{path}?{args}.
+				// Map them back to the local uploads URL so the file can be found and resized.
+				if (preg_match('#^(?:https?:)?//i[0-9]\.wp\.com/([^?]+)#i', $url, $photon)) {
+					$url = set_url_scheme('http://' . $photon[1]);
+				}
 				// Caipt'n, ready to hook.
 				if (true === $upscale) {
 					add_filter('image_resize_dimensions', array($this, 'eventful_upscale'), 10, 6);

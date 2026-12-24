@@ -16,6 +16,7 @@
 
 namespace ThemeAtelier\Eventful\Frontend;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLiveFilter;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
@@ -160,7 +161,6 @@ class Frontend
 
 			// JS Files.
 			wp_enqueue_script('eventful-swiper-bundle');
-			wp_enqueue_script('eventful-bxslider');
 			wp_enqueue_script('eventful-lazy');
 			wp_enqueue_script('eventful-script');
 		}
@@ -175,7 +175,6 @@ class Frontend
 	{
 		wp_register_style('eventful-icofont', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/icofont.min.css', array(), EVENTFUL_VERSION, 'all');
 		wp_register_style('eventful-swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/swiper-bundle' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
-		wp_register_style('eventful-bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/jquery.bxslider' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 
 		wp_register_style('eventful-grid', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/ta-grid' . $this->suffix . '.css', array(), EVENTFUL_VERSION, 'all');
 		wp_register_style('eventful-style', EVENTFUL_DIR_URL . 'src/Frontend/assets/css/eventful' . $this->suffix . '.css', array('eventful-swiper-bundle'), EVENTFUL_VERSION, 'all');
@@ -187,7 +186,6 @@ class Frontend
 		}
 
 		wp_register_script('eventful-swiper-bundle', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/swiper-bundle' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
-		wp_register_script('eventful-bxslider', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/jquery.bxslider' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-lazy', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/eventful-lazyload' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_register_script('eventful-script', EVENTFUL_DIR_URL . 'src/Frontend/assets/js/scripts' . $this->suffix . '.js', array('jquery'), EVENTFUL_VERSION, true);
 		wp_localize_script(
@@ -218,9 +216,13 @@ class Frontend
 		$taxonomy            = isset($_POST['taxonomy']) ? sanitize_text_field(wp_unslash($_POST['taxonomy'])) : '';
 		$term_id             = isset($_POST['term_id']) ? sanitize_text_field(wp_unslash($_POST['term_id'])) : '';
 		$eventful_lang       = isset($_POST['lang']) ? sanitize_text_field(wp_unslash($_POST['lang'])) : '';
-		$paged               = isset($_POST['page']) ? sanitize_text_field(wp_unslash($_POST['page'])) : '';
+		// A missing or non-numeric page means the first page; the arithmetic below needs an int.
+		$paged               = isset($_POST['page']) ? max(1, absint($_POST['page'])) : 1;
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized leaf by leaf by eventful_pro_sanitize_term_list().
 		$selected_term_list  = isset($_POST['term_list']) ? EventfulFunctions::eventful_sanitize_term_list(wp_unslash($_POST['term_list'])) : '';
+		if (!$views_id || 'eventful' !== get_post_type($views_id)) {
+			wp_send_json_error(array('message' => esc_html__('Layout not found.', 'eventful')), 400);
+		}
 		$layout        		 = get_post_meta($views_id, 'eventful_layouts', true);
 		$layout_preset 		 = isset($layout['eventful_layout_preset']) ? $layout['eventful_layout_preset'] : '';
 		$options  			 = get_post_meta($views_id, 'eventful_view_options', true);
@@ -239,7 +241,8 @@ class Frontend
 
 		$event_limit                       = $total_posts;
 		if ($event_limit > 0) {
-			$event_per_page = isset($options['post_per_page']) ? $options['post_per_page'] : '';
+			// No per-page setting (older layouts): show everything on one page rather than divide by zero.
+			$event_per_page = !empty($options['post_per_page']) ? absint($options['post_per_page']) : $event_limit;
 			$event_per_page = ($event_per_page > $event_limit) ? $event_limit : $event_per_page;
 			if ($event_limit < 1) {
 				$total_page = 0;
@@ -263,7 +266,7 @@ class Frontend
 				$query_args['meta_query'] = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 			}
 			$query_args['meta_query'][] = array(
-				'key'   => '_tribe_featured',
+				'key'   => Ids::META_FEATURED(),
 				'value' => '1',
 			);
 		}
@@ -371,6 +374,16 @@ class Frontend
 			return;
 		}
 		$eventful_gl_id = $attribute['id']; // Eventful global ID for Shortcode meta boxes.
+		// Only a real layout renders. A wrong or deleted ID used to render every event with
+		// default settings (and Event schema); now visitors get nothing and editors a note.
+		$layout_post = get_post(absint($eventful_gl_id));
+		if (!$layout_post || 'eventful' !== $layout_post->post_type
+			|| ('publish' !== $layout_post->post_status && !current_user_can('edit_post', $layout_post->ID))) {
+			return current_user_can('edit_posts')
+				/* translators: %s: the id attribute given to the shortcode. */
+				? '<!-- ' . esc_html(sprintf(__('Eventful: no published layout with ID %s.', 'eventful'), (string) $eventful_gl_id)) . ' -->'
+				: '';
+		}
 		// Preset Layouts.
 		$layout        	= get_post_meta($eventful_gl_id, 'eventful_layouts', true);
 		$options  		= get_post_meta($eventful_gl_id, 'eventful_view_options', true);

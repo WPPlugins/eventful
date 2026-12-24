@@ -116,12 +116,12 @@ if ($read_more_type === 'button') {
 
 if ('text_link' === $read_more_type) {
     if ('popup' === $eventful_page_link_type) { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="popup-modal eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="popup-modal eventful__item__link" href="<?php echo esc_url(get_permalink($event)); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?></a>
     <?php } elseif ('none' === $eventful_page_link_type) { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <span style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link"><?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?></span>
     <?php } else { ?>
-        <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" ta rel="<?php echo esc_attr($eventful_link_rel); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>>
-            <?php echo esc_html($eventful_read_label); ?> </a>
+        <a style="<?php echo esc_attr($read_more_color); ?>" class="eventful__item__link" target="<?php echo esc_attr($readmore_target); ?>" rel="<?php echo esc_attr($eventful_link_rel); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>>
+            <?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?> </a>
     <?php }
 } else {
     echo '<div class="eventful__item__readmore"
@@ -148,11 +148,11 @@ if ('text_link' === $read_more_type) {
             "
             >';
     if ('popup' === $eventful_page_link_type) { ?>
-        <a class="popup-modal eventful__item__btn" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <a class="popup-modal eventful__item__btn" href="<?php the_permalink($event); ?>" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?></a>
     <?php } elseif ('none' === $eventful_page_link_type) { ?>
-        <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <span class="eventful__item__btn"><?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?></span>
     <?php } else { ?>
-        <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo esc_html($eventful_read_label); ?></a>
+        <a class="eventful__item__btn" target="<?php echo esc_attr($readmore_target); ?>" href="<?php the_permalink($event); ?>" <?php echo esc_html($eventful_link_rel_text); ?>><?php echo wp_kses_post(EventfulFunctions::read_more_text($eventful_read_label, $event)); ?></a>
 <?php }
     echo '</div>';
 }

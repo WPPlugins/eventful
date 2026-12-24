@@ -22,6 +22,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Rest;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 use ThemeAtelier\Eventful\Admin\Views\EventfulMetaboxes;
 use ThemeAtelier\Eventful\Admin\Views\EventfulReplaceLayout;
@@ -658,13 +659,13 @@ abstract class AbstractRestController
             // `after_setup_theme`, before `init` has registered The Events
             // Calendar's taxonomies — a get_terms() there returns WP_Error.
             case 'categories': {
-                $taxonomy = $field['taxonomy'] ?? 'tribe_events_cat';
+                $taxonomy = $field['taxonomy'] ?? Ids::CATEGORY();
                 $out      = $this->term_choices($taxonomy);
                 break;
             }
 
             case 'tags': {
-                $taxonomy = $field['taxonomy'] ?? 'post_tag';
+                $taxonomy = $field['taxonomy'] ?? Ids::TAG();
                 $out      = $this->term_choices($taxonomy);
                 break;
             }
@@ -754,11 +755,10 @@ abstract class AbstractRestController
     /**
      * Preview images for a template-style picker, as option value => URL.
      *
-     * Only the styles that actually ship artwork get a map: `grid` and
-     * `minimal-list` have images, `list`, `table` and `accordion` never did,
-     * and the framework printed no <img> for those either. Each file is
-     * checked on disk so a missing one is left out rather than shipped as a
-     * broken image.
+     * Only the styles that actually ship artwork get a map (src/Admin/assets/
+     * images/theme/<style>/<option>.webp — grid, minimal-list, list, table,
+     * accordion and calendar). Each file is checked on disk so a missing one
+     * is left out rather than shipped as a broken image.
      *
      * @param string   $style  The field's `preview` value ('grid', 'minimal_list', …).
      * @param string[] $values The option values ('theme-one', …).
@@ -845,13 +845,13 @@ abstract class AbstractRestController
                  WHERE p.post_type = %s
                  ORDER BY pm.meta_key ASC
                  LIMIT 300",
-                'tribe_events'
+                Ids::EVENT()
             )
         );
 
         $out = [];
         foreach ((array) $keys as $key) {
-            if ('_' === \substr($key, 0, 1) && 0 !== \strpos($key, '_Event')) {
+            if ('_' === \substr($key, 0, 1) && 0 !== \strpos($key, Ids::SET_EVENTFUL === Ids::active_set() ? '_eventful_' : '_Event')) {
                 continue;
             }
             $out[$key] = $key;

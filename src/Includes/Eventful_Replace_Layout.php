@@ -22,6 +22,7 @@
 
 namespace ThemeAtelier\Eventful\Includes;
 
+use ThemeAtelier\EventfulCore\Ids;
 // Don't call the file directly.
 if (! defined('ABSPATH')) {
     exit;
@@ -80,7 +81,7 @@ class Eventful_Replace_Layout
     private function current_page_key()
     {
         // Category: WordPress reports the taxonomy correctly here.
-        if (is_tax('tribe_events_cat') || $this->context_has('event_category')) {
+        if (is_tax(Ids::CATEGORY()) || $this->context_has('event_category')) {
             return 'tax-tribe_events_cat';
         }
 
@@ -88,10 +89,10 @@ class Eventful_Replace_Layout
         // is_tax('post_tag'), so detect it via is_tag()/the queried term. Standard
         $queried = get_queried_object();
         $is_event_tag = is_tag()
-            || ($queried instanceof \WP_Term && isset($queried->taxonomy) && 'post_tag' === $queried->taxonomy)
-            || $this->context_has('post_tag');
+            || ($queried instanceof \WP_Term && isset($queried->taxonomy) && Ids::TAG() === $queried->taxonomy)
+            || $this->context_has(Ids::TAG());
         if ($is_event_tag) {
-            return 'post_tag';
+            return Ids::TAG();
         }
 
         // Search: tribe-bar-search does not flip is_search(); the keyword lives in
@@ -101,7 +102,7 @@ class Eventful_Replace_Layout
         }
 
         // Plain events archive (checked last: it is also true on the views above).
-        if (is_post_type_archive('tribe_events')) {
+        if (is_post_type_archive(Ids::EVENT())) {
             return 'post_type-tribe_events';
         }
 
@@ -192,13 +193,13 @@ class Eventful_Replace_Layout
             }
             // Natural chronological order — mirrors The Events Calendar's default.
             $clean['orderby']  = 'meta_value';
-            $clean['meta_key'] = '_EventStartDate'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
+            $clean['meta_key'] = Ids::META_START(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
             $clean['order']    = 'ASC';
             // Show upcoming events only (matches TEC archive default behaviour).
             $clean['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
                 'relation' => 'AND',
                 array(
-                    'key'     => '_EventStartDate',
+                    'key'     => Ids::META_START(),
                     'value'   => current_time('Y-m-d H:i:s'),
                     'compare' => '>=',
                     'type'    => 'DATETIME',
@@ -219,7 +220,7 @@ class Eventful_Replace_Layout
             $clean['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
                 'relation' => 'AND',
                 array(
-                    'key'     => '_EventStartDate',
+                    'key'     => Ids::META_START(),
                     'value'   => current_time('Y-m-d H:i:s'),
                     'compare' => '>=',
                     'type'    => 'DATETIME',

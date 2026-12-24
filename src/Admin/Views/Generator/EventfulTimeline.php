@@ -103,11 +103,30 @@ class EventfulTimeline
 						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
 					),
 					array(
+						'id'         => 'timeline_fill_on_scroll',
+						'type'       => 'switcher',
+						'title'      => esc_html__('Fill on Scroll', 'eventful'),
+						'subtitle'   => esc_html__('The line fills as the visitor scrolls past the events. Off: a solid line in Track Color.', 'eventful'),
+						'default'    => true,
+						'text_on'    => esc_html__('Enabled', 'eventful'),
+						'text_off'   => esc_html__('Disabled', 'eventful'),
+						'text_width' => 94,
+						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
+					),
+					array(
+						'id'         => 'timeline_track_color',
+						'type'       => 'color',
+						'title'      => esc_html__('Track Color', 'eventful'),
+						'subtitle'   => esc_html__('The unfilled part of the line. Leave empty for the default light grey.', 'eventful'),
+						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
+					),
+					// Setting ID kept for saved layouts; it has only ever coloured the fill.
+					array(
 						'id'         => 'timeline_line_color',
 						'type'       => 'color',
-						'title'      => esc_html__('Timeline Line Color', 'eventful'),
-						'subtitle'   => esc_html__('Color of the vertical line that runs through the timeline and connects every event.', 'eventful'),
-						'dependency' => array('eventful_layout_preset', 'any', 'timeline', true),
+						'title'      => esc_html__('Fill Color', 'eventful'),
+						'subtitle'   => esc_html__('Color of the line as it fills.', 'eventful'),
+						'dependency' => array('eventful_layout_preset|timeline_fill_on_scroll', 'any|==', 'timeline|true', true),
 					),
 					array(
 						'id'         => 'event_dot_color',

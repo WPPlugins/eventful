@@ -37,7 +37,7 @@ class EventfulTypography
 							__('In this section, you can customize the typography settings for various elements of your event showcase. Check %1$sDemo →%2$s and %3$sDocs →%4$s for guidance on using these typography options effectively.', 'eventful'),
 							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'custom-typography-and-styling/') . '"><b>',
 							'</b></a>',
-							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'demo/typography/') . '"><b>',
+							'<a target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'custom-typography-and-styling/') . '"><b>',
 							'</b></a>'
 						),
 						 'class'  => 'eventful-info-box',

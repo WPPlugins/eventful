@@ -1,4 +1,6 @@
 <?php
+
+use ThemeAtelier\EventfulCore\Events;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template files are included from inside a method, so these variables are local, not globals. Their names are part of the theme-override contract.
 
 /**
@@ -40,11 +42,11 @@ $non_featured = !empty($event_thumb_meta_color['non_featured']) ? $event_thumb_m
 $content_alignment = isset($options['content_alignment']) ? $options['content_alignment'] : 'left';
 $event_title = get_the_title($event->ID);
 $event_content = get_the_excerpt($event);
-$google_map_link = tribe_get_map_link($event->ID);
-$venue_details       = tribe_get_venue_details($event->ID);
-$venue_details = implode(',', $venue_details);
+$premade_venue   = EventfulFunctions::premade_venue($event, $options);
+$google_map_link = $premade_venue['map_link'];
+$venue_details   = $premade_venue['details'];
 $event_link = get_the_permalink($event->ID);
-$event_price = tribe_get_cost($event->ID, true);
+$event_price = Events::cost($event->ID, true);
 
 $eventful_page_link_type = isset($options['eventful_page_link_type']) ? $options['eventful_page_link_type'] : 'single_page';
 if ($eventful_page_link_type === 'popup') {
@@ -57,17 +59,21 @@ if ($eventful_page_link_type === 'popup') {
 
 echo '<div style="--featured: ' . esc_attr($featured) . '; --non_featured: ' . esc_attr($non_featured) . ';  --content_alignment: ' . esc_attr($content_alignment) . ';" class="' . esc_attr($item_wrapper_class . ' ' . $theme_style_minimal_list . ' content_' . $content_alignment . ' ' . $list_content_postion) . '" data-id="' . esc_attr($event->ID) . '">';
 
-$day = tribe_get_start_date($event->ID, false, 'd');
-$month = tribe_get_start_date($event->ID, false, 'M');
-$weekday = tribe_get_start_date($event->ID, false, 'l');
-$end_day = tribe_get_end_date($event->ID, false, 'd');
-$end_month = tribe_get_end_date($event->ID, false, 'M');
-$end_year = tribe_get_end_date($event->ID, false, 'Y');
+$day = Events::start_date($event->ID, false, 'd');
+$month = Events::start_date($event->ID, false, 'M');
+$weekday = Events::start_date($event->ID, false, 'l');
+$end_day = Events::end_date($event->ID, false, 'd');
+$end_month = Events::end_date($event->ID, false, 'M');
+$end_year = Events::end_date($event->ID, false, 'Y');
+// A one-day event shows "Dec 2026", not "Dec - 01 Dec 2026"; a multi-day event keeps "Dec - 08 Dec 2026".
+$start_ymd = Events::start_date($event->ID, false, 'Y-m-d');
+$end_ymd = Events::end_date($event->ID, false, 'Y-m-d');
+$month_label = ($start_ymd === $end_ymd) ? $month . ' ' . $end_year : $month . ' - ' . $end_day . ' ' . $end_month . ' ' . $end_year;
 echo '<div class="theme_three_meta_wrapper"><span class="meta_wrapper">
         <span class="day">' . esc_html($day) . '</span>
         <span class="weekday_wrap">
         <span class="weekday">' . esc_html($weekday) . '</span>
-        <span class="month">' . esc_html($month) . ' - ' . esc_html($end_day . ' ' . $end_month . ' ' . $end_year) . '</span>
+        <span class="month">' . esc_html($month_label) . '</span>
         </span>
     </span>';
 ob_start();
@@ -75,7 +81,9 @@ EventfulFunctions::date($event);
 echo wp_kses_post(apply_filters('eventful_thumb_after_date', ob_get_clean()));
 
 echo '</div><div class="event__wrapper">';
-echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';
+// Title tag from the layout's "Title HTML Tag" setting (default h2), as in the custom template.
+$eventful_title_tag = isset($sorter['eventful_event_title']['event_title_tag']) && in_array($sorter['eventful_event_title']['event_title_tag'], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'), true) ? $sorter['eventful_event_title']['event_title_tag'] : 'h2';
+echo '<div class="event__title"><' . tag_escape($eventful_title_tag) . '><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></' . tag_escape($eventful_title_tag) . '></div>';
 if (!empty($venue_details)) {
     if (!empty($google_map_link)) {
         $venue_details .= '<a href="' . esc_url($google_map_link) . '" target="_blank" rel="nofollow noopener">' . esc_html__(' + Google Map', 'eventful') . '</a>';

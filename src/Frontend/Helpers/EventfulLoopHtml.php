@@ -2,6 +2,9 @@
 
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
+
+use ThemeAtelier\EventfulCore\Ids;
+use ThemeAtelier\EventfulCore\Events;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 if (!defined('ABSPATH')) {
@@ -347,7 +350,7 @@ class EventfulLoopHtml
 
 		foreach ($eventful_query as $key => $event) {
 			if ($show_separator) {
-				$current_month_year = tribe_get_start_date($event->ID, false, 'M Y');
+				$current_month_year = Events::start_date($event->ID, false, 'M Y');
 				if ($current_month_year !== $prev_month_year) {
 					echo '<div class="timeline-month-separator"><span>' . esc_html($current_month_year) . '</span></div>';
 					$prev_month_year = $current_month_year;
@@ -411,7 +414,7 @@ class EventfulLoopHtml
 
 		// Items main class
 		$item_wrapper_class = "eventful__item eventful-item-{$event->ID}";
-		$is_featured = get_post_meta($event->ID, '_tribe_featured', true);
+		$is_featured = get_post_meta($event->ID, Ids::META_FEATURED(), true);
 		if ($is_featured) {
 			$item_wrapper_class .= " eventful_featured";
 		}
@@ -485,6 +488,24 @@ class EventfulLoopHtml
 			case 'timeline':
 				$wrapper_class .= $item_same_height_class;
 				break;
+			case 'list_layout':
+			case 'minimal_list':
+				// Image Height "Fill card" and Stack on Mobile (eventful-list-stacked is added by
+				// scripts.js while the list is no wider than the breakpoint).
+				if (isset($options['list_image_height']) && 'fill' === $options['list_image_height']) {
+					$wrapper_class .= ' eventful-list-img-fill';
+					if (isset($options['list_image_object_fit']) && 'contain' === $options['list_image_object_fit']) {
+						$wrapper_class .= ' eventful-list-img-contain';
+					}
+				}
+				if (!empty($options['list_stack_on_mobile'])) {
+					$wrapper_class .= ' eventful-list-stack';
+					$ratio = isset($options['list_stack_image_ratio']) ? (string) $options['list_stack_image_ratio'] : '';
+					if (in_array($ratio, array('16-9', '3-2', '4-3', '1-1', '2-1'), true)) {
+						$wrapper_class .= ' eventful-list-stack-ratio-' . $ratio;
+					}
+				}
+				break;
 		}
 		echo esc_attr($wrapper_class);
 	}
@@ -535,7 +556,7 @@ class EventfulLoopHtml
 			$events_found = $eventful_query->post_count;
 		} else {
 			$query_args       = EventfulQueryInside::get_filtered_content($options, $eventful_gl_id, $layout_preset);
-			$eventful_query        = tribe_get_events($query_args);
+			$eventful_query        = Events::query($query_args);
 			$query_args['posts_per_page'] = -1;
 			// Count via IDs only — hydrating every event (plus its meta and terms)
 			// just to call count() on the result is what makes this the heaviest
@@ -684,6 +705,14 @@ class EventfulLoopHtml
 			$timeline_line_color       = !empty($options['timeline_line_color']) ? $options['timeline_line_color'] : $timeline_colors_timeline_line;
 			$timeline_event_dot_color  = !empty($options['event_dot_color']) ? $options['event_dot_color'] : $timeline_colors_event_dot;
 			$item_style_var .= "--date_badge_color: {$timeline_date_badge_color};--timeline_line_thickness: {$timeline_line_thickness};--timeline_line_color: {$timeline_line_color};--event_dot_color: {$timeline_event_dot_color};";
+			// Track Color (empty keeps the grey) and Fill on Scroll (on unless switched off).
+			$timeline_track_color = isset($options['timeline_track_color']) ? trim((string) $options['timeline_track_color']) : '';
+			if ('' !== $timeline_track_color && preg_match('/^[#a-zA-Z0-9(),.%\s]+$/', $timeline_track_color)) {
+				$item_style_var .= "--timeline_track_color: {$timeline_track_color};";
+			}
+			if (array_key_exists('timeline_fill_on_scroll', (array) $options) && empty($options['timeline_fill_on_scroll'])) {
+				$item_style_var .= '--timeline_fill_display: none;';
+			}
 		}
 
 		if ($eventful_query) {

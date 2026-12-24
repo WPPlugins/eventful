@@ -52,6 +52,13 @@ class EventfulSettings
 				'menu_capability'  => $capability,
 			)
 		);
+		// Standalone mode only: the calendar's own settings (TEC mode unchanged).
+		if (\ThemeAtelier\EventfulCore\Standalone\Admin\Settings_Section::applies()) {
+			// "Events" and its sub-tabs (General, Display, Date and Time, Currency, Maps).
+			foreach (\ThemeAtelier\EventfulCore\Standalone\Admin\Settings_Section::sections() as $section) {
+				SchemaRegistry::createSection($prefix, $section);
+			}
+		}
 		EventfulColorScheme::section($prefix);
 		EventfulCustomCSS::section($prefix);
 		EventfulAdvanced::section($prefix);

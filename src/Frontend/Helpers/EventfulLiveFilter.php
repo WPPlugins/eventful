@@ -2,6 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 use ThemeAtelier\Eventful\Admin\Preview\Preview;
@@ -115,6 +116,13 @@ class EventfulLiveFilter
 
 		$checked  = $pre_checked;
 		$selected = $pre_selected;
+
+		// Buttons are the only filter type in Eventful. Dropdown, Radio and Checkbox
+		// are Pro; a layout saved with one (Pro deactivated, or a downgrade) shows
+		// buttons instead of an empty filter bar with undefined-variable warnings.
+		$btn_type   = 'fl_btn';
+		$first_item = '';
+		$push_item  = '';
 
 		if ('fl_btn' === $btn_type) {
 			$all_label  = !empty($all_text) ? '<div><i class="' . esc_attr($ajax_filter_icon) . '"></i>' . esc_html($all_text) . '</div>' : '';
@@ -237,15 +245,15 @@ class EventfulLiveFilter
 
 						$terms = array();
 						if ($filter_option === 'category') {
-							$all_cat = get_terms('tribe_events_cat');
+							$all_cat = get_terms(Ids::CATEGORY());
 							$all_cat_ids = wp_list_pluck($all_cat, 'term_id');
 							$terms = !empty($category) ? $category : $all_cat_ids;
-							$filter_option = 'tribe_events_cat';
+							$filter_option = Ids::CATEGORY();
 						} elseif ($filter_option === 'event_tag') {
-							$all_tag = get_terms('post_tag');
+							$all_tag = get_terms(Ids::TAG());
 							$all_tag_ids = wp_list_pluck($all_tag, 'term_id');
 							$terms = !empty($tags) ? $tags : $all_tag_ids;
-							$filter_option = 'post_tag';
+							$filter_option = Ids::TAG();
 						}
 
 						$all_post_ids = EventfulFunctions::eventful_get_ids($query_args);
@@ -289,7 +297,7 @@ class EventfulLiveFilter
 
 						$filter_options = isset($item['ajax_filter_options']) ? $item['ajax_filter_options'] : '';
 						$all_text = !empty($filter_options['ajax_rename_all_text']) ? $filter_options['ajax_rename_all_text'] : '';
-						$btn_style = isset($filter_options['ajax_filter_style']) ? $filter_options['ajax_filter_style'] : 'fl_dropdown';
+						$btn_style = isset($filter_options['ajax_filter_style']) ? $filter_options['ajax_filter_style'] : 'fl_btn';
 						$ajax_filter_icon = isset($filter_options['ajax_filter_icon']) ? $filter_options['ajax_filter_icon'] : 'icofont-filter';
 						$label = !empty($filter_options['ajax_filter_label']) ? $filter_options['ajax_filter_label'] : '';
 						$hide_empty = isset($filter_options['ajax_hide_empty']) ? $filter_options['ajax_hide_empty'] : '';
@@ -316,8 +324,8 @@ class EventfulLiveFilter
 									}
 								}
 								switch ($filter_option) {
-									case 'tribe_events_cat':
-									case 'post_tag':
+									case Ids::CATEGORY():
+									case Ids::TAG():
 										$p_term = get_term($term, $filter_option);
 										if (!is_wp_error($p_term) || !empty($p_term)) {
 											$term_post_count = $p_term->count;

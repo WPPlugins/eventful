@@ -38,9 +38,33 @@ class Gutenberg_Block_Init
 	public function __construct()
 	{
 		$this->suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG || defined('WP_DEBUG') && WP_DEBUG ? '' : '.min';
-		
+
+		// The "Eventful" block category the block is registered in.
+		add_filter(version_compare($GLOBALS['wp_version'], '5.8', '<') ? 'block_categories' : 'block_categories_all', array($this, 'eventful_block_category'));
 		add_action('init', array($this, 'eventful_gutenberg_shortcode_block'));
 		add_action('enqueue_block_editor_assets', array($this, 'eventful_block_editor_assets'));
+	}
+
+	/**
+	 * Adds the "Eventful" block category (once, if Pro has not).
+	 *
+	 * @param array $categories Block categories.
+	 * @return array
+	 */
+	public function eventful_block_category($categories)
+	{
+		if (in_array('eventful', wp_list_pluck($categories, 'slug'), true)) {
+			return $categories;
+		}
+		return array_merge(
+			array(
+				array(
+					'slug'  => 'eventful',
+					'title' => __('Eventful', 'eventful'),
+				),
+			),
+			$categories
+		);
 	}
 
 	/**
@@ -131,7 +155,7 @@ class Gutenberg_Block_Init
 			array(
 				'title'           => __('Eventful Layout', 'eventful'),
 				'description'     => __('Events Slider, Carousel, List, and Filter Bar blocks for The Events Calendar.', 'eventful'),
-				'category'        => 'tribe-events',
+				'category'        => 'eventful',
 				'icon'            => 'calendar',
 				'editorStyle'     => 'file:./build/index.css',
 				'style'           => 'file:./build/style-index.css',

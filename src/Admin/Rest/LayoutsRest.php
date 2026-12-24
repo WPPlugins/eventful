@@ -104,6 +104,15 @@ class LayoutsRest extends AbstractRestController
             'callback'            => [$this, 'preview_post'],
             'permission_callback' => [$this, 'can_manage'],
         ]);
+
+        // Preview for a layout that has not been saved yet (id 0 in the
+        // preview screen). A route of its own: it takes no post, so the guards
+        // in preview_post() stay as they are.
+        \register_rest_route(self::NS, "/preview/{$type}", [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [$this, 'preview_unsaved'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
     }
 
     // ─── Reads ──────────────────────────────────────────────────────────────
@@ -670,6 +679,49 @@ class LayoutsRest extends AbstractRestController
     }
 
     // ─── Preview ────────────────────────────────────────────────────────────
+
+    /**
+     * POST /preview/{type} — preview a layout that has not been saved yet.
+     *
+     * The values are parked under the same per-user transient the saved path
+     * uses, with id 0 (Preview::UNSAVED_ID) standing for "the layout being
+     * composed", and the preview screen renders from them. Nothing is created:
+     * an auto-draft would leave a layout behind every time someone opened Add
+     * New Layout, looked at the preview and closed the tab.
+     *
+     * @param WP_REST_Request $request The request.
+     * @return WP_REST_Response
+     */
+    public function preview_unsaved(WP_REST_Request $request): WP_REST_Response
+    {
+        $cfg = $this->type_config((string) $request['type']);
+        if (! $cfg) {
+            return new WP_REST_Response(['message' => \__('Not found.', 'eventful')], 404);
+        }
+
+        $layouts = $request->get_param('layouts');
+        $options = $request->get_param('options');
+
+        $layout_types = $this->collect_field_types($this->get_registered_sections($cfg['layouts']));
+        $option_types = $this->collect_field_types($this->get_registered_sections($cfg['options']));
+
+        $layouts = \is_array($layouts) ? $this->sanitize_values($layouts, $layout_types) : [];
+        $options = \is_array($options) ? $this->sanitize_values($options, $option_types) : [];
+        $layouts = $this->normalize_legacy_layouts($layouts);
+
+        $title = \sanitize_text_field((string) $request->get_param('title'));
+
+        \set_transient(
+            \ThemeAtelier\Eventful\Admin\Preview\Preview::draft_key(\ThemeAtelier\Eventful\Admin\Preview\Preview::UNSAVED_ID, \get_current_user_id()),
+            ['layouts' => $layouts, 'options' => $options, 'title' => $title],
+            self::PREVIEW_TTL
+        );
+
+        return \rest_ensure_response([
+            'parked'      => true,
+            'preview_url' => \ThemeAtelier\Eventful\Admin\Preview\Preview::preview_url(\ThemeAtelier\Eventful\Admin\Preview\Preview::UNSAVED_ID),
+        ]);
+    }
 
     /**
      * POST /posts/{type}/{id}/preview — park the editor's current, unsaved

@@ -2,6 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Admin\Views\Generator;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Admin\Schema\SchemaRegistry;
 
 if (!defined('ABSPATH')) {
@@ -291,6 +292,8 @@ class EventfulDisplay
 											'theme-one'   => esc_html__('Template One', 'eventful'),
 											'theme-two'   => esc_html__('Template Two', 'eventful'),
 											'theme-three'   => esc_html__('Template Three', 'eventful'),
+											'theme-four'    => esc_html__('Template Four', 'eventful'),
+											'theme-five'    => esc_html__('Template Five', 'eventful'),
 										),
 										'default'    => 'theme-one',
 										'dependency' => array('eventful_layout_preset|template_style', '==|==', 'minimal_list|pre-made', 'any'),
@@ -318,6 +321,80 @@ class EventfulDisplay
 										'dependency' => array(
 											array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any'),
 										)
+									),
+									// List and Minimal List: Image Height and Stack on Mobile (as in Eventful Pro for Elementor).
+									array(
+										'id'         => 'list_image_height',
+										'type'       => 'button_set',
+										'title'      => esc_html__('Image Height', 'eventful'),
+										'subtitle'   => esc_html__('Fill card stretches the image beside the text to the full height of the card, so no empty space is left under it.', 'eventful'),
+										'options'    => array(
+											'auto' => esc_html__('Auto', 'eventful'),
+											'fill' => esc_html__('Fill card', 'eventful'),
+										),
+										'default'    => 'auto',
+										'dependency' => array(array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any')),
+									),
+									array(
+										'id'         => 'list_image_object_fit',
+										'type'       => 'button_set',
+										'title'      => esc_html__('Object Fit', 'eventful'),
+										'subtitle'   => esc_html__('Cover fills the space and may crop the image; Contain shows the whole image.', 'eventful'),
+										'options'    => array(
+											'cover'   => esc_html__('Cover', 'eventful'),
+											'contain' => esc_html__('Contain', 'eventful'),
+										),
+										'default'    => 'cover',
+										'dependency' => array(
+											array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any'),
+											array('list_image_height', '==', 'fill', 'any'),
+										),
+									),
+									array(
+										'id'         => 'list_stack_on_mobile',
+										'type'       => 'switcher',
+										'title'      => esc_html__('Stack on Mobile', 'eventful'),
+										'subtitle'   => esc_html__('Puts the image above the text, full width, when the list is no wider than the breakpoint: on phones, and in narrow columns on any screen.', 'eventful'),
+										'default'    => false,
+										'text_on'    => esc_html__('Enabled', 'eventful'),
+										'text_off'   => esc_html__('Disabled', 'eventful'),
+										'text_width' => 94,
+										'dependency' => array(array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any')),
+									),
+									array(
+										'id'         => 'list_stack_breakpoint',
+										'type'       => 'spinner',
+										'title'      => esc_html__('Breakpoint', 'eventful'),
+										'subtitle'   => esc_html__('Width of the list at which it stacks. 767 matches phones for a full-width list.', 'eventful'),
+										'unit'       => 'px',
+										'sanitize'   => 'eventful_sanitize_number_field',
+										'min'        => 200,
+										'max'        => 3000,
+										'step'       => 1,
+										'default'    => 767,
+										'dependency' => array(
+											array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any'),
+											array('list_stack_on_mobile', '==', 'true', 'any'),
+										),
+									),
+									array(
+										'id'         => 'list_stack_image_ratio',
+										'type'       => 'select',
+										'title'      => esc_html__('Image Aspect Ratio', 'eventful'),
+										'subtitle'   => esc_html__('Shape of the image when stacked.', 'eventful'),
+										'options'    => array(
+											''     => esc_html__('Original', 'eventful'),
+											'16-9' => '16:9',
+											'3-2'  => '3:2',
+											'4-3'  => '4:3',
+											'1-1'  => '1:1',
+											'2-1'  => '2:1',
+										),
+										'default'    => '',
+										'dependency' => array(
+											array('eventful_layout_preset', 'any', 'list_layout,minimal_list', 'any'),
+											array('list_stack_on_mobile', '==', 'true', 'any'),
+										),
 									),
 									array(
 										'id'       => 'event_content_sorter',
@@ -675,6 +752,7 @@ class EventfulDisplay
 																			'state' => esc_html__('State', 'eventful'),
 																			'postal_code' => esc_html__('Postal Code', 'eventful'),
 																			'phone' => esc_html__('Phone', 'eventful'),
+																					'website' => esc_html__('Website (Pro)', 'eventful'),
 																		),
 																		'default'     => array('venue_name', 'address'),
 																		'dependency' => array('select_event_fildes', '==', 'venue'),
@@ -750,8 +828,8 @@ class EventfulDisplay
 																		'title'   => esc_html__('Select Taxonomy', 'eventful'),
 																		'desc' => esc_html__('Select which taxonomy to display for the event.', 'eventful'),
 																		'options' => array(
-																			'tribe_events_cat'	=> esc_html__('Event Categories', 'eventful'),
-																			'post_tag'	=> esc_html__('Event Tags', 'eventful'),
+																			Ids::CATEGORY()	=> esc_html__('Event Categories', 'eventful'),
+																			Ids::TAG()	=> esc_html__('Event Tags', 'eventful'),
 																		),
 																		'class' => 'eventful_post_taxonomy',
 																		'attributes' => array(
@@ -791,7 +869,7 @@ class EventfulDisplay
 																	'. ' => esc_html__('Full Stop ( . ) ', 'eventful'),
 																	'| ' => esc_html__('Straight Line ( | )', 'eventful'),
 																	'/ ' => esc_html__('Slash ( / )', 'eventful'),
-																	'\ ' => esc_html__('Back Slash( \\ )', 'eventful'),
+																	'\ ' => sprintf( /* translators: %s: the backslash character */ esc_html__('Back Slash( %s )', 'eventful'), '\\' ),
 																),
 																'default' => ' ',
 																'dependency' => array('show_event_fildes', '==', 'true'),
@@ -1187,7 +1265,9 @@ class EventfulDisplay
 									array(
 										'id'         => 'theme_style',
 										'class'      => 'theme_style_grid',
-										'preview'    => true,
+										// Names the artwork folder (src/Admin/assets/images/theme/grid/).
+										// `true` was read as the folder "1", so no preview was ever found.
+										'preview'    => 'grid',
 										'type'       => 'select',
 										'title'      => esc_html__('Template Style ', 'eventful'),
 										'title_help' => '<div class="eventful-info-label">' . esc_html__('Choose from available ready-made templates to control how events are displayed.', 'eventful') . '</div><a class="tooltip_btn_primary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'docs/display-options/?ref=1#template-styles') . '">' . esc_html__('Open Docs', 'eventful') . '</a> <a class="tooltip_btn_secondary" target="_blank" href="' . esc_url(EVENTFUL_DEMO_URL . 'pre-made-event-templates/') . '">' . esc_html__('Demo', 'eventful') . '</a>',
@@ -1195,6 +1275,7 @@ class EventfulDisplay
 											'theme-one'   => esc_html__('Template One', 'eventful'),
 											'theme-two'   => esc_html__('Template Two', 'eventful'),
 											'theme-three' => esc_html__('Template Three', 'eventful'),
+											'theme-four'  => esc_html__('Template Four', 'eventful'),
 										),
 										'default'    => 'theme-one',
 										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'list_layout,minimal_list|pre-made', 'any'),
@@ -1218,7 +1299,7 @@ class EventfulDisplay
 										'type'    => 'image_sizes',
 										'title'   => esc_html__('Thumbnail Size', 'eventful'),
 										'default' => 'custom',
-										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'slider|pre-made', true)
+										'dependency' => array('eventful_layout_preset|template_style|eventful_layout_preset', 'not-any|==|()', 'slider|pre-made|eventful_pro_has_thumbnail', true)
 									),
 									array(
 										'id'       => 'thumbnail_custom_size',
@@ -1246,7 +1327,7 @@ class EventfulDisplay
 										'attributes' => array(
 											'min' => 0,
 										),
-										'dependency' => array('eventful_layout_preset|template_style|thumbnail_size', 'not-any|==|==', 'slider|pre-made|custom', true),
+										'dependency' => array('eventful_layout_preset|template_style|thumbnail_size|eventful_layout_preset', 'not-any|==|==|()', 'slider|pre-made|custom|eventful_pro_has_thumbnail', true),
 									),
 									array(
 										'id'      => 'slider_thumbnail_size',
@@ -1291,7 +1372,7 @@ class EventfulDisplay
 										'text_off' => esc_html__('Disabled', 'eventful'),
 										'text_width' => 94,
 										'default'  => false,
-										'dependency' => array('template_style|thumbnail_size', '==|==', 'pre-made|custom'),
+										'dependency' => array('template_style|thumbnail_size|eventful_layout_preset', '==|==|()', 'pre-made|custom|eventful_pro_has_thumbnail'),
 									),
 									array(
 										'id'       => 'thumb_border',
@@ -1317,6 +1398,19 @@ class EventfulDisplay
 									),
 
 									array(
+										'id'         => 'multiday_date_badge',
+										'type'       => 'button_set',
+										'title'      => esc_html__('Multi-day Event Date', 'eventful'),
+										'title_help' => '<div class="eventful-info-content">' . esc_html__('For templates with a date badge (Template Three). Start Date shows the start date and times for every event. Date Range shows a multi-day event\'s date range, and "Now On" once it has started.', 'eventful') . '</div>',
+										'options'    => array(
+											'start_date' => esc_html__('Start Date', 'eventful'),
+											'date_range' => esc_html__('Date Range', 'eventful'),
+										),
+										'default'    => 'start_date',
+										'pro_only'   => true,
+										'dependency' => array('eventful_layout_preset|template_style', 'not-any|==', 'minimal_list,table_layout,accordion,calendar|pre-made', 'any'),
+									),
+									array(
 										'id'       => 'content_alignment',
 										'type'     => 'button_set',
 										'title'    => esc_html__('Alignment', 'eventful'),
@@ -1327,7 +1421,7 @@ class EventfulDisplay
 											'right'  => '<i class="icofont-align-right" title="Right"></i>',
 										),
 										'dependency' => array(
-											array('theme_style', 'any', 'theme-two,theme-one,theme-three'),
+											array('theme_style', 'any', 'theme-two,theme-one,theme-three,theme-four'),
 											array('template_style', 'any|!=|==', 'pre-made'),
 										),
 									),

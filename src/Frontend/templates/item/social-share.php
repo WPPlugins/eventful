@@ -35,82 +35,45 @@ if ('custom' === $template_style) {
 $social_icon_custom_color = EventfulFunctions::eventful_metabox_value('social_icon_custom_color', $eventful_event_social_share);
 $social_position = EventfulFunctions::eventful_metabox_value('social_position', $eventful_event_social_share);
 
+// The row is a flex box, so text-align never moved the icons: map Alignment to justify-content. "Inherit" follows
+// the card's text alignment, so that row is laid out inline instead (PLUGIN-ISSUES #29, 2026-11-30).
+$social_justify = array('left' => 'flex-start', 'center' => 'center', 'right' => 'flex-end');
+$social_justify = isset($social_justify[$social_position]) ? $social_justify[$social_position] : '';
+$social_inherit_class = $social_justify ? '' : ' social-inherit';
 if ($show_social_media && !empty($social_share_media) && is_array($social_share_media)) {
-	echo '<div class="eventful__item__social-share"
+	echo '<div class="eventful__item__social-share' . esc_attr($social_inherit_class) . '"
 style="
 --event_social_share_margin: ' . esc_attr($event_social_share_margin) . ';
 --social_position: ' . esc_attr($social_position) . ';
+' . ($social_justify ? '--social_justify: ' . esc_attr($social_justify) . ';' : '') . '
 "
 >';
 	do_action('eventful_add_first_socials');
+	// One link per service, built by EventfulFunctions::share_url() (encoded URL and title). The popup opens the
+	// link's own href, so the event title never goes into JavaScript (PLUGIN-ISSUES #24, 2026-11-30).
+	$eventful_share_services = array(
+		'facebook' => array('Facebook', 'facebook', 'icofont-facebook'),
+		'twitter' => array('Twitter', 'twitter', 'icofont-twitter'),
+		'linkedIn' => array('linkedIn', 'linkedin', 'icofont-linkedin'),
+		'pinterest' => array('Pinterest', 'pinterest', 'icofont-pinterest'),
+		'email' => array('Email', 'envelope', 'icofont-envelope'),
+		'instagram' => array('Instagram', 'instagram', 'icofont-instagram'),
+		'whatsapp' => array('WhatsApp', 'whatsapp', 'icofont-brand-whatsapp'),
+		'reddit' => array('Reddit', 'reddit', 'icofont-reddit'),
+		'tumblr' => array('tumblr', 'tumblr', 'icofont-tumblr'),
+		'digg' => array('digg', 'digg', 'icofont-digg'),
+		'vk' => array('VK', 'vk', 'icofont-vk'),
+		'xing' => array('Xing', 'xing', 'icofont-xing'),
+		'pocket' => array('Pocket', 'pocket', 'icofont-brand-target'),
+	);
 	foreach ($social_share_media as $style_key => $style_value) {
-		switch ($style_value) {
-			case 'facebook':
-?>
-				<a title="<?php echo esc_attr('Facebook', 'eventful') ?>" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo esc_url(get_the_permalink($event)); ?>" class="eventful-social-icon eventful-facebook <?php echo esc_attr($social_icon_shape); ?>" onClick="window.open('https://www.facebook.com/sharer.php?u=<?php echo esc_url(get_the_permalink($event)); ?>','Facebook','width=450,height=300,left='+(screen.availWidth/2-300)+',top='+(screen.availHeight/2-150)+''); return false;"><i class="icofont-facebook"></i></a>
-			<?php
-				break;
-			case 'twitter':
-			?>
-				<a title="<?php echo esc_attr('Twitter', 'eventful') ?>" onClick="window.open('https://twitter.com/share?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;text=<?php echo esc_attr(get_the_title($event)); ?>','Twitter share','width=450,height=300,left='+(screen.availWidth/2-300)+',top='+(screen.availHeight/2-150)+''); return false;" href="https://twitter.com/share?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;text=<?php echo esc_attr(get_the_title($event)); ?>" class="eventful-social-icon eventful-twitter <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-twitter"></i></a>
-			<?php
-				break;
-			case 'linkedIn':
-			?>
-				<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=<?php echo esc_url(get_the_permalink($event)); ?>" title="<?php echo esc_attr('linkedIn', 'eventful') ?>" class="eventful-social-icon eventful-linkedin <?php echo esc_attr($social_icon_shape); ?>" onClick="window.open('https://www.linkedin.com/shareArticle?mini=true&amp;url=<?php echo esc_url(get_the_permalink($event)); ?>','Linkedin','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=<?php echo esc_url(get_the_permalink($event)); ?>"> <i class="icofont-linkedin"></i></a>
-			<?php
-				break;
-			case 'pinterest':
-			?>
-				<a href='javascript:void((function()%7Bvar%20e=document.createElement(&apos;script&apos;);e.setAttribute(&apos;type&apos;,&apos;text/javascript&apos;);e.setAttribute(&apos;charset&apos;,&apos;UTF-8&apos;);e.setAttribute(&apos;src&apos;,&apos;https://assets.pinterest.com/js/pinmarklet.js?r=&apos;+Math.random()*99999999);document.body.appendChild(e)%7D)());' class="eventful-social-icon eventful-pinterest <?php echo esc_attr($social_icon_shape); ?>" title="<?php echo esc_attr('Pinterest', 'eventful') ?>"> <i class="icofont-pinterest"></i></a>
-			<?php
-				break;
-			case 'email':
-			?>
-				<a href="mailto:?Subject=<?php echo esc_attr(get_the_title($event)); ?>&amp;Body=<?php echo esc_url(get_the_permalink($event)); ?>" title="<?php echo esc_attr('Email', 'eventful') ?>" class="eventful-social-icon eventful-envelope <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-envelope"></i></a>
-			<?php
-				break;
-			case 'instagram':
-			?>
-				<a title="<?php echo esc_attr('Instagram', 'eventful') ?>" onClick="window.open('https://instagram.com/?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;text=<?php echo esc_attr(get_the_title($event)); ?>','Twitter share','width=450,height=300,left='+(screen.availWidth/2-300)+',top='+(screen.availHeight/2-150)+''); return false;" href="https://instagram.com/?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;text=<?php echo esc_attr(get_the_title($event)); ?>" class="eventful-social-icon eventful-instagram <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-instagram" aria-hidden="true"></i></a>
-			<?php
-				break;
-			case 'whatsapp':
-			?>
-				<a href="https://api.whatsapp.com/send?text=<?php echo esc_attr(get_the_title($event)); ?>%20<?php echo esc_url(get_the_permalink($event)); ?>" onClick="window.open('https://api.whatsapp.com/send?text=<?php echo esc_attr(get_the_title($event)); ?>%20<?php echo esc_url(get_the_permalink($event)); ?>','whatsapp','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" title="<?php echo esc_attr('WhatsApp', 'eventful') ?>" class="eventful-social-icon eventful-whatsapp <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-brand-whatsapp"></i></a>
-			<?php
-				break;
-			case 'reddit':
-			?>
-				<a href="https://reddit.com/submit?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;title=<?php echo esc_attr(get_the_title($event)); ?>" onClick="window.open('https://reddit.com/submit?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;title=<?php echo esc_attr(get_the_title($event)); ?>','reddit','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" title="<?php echo esc_attr('Reddit', 'eventful') ?>" class="eventful-social-icon eventful-reddit <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-reddit"></i></a>
-			<?php
-				break;
-			case 'tumblr':
-			?>
-				<a href="https://www.tumblr.com/widgets/share/tool?canonicalUrl=<?php echo esc_url(get_the_permalink($event)); ?>&amp;title=<?php echo esc_attr(get_the_title($event)); ?>" title="<?php echo esc_attr('tumblr', 'eventful') ?>" onClick="window.open('https://www.tumblr.com/widgets/share/tool?canonicalUrl=<?php echo esc_url(get_the_permalink($event)); ?>&amp;title=<?php echo esc_attr(get_the_title($event)); ?>','tumblr','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" class="eventful-social-icon eventful-tumblr <?php echo esc_attr($social_icon_shape); ?>"><i class="icofont-tumblr"></i></a>
-			<?php
-				break;
-			case 'digg':
-			?>
-				<a href="https://digg.com/submit?url=<?php echo esc_url(get_the_permalink($event)); ?>%&amp;title=<?php echo esc_attr(get_the_title($event)); ?>" onClick="window.open('https://digg.com/submit?url=<?php echo esc_url(get_the_permalink($event)); ?>%&amp;title=<?php echo esc_attr(get_the_title($event)); ?>','Digg','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" title="<?php echo esc_html('digg', 'eventful') ?>" class="eventful-social-icon eventful-digg <?php echo esc_attr($social_icon_shape); ?>"><i class="icofont-digg"></i></a>
-			<?php
-				break;
-			case 'vk':
-			?>
-				<a href="https://vk.com/share.php?url=<?php echo esc_url(get_the_permalink($event)); ?>&amp;title=<?php echo esc_attr(get_the_title($event)); ?>&amp;comment=" title="<?php echo esc_attr('VK', 'eventful') ?>" onClick="window.open('https://vk.com/share.php','VK','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" class="eventful-social-icon eventful-vk <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-vk"></i></a>
-			<?php
-				break;
-			case 'xing':
-			?>
-				<a href="https://www.xing.com/spi/shares/new?url=<?php echo esc_url(get_the_permalink($event)); ?>" onClick="window.open('https://www.xing.com/spi/shares/new?url=<?php echo esc_url(get_the_permalink($event)); ?>','xing','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" title="<?php echo esc_attr('Xing', 'eventful') ?>" class="eventful-social-icon eventful-xing <?php echo esc_attr($social_icon_shape); ?>"><i class="icofont-xing"></i></a>
-			<?php
-				break;
-			case 'pocket':
-			?>
-				<a href="https://getpocket.com/edit?url=<?php echo esc_url(get_the_permalink($event)); ?>" onClick="window.open('https://getpocket.com/edit?url=<?php echo esc_url(get_the_permalink($event)); ?>','ocket','width=450,height=300,left='+(screen.availWidth/2-431)+',top='+(screen.availHeight/2-250)+''); return false;" title="<?php echo esc_attr('Pocket', 'eventful') ?>" class="eventful-social-icon eventful-pocket <?php echo esc_attr($social_icon_shape); ?>"> <i class="icofont-brand-target"></i></a>
-	<?php
-				break;
+		if (!isset($eventful_share_services[$style_value])) {
+			continue;
 		}
+		list($eventful_share_label, $eventful_share_class, $eventful_share_icon) = $eventful_share_services[$style_value];
+		$eventful_share_href  = EventfulFunctions::share_url($style_value, $event);
+		$eventful_share_popup = 'email' === $style_value ? '' : ' onClick="window.open(this.href, \'eventful-share\', \'width=600,height=500,left=\'+(screen.availWidth/2-300)+\',top=\'+(screen.availHeight/2-250)); return false;"';
+		echo '<a rel="nofollow noopener" title="' . esc_attr($eventful_share_label) . '" href="' . esc_url($eventful_share_href) . '"' . $eventful_share_popup . ' class="eventful-social-icon eventful-' . esc_attr($eventful_share_class) . ' ' . esc_attr($social_icon_shape) . '"><i class="' . esc_attr($eventful_share_icon) . '" aria-hidden="true"></i></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $eventful_share_popup is a fixed string
 	}
 	do_action('eventful_add_last_socials');
 	?>

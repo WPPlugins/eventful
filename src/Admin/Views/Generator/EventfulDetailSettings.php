@@ -41,6 +41,7 @@ class EventfulDetailSettings
 							'single_page' => esc_html__('Single Page', 'eventful'),
 							'none'        => esc_html__('None (no link action)', 'eventful'),
 							'popup' 	  => esc_html__('Popup (Pro)', 'eventful'),
+							'custom'      => esc_html__('Custom (Pro)', 'eventful'),
 						),
 						'default'  => 'single_page',
 					),

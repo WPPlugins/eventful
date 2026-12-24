@@ -2,6 +2,7 @@
 
 namespace ThemeAtelier\Eventful\Frontend\Helpers;
 
+use ThemeAtelier\EventfulCore\Ids;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 if (!defined('ABSPATH')) {
 	die;
@@ -38,7 +39,7 @@ class EventfulQueryInside
 	 */
 	public static function get_filtered_content($view_options, $id = '', $layout_preset = 'default', $on_screen = null)
 	{
-		$eventful_post_type   = 'tribe_events';
+		$eventful_post_type   = Ids::EVENT();
 		$hide_free_events = !empty($view_options['hide_free_events']) ? $view_options['hide_free_events'] : '';
 		$hide_event_without_thumbnail = !empty($view_options['hide_event_without_thumbnail']) ? $view_options['hide_event_without_thumbnail'] : '';
 		$event_limit      = isset($view_options['eventful_event_limit']) ? $view_options['eventful_event_limit'] : 10000;
@@ -124,7 +125,7 @@ class EventfulQueryInside
 				$args['post_parent'] = 0;
 			}
 		}
-		$filter_order_by = isset($view_options['filter_order_by']) ? $view_options['filter_order_by'] : '_EventStartDate';
+		$filter_order_by = isset($view_options['filter_order_by']) ? $view_options['filter_order_by'] : Ids::META_START();
 		$filter_order = isset($view_options['filter_order']) ? $view_options['filter_order'] : 'ASC';
 		$args['post_status'] = 'publish';
 		$args['orderby'] = $filter_order_by;
@@ -137,11 +138,11 @@ class EventfulQueryInside
 			$args['featured'] = true;
 		}
 		if ($upcoming_by_start_date) {
-			$meta_key = '_EventStartDate';
+			$meta_key = Ids::META_START();
 		} else {
-			$meta_key = '_EventEndDate';
+			$meta_key = Ids::META_END();
 		}
-		$args['meta_key']    = '_EventStartDate'; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
+		$args['meta_key']    = Ids::META_START(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Event dates and options live in post meta; the query is paginated.
 		$meta_query = array(
 			'relation' => 'AND',
 
@@ -159,14 +160,14 @@ class EventfulQueryInside
 		 */
 		if (!empty($hide_free_events)) {
 			$meta_query[] = array(
-				'key'     => '_EventCost',
+				'key'     => Ids::META_COST(),
 				'compare' => 'EXISTS',
 			);
-
+			// Free means no cost, a cost of 0, or the word Free (the comparison ignores case), 2026-11-30.
 			$meta_query[] = array(
-				'key'     => '_EventCost',
-				'value'   => '',
-				'compare' => '!=',
+				'key'     => Ids::META_COST(),
+				'value'   => array('', '0', '0.0', '0.00', 'free'),
+				'compare' => 'NOT IN',
 			);
 		}
 
@@ -200,20 +201,20 @@ class EventfulQueryInside
 
 							$terms = array();
 							if ($filter_option === 'category') {
-								$all_cat = get_terms('tribe_events_cat');
+								$all_cat = get_terms(Ids::CATEGORY());
 								$all_cat_ids = wp_list_pluck($all_cat, 'term_id');
 								$terms = !empty($category) ? $category : $all_cat_ids;
-								$filter_option = 'tribe_events_cat';
+								$filter_option = Ids::CATEGORY();
 							} elseif ($filter_option === 'event_tag') {
-								$all_tag = get_terms('post_tag');
+								$all_tag = get_terms(Ids::TAG());
 								$all_tag_ids = wp_list_pluck($all_tag, 'term_id');
 								$terms = !empty($tags) ? $tags : '';
-								$filter_option = 'post_tag';
+								$filter_option = Ids::TAG();
 							}
 
 							$all_button_label = isset($tax_type['ajax_filter_options']['ajax_rename_all_text']) ? $tax_type['ajax_filter_options']['ajax_rename_all_text'] : '';
 
-							if ($filter_option === 'tribe_events_cat' || $filter_option === 'post_tag') {
+							if ($filter_option === Ids::CATEGORY() || $filter_option === Ids::TAG()) {
 								if ($terms) {
 									$operator = isset($tax_type['filter_option_operator']) ? $tax_type['filter_option_operator'] : '';
 									if ('AND' === $operator && 1 == count($terms)) {

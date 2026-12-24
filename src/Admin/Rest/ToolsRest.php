@@ -21,6 +21,7 @@
 namespace ThemeAtelier\Eventful\Admin\Rest;
 
 use ThemeAtelier\Eventful\Includes\Import_Export;
+use ThemeAtelier\EventfulCore\Standalone\Transfer;
 use WP_REST_Server;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -75,6 +76,48 @@ class ToolsRest extends AbstractRestController
             'callback'            => [$this, 'import_settings'],
             'permission_callback' => [$this, 'can_manage'],
         ]);
+
+        // One file for everything (D-62): layouts, settings, and Eventful's own
+        // events, venues, organizers, categories and tags.
+        \register_rest_route(self::NS, '/tools/transfer', [
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => [$this, 'transfer_summary'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
+
+        \register_rest_route(self::NS, '/tools/export', [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [$this, 'export_all'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
+
+        \register_rest_route(self::NS, '/tools/import', [
+            'methods'             => WP_REST_Server::CREATABLE,
+            'callback'            => [$this, 'import_all'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
+
+        // Read-only compatibility scan (Eventful Core). GET only; writes nothing.
+        \register_rest_route(self::NS, '/tools/compat-scan', [
+            'methods'             => WP_REST_Server::READABLE,
+            'callback'            => [$this, 'compat_scan'],
+            'permission_callback' => [$this, 'can_manage'],
+        ]);
+    }
+
+    /**
+     * GET /tools/compat-scan: the read-only compatibility report.
+     *
+     * @param WP_REST_Request $request The request.
+     * @return WP_REST_Response
+     */
+    public function compat_scan(WP_REST_Request $request): WP_REST_Response
+    {
+        if (! \class_exists('ThemeAtelier\\EventfulCore\\Compat\\Scanner')) {
+            return new WP_REST_Response(['message' => \__('The compatibility scanner is not available.', 'eventful')], 501);
+        }
+
+        return \rest_ensure_response(\ThemeAtelier\EventfulCore\Compat\Scanner::run());
     }
 
     /**
@@ -412,9 +455,11 @@ class ToolsRest extends AbstractRestController
      */
     private function settings_option_keys(): array
     {
+        // Replace Layout is a section of the Settings screen, so it is part of
+        // a settings backup too.
         return (array) \apply_filters(
             'eventful_pro_settings_backup_options',
-            [self::SETTINGS_KEY]
+            [self::SETTINGS_KEY, self::REPLACE_LAYOUT_KEY]
         );
     }
 
@@ -435,10 +480,7 @@ class ToolsRest extends AbstractRestController
             ],
         ];
 
-        foreach ($this->settings_option_keys() as $option) {
-            $value = \get_option($option);
-            $export['options'][$option] = \is_array($value) ? $value : [];
-        }
+        $export['options'] = $this->settings_export_options();
 
         $this->stream_json($export, 'eventful-settings-' . \gmdate('d-m-Y'));
     }
@@ -466,6 +508,58 @@ class ToolsRest extends AbstractRestController
             ? $payload['options']
             : [self::SETTINGS_KEY => $payload];
 
+        $updated = $this->restore_settings($options);
+
+        if (! $updated) {
+            return new WP_REST_Response([
+                'message' => \__('No Eventful settings were found in the file.', 'eventful'),
+            ], 400);
+        }
+
+        return \rest_ensure_response([
+            'ok'      => true,
+            'message' => \__('Settings imported successfully.', 'eventful'),
+        ]);
+    }
+
+    /**
+     * The settings a backup holds: every option of the backup, as stored,
+     * except the licence key (it belongs to this site's licence, and a file
+     * is easily passed around).
+     *
+     * @return array option => value.
+     */
+    private function settings_export_options(): array
+    {
+        $out = [];
+        foreach ($this->settings_option_keys() as $option) {
+            $value = \get_option($option);
+            $value = \is_array($value) ? $value : [];
+            if (self::SETTINGS_KEY === $option) {
+                unset($value['license_key']);
+            }
+            $out[$option] = $value;
+        }
+        return $out;
+    }
+
+    /**
+     * Restore settings from a backup, the way the Settings screen saves them.
+     *
+     * Each value is cleaned by its field's type (the Settings screen's own
+     * sanitizer), so Custom CSS and JS, HTML fields and multi-line text arrive
+     * as they left; a key no field declares is cleaned as text. The backup
+     * replaces the option: a setting the backup does not hold goes back to its
+     * default, as on the site it came from. This site's licence key is kept.
+     * Layout ids in Replace Layout are rewritten when the same import created
+     * the layouts.
+     *
+     * @param array $options    option => value.
+     * @param array $layout_map Old layout id => new, from the same import.
+     * @return int Options written.
+     */
+    private function restore_settings(array $options, array $layout_map = []): int
+    {
         $allowed = $this->settings_option_keys();
         $updated = 0;
 
@@ -474,30 +568,362 @@ class ToolsRest extends AbstractRestController
                 continue;
             }
 
-            \update_option($option, $this->sanitize_deep($value));
+            $types = $this->collect_field_types($this->get_registered_sections((string) $option));
+            $clean = $types ? $this->sanitize_values($value, $types) : $this->sanitize_deep($value);
+
+            if ($layout_map) {
+                $clean = Transfer::remap_ids($clean, ['layouts' => $layout_map]);
+            }
+
+            if (self::SETTINGS_KEY === $option) {
+                unset($clean['license_key']);
+                $current = \get_option($option, []);
+                if (\is_array($current) && isset($current['license_key'])) {
+                    $clean['license_key'] = $current['license_key'];
+                }
+            }
+
+            \update_option($option, $clean);
+
+            /** This action is documented in src/Admin/Rest/SettingsRest.php */
+            \do_action('eventful_settings_saved', $clean, $option);
             $updated++;
         }
 
-        if (! $updated) {
+        if ($updated) {
+            /**
+             * Fires after a settings backup is restored.
+             *
+             * Kept firing with the same name and payload the admin-ajax importer
+             * used, so anything listening keeps working.
+             *
+             * @param array $options The imported option map.
+             */
+            \do_action('eventful_pro_settings_imported', $options);
+        }
+
+        return $updated;
+    }
+
+    /** What the Tools export can hold, in the order the screen lists it. */
+    const PARTS = ['layouts', 'settings', 'events', 'venues', 'organizers', 'categories', 'tags'];
+
+    /**
+     * GET /tools/transfer: what this site has to export.
+     *
+     * @return WP_REST_Response
+     */
+    public function transfer_summary(): WP_REST_Response
+    {
+        return \rest_ensure_response([
+            'counts'  => ['layouts' => $this->layout_count()] + Transfer::counts(),
+            // Events and the rest are Eventful's only in Standalone mode.
+            'records' => Transfer::available(),
+        ]);
+    }
+
+    /**
+     * The parts a request chose (`types`: a list, JSON or comma-separated).
+     *
+     * @param WP_REST_Request $request The request.
+     * @return string[]
+     */
+    private function selected_parts(WP_REST_Request $request): array
+    {
+        $raw = $request->get_param('types');
+        if (\is_string($raw)) {
+            $decoded = \json_decode($raw, true);
+            $raw     = \is_array($decoded) ? $decoded : \explode(',', $raw);
+        }
+        $raw = \array_map('strval', (array) $raw);
+        return \array_values(\array_intersect(self::PARTS, \array_map('trim', $raw)));
+    }
+
+    /**
+     * Every layout, in the layouts export's format (which older releases
+     * import), with its status as well.
+     *
+     * @return array
+     */
+    private function export_layouts(): array
+    {
+        $ids = \get_posts([
+            'post_type'        => 'eventful',
+            'post_status'      => ['publish', 'draft', 'pending', 'private', 'future'],
+            'posts_per_page'   => -1,
+            'orderby'          => 'ID',
+            'order'            => 'ASC',
+            'fields'           => 'ids',
+            'no_found_rows'    => true,
+        ]);
+        $out = [];
+        foreach ($ids as $id) {
+            $item = [
+                'title'       => \get_post_field('post_title', $id),
+                'original_id' => (int) $id,
+                'status'      => \get_post_status($id),
+                'meta'        => [],
+            ];
+            foreach ((array) \get_post_meta($id) as $key => $values) {
+                if (\in_array($key, ['_edit_lock', '_edit_last', '_wp_old_slug'], true)) {
+                    continue;
+                }
+                $item['meta'][$key] = $values[0];
+            }
+            $out[] = $item;
+        }
+        return $out;
+    }
+
+    /**
+     * The export file for the chosen parts.
+     *
+     * The layouts go under `shortcode` and the settings under `options`, the
+     * keys of the layouts and settings exports, so a site on an older release
+     * can still import them from this file.
+     *
+     * @param string[] $parts Parts.
+     * @return array
+     */
+    public function export_everything(array $parts): array
+    {
+        $out = [
+            'metadata' => [
+                'type'     => 'eventful_export',
+                'format'   => Transfer::FORMAT,
+                'version'  => EVENTFUL_VERSION,
+                'date'     => \gmdate('Y/m/d'),
+                'site'     => \home_url('/'),
+                'contains' => [],
+            ],
+        ];
+        if (\in_array('layouts', $parts, true)) {
+            $layouts = $this->export_layouts();
+            if ($layouts) {
+                $out['shortcode']              = $layouts;
+                $out['metadata']['contains'][] = 'layouts';
+            }
+        }
+        if (\in_array('settings', $parts, true)) {
+            $out['options']                = $this->settings_export_options();
+            $out['metadata']['contains'][] = 'settings';
+        }
+        $kinds = \array_values(\array_intersect(Transfer::KINDS, $parts));
+        if ($kinds && Transfer::available()) {
+            $records  = Transfer::export($kinds);
+            $contents = Transfer::contents($records);
+            if ($contents) {
+                $out['records']              = $records;
+                $out['metadata']['contains'] = \array_merge($out['metadata']['contains'], \array_keys($contents));
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * POST /tools/export: download one file with the chosen parts.
+     *
+     * @param WP_REST_Request $request The request.
+     * @return WP_REST_Response|void Only returns on failure; otherwise exits.
+     */
+    public function export_all(WP_REST_Request $request)
+    {
+        $parts = $this->selected_parts($request);
+        if (! $parts) {
+            return new WP_REST_Response(['message' => \__('Choose what to export.', 'eventful')], 400);
+        }
+        $data = $this->export_everything($parts);
+        if (! $data['metadata']['contains']) {
+            return new WP_REST_Response(['message' => \__('There is nothing to export.', 'eventful')], 404);
+        }
+        $this->stream_json($data, 'eventful-export-' . \gmdate('d-m-Y'));
+    }
+
+    /**
+     * The sections of an export file: layouts, settings and records, from
+     * this export or from the older layouts and settings exports.
+     *
+     * @param array $payload Decoded file.
+     * @return array{layouts:array,options:array,records:array}
+     */
+    public static function file_sections(array $payload): array
+    {
+        $layouts = [];
+        if (isset($payload['shortcode']) && \is_array($payload['shortcode'])) {
+            $layouts = $payload['shortcode'];
+        } elseif (isset($payload[0]) && \is_array($payload[0])) {
+            $layouts = $payload;
+        }
+        $options = [];
+        if (isset($payload['options']) && \is_array($payload['options'])) {
+            $options = $payload['options'];
+        } elseif (! $layouts && ! isset($payload['records']) && ! isset($payload[0]) && ! isset($payload['metadata'])) {
+            // A settings backup from before the wrapper: the option itself.
+            $options = [self::SETTINGS_KEY => $payload];
+        }
+        $records = isset($payload['records']) && \is_array($payload['records']) ? $payload['records'] : [];
+        return ['layouts' => $layouts, 'options' => $options, 'records' => $records];
+    }
+
+    /**
+     * POST /tools/import: import the chosen parts of a file.
+     *
+     * Params: `file` (upload), `types` (parts; all in the file when empty),
+     * `existing` (skip|update: an event, venue, organizer, category or tag
+     * whose address is already used here), `images` (download featured
+     * images that are not in this site's Media Library).
+     *
+     * Order: categories and tags, venues, organizers, events, then layouts
+     * (their event, category, tag, venue and organizer ids rewritten to this
+     * site's), then settings (Replace Layout's layout ids rewritten).
+     *
+     * @param WP_REST_Request $request The request.
+     * @return WP_REST_Response
+     */
+    public function import_all(WP_REST_Request $request): WP_REST_Response
+    {
+        $payload = $this->import_payload($request);
+        if ($payload instanceof WP_REST_Response) {
+            return $payload;
+        }
+        $file  = self::file_sections($payload);
+        $parts = $this->selected_parts($request);
+        if (! $parts) {
+            $parts = self::PARTS;
+        }
+        $opts = [
+            'existing' => 'update' === $request->get_param('existing') ? 'update' : 'skip',
+            'images'   => \rest_sanitize_boolean($request->get_param('images')),
+        ];
+
+        $report   = [];
+        $problems = [];
+        $maps     = \array_fill_keys(Transfer::KINDS, []);
+        $kinds    = \array_values(\array_intersect(Transfer::KINDS, $parts));
+
+        if ($kinds && Transfer::contents($file['records'])) {
+            $r        = Transfer::import($file['records'], $kinds, $opts);
+            $report   = $r['report'];
+            $problems = $r['problems'];
+            $maps     = $r['maps'];
+        }
+
+        $layout_map = [];
+        if (\in_array('layouts', $parts, true) && $file['layouts']) {
+            $layout_map = $this->import_layouts($file['layouts'], $maps, $report, $problems);
+        }
+
+        if (\in_array('settings', $parts, true) && $file['options']) {
+            $n                  = $this->restore_settings($file['options'], $layout_map);
+            $report['settings'] = ['created' => 0, 'updated' => $n ? 1 : 0, 'skipped' => 0, 'failed' => $n ? 0 : 1];
+            if (! $n) {
+                $problems[] = \__('No Eventful settings were found in the file.', 'eventful');
+            }
+        }
+
+        if (! $report) {
             return new WP_REST_Response([
-                'message' => \__('No Eventful settings were found in the file.', 'eventful'),
+                'message' => \__('Nothing in that file matched what you chose to import.', 'eventful'),
             ], 400);
         }
 
-        /**
-         * Fires after a settings backup is restored.
-         *
-         * Kept firing with the same name and payload the admin-ajax importer
-         * used, so anything listening keeps working.
-         *
-         * @param array $options The imported option map.
-         */
-        \do_action('eventful_pro_settings_imported', $options);
+        $failed = 0;
+        foreach ($report as $row) {
+            $failed += (int) $row['failed'];
+        }
 
         return \rest_ensure_response([
-            'ok'      => true,
-            'message' => \__('Settings imported successfully.', 'eventful'),
+            'ok'       => true,
+            'report'   => $report,
+            'problems' => $problems,
+            'message'  => $failed
+                ? \__('Import finished, but some items could not be imported. See the details below.', 'eventful')
+                : \__('Import complete.', 'eventful'),
         ]);
+    }
+
+    /**
+     * Create layouts from a file. Each layout is added (layouts have no
+     * address to match). Ids inside their settings are rewritten through the
+     * maps of the same import.
+     *
+     * Values are unserialized without objects, before `{#ID#}` (the new
+     * layout's id) is filled in, so a serialized value keeps its lengths.
+     *
+     * @param array $layouts  Layouts, as exported.
+     * @param array $maps     Import maps (kind => old => new).
+     * @param array $report   Report, added to.
+     * @param array $problems Problems, added to.
+     * @return array Old layout id => new.
+     */
+    private function import_layouts(array $layouts, array $maps, array &$report, array &$problems): array
+    {
+        $map               = [];
+        $report['layouts'] = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'failed' => 0];
+        foreach ($layouts as $layout) {
+            if (! \is_array($layout)) {
+                $report['layouts']['failed']++;
+                continue;
+            }
+            $status = isset($layout['status']) && \in_array($layout['status'], ['publish', 'draft', 'pending', 'private'], true)
+                ? $layout['status']
+                : 'publish';
+            $title  = isset($layout['title']) ? (string) $layout['title'] : '';
+            $id     = \wp_insert_post(\wp_slash([
+                'post_title'  => $title,
+                'post_status' => $status,
+                'post_type'   => 'eventful',
+            ]), true);
+            if (\is_wp_error($id) || ! $id) {
+                $report['layouts']['failed']++;
+                $problems[] = \sprintf('%1$s: %2$s', $title, \is_wp_error($id) ? $id->get_error_message() : '');
+                continue;
+            }
+            foreach (isset($layout['meta']) && \is_array($layout['meta']) ? $layout['meta'] : [] as $key => $value) {
+                if (! \is_string($key) || \in_array($key, ['_edit_lock', '_edit_last', '_wp_old_slug'], true)) {
+                    continue;
+                }
+                if (\is_string($value) && \is_serialized($value)) {
+                    $plain = @\unserialize(\trim($value), ['allowed_classes' => false]); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize, WordPress.PHP.NoSilencedErrors.Discouraged -- no objects; a broken value stays text.
+                    if (Transfer::has_object($plain)) {
+                        /* translators: 1: layout title, 2: setting name. */
+                        $problems[] = \sprintf(\__('%1$s: the setting "%2$s" was left out (it is not plain data).', 'eventful'), $title, $key);
+                        continue;
+                    }
+                    if (false !== $plain || 'b:0;' === \trim($value)) {
+                        $value = $plain;
+                    }
+                }
+                $value = $this->fill_layout_id($value, (int) $id);
+                $value = Transfer::remap_ids($value, $maps);
+                \update_post_meta($id, $key, \wp_slash($value));
+            }
+            /** This action is documented in src/Includes/Import_Export.php */
+            \do_action('eventful_imported', $id);
+            if (isset($layout['original_id'])) {
+                $map[(int) $layout['original_id']] = (int) $id;
+            }
+            $report['layouts']['created']++;
+        }
+        return $map;
+    }
+
+    /**
+     * Replace the `{#ID#}` placeholder in every string of a value.
+     *
+     * @param mixed $value Value.
+     * @param int   $id    Layout id.
+     * @return mixed
+     */
+    private function fill_layout_id($value, int $id)
+    {
+        if (\is_array($value)) {
+            foreach ($value as $k => $v) {
+                $value[$k] = $this->fill_layout_id($v, $id);
+            }
+            return $value;
+        }
+        return \is_string($value) ? \str_replace('{#ID#}', (string) $id, $value) : $value;
     }
 
     /**

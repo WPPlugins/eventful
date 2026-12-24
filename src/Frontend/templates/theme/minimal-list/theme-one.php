@@ -1,4 +1,6 @@
 <?php
+
+use ThemeAtelier\EventfulCore\Events;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template files are included from inside a method, so these variables are local, not globals. Their names are part of the theme-override contract.
 
 /**
@@ -99,11 +101,11 @@ $eventful_image_attr = array(
 
 $event_content = get_the_excerpt($event);
 
-$google_map_link = tribe_get_map_link($event->ID);
-$venue_details       = tribe_get_venue_details($event->ID);
-$venue_details = implode(',', $venue_details);
+$premade_venue   = EventfulFunctions::premade_venue($event, $options);
+$google_map_link = $premade_venue['map_link'];
+$venue_details   = $premade_venue['details'];
 $event_link = get_the_permalink($event->ID);
-$event_price = tribe_get_cost($event->ID, true);
+$event_price = Events::cost($event->ID, true);
 
 $eventful_page_link_type = isset($options['eventful_page_link_type']) ? $options['eventful_page_link_type'] : 'single_page';
 if ($eventful_page_link_type === 'popup') {
@@ -149,5 +151,7 @@ ob_start();
 EventfulFunctions::date($event);
 echo wp_kses_post(apply_filters('eventful_thumb_after_date', ob_get_clean()));
 echo '</div>';
-echo '<div class="event__title"><h2><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></h2></div>';
+// Title tag from the layout's "Title HTML Tag" setting (default h2), as in the custom template.
+$eventful_title_tag = isset($sorter['eventful_event_title']['event_title_tag']) && in_array($sorter['eventful_event_title']['event_title_tag'], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'div'), true) ? $sorter['eventful_event_title']['event_title_tag'] : 'h2';
+echo '<div class="event__title"><' . tag_escape($eventful_title_tag) . '><a ' . wp_kses_post($link_attr) . '>' . wp_kses_post($event_title) . '</a></' . tag_escape($eventful_title_tag) . '></div>';
 echo '</div></div>';

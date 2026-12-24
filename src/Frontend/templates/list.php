@@ -60,7 +60,7 @@ if ($template_style === 'custom') {
 	}
 	?>
 </style>
-<div id="eventful_<?php echo esc_attr($eventful_gl_id); ?>" class="<?php self::eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class); ?>" <?php self::wrapper_data($pagination_type, $pagination_type_mobile, $eventful_gl_id); ?> data-sid="<?php echo esc_attr($eventful_gl_id); ?>" data-lang="<?php echo esc_attr($ta_eventful_lang); ?>"
+<div id="eventful_<?php echo esc_attr($eventful_gl_id); ?>" class="<?php self::eventful_wrapper_classes($options, $layout_preset, $eventful_gl_id, $item_same_height_class); ?>" <?php self::wrapper_data($pagination_type, $pagination_type_mobile, $eventful_gl_id); ?> data-sid="<?php echo esc_attr($eventful_gl_id); ?>" data-lang="<?php echo esc_attr($ta_eventful_lang); ?>"<?php if (!empty($options['list_stack_on_mobile'])) : ?> data-list-stack="<?php echo absint(!empty($options['list_stack_breakpoint']) ? $options['list_stack_breakpoint'] : 767); ?>"<?php endif; ?>
 	style="
 --desktop_screen_size: <?php echo esc_attr($desktop_screen_size) ?>px;
 --tablet_screen_size: <?php echo esc_attr($tablet_screen_size) ?>px;

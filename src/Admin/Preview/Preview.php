@@ -12,6 +12,9 @@
 
 namespace ThemeAtelier\Eventful\Admin\Preview;
 
+
+use ThemeAtelier\EventfulCore\Ids;
+use ThemeAtelier\EventfulCore\Events;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulQueryInside;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulFunctions;
 use ThemeAtelier\Eventful\Frontend\Helpers\EventfulLoopHtml;
@@ -110,7 +113,7 @@ class Preview
 		$new_query_args                   = $query_args;
 		$new_query_args['fields']         = 'ids';
 		$new_query_args['posts_per_page'] = $event_limit;
-		$total_posts                      = count(tribe_get_events($new_query_args));
+		$total_posts                      = count(Events::query($new_query_args));
 		$event_offset   = 0;
 
 		$event_limit                       = $total_posts;
@@ -139,7 +142,7 @@ class Preview
 				$query_args['meta_query'] = array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Event dates and options live in post meta; the query is paginated.
 			}
 			$query_args['meta_query'][] = array(
-				'key'   => '_tribe_featured',
+				'key'   => Ids::META_FEATURED(),
 				'value' => '1',
 			);
 		}
@@ -187,7 +190,7 @@ class Preview
 		$query_args         = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['lang'] = '';
 		$query_args['posts_per_page'] = -1;
-		$events_found          = count(tribe_get_events($query_args));
+		$events_found          = count(Events::query($query_args));
 		EventfulLoopHtml::eventful_pagination_bar($events_found, $view_options, $layout, $views_id, $paged);
 		die();
 	}
@@ -230,7 +233,7 @@ class Preview
 		$query_event_ids                   = array('');
 		$query_args = EventfulFunctions::modify_query_params($query_args, $keyword, $selected_term_list, $query_event_ids, $eventful_lang);
 		$query_args['posts_per_page'] = -1;
-		$events_found  = count(tribe_get_events($query_args));
+		$events_found  = count(Events::query($query_args));
 		EventfulLoopHtml::eventful_pagination_bar($events_found, $view_options, $layout, $views_id, $paged, 'on_mobile');
 		die();
 	}
@@ -430,6 +433,12 @@ class Preview
 	const ACTION = 'eventful_preview';
 
 	/**
+	 * The id the preview uses for a layout that has not been saved yet. Its
+	 * values exist only as the parked draft (LayoutsRest::preview_unsaved()).
+	 */
+	const UNSAVED_ID = 0;
+
+	/**
 	 * Where an editor's unsaved state is parked for the preview to pick up.
 	 *
 	 * Per layout and per user: two people editing the same layout must not see
@@ -497,12 +506,23 @@ class Preview
 			wp_die(esc_html__('This preview link has expired. Reopen it from the layout editor.', 'eventful'), 403);
 		}
 
-		$post = get_post($layout_id);
-		if (! $post || 'eventful' !== $post->post_type) {
-			wp_die(esc_html__('That layout no longer exists.', 'eventful'), 404);
-		}
-
 		$draft = get_transient(self::draft_key($layout_id, get_current_user_id()));
+
+		if (self::UNSAVED_ID === $layout_id) {
+			// A layout that has not been saved: there is no post, so everything
+			// comes from the draft the editor parked. Without one the link is
+			// simply stale (the draft lives for 15 minutes).
+			if (! is_array($draft) || ! isset($draft['layouts'], $draft['options'])) {
+				wp_die(esc_html__('This preview has expired. Reopen it from the layout editor.', 'eventful'), 410);
+			}
+			$title = isset($draft['title']) && '' !== (string) $draft['title'] ? (string) $draft['title'] : __('Untitled layout', 'eventful');
+		} else {
+			$post = get_post($layout_id);
+			if (! $post || 'eventful' !== $post->post_type) {
+				wp_die(esc_html__('That layout no longer exists.', 'eventful'), 404);
+			}
+			$title = $post->post_title;
+		}
 
 		if (is_array($draft) && isset($draft['layouts'], $draft['options'])) {
 			$layouts = (array) $draft['layouts'];
@@ -518,7 +538,6 @@ class Preview
 		// tab shows the layout rather than an unstyled outline of it.
 		wp_enqueue_style('eventful-icofont');
 		wp_enqueue_style('eventful-swiper-bundle');
-		wp_enqueue_style('eventful-bxslider');
 		wp_enqueue_style('eventful-grid');
 		wp_enqueue_style('eventful-style');
 
@@ -539,7 +558,6 @@ class Preview
 
 		wp_enqueue_script('jquery');
 		wp_enqueue_script('eventful-swiper-bundle');
-		wp_enqueue_script('eventful-bxslider');
 		wp_enqueue_script('eventful-lazy');
 		wp_enqueue_script('jquery-masonry');
 		wp_enqueue_script('eventful-preview');
@@ -583,7 +601,7 @@ class Preview
 	<title><?php echo esc_html(sprintf(
 		/* translators: %s: the layout's title. */
 		__('Preview: %s', 'eventful'),
-		$post->post_title
+		$title
 	)); ?></title>
 	<?php
 	// Print exactly the way a page does. An earlier attempt named the handles

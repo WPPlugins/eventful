@@ -102,13 +102,21 @@ class Eventful
 
     public function eventful_set_redirect_transient( $plugin )
     {
-        if ( EVENTFUL_BASENAME === $plugin ) {
+        // No welcome redirect for WP-CLI activations (BUG-023).
+        if ( EVENTFUL_BASENAME === $plugin && ! ( defined( 'WP_CLI' ) && WP_CLI ) ) {
             set_transient( 'eventful_activation_redirect', true, 30 );
         }
     }
 
     public function eventful_redirect_on_admin_init()
     {
+        // Only on a page an admin opens in the browser. WP-CLI 3 fires
+        // admin_init (e.g. in `wp plugin deactivate`), and the exit below
+        // stopped the command silently with the plugin still active
+        // (BUG-023); AJAX and cron requests must not be redirected either.
+        if ( ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_doing_cron() ) {
+            return;
+        }
         if ( get_transient( 'eventful_activation_redirect' ) ) {
             delete_transient( 'eventful_activation_redirect' );
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only value taken from the URL for display; no state is changed here.
